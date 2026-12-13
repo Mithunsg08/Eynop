@@ -3,6 +3,12 @@
 Format: newest first. Each release lists what changed for users. Build number = GitHub Actions run number shown in Settings.
 
 ## Unreleased
+- New default look: Sand with the Lora font (people still on the old defaults move over once; change it any time in Settings). Muted text is darker on every light theme so it is easier to read.
+- Workflow "Next step" choice is now a large centred card with big buttons and icons, readable on any tool.
+- Notes and To Do: date and label fields sit inside their pills, disabled reminder chips are readable, the tab count badge shows its number, and the stray empty button at the top right is gone.
+- Check-in reminder labels and help text are darker and larger.
+- Recorder has a new icon (a record button) because it records voice, video and the screen.
+- Website homepage and README now explain Workflows.
 - Workflows (HeyFlow): a "Next step ›" button sits next to Download on the result screen of Document Scanner, Image Compress, Image Resizer, Universal Converter, Background Removal, Video Loop, Barcode Generate and Geo Camera (right after a photo and in its viewer), so you can choose the next tool before saving anything. It offers the tools that fit it (Compress, Resize or change format, Convert or make a PDF, Scan as a document, Remove background, Read a QR or barcode, Loop the video). The next tool opens with the file already loaded, so nothing is chosen or uploaded again, and the chain can continue. Works in the app and on the website; hand-offs stay on the device and are deleted once used.
 - Document Scanner: keeps the photo exactly as taken by default (Original, whole frame), with brightness and contrast sliders, Reset edits, "Merge all into one image", and PDF pages sized to the photo instead of an A4 page with white bars.
 - Downloads: saving a file now shows a notification (Saving, then Saved with a tap-to-open, or Could not save with a Try again button that works even after leaving the tool).

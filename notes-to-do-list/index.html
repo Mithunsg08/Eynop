@@ -210,7 +210,7 @@ h1 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clam
 #tab-notes .ic { color: var(--c-sun); }
 #tab-todo .ic { color: var(--c-mint); }
 .count { min-width: 24px; padding: 0 7px; border-radius: 99px; background: var(--surface); color: var(--muted); font-size: .75rem; font-weight: 700; line-height: 22px; text-align: center; font-variant-numeric: tabular-nums; }
-.tab[aria-selected="true"] .count { background: var(--accent-soft); color: var(--accent); }
+.tab[aria-selected="true"] .count { background: #fff; color: #3a2a0c; }
 
 main { padding-top: 4px; }
 .panel { animation: panelIn .45s cubic-bezier(.2, .9, .3, 1) both; }
@@ -254,6 +254,15 @@ main { padding-top: 4px; }
 .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 .chip:disabled { opacity: .45; cursor: not-allowed; }
 .chip .ic { width: 16px; height: 16px; }
+html[data-hey-app] #fs-btn{display:none !important}
+html[data-hey-app] .tab[aria-selected="true"] .count{background:#fff !important;color:#3a2a0c !important}
+/* date and label fields sit inside their pill instead of spilling out */
+.due-field{min-width:0;max-width:100%}
+.due-field.wide{flex:1 1 100%}
+html:not([data-hey-skin="off"]):not(.zz) .due-field input{flex:1 1 auto;min-width:0;width:auto !important;height:32px !important;min-height:0 !important;margin:0 !important;padding:0 6px !important;border:0 !important;border-radius:8px !important;background:transparent !important;box-shadow:none !important;color:var(--ink);font:inherit}
+.due-field span{flex:none;font-weight:600}
+html:not([data-hey-skin="off"]):not(.zz) .chip:disabled{opacity:.85 !important;color:var(--muted) !important;border-style:dashed}
+
 .due-field input { border: 0; background: transparent; color: var(--fg); font-size: .9rem; min-width: 0; padding: 0; height: 100%; }
 .opts { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .opts-label { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
@@ -446,7 +455,7 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
       <h1>Notes <span class="grad">and To Do</span></h1>
       <p class="hello" id="hello"></p>
     </div>
-    <button type="button" class="icon-btn fs-btn" id="fs-btn" aria-label="Enter full screen"></button>
+    <button type="button" class="icon-btn fs-btn hs-keep hs-keep" id="fs-btn" aria-label="Enter full screen"></button>
   </header>
 
   <div class="tabbar" role="navigation" aria-label="Sections">
@@ -518,7 +527,7 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
         <input id="todo-input" class="field" type="text" placeholder="What needs doing?" maxlength="200">
         <button type="submit" class="btn">Add</button>
         <div class="opts">
-          <label class="due-field" for="todo-due"><span>Due</span><input id="todo-due" type="date"></label>
+          <label class="due-field" for="todo-due"><span>Due</span><input id="todo-due" type="date" class="hs-keep"></label>
           <button type="button" class="chip" data-quick="0">Today</button>
           <button type="button" class="chip" data-quick="1">Tomorrow</button>
           <button type="button" id="todo-flag" class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5h11l-2 4 2 4H5"></path></svg>High priority</button>
@@ -531,7 +540,7 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
           <button type="button" class="chip rpt" data-rep="monthly" aria-pressed="false">Monthly</button>
         </div>
         <div class="opts">
-          <label class="due-field wide" for="todo-labels"><span>Labels</span><input id="todo-labels" type="text" placeholder="home, work" maxlength="80" autocomplete="off"></label>
+          <label class="due-field wide" for="todo-labels"><span>Labels</span><input id="todo-labels" class="hs-keep" type="text" placeholder="home, work" maxlength="80" autocomplete="off"></label>
         </div>
         <div class="opts" role="group" aria-label="Remind me">
           <span class="opts-label">Remind me</span>
@@ -625,9 +634,9 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
   <div class="scrim" id="scrim"></div>
   <div class="sheet" id="sheet-panel" role="dialog" aria-modal="true" aria-label="Edit note">
     <div class="sheet-bar">
-      <button type="button" class="icon-btn" id="pin-btn" aria-pressed="false" aria-label="Pin note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"></path></svg></button>
-      <button type="button" class="icon-btn" id="expand-note" aria-label="Expand editor to full screen"></button>
-      <button type="button" class="icon-btn danger" id="del-note" aria-label="Delete note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"></path></svg></button>
+      <button type="button" class="icon-btn hs-keep" id="pin-btn" aria-pressed="false" aria-label="Pin note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"></path></svg></button>
+      <button type="button" class="icon-btn hs-keep" id="expand-note" aria-label="Expand editor to full screen"></button>
+      <button type="button" class="icon-btn danger hs-keep" id="del-note" aria-label="Delete note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"></path></svg></button>
       <span class="sheet-meta" id="sheet-meta"></span>
       <button type="button" class="btn" id="done-btn">Done</button>
     </div>
@@ -659,13 +668,13 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
   <div class="sheet small" role="dialog" aria-modal="true" aria-label="Edit task">
     <div class="sheet-bar">
       <span class="sheet-meta">Edit task</span>
-      <button type="button" class="icon-btn danger" id="t-del" aria-label="Delete task"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"></path></svg></button>
+      <button type="button" class="icon-btn danger hs-keep" id="t-del" aria-label="Delete task"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"></path></svg></button>
       <button type="button" class="btn" id="t-done">Done</button>
     </div>
     <label class="sr-only" for="t-text-in">Task</label>
     <input id="t-text-in" class="title-in" type="text" maxlength="200" autocomplete="off">
     <div class="opts">
-      <label class="due-field" for="t-due-in"><span>Due</span><input id="t-due-in" type="date"></label>
+      <label class="due-field" for="t-due-in"><span>Due</span><input id="t-due-in" type="date" class="hs-keep"></label>
       <button type="button" id="t-flag" class="chip" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5h11l-2 4 2 4H5"></path></svg>High priority</button>
     </div>
     <div class="opts" role="group" aria-label="Repeat">
@@ -1027,7 +1036,7 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
         '<span class="alert-ic' + (a.dl <= 0 ? ' ring' : '') + '">' + I.bell + '</span>' +
         '<button type="button" class="alert-main" data-alert="open"><span class="alert-title">' + esc(alertTitle(a.dl)) + '</span><span class="alert-text">' + esc(a.t.text) + '</span></button>' +
         '<button type="button" class="alert-btn" data-alert="done">Done</button>' +
-        '<button type="button" class="icon-btn" data-alert="dismiss" aria-label="Dismiss reminder">' + I.x + '</button></div>';
+        '<button type="button" class="icon-btn hs-keep" data-alert="dismiss" aria-label="Dismiss reminder">' + I.x + '</button></div>';
     }).join('') + (list.length > 3 ? '<p class="more">+' + (list.length - 3) + ' more reminders in your list</p>' : '');
   }
   el.alerts.addEventListener('click', function (e) {
@@ -1389,7 +1398,7 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
       return '<li class="todo t-' + cls + (t.done ? ' is-done' : '') + (enter ? ' enter' : '') + (just === t.id ? ' just' : '') + '" data-id="' + esc(t.id) + '"' + (enter ? ' style="--i:' + (n++) + '"' : '') + '>' +
         '<button type="button" class="check" role="checkbox" aria-checked="' + (t.done ? 'true' : 'false') + '" aria-label="Mark done: ' + esc(t.text) + '" data-act="toggle">' + I.check + '</button>' +
         '<button type="button" class="t-main" data-act="open"><span class="t-text">' + esc(t.text) + '</span>' + (tags ? '<span class="t-meta">' + tags + '</span>' : '') + '</button>' +
-        '<button type="button" class="icon-btn danger" data-act="del" aria-label="Delete task">' + I.trash + '</button></li>';
+        '<button type="button" class="icon-btn danger hs-keep" data-act="del" aria-label="Delete task">' + I.trash + '</button></li>';
     }).join('');
     just = '';
 

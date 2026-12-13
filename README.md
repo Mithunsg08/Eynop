@@ -21,6 +21,7 @@ HeyTools is a free Android app, installable web app and website that replaces a 
 - **Recording.** Voice, video and screen recording, saved on your device.
 - **Clipboard Manager.** Choose *Allow all access* to keep your last 1000 copies automatically while the tool is open, add copies from a notification button even when the app is closed, merge several copies into one, or choose *Only paste manually*.
 - **Storage Analyzer.** Finds big, old and duplicate files. In the Android app you can turn on optional full access in Android settings to scan the whole phone.
+- **Workflows.** After a tool makes a file, a **Next step** button next to Download asks what to do next (compress, resize or change format, convert or make a PDF, remove background, read a QR code) and opens that tool with the file already loaded, so you never save, pick or upload it again. See [Workflows](#workflows-how-tools-pass-files-on).
 - **Long jobs keep going.** Compressing, converting and background removal continue if you switch apps.
 - **Search, pinned tools, categories and recent tools** on the home screen.
 - **Back up and restore** your data to a file (versioned, validated, no login tokens), and **Delete all my data** in one place.
@@ -32,7 +33,7 @@ HeyTools is a free Android app, installable web app and website that replaces a 
 | 🛡️ Anti-Theft Guard (Android app only) | Utilities | Works offline | Locks the screen and sounds a loud alarm if your phone is snatched or unplugged. Android app only. |
 | ▶️ [Video Player](https://mithunsg08.github.io/heytools/video-player/) | Media | Partly offline | Plays every video on your phone, live TV and streaming links. |
 | 🎵 [Music Player](https://mithunsg08.github.io/heytools/music-player/) | Media | Partly offline | 3D player for all the music on your phone, plus streaming. |
-| 🎙️ [Recorder](https://mithunsg08.github.io/heytools/recorder/) | Media | Works offline | Record voice, video or your screen. Saved on your device. |
+| ⏺️ [Recorder](https://mithunsg08.github.io/heytools/recorder/) | Media | Works offline | Record voice, video or your screen. Saved on your device. |
 | 📍 [Geo Camera](https://mithunsg08.github.io/heytools/geo-camera/) | Media | Partly offline | Photos stamped with place, time, weather and a map. |
 | 🎞️ [Emulsion](https://mithunsg08.github.io/heytools/emulsion/) | Media | Works offline | Image and video editor with layers and a timeline. |
 | 🔁 [Video Loop](https://mithunsg08.github.io/heytools/video-loop/) | Media | Works offline | Turn short clips into seamless long loops. |
@@ -80,6 +81,16 @@ HeyTools is a free Android app, installable web app and website that replaces a 
 | 🎲 [Dice Roller](https://mithunsg08.github.io/heytools/dice-roller/) | Games | Works offline | Realistic 3D dice with five game modes. |
 | 🔍 [OpsReveal](https://opsreveal.preventloss.org/) | Business | Needs internet | Retail loss prevention audits. Opens its own site. |
 
+## Workflows: how tools pass files on
+
+`heyflow.js` is a small shared script that moves a file from one tool to the next without saving it.
+
+- **What you see:** a **Next step** button beside Download on the result screen of Document Scanner, Image Compress, Image Resizer, Universal Converter, Background Removal, Video Loop, Barcode Generate and Geo Camera (right after a photo and in its viewer). It opens a "What do you want to do next?" card listing only the tools that fit that file.
+- **How it works:** the file is copied into this browser's own storage (IndexedDB database `heytools-flow`), the next tool opens, finds it and puts it into its normal file picker, then deletes it. Leftovers are deleted after 6 hours. Nothing is uploaded.
+- **Adding it to a tool:** load `../heyflow.js` in `<head>`, then call `HeyFlow.attach(buttonBesideDownload, () => [{ blob, name }])` (or an array of `{ label, get }` when there are several versions). To make a tool *receive* files, load the script and make sure it has a normal `<input type="file">` with the right `accept`; nothing else is needed.
+- **Which tools are offered for which file type:** the `NEXT` list at the top of `heyflow.js`.
+- **Checked by:** `scripts/test-flow.mjs`.
+
 ## Honest limits
 
 This list says what is and is not proven, so you do not have to guess.
@@ -99,6 +110,8 @@ This list says what is and is not proven, so you do not have to guess.
 | `<tool>/index.html` | One self-contained page per tool |
 | `heytools-sw.js` | Service worker: small shell first, then every tool, font and library in the background |
 | `heynotify.js` | Notifications and alarms (Android native plugin, browser fallback) |
+| `heyremind.js` | Shared reminder settings (every 5 minutes, hourly, at a set time, ring like an alarm) |
+| `heyflow.js` | Workflows: passes a result from one tool to the next (Compress, Resize, PDF...) |
 | `fonts/`, `vendor/` | Self-hosted fonts and libraries (versions and licences in `vendor/README.md`) |
 | `privacy/` | The privacy page |
 | `licenses/` | Open-source licenses page (generated by `scripts/build-notices.js`) |

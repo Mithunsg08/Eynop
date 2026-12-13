@@ -14,7 +14,7 @@ ok(await p.evaluate(() => !document.querySelector('.hf-bar')), 'nothing is saved
 await p.click('.hf-next'); await p.waitForSelector('.hf-bar'); await p.click('.hf-bar button:has-text("As pictures")');
 await p.waitForFunction(() => /do next/.test(document.body.innerText), null, { timeout: 8000 });
 const labels = await p.$$eval('.hf-bar button', bs => bs.map(x => x.textContent));
-ok(labels.includes('Compress') && labels.includes('Resize or change format') && !labels.includes('Scan as a document'), 'Next step (before saving) offers the right tools for the picture, not the tool you are in: ' + labels.join(' | '));
+ok(labels.some(x => x.includes('Compress')) && labels.some(x => x.includes('Resize or change format')) && !labels.some(x => x.includes('Scan as a document')), 'Next step (before saving) offers the right tools for the picture, not the tool you are in: ' + labels.join(' | '));
 await p.click('.hf-bar button:has-text("Compress")');
 await p.waitForURL(/image-compress/, { timeout: 8000 });
 await p.waitForTimeout(1500);

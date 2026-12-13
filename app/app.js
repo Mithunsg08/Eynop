@@ -13,17 +13,17 @@
 
   /* ---------- themes (white and black by default) ---------- */
   var THEMES = [
-    { id: 'light',    name: 'Light',    tone: 'light', bg: '#FFFFFF', panel: '#F5F5F7', panel2: '#ECECF0', ink: '#1D1D1F', muted: '#6E6E73', line: '#D2D2D7', accent: '#0071E3', accentInk: '#FFFFFF' },
-    { id: 'paper',    name: 'Paper',    tone: 'light', bg: '#FFFFFF', panel: '#FFFFFF', panel2: '#F4F4F4', ink: '#000000', muted: '#6B6B6B', line: '#E6E6E6', accent: '#000000', accentInk: '#FFFFFF' },
+    { id: 'light',    name: 'Light',    tone: 'light', bg: '#FFFFFF', panel: '#F5F5F7', panel2: '#ECECF0', ink: '#1D1D1F', muted: '#5A5A5E', line: '#D2D2D7', accent: '#0071E3', accentInk: '#FFFFFF' },
+    { id: 'paper',    name: 'Paper',    tone: 'light', bg: '#FFFFFF', panel: '#FFFFFF', panel2: '#F4F4F4', ink: '#000000', muted: '#5E5E5E', line: '#E6E6E6', accent: '#000000', accentInk: '#FFFFFF' },
     { id: 'dark',     name: 'Dark',     tone: 'dark',  bg: '#000000', panel: '#1C1C1E', panel2: '#2C2C2E', ink: '#F5F5F7', muted: '#A1A1A6', line: '#38383A', accent: '#0A84FF', accentInk: '#FFFFFF' },
     { id: 'midnight', name: 'Midnight', tone: 'dark',  bg: '#000000', panel: '#0E0E10', panel2: '#1A1A1D', ink: '#FFFFFF', muted: '#8E8E93', line: '#232326', accent: '#F5F5F7', accentInk: '#000000' },
     { id: 'graphite', name: 'Graphite', tone: 'dark',  bg: '#1C1C1E', panel: '#2C2C2E', panel2: '#3A3A3C', ink: '#F2F2F7', muted: '#A1A1A6', line: '#48484A', accent: '#0A84FF', accentInk: '#FFFFFF' },
-    { id: 'ocean',    name: 'Ocean',    tone: 'light', bg: '#EAF3FB', panel: '#FFFFFF', panel2: '#EEF5FB', ink: '#0B2540', muted: '#54708C', line: '#D5E4F2', accent: '#0A7AFF', accentInk: '#FFFFFF' },
-    { id: 'forest',   name: 'Forest',   tone: 'light', bg: '#EDF4EE', panel: '#FFFFFF', panel2: '#F1F7F2', ink: '#11291A', muted: '#5A7364', line: '#D6E5DA', accent: '#1F8F4E', accentInk: '#FFFFFF' },
-    { id: 'sunset',   name: 'Sunset',   tone: 'light', bg: '#FFF3EA', panel: '#FFFFFF', panel2: '#FFF6EF', ink: '#3A1D10', muted: '#8B6552', line: '#F5DFD0', accent: '#F26B2D', accentInk: '#FFFFFF' },
-    { id: 'rose',     name: 'Rose',     tone: 'light', bg: '#FFF0F4', panel: '#FFFFFF', panel2: '#FFF5F8', ink: '#3B0F1F', muted: '#8C5B6A', line: '#F6D9E1', accent: '#E0245E', accentInk: '#FFFFFF' },
-    { id: 'lavender', name: 'Lavender', tone: 'light', bg: '#F2EFFF', panel: '#FFFFFF', panel2: '#F6F4FF', ink: '#1F1747', muted: '#6B6590', line: '#E1DBF7', accent: '#6C4CF1', accentInk: '#FFFFFF' },
-    { id: 'sand',     name: 'Sand',     tone: 'light', bg: '#F4EFE6', panel: '#FFFDF9', panel2: '#F7F2E9', ink: '#2A2113', muted: '#7A6D58', line: '#E7DEC9', accent: '#A06A1C', accentInk: '#FFFFFF' },
+    { id: 'ocean',    name: 'Ocean',    tone: 'light', bg: '#EAF3FB', panel: '#FFFFFF', panel2: '#EEF5FB', ink: '#0B2540', muted: '#43596F', line: '#D5E4F2', accent: '#0A7AFF', accentInk: '#FFFFFF' },
+    { id: 'forest',   name: 'Forest',   tone: 'light', bg: '#EDF4EE', panel: '#FFFFFF', panel2: '#F1F7F2', ink: '#11291A', muted: '#475B4F', line: '#D6E5DA', accent: '#1F8F4E', accentInk: '#FFFFFF' },
+    { id: 'sunset',   name: 'Sunset',   tone: 'light', bg: '#FFF3EA', panel: '#FFFFFF', panel2: '#FFF6EF', ink: '#3A1D10', muted: '#715243', line: '#F5DFD0', accent: '#F26B2D', accentInk: '#FFFFFF' },
+    { id: 'rose',     name: 'Rose',     tone: 'light', bg: '#FFF0F4', panel: '#FFFFFF', panel2: '#FFF5F8', ink: '#3B0F1F', muted: '#754C59', line: '#F6D9E1', accent: '#E0245E', accentInk: '#FFFFFF' },
+    { id: 'lavender', name: 'Lavender', tone: 'light', bg: '#F2EFFF', panel: '#FFFFFF', panel2: '#F6F4FF', ink: '#1F1747', muted: '#575276', line: '#E1DBF7', accent: '#6C4CF1', accentInk: '#FFFFFF' },
+    { id: 'sand',     name: 'Sand',     tone: 'light', bg: '#F4EFE6', panel: '#FFFDF9', panel2: '#F7F2E9', ink: '#2A2113', muted: '#5F5544', line: '#E7DEC9', accent: '#A06A1C', accentInk: '#FFFFFF' },
     { id: 'aurora',   name: 'Aurora',   tone: 'dark',  bg: '#06130F', panel: '#0D1F19', panel2: '#142A22', ink: '#E8FFF5', muted: '#86A99A', line: '#1D3A2E', accent: '#30D98B', accentInk: '#04130C' },
     { id: 'plum',     name: 'Plum',     tone: 'dark',  bg: '#12081C', panel: '#1C0F2A', panel2: '#26163A', ink: '#F6EDFF', muted: '#A48FBD', line: '#34214D', accent: '#BF5AF2', accentInk: '#12081C' }
   ];
@@ -45,11 +45,12 @@
   function get(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
 
-  var PREFS = Object.assign({ theme: 'auto', font: 'geist', layout: 'grid', density: 'spacious', scale: 'default', desc: true, text: false, resume: true }, get('heytools.prefs.v2', {}));
+  var PREFS = Object.assign({ theme: 'sand', font: 'lora', layout: 'grid', density: 'spacious', scale: 'default', desc: true, text: false, resume: true }, get('heytools.prefs.v2', {}));
   /* people who never chose a tile size were on 'comfortable', which felt tight: they move to the roomier 'spacious' once; anyone can switch back in Settings */
   if (!PREFS.densityV2) { if (PREFS.density === 'comfortable') PREFS.density = 'spacious'; PREFS.densityV2 = true; }
   var SCALES = { 'default': 1, large: 1.12, larger: 1.25 };
-  if (!PREFS.themeAutoV1) { PREFS.theme = 'auto'; PREFS.themeAutoV1 = 1; put('heytools.prefs.v2', PREFS); }   /* once: follow the system theme */
+  /* new default look: Sand with Lora. People who were still on the old defaults (system theme, Geist) move over once; anyone can change it in Settings */
+  if (!PREFS.designSandV1) { if (PREFS.theme === 'auto') PREFS.theme = 'sand'; if (PREFS.font === 'geist') PREFS.font = 'lora'; PREFS.designSandV1 = 1; PREFS.themeAutoV1 = 1; put('heytools.prefs.v2', PREFS); }
   if (PREFS.theme !== 'auto' && !themeById[PREFS.theme]) PREFS.theme = 'auto';
   var LAYOUT = get('heytools.layout.v1', { order: [], hidden: [] });
   var RECENT = get('heytools.recent.v1', []);
@@ -1164,7 +1165,7 @@
       if (d.fullscreenElement) { d.exitFullscreen(); return true; }
       var dlg = d.querySelector('dialog[open]');
       if (dlg) { dlg.close(); return true; }
-      var cand = d.querySelectorAll('[role=dialog],[aria-modal=true],.modal,.sheet,.overlay,.lightbox,.viewer,.hf-bar');
+      var cand = d.querySelectorAll('[role=dialog],[aria-modal=true],.modal,.sheet,.overlay,.lightbox,.viewer,.hf-back');
       for (var i = cand.length - 1; i >= 0; i--) {
         var el = cand[i], cs = w.getComputedStyle(el);
         if (el.hidden || el.getAttribute('aria-hidden') === 'true' || cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0 || !el.getClientRects().length) continue;

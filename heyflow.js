@@ -9,13 +9,13 @@
 
   /* which tools can take which kind of file, in the order they are offered */
   var NEXT = [
-    { id: 'image-compress', label: 'Compress', hint: 'Make it smaller', kinds: ['image', 'video'] },
-    { id: 'image-resizer', label: 'Resize or change format', hint: 'JPG, PNG, WebP', kinds: ['image'] },
-    { id: 'image-to-pdf-converter', label: 'Convert or make a PDF', hint: 'Any file to any format', kinds: ['image', 'pdf', 'video', 'audio'] },
-    { id: 'document-scanner', label: 'Scan as a document', hint: 'Crop and tidy a page', kinds: ['image'] },
-    { id: 'background-removal', label: 'Remove background', hint: 'Cut out the subject', kinds: ['image'] },
-    { id: 'qr-scanner', label: 'Read a QR or barcode', hint: 'From this picture', kinds: ['image'] },
-    { id: 'video-loop', label: 'Loop the video', hint: 'Repeat a short clip', kinds: ['video'] }
+    { id: 'image-compress', icon: '🗜️', label: 'Compress', hint: 'Make it smaller', kinds: ['image', 'video'] },
+    { id: 'image-resizer', icon: '📐', label: 'Resize or change format', hint: 'JPG, PNG, WebP', kinds: ['image'] },
+    { id: 'image-to-pdf-converter', icon: '🔁', label: 'Convert or make a PDF', hint: 'Any file to any format', kinds: ['image', 'pdf', 'video', 'audio'] },
+    { id: 'document-scanner', icon: '📄', label: 'Scan as a document', hint: 'Crop and tidy a page', kinds: ['image'] },
+    { id: 'background-removal', icon: '✂️', label: 'Remove background', hint: 'Cut out the subject', kinds: ['image'] },
+    { id: 'qr-scanner', icon: '🔳', label: 'Read a QR or barcode', hint: 'From this picture', kinds: ['image'] },
+    { id: 'video-loop', icon: '🔂', label: 'Loop the video', hint: 'Repeat a short clip', kinds: ['video'] }
   ];
   var NAMES = { 'image-compress': 'Image Compress', 'image-resizer': 'Image Resizer', 'image-to-pdf-converter': 'Universal Converter', 'document-scanner': 'Document Scanner', 'background-removal': 'Background Removal', 'qr-scanner': 'QR Scanner', 'video-loop': 'Video Loop', 'geo-camera': 'Geo Camera', 'recorder': 'Recorder', 'barcode-generate': 'Barcode Generate', 'emulsion': 'Emulsion Studio' };
 
@@ -76,14 +76,20 @@
   function css() {
     if (document.getElementById('heyflow-css')) return;
     var s = document.createElement('style'); s.id = 'heyflow-css';
-    s.textContent = '.hf-bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147483000;max-width:560px;margin:0 auto;' +
-      'background:var(--panel,#fff);color:var(--ink,#16181d);border:1px solid var(--line,#d8dce3);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:12px 12px 10px;font:500 14px/1.35 system-ui,sans-serif}' +
-      '.hf-bar h2{margin:0 36px 2px 2px;font-size:15px;font-weight:700}.hf-bar p{margin:0 36px 8px 2px;font-size:12.5px;opacity:.75;word-break:break-all}' +
-      '.hf-row{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}' +
-      '.hf-row button,.hf-x{flex:0 0 auto;min-height:44px;border-radius:99px;border:1px solid var(--line,#cfd4dc);background:var(--panel2,#f1f3f6);color:var(--ink,#16181d);padding:0 16px;font:600 14px system-ui,sans-serif;cursor:pointer}' +
-      '.hf-row button:first-child{background:var(--accent,#2b6fe6);border-color:transparent;color:#fff}' +
-      '.hf-x{position:absolute;top:6px;right:6px;width:44px;padding:0;border:0;background:transparent;font-size:22px}' +
-      '.hf-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;background:#1b1f27;color:#fff;border-radius:99px;padding:10px 18px;font:600 13px system-ui,sans-serif;max-width:90vw}';
+    /* always a light "sand" card with dark text, so it is easy to read on top of any tool, dark or light */
+    s.textContent = '.hf-back{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,16,10,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}' +
+      '.hf-bar{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;background:#FFFDF9 !important;color:#2A2113 !important;border:1px solid #E7DEC9;border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.45);padding:24px 18px 16px;font:500 16px/1.4 Lora,Georgia,serif;text-align:center}' +
+      '.hf-bar *{font-family:inherit !important}' +
+      '.hf-bar h2{margin:0 40px 6px !important;font-size:1.35rem !important;line-height:1.25;font-weight:700 !important;color:#2A2113 !important}' +
+      '.hf-bar p{margin:0 20px 16px !important;font-size:.95rem !important;color:#5F5544 !important;word-break:break-all}' +
+      '.hf-list{display:flex;flex-direction:column;gap:10px;margin:0}' +
+      '.hf-list button{display:flex !important;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 16px !important;text-align:left;border-radius:18px !important;border:1.5px solid #E7DEC9 !important;background:#F7F2E9 !important;color:#2A2113 !important;font:inherit;cursor:pointer;box-shadow:none !important}' +
+      '.hf-list button:first-child{background:#A06A1C !important;border-color:transparent !important;color:#fff !important}' +
+      '.hf-list button:active{transform:scale(.98)}' +
+      '.hf-ico{flex:none;font-size:1.6rem;width:2rem;text-align:center}.hf-tx{display:flex;flex-direction:column;min-width:0;color:inherit}.hf-tx b{font-size:1.08rem;font-weight:700;color:inherit}.hf-tx small{font-size:.88rem;color:inherit;opacity:.9}' +
+      '.hf-x{position:absolute !important;top:8px;right:8px;width:44px !important;height:44px !important;min-height:0 !important;border-radius:99px !important;border:0 !important;background:transparent !important;color:#2A2113 !important;font-size:1.7rem !important;line-height:1;cursor:pointer;padding:0 !important}' +
+      '.hf-skip{margin-top:10px;min-height:48px;width:100%;border:0 !important;background:transparent !important;color:#5F5544 !important;font-size:1rem !important;font-weight:600;cursor:pointer;text-decoration:underline;box-shadow:none !important}' +
+      '.hf-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:2147483001;background:#2A2113;color:#fff;border-radius:99px;padding:12px 20px;font:600 14px Lora,Georgia,serif;max-width:90vw;text-align:center}';
     (document.head || document.documentElement).appendChild(s);
   }
   function mk(tag, attrs, text) {
@@ -91,7 +97,14 @@
     Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
     return e;
   }
-  function hide() { if (barEl && barEl.parentNode) barEl.parentNode.removeChild(barEl); barEl = null; clearTimeout(barTimer); }
+  function hide() { if (barEl && barEl.parentNode) barEl.parentNode.removeChild(barEl); barEl = null; clearTimeout(barTimer); document.removeEventListener('keydown', onKey, true); }
+  function onKey(e) { if (e.key === 'Escape') { e.stopPropagation(); hide(); } }
+  function show(card) {
+    var back = mk('div', { 'class': 'hf-back' }); back.appendChild(card);
+    back.addEventListener('click', function (e) { if (e.target === back) hide(); });
+    (document.body || document.documentElement).appendChild(back); barEl = back; document.addEventListener('keydown', onKey, true);
+    var f = card.querySelector('.hf-list button'); if (f) try { f.focus(); } catch (e) { /* ignore */ }
+  }
   function tools(files) {
     var k = kindOf(files[0].blob.type, files[0].name), me = selfId();
     for (var i = 1; i < files.length; i++) if (kindOf(files[i].blob.type, files[i].name) !== k) return [];
@@ -101,19 +114,22 @@
     var list = tools(files);
     if (!list.length) { toast('No other tool takes this kind of file. You can still save it.'); return; }
     css(); hide();
-    barEl = mk('section', { 'class': 'hf-bar', role: 'region', 'aria-label': 'Next step' });
-    var n = files.length, total = 0; files.forEach(function (f) { total += f.blob.size; });
-    barEl.appendChild(mk('h2', {}, 'What do you want to do next?'));
-    barEl.appendChild(mk('p', {}, n === 1 ? files[0].name : n + ' files'));
-    var x = mk('button', { type: 'button', 'class': 'hf-x hs-keep', 'aria-label': 'Close' }, '×'); x.onclick = hide; barEl.appendChild(x);
-    var row = mk('div', { 'class': 'hf-row' });
+    var card = mk('section', { 'class': 'hf-bar', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'What do you want to do next?' });
+    var n = files.length;
+    card.appendChild(mk('h2', {}, 'What do you want to do next?'));
+    card.appendChild(mk('p', {}, n === 1 ? files[0].name : n + ' files'));
+    var x = mk('button', { type: 'button', 'class': 'hf-x hs-keep', 'aria-label': 'Close' }, '×'); x.onclick = hide; card.appendChild(x);
+    var ul = mk('div', { 'class': 'hf-list' });
     list.forEach(function (t) {
-      var b = mk('button', { type: 'button', 'class': 'hs-keep', title: t.hint }, t.label);
+      var b = mk('button', { type: 'button', 'class': 'hs-keep' });
+      b.appendChild(mk('span', { 'class': 'hf-ico', 'aria-hidden': 'true' }, t.icon || '➜'));
+      var tx = mk('span', { 'class': 'hf-tx' }); tx.appendChild(mk('b', {}, t.label)); tx.appendChild(mk('small', {}, t.hint)); b.appendChild(tx);
       b.onclick = function () { b.disabled = true; send(t.id, files).catch(function () { b.disabled = false; toast('Could not pass the file on. Open ' + NAMES[t.id] + ' and choose it there.'); }); };
-      row.appendChild(b);
+      ul.appendChild(b);
     });
-    barEl.appendChild(row);
-    (document.body || document.documentElement).appendChild(barEl);
+    card.appendChild(ul);
+    var skip = mk('button', { type: 'button', 'class': 'hf-skip hs-keep' }, 'Not now'); skip.onclick = hide; card.appendChild(skip);
+    show(card);
     if (!sticky) barTimer = setTimeout(hide, 25000);
   }
   function toast(t) {
@@ -170,12 +186,13 @@
     b.onclick = function () {
       if (formats.length === 1) { run(formats[0]); return; }
       css(); hide();
-      barEl = mk('section', { 'class': 'hf-bar', role: 'region', 'aria-label': 'Choose a version' });
-      barEl.appendChild(mk('h2', {}, 'Which version do you want to continue with?'));
-      var x = mk('button', { type: 'button', 'class': 'hf-x hs-keep', 'aria-label': 'Close' }, '×'); x.onclick = hide; barEl.appendChild(x);
-      var row = mk('div', { 'class': 'hf-row' });
-      formats.forEach(function (f) { var c = mk('button', { type: 'button', 'class': 'hs-keep' }, f.label); c.onclick = function () { hide(); run(f); }; row.appendChild(c); });
-      barEl.appendChild(row); (document.body || document.documentElement).appendChild(barEl);
+      var card = mk('section', { 'class': 'hf-bar', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Choose a version' });
+      card.appendChild(mk('h2', {}, 'Which version do you want to continue with?'));
+      card.appendChild(mk('p', {}, ' '));
+      var x = mk('button', { type: 'button', 'class': 'hf-x hs-keep', 'aria-label': 'Close' }, '×'); x.onclick = hide; card.appendChild(x);
+      var ul = mk('div', { 'class': 'hf-list' });
+      formats.forEach(function (f) { var c = mk('button', { type: 'button', 'class': 'hs-keep' }); var tx = mk('span', { 'class': 'hf-tx' }); tx.appendChild(mk('b', {}, f.label)); c.appendChild(tx); c.onclick = function () { hide(); run(f); }; ul.appendChild(c); });
+      card.appendChild(ul); show(card);
     };
     return b;
   }

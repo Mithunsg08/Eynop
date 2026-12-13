@@ -183,6 +183,13 @@ function home() {
 </div></div></section>
 
 
+<section id="flows"><div class="wrap"><div class="sh"><h2>Workflows: keep going without starting over</h2><p>Scan a page, compress it, turn it into a PDF, change the format. In HeyTools the result of one tool flows into the next. No saving, no choosing the file again, no uploading.</p></div>
+<div class="cols">
+<div class="card"><span class="ico">1️⃣</span><h3>Make something</h3><p>Scan a document, take a Geo Camera photo, resize a picture or record a video.</p></div>
+<div class="card"><span class="ico">➡️</span><h3>Tap “Next step”</h3><p>On the result screen, beside Download, a button asks what you want to do next and shows only the tools that fit that file: Compress, Resize or change format, Convert or make a PDF, Remove background, Read a QR code.</p></div>
+<div class="card"><span class="ico">🔁</span><h3>It opens already loaded</h3><p>The next tool starts with your file in place and the chain can continue. Save only when you are happy. Nothing leaves your device.</p></div>
+</div></div></section>
+
 <section id="why"><div class="wrap"><div class="sh"><h2>Why HeyTools, and what makes it different</h2><p>Plenty of good single-purpose apps exist. HeyTools is for people who would rather install one small app than fifty, and who want to know where their data goes.</p></div>
 <div class="why">
 <div class="card"><span class="ico">1️⃣</span><h3>One install, ${N} jobs</h3><p>Players, recorder, notes, alarms, scanners, converters and calculators share one design, one theme and one font choice you control in Settings.</p></div>
@@ -265,7 +272,7 @@ ${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<h3 style="m
 <div class="card"><span class="ico">🎵</span><h3>Music Player</h3><p>A 3D vinyl player for your own audio files, plus Spotify, YouTube, SoundCloud, Apple Music and Deezer links.</p></div>
 <div class="card"><span class="ico">🛡️</span><h3>Anti-Theft Guard <small>(Android app)</small></h3><p>${esc(guard ? guard.desc : 'Locks the screen and sounds an alarm if your phone is snatched or unplugged.')} Not available on the website.</p></div>
 <div class="card"><span class="ico">📍</span><h3>Geo Camera</h3><p>Photos stamped with place, date, time, weather and coordinates.</p></div>
-<div class="card"><span class="ico">🎙️</span><h3>Recorder</h3><p>Voice, video and screen recording with pause and markers. Recordings stay on your device, encrypted in the app.</p></div>
+<div class="card"><span class="ico">⏺️</span><h3>Recorder</h3><p>Voice, video and screen recording with pause and markers. Recordings stay on your device, encrypted in the app.</p></div>
 <div class="card"><span class="ico">📝</span><h3>Notes, trackers and money</h3><p>Notes, to-dos, habits, water, expenses and bill splitting, with reminders, all private.</p></div>
 </div><p class="fine center"><a href="features/">See screenshots and details for every tool →</a></p></div></section>
 

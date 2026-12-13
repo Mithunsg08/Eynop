@@ -17,7 +17,7 @@ ok(await p.evaluate(() => document.querySelector('#qr img').naturalWidth > 0), '
 ok(await p.evaluate(() => !!document.querySelector('#prevTile img')), 'preview tile shows the new photo');
 ok(await p.evaluate(() => !document.getElementById('qrNext').hidden), 'a "Edit, compress, convert" button appears right after taking a photo');
 await p.click('#qrNext'); await p.waitForSelector('.hf-bar', { timeout: 4000 });
-ok((await p.$$eval('.hf-bar button', bs => bs.map(x => x.textContent))).includes('Compress'), 'it asks what to do next (Compress, Resize or change format, ...)');
+ok((await p.$$eval('.hf-bar button', bs => bs.map(x => x.textContent))).some(x => x.includes('Compress')), 'it asks what to do next (Compress, Resize or change format, ...)');
 await p.click('.hf-x'); 
 await p.waitForTimeout(500); const t1 = Date.now(); await p.click('#shutter'); await p.waitForTimeout(150);
 ok(await p.evaluate(() => !document.getElementById('shutter').disabled), 'shutter is ready again straight away for the next shot');
