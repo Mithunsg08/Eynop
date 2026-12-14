@@ -194,20 +194,55 @@ details summary::after{content:"+";font-family:var(--f-mono);color:var(--accent)
 details[open] summary::after{content:"\2212"}
 details p{margin:10px 0 0;color:var(--fg-2);max-width:70ch}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--fg-2);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.addmode{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--surface-2);position:sticky;top:-14px;z-index:3;border:1px solid var(--line)}
+.addmode[hidden]{display:none}
+.addmode button{flex:1;border:0;border-radius:10px;min-height:38px;padding:0 8px;font-weight:700;font-size:13px;cursor:pointer;background:transparent;color:var(--fg-2)}
+.addmode button[aria-pressed="true"]{background:var(--hs-accent,var(--accent));color:var(--hs-accent-ink,var(--accent-fg));box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.addmode button:disabled{opacity:.35;cursor:not-allowed}
+.am-hint{margin:0;font-size:12.5px;color:var(--fg-2)}
+.rail .only-narrow,#vTabs{display:none}
 @media (max-width:1060px){
-  .studio:not(.is-full){height:auto}
-  .sbody{overflow:visible}
-  .mode,.mode-image,.mode-video{display:flex;flex-direction:column;height:auto}
+  html[data-hey-app] .mast,html[data-hey-app] .hero{display:none}
+  body{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+  .studio:not(.is-full){height:calc(100dvh - 12px);min-height:520px}
+  .sbar{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:6px 8px;scrollbar-width:none}
+  .sbar::-webkit-scrollbar{display:none}
+  .sbar>*{flex:none}
+  .sbar .grow{display:none}
+  #imgHist{order:2}#exportBtn{order:3}#exFmt{order:4}#exScale{order:5}#fsBtn{order:6}.sbar .pname{order:7;width:130px}
+  html[data-hey-app] .studio .sbar :is(.btn,select){min-height:36px!important;height:36px;padding:0 12px!important;font-size:13px!important}
+  html[data-hey-app] .studio .sbar .seg button{min-height:34px!important}
+  .sbody{overflow:hidden}
+  .mode,.mode-image,.mode-video{display:flex;flex-direction:column;height:100%;min-height:0}
   .mode[hidden]{display:none}
-  .rail{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);order:0}
-  .rail button{min-width:64px}
-  .stage{height:58svh;min-height:320px;order:1}
-  .panel{max-height:none;overflow:visible}
-  .panel.left{border-right:0;border-top:1px solid var(--line);order:3}
-  .panel.right{border-left:0;border-top:1px solid var(--line);order:4}
-  .mode-video .v-stage{order:0}.mode-video .v-trans{order:1}.mode-video .tl{order:2;height:230px;flex:none}
-  .studio.is-full .sbody{overflow:auto}
-  .studio.is-full .mode{min-height:100%}
+  .stage{flex:1 1 0;min-height:150px;order:0;height:auto;padding:10px}
+  .rail{flex-direction:row;flex:none;order:1;overflow-x:auto;border-right:0;border-top:1px solid var(--line);border-bottom:0;padding:4px 6px;gap:4px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail button{min-width:62px;flex:none}
+  html[data-hey-app] .studio .rail button{min-height:52px!important;flex-direction:column;gap:2px;padding:6px 8px!important;font-size:11px;border-radius:14px!important}
+  html[data-hey-app] .studio .rail button svg{width:20px;height:20px}
+  .rail .only-narrow{display:flex}
+  .rail .has-sel::after{content:"";position:absolute;top:6px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--safelight)}
+  .rail button{position:relative}
+  #imgLeft,#imgRight{order:2;flex:0 0 auto;max-height:var(--sheet,34dvh);min-height:90px;border:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+  .studio.tall{--sheet:60dvh}
+  #modeImg[data-sheet="edit"] #imgLeft{display:none}
+  #modeImg[data-sheet="tool"] #imgRight{display:none}
+  .panel{overflow:auto;max-height:none}
+  .grid2{grid-template-columns:repeat(2,1fr)}
+  #vTabs{display:flex;gap:6px;padding:6px 8px;order:2;border-top:1px solid var(--line);flex:none;background:var(--surface)}
+  #vTabs button{flex:1;border:0;border-radius:12px;min-height:40px;font-weight:700;font-size:13px;background:var(--surface-2);color:var(--fg-2);cursor:pointer;position:relative}
+  #vTabs button[aria-pressed="true"]{background:var(--hs-accent,var(--accent));color:var(--hs-accent-ink,var(--accent-fg))}
+  .mode-video .v-stage{order:0}.mode-video .v-trans{order:1;flex:none;padding:6px 10px}
+  .mode-video .v-left,.mode-video .v-right,.mode-video .tl{order:3;flex:0 0 auto;height:var(--sheet,34dvh);max-height:var(--sheet,34dvh);overflow:auto;border:0;border-top:1px solid var(--line)}
+  .mode-video[data-vs="media"] :is(.tl,.v-right){display:none}
+  .mode-video[data-vs="tl"] :is(.v-left,.v-right){display:none}
+  .mode-video[data-vs="insp"] :is(.v-left,.tl){display:none}
+  .v-zoomlab{display:none}
+  html[data-hey-app] .studio #imgLeft>.pane,html[data-hey-app] .studio #imgLeft .pane .pane{background:transparent!important;border:0!important;padding:0!important;border-radius:0!important}
+  html[data-hey-app] .studio .zoombar{padding:2px 4px;gap:2px;right:6px;bottom:6px;border-radius:12px}
+  html[data-hey-app] .studio .zoombar button{min-height:32px!important;min-width:32px;height:32px;padding:0 8px!important;font-size:12px!important;border-radius:10px!important}
+  .studio.is-full .sbody{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -239,7 +274,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
   </div>
   <div class="sbody">
   <!-- IMAGE MODE -->
-  <section class="mode mode-image" id="modeImg">
+  <section class="mode mode-image" id="modeImg" data-sheet="tool">
     <nav class="rail" id="rail" role="tablist" aria-orientation="vertical" aria-label="Image tools">
       <button role="tab" aria-selected="true" data-pane="tpl"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>Templates</button>
       <button role="tab" aria-selected="false" data-pane="txt"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
@@ -250,8 +285,12 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
       <button role="tab" aria-selected="false" data-pane="pal"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.5-1.2.2-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg>Colours</button>
       <button role="tab" aria-selected="false" data-pane="bgd"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>Backdrop</button>
       <button role="tab" aria-selected="false" data-pane="siz"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg>Size</button>
+      <button role="tab" aria-selected="false" data-pane="edit" class="only-narrow" id="editTab"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Edit</button>
+      <button type="button" class="only-narrow" id="sheetTog" aria-label="Make the tool panel taller" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg>Taller</button>
     </nav>
     <aside class="panel left" id="imgLeft" aria-label="Tool options">
+      <div class="addmode" id="addMode" role="group" aria-label="What a tap does" hidden><button type="button" class="hs-keep" data-am="add" aria-pressed="true">+ Add new</button><button type="button" class="hs-keep" data-am="rep" aria-pressed="false">&#8635; Replace selected</button></div>
+      <p class="am-hint" id="amHint" hidden></p>
       <div class="pane" data-p="tpl"><h3>Starter templates</h3><div class="grid2" id="tplGrid"></div><p class="hint">Applying a template replaces the current design. Undo brings it back.</p></div>
       <div class="pane" data-p="txt" hidden><h3>Add text</h3>
         <button class="fontbtn" draggable="true" data-drag="text:h" data-t="h" style="font-family:'Bricolage Grotesque';font-weight:800;font-size:26px">Add a heading</button>
@@ -288,7 +327,8 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
     <aside class="panel right" id="imgRight" aria-label="Properties"><div id="props"></div><div class="sect"><h3>Layers</h3><div class="layers" id="layers"></div></div></aside>
   </section>
   <!-- VIDEO MODE -->
-  <section class="mode mode-video" id="modeVid" hidden>
+  <section class="mode mode-video" id="modeVid" data-vs="media" hidden>
+    <div id="vTabs" role="group" aria-label="Video panels"><button type="button" class="hs-keep" data-vs="media" aria-pressed="true">Media</button><button type="button" class="hs-keep" data-vs="tl" aria-pressed="false">Timeline</button><button type="button" class="hs-keep" data-vs="insp" aria-pressed="false">Clip settings</button></div>
     <aside class="panel left v-left" aria-label="Media">
       <div class="pane"><h3>Add to timeline</h3>
         <label class="drop" id="vidDrop" for="vidFile">Drop video or images here or click to import<br><small>MP4, WebM, MOV, JPG, PNG</small></label>
@@ -305,7 +345,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:v
       <button class="btn sm" id="vEnd" aria-label="Go to end">&gt;|</button>
       <span class="v-time" id="vTime">0:00.00</span>
       <span class="grow" style="flex:1"></span>
-      <label class="lab" for="vZoom" style="gap:8px;align-items:center">Timeline zoom <input type="range" id="vZoom" min="20" max="200" value="70" style="width:110px"></label>
+      <label class="lab v-zoomlab" for="vZoom" style="gap:8px;align-items:center">Timeline zoom <input type="range" id="vZoom" min="20" max="200" value="70" style="width:110px"></label>
     </div>
     <div class="tl" id="tl"><div class="tl-in" id="tlIn"><div class="ruler" id="ruler"></div>
       <div class="track" id="trkV"><div class="tlab">Video</div></div><div class="track txt" id="trkT"><div class="tlab">Text</div></div><div class="playhead" id="ph"></div></div></div>
@@ -525,7 +565,7 @@ const ADJ0={brightness:0,contrast:0,saturation:0,blur:0,hue:0,gray:0,sepia:0,pix
 let W=1280,H=720,Z=1,loading=false,hist=[],hi=-1,clipObj=null;
 fabric.textureSize=4096;
 const canvas=new fabric.Canvas('c',{preserveObjectStacking:true,backgroundColor:'#ffffff',selection:true});
-IMG.c=canvas;
+IMG.c=canvas;window.__emu.canvas=canvas;
 fabric.Object.prototype.set({transparentCorners:false,cornerColor:'#2f4bff',cornerStrokeColor:'#ffffff',borderColor:'#2f4bff',cornerSize:10,cornerStyle:'circle',borderScaleFactor:1.5,padding:2});
 const stageEl=$('#imgStage');
 function loadFont(f,w){return document.fonts?document.fonts.load((w||400)+' 32px "'+f+'"').catch(()=>{}):Promise.resolve()}
@@ -586,9 +626,9 @@ async function prepImage(f){const u=await readFile(f);if(f.type==='image/svg+xml
 function addImageURL(url,name,cover){return new Promise(res=>fabric.Image.fromURL(url,img=>{
   const k=cover?Math.max(W/img.width,H/img.height):Math.min(W*.6/img.width,H*.6/img.height,1.5);img.scale(k);img.set({name:name||'Photo',_adj:{}});
   if(cover){img.set({left:(W-img.getScaledWidth())/2,top:(H-img.getScaledHeight())/2});canvas.add(img);img.setCoords()}else place(img);res(img)}))}
-async function addFiles(files){let n=0;for(const f of files){if(!f.type.startsWith('image/'))continue;try{await addImageURL(await prepImage(f),f.name.replace(/\.[^.]+$/,'').slice(0,24));n++}catch(_){toast('Could not read '+f.name)}}if(n)toast(n+(n>1?' photos added':' photo added'))}
-$('#imgFile').addEventListener('change',e=>{addFiles(Array.from(e.target.files));e.target.value=''});
-wireDrop($('#imgDrop'),addFiles);
+async function addFiles(files,allowRep){let n=0;if(allowRep&&modeFor('upl')==='rep'&&selImgs().length&&files[0]&&files[0].type.startsWith('image/')){try{await replaceImage(await prepImage(files[0]),files[0].name.replace(/\.[^.]+$/,'').slice(0,24));toast('Photo replaced');files=files.slice(1)}catch(_){toast('Could not read '+files[0].name);files=files.slice(1)}}for(const f of files){if(!f.type.startsWith('image/'))continue;try{await addImageURL(await prepImage(f),f.name.replace(/\.[^.]+$/,'').slice(0,24));n++}catch(_){toast('Could not read '+f.name)}}if(n)toast(n+(n>1?' photos added':' photo added'))}
+$('#imgFile').addEventListener('change',e=>{addFiles(Array.from(e.target.files),true);e.target.value=''});
+wireDrop($('#imgDrop'),f=>addFiles(f,true));
 wireDrop($('#imgStage'),addFiles);
 window.addEventListener('paste',e=>{if(mode!=='img'||typing(e))return;const fs=Array.from((e.clipboardData&&e.clipboardData.files)||[]);if(fs.length){e.preventDefault();addFiles(fs)}});
 
@@ -717,10 +757,66 @@ $('#layers').addEventListener('click',e=>{
   if(lv==='lock'){const Lk=!o._locked;o.set({_locked:Lk,lockMovementX:Lk,lockMovementY:Lk,lockRotation:Lk,lockScalingX:Lk,lockScalingY:Lk,hasControls:!Lk});push();renderLayers();renderProps();return}
   canvas.discardActiveObject();canvas.setActiveObject(o);canvas.requestRenderAll();
 });
+
+/* ---- phone sheet + Add / Replace ---- */
+const narrowMQ=window.matchMedia('(max-width:1060px)');
+function setSheet(v){$('#modeImg').dataset.sheet=v;$$('#rail [data-pane]').forEach(x=>{const cur=v==='edit'?x.dataset.pane==='edit':x.dataset.pane===curPane();x.setAttribute('aria-selected',cur)})}
+function curPane(){const b=$$('#imgLeft > .pane').find(p=>!p.hidden);return b?b.dataset.p:'tpl'}
+const isTxt=o=>o&&(o.type==='textbox'||o.type==='i-text'||o.type==='text')&&o.name!=='Sticker';
+const selTexts=()=>sel().filter(isTxt);
+const selStickers=()=>sel().filter(o=>o.name==='Sticker');
+const selImgs=()=>sel().filter(o=>o.type==='image');
+const selShapes=()=>sel().filter(o=>!isTxt(o)&&o.type!=='image'&&o.name!=='Sticker'&&o.name!=='Backdrop'&&o.name!=='Stroke'&&o.type!=='group'&&o.type!=='activeSelection');
+let addMode='add',bgMode='rep',manualAdd=false;
+const AM_PANES={txt:['text','Replace text'],shp:['shape','Replace shape'],stk:['sticker','Replace sticker'],upl:['photo','Replace photo'],bgd:['backdrop','Set backdrop']};
+function canReplace(p){return p==='txt'?selTexts().length>0:p==='stk'?selStickers().length>0:p==='shp'?selShapes().length>0:p==='upl'?selImgs().length>0:p==='bgd'}
+function modeFor(p){return p==='bgd'?bgMode:addMode}
+function syncAdd(auto){
+  const p=curPane(),bar=$('#addMode'),show=!!AM_PANES[p];bar.hidden=!show;$('#amHint').hidden=!show;
+  if(!show)return;
+  const can=canReplace(p);
+  if(p!=='bgd'){if(!can){addMode='add';manualAdd=false}else if(!manualAdd)addMode='rep'}
+  const m=modeFor(p),bs=bar.querySelectorAll('button');
+  bs[0].textContent=p==='bgd'?'+ Add as layer':'+ Add new';bs[1].textContent=p==='bgd'?'↻ Set backdrop':'↻ '+AM_PANES[p][1];
+  if(p==='bgd'){bs[0].dataset.am='add';bs[1].dataset.am='rep'}
+  bs[0].setAttribute('aria-pressed',m==='add');bs[1].setAttribute('aria-pressed',m==='rep');bs[1].disabled=!can;
+  $('#amHint').textContent=p==='bgd'?(m==='rep'?'Tap a colour or gradient to change the backdrop.':'Tap a colour or gradient to add it as a new layer.'):
+    m==='rep'?'Tap an item to swap it onto the selected '+AM_PANES[p][0]+'. Choose Add new to place another.':
+    can?'Tap an item to add another '+AM_PANES[p][0]+'.':'Tap an item to add it. Select a '+AM_PANES[p][0]+' on the picture to replace it instead.';
+}
+$('#addMode').addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(!b||b.disabled)return;const p=curPane();
+  if(p==='bgd')bgMode=b.dataset.am;else{addMode=b.dataset.am;manualAdd=b.dataset.am==='add'}syncAdd()});
+function selChanged(){const has=!!canvas.getActiveObject();$('#editTab').classList.toggle('has-sel',has);if(!has)manualAdd=false;syncAdd()}
+function applyFont(f){const ts=selTexts();ts.forEach(o=>{o.set({fontFamily:f[0],fontWeight:f[1]});o.dirty=true});
+  loadFont(f[0],f[1]).then(()=>{ts.forEach(o=>{o.initDimensions&&o.initDimensions();o.setCoords()});canvas.requestRenderAll();push();renderProps()})}
+function replaceShape(k){const olds=selShapes();if(!olds.length)return;loading=true;let last;
+  try{olds.forEach(old=>{const b=old.getBoundingRect(true,true),n=SH[k].mk();n.set({name:SH[k].n});n.scale(sc()*(n._base||1));
+    const nb=n.getBoundingRect(true,true),f=Math.min(b.width/Math.max(nb.width,1),b.height/Math.max(nb.height,1))||1;
+    if(k!=='line'&&k!=='arrow'){n.scaleX*=f;n.scaleY*=f}
+    if(typeof old.fill==='string'&&old.fill&&n.fill&&k!=='line'&&k!=='arrow')n.set('fill',old.fill);
+    n.set({opacity:old.opacity,angle:old.angle||0});const idx=canvas.getObjects().indexOf(old);canvas.remove(old);canvas.add(n);n.moveTo(idx);
+    n.set({left:b.left+b.width/2-n.getScaledWidth()/2,top:b.top+b.height/2-n.getScaledHeight()/2});n.setCoords();last=n})}
+  finally{loading=false}
+  if(last)canvas.setActiveObject(last);canvas.requestRenderAll();push();refresh()}
+function replaceSticker(ch){selStickers().forEach(o=>{o.set('text',ch);o.dirty=true;o.initDimensions&&o.initDimensions();o.setCoords()});canvas.requestRenderAll();push()}
+function replaceImage(url,name){const old=selImgs()[0];if(!old)return Promise.resolve();
+  return new Promise(res=>fabric.Image.fromURL(url,img=>{const b=old.getBoundingRect(true,true),k=Math.min(b.width/img.width,b.height/img.height);
+    img.scale(k);img.set({name:name||'Photo',_adj:{},angle:old.angle||0,opacity:old.opacity});
+    img.set({left:b.left+b.width/2-img.getScaledWidth()/2,top:b.top+b.height/2-img.getScaledHeight()/2});
+    const idx=canvas.getObjects().indexOf(old);loading=true;try{canvas.remove(old);canvas.add(img);img.moveTo(idx)}finally{loading=false}
+    img.setCoords();canvas.setActiveObject(img);canvas.requestRenderAll();push();refresh();res(img)}))}
+function addBackdropLayer(fill){const r=new fabric.Rect({name:'Fill layer',left:0,top:0,width:W,height:H,fill});canvas.add(r);canvas.sendToBack(r);
+  const b=canvas.getObjects().find(o=>o.name==='Backdrop');if(b)canvas.sendToBack(b);canvas.setActiveObject(r);canvas.requestRenderAll()}
+const bgApply=fill=>{if(bgMode==='add')addBackdropLayer(fill);else setBackdrop(fill)};
+/* tap an item on the picture on a phone to open its settings */
+(function(){let d=null;canvas.on('mouse:down',o=>{d=o.target&&narrowMQ.matches?{t:o.target,x:o.pointer.x,y:o.pointer.y,at:Date.now()}:null});
+  canvas.on('mouse:up',o=>{if(!d)return;const q=o.pointer,mv=Math.hypot(q.x-d.x,q.y-d.y);if(mv<8&&Date.now()-d.at<600&&canvas.getActiveObject()&&d.t.name!=='Backdrop')setSheet('edit');d=null})})();
+$('#vTabs').addEventListener('click',e=>{const b=e.target.closest('[data-vs]');if(!b)return;$('#modeVid').dataset.vs=b.dataset.vs;$$('#vTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#vidFile').addEventListener('change',()=>{const t=$('#vTabs [data-vs="tl"]');if(t&&narrowMQ.matches)setTimeout(()=>t.click(),50)});
 function refresh(){renderProps();renderLayers()}
 ['object:added','object:removed'].forEach(ev=>canvas.on(ev,()=>{if(loading)return;push();renderLayers()}));
 canvas.on('object:modified',()=>{if(loading)return;push();renderLayers();renderProps()});
-['selection:created','selection:updated','selection:cleared'].forEach(ev=>canvas.on(ev,()=>{renderProps();renderLayers()}));
+['selection:created','selection:updated','selection:cleared'].forEach(ev=>canvas.on(ev,()=>{renderProps();renderLayers();selChanged()}));
 canvas.on('text:editing:exited',()=>{push();renderLayers()});
 canvas.on('path:created',e=>{e.path.set({name:'Stroke'})});
 
@@ -733,11 +829,11 @@ function setBackdrop(fill){
   if(!b){b=mkBackdrop(fill);canvas.add(b);canvas.sendToBack(b)}else{b.set('fill',fill);b.dirty=true}
   canvas.requestRenderAll();push();
 }
-$('#bgColor').addEventListener('input',e=>setBackdrop(e.target.value));
+$('#bgColor').addEventListener('input',e=>bgApply(e.target.value));
 $('#bgClear').addEventListener('click',()=>setBackdrop(null));
 const GRADS=[['#2f4bff','#7b3ff2','d'],['#ff7a52','#ffb84d','d'],['#0f9f8a','#a6e3a1','v'],['#14103a','#5b2a86','v'],['#f6b26b','#fff1d6','h'],['#111827','#374151','d'],['#ff5f9e','#ffc371','h'],['#00c6ff','#0072ff','v'],['#e9eef7','#ffffff','v']];
 $('#gradGrid').innerHTML=GRADS.map((g,i)=>`<button class="tile" data-g="${i}" aria-label="Gradient ${i+1}" style="padding:0;height:54px;background:linear-gradient(${g[2]==='v'?'180deg':g[2]==='h'?'90deg':'135deg'},${g[0]},${g[1]})"></button>`).join('');
-$('#gradGrid').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=GRADS[+b.dataset.g];setBackdrop(grad(g[0],g[1],g[2]))});
+$('#gradGrid').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=GRADS[+b.dataset.g];bgApply(grad(g[0],g[1],g[2]))});
 
 /* ---- size ---- */
 function setCanvasSize(w,h){W=clamp(Math.round(w)||W,100,4000);H=clamp(Math.round(h)||H,100,4000);const b=canvas.getObjects().find(o=>o.name==='Backdrop');if(b){b.set({width:W,height:H,scaleX:1,scaleY:1,left:0,top:0});b.setCoords()}applyZoom();IMG.fit();$('#cw').value=W;$('#ch').value=H;canvas.requestRenderAll();push();renderProps()}
@@ -746,14 +842,17 @@ $('#sizeList').addEventListener('click',e=>{const b=e.target.closest('[data-s]')
 $('#sizeApply').addEventListener('click',()=>setCanvasSize(+$('#cw').value,+$('#ch').value));
 
 /* ---- left panes ---- */
-$('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-pane]');if(!b)return;$$('#rail button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('#imgLeft .pane').forEach(p=>{p.hidden=p.dataset.p!==b.dataset.pane})});
+$('#rail').addEventListener('click',e=>{const tg=e.target.closest('#sheetTog');if(tg){const on=!studio.classList.contains('tall');studio.classList.toggle('tall',on);tg.setAttribute('aria-pressed',on);return}
+  const b=e.target.closest('[data-pane]');if(!b)return;$$('#rail [data-pane]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  if(b.dataset.pane==='edit'){setSheet('edit');return}
+  $$('#imgLeft > .pane').forEach(p=>{p.hidden=p.dataset.p!==b.dataset.pane});setSheet('tool');manualAdd=false;syncAdd()});
 $('#imgLeft').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t)addText(t.dataset.t)});
 $('#fontList').innerHTML=FONTS.map((f,i)=>`<button class="fontbtn" draggable="true" data-drag="font:${i}" data-f="${i}" style="font-family:'${f[0]}';font-weight:${f[1]}">${f[0]}<small style="display:block;font:400 11px var(--f-body);color:var(--fg-2);margin-top:2px">${f[2]}</small></button>`).join('');
-$('#fontList').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=FONTS[+b.dataset.f];addText('h',f[0],f[1],'Your headline')});
+$('#fontList').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;const f=FONTS[+b.dataset.f];if(modeFor('txt')==='rep'&&selTexts().length)applyFont(f);else addText('h',f[0],f[1],'Your headline')});
 $('#shpGrid').innerHTML=Object.keys(SH).map(k=>{const s=SH[k],inner=s.svg||(s.d?`<path d="${s.d}" stroke="none" fill-rule="evenodd"/>`:`<polygon points="${s.poly}" stroke="none"/>`);return `<button class="tile shp" draggable="true" data-drag="shape:${k}" data-sh="${k}" aria-label="${s.n}" title="${s.n}"><svg viewBox="${s.vb||'0 0 40 40'}">${inner}</svg></button>`}).join('');
-$('#shpGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(b)addShape(b.dataset.sh)});
+$('#shpGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sh]');if(!b)return;if(modeFor('shp')==='rep'&&selShapes().length)replaceShape(b.dataset.sh);else addShape(b.dataset.sh)});
 $('#sampleGrid').innerHTML=SAMPLES.map((s,i)=>`<button class="tile" draggable="true" data-drag="sample:${i}" data-sp="${i}"><div class="sw" style="background:linear-gradient(180deg,${s.sky[0]},${s.sky[2]})"></div><b>${s.n}</b></button>`).join('');
-$('#sampleGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(b)addImageURL(sampleURL(+b.dataset.sp),SAMPLES[+b.dataset.sp].n)});
+$('#sampleGrid').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const u=sampleURL(+b.dataset.sp),n=SAMPLES[+b.dataset.sp].n;if(modeFor('upl')==='rep'&&selImgs().length)replaceImage(u,n);else addImageURL(u,n)});
 $('#drawToggle').addEventListener('click',e=>{const on=!canvas.isDrawingMode;canvas.isDrawingMode=on;if(on){canvas.freeDrawingBrush=new fabric.PencilBrush(canvas);canvas.freeDrawingBrush.width=+$('#brushW').value;canvas.freeDrawingBrush.color=$('#brushC').value;canvas.discardActiveObject()}
   e.target.setAttribute('aria-pressed',on);e.target.classList.toggle('on',on);e.target.textContent=on?'Stop drawing':'Start drawing'});
 $('#brushW').addEventListener('input',e=>{$('#brushWo').textContent=e.target.value;if(canvas.freeDrawingBrush)canvas.freeDrawingBrush.width=+e.target.value});
@@ -937,7 +1036,7 @@ function textFx(act,v){
   });
 }
 $('#tstyGrid').innerHTML=TSTY.map((S,i)=>`<button class="tile" draggable="true" data-drag="tstyle:${i}" data-ts="${i}"><div class="tsw" style="font-family:'${S.f}';font-weight:${S.w};background:${S.bg||'#ffffff'};${S.css}"><span>${S.t}</span></div><b>${S.n}</b></button>`).join('');
-$('#tstyGrid').addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(b)addStyledText(+b.dataset.ts)});
+$('#tstyGrid').addEventListener('click',e=>{const b=e.target.closest('[data-ts]');if(!b)return;if(modeFor('txt')==='rep'&&selTexts().length){selTexts().forEach(o=>applyTextStyle(o,TSTY[+b.dataset.ts]));setTimeout(()=>{push();renderProps()},120)}else addStyledText(+b.dataset.ts)});
 
 /* ---- colours ---- */
 const PALS=[['Sunset',['#2d1b4e','#6a2c70','#b83b5e','#f08a5d','#f9ed69','#fff6e0']],['Ocean',['#03045e','#0077b6','#00b4d8','#90e0ef','#caf0f8','#ffffff']],['Forest',['#10291f','#1b4332','#2d6a4f','#52b788','#b7e4c7','#f1faee']],
@@ -965,7 +1064,7 @@ $('#palCustom').addEventListener('input',e=>{applyColor(e.target.value)});
 const STK=['😀','😍','🤩','😎','🥳','😂','🔥','⭐','✨','💥','💡','❤️','💜','💙','🌈','☀️','🌙','⚡','🎉','🎁','🎈','🎂','🍕','🍔','🍩','☕','🍓','🌸','🌿','🌴','🏔️','🌊','🚀','✈️','🚗','🏠','📍','📷','🎬','🎧','🎮','🎨','📚','💼','💰','🏆','🎯','✅','❌','➡️','👍','👏','🙌','💪','👀','🐶','🐱','🦋'];
 function addSticker(ch){const o=new fabric.Text(ch,{fontSize:Math.round(Math.min(W,H)*.2),fontFamily:'"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif',name:'Sticker'});place(o);return o}
 $('#stkGrid').innerHTML=STK.map(s=>`<button class="stk" draggable="true" data-drag="sticker:${s}" data-s="${s}" aria-label="Sticker ${s}">${s}</button>`).join('');
-$('#stkGrid').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)addSticker(b.dataset.s)});
+$('#stkGrid').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;if(modeFor('stk')==='rep'&&selStickers().length)replaceSticker(b.dataset.s);else addSticker(b.dataset.s)});
 
 /* ---- snapping with guides ---- */
 let snapOn=true,guides={v:null,h:null};

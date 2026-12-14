@@ -3,6 +3,9 @@
 Format: newest first. Each release lists what changed for users. Build number = GitHub Actions run number shown in Settings.
 
 ## Unreleased
+- Emulsion on phones: the picture now stays on screen while you edit. Tools open in a panel under the picture (Edit and Taller buttons for settings and more room), video has Media / Timeline / Clip settings tabs, and tapping an item on the picture opens its settings. Fixed the font list disappearing after switching tools.
+- Emulsion Add or Replace: Text, Shapes, Stickers, Photos and Backdrop have an "Add new" / "Replace" switch. After you add something, the next font, style, shape, sticker or photo replaces it; choose Add new to place another. Backdrop can be set or added as a layer.
+- To Do: all fields sit inside the padded container.
 - New default look: Sand with the Lora font (people still on the old defaults move over once; change it any time in Settings). Muted text is darker on every light theme so it is easier to read.
 - Workflow "Next step" choice is now a large centred card with big buttons and icons, readable on any tool.
 - Notes and To Do: date and label fields sit inside their pills, disabled reminder chips are readable, the tab count badge shows its number, and the stray empty button at the top right is gone.

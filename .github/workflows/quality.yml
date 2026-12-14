@@ -82,6 +82,7 @@ jobs:
           node scripts/test-doc-scanner.mjs
           node scripts/test-back-button.mjs
           node scripts/test-flow.mjs
+          node scripts/test-emulsion-phone.mjs
           node scripts/test-device-page.mjs
           node scripts/test-reflow.mjs --tools
       - name: Offline test (offline tools precached and render with no network)

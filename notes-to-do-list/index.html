@@ -255,6 +255,14 @@ main { padding-top: 4px; }
 .chip:disabled { opacity: .45; cursor: not-allowed; }
 .chip .ic { width: 16px; height: 16px; }
 html[data-hey-app] #fs-btn{display:none !important}
+/* keep everything inside the white container with comfortable padding */
+main>.panel{padding:16px !important;box-sizing:border-box}
+main>.panel .composer{margin-top:4px}
+main>.panel .composer .btn{height:50px}
+.composer .opts{padding:2px 0}
+.composer .hint{margin:2px 0 0;font-size:.88rem;line-height:1.45;color:var(--ink,#3a2a0c);opacity:1}
+.list-foot{display:flex;justify-content:flex-end;padding:8px 0 0}
+.todo,.note{max-width:100%;box-sizing:border-box}
 html[data-hey-app] .tab[aria-selected="true"] .count{background:#fff !important;color:#3a2a0c !important}
 /* date and label fields sit inside their pill instead of spilling out */
 .due-field{min-width:0;max-width:100%}
