@@ -61,10 +61,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inherit}
 @media (display-mode:standalone){.seo,footer,.lead{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.ed{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:780px){.wrap{max-width:1100px}.ed{grid-template-columns:1fr 1fr}.tabs{display:none}}
+.ed{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}.ed>.card{min-width:0;margin-bottom:0}@media(min-width:780px){.wrap{max-width:1100px}.ed{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tabs{display:none}}
 .tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tools button{padding:7px 11px;font-size:.84rem}
-#src{min-height:380px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
-#pv{min-height:380px;overflow:auto;line-height:1.65}#pv h1,#pv h2,#pv h3{letter-spacing:-.02em;margin:1em 0 .4em}#pv h1{font-size:1.7rem}#pv h2{font-size:1.35rem}#pv p{margin:.6em 0}
+#src{min-height:380px;max-height:70vh;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem}
+#pv{min-height:400px;padding:12px 14px;max-height:70vh;overflow:auto;line-height:1.65;overflow-wrap:anywhere;outline:none;border-radius:12px}#pv:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}#pv img{max-width:100%;height:auto;border-radius:8px}#pv table{border-collapse:collapse;max-width:100%;display:block;overflow:auto}#pv th,#pv td{border:1px solid var(--line);padding:6px 10px;text-align:left}#pv th{background:var(--panel2)}.pane-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 8px}.pane-h b{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.pane-h span{font-size:.78rem;color:var(--muted)}#pv h1,#pv h2,#pv h3{letter-spacing:-.02em;margin:1em 0 .4em}#pv h1{font-size:1.7rem}#pv h2{font-size:1.35rem}#pv p{margin:.6em 0}
 #pv code{background:var(--panel2);padding:2px 6px;border-radius:6px;font-size:.9em}#pv pre{background:var(--panel2);padding:12px;border-radius:12px;overflow:auto}#pv pre code{padding:0;background:none}
 #pv blockquote{margin:.8em 0;padding:.2em 14px;border-left:4px solid var(--accent);color:var(--muted)}#pv a{color:var(--accent)}#pv hr{border:0;border-top:1px solid var(--line);margin:1.2em 0}#pv ul,#pv ol{padding-left:1.4em}
 </style>
@@ -81,17 +81,19 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 <link rel="stylesheet" href="../hey-skin.css">
 <link rel="stylesheet" href="../hey-a11y.css">
 <script src="../hey-a11y.js" defer></script>
+<script src="../hey-nav.js" defer></script>
 </head>
 <body>
 <div class="wrap" role="main">
 <h1>Markdown Editor</h1>
-<p class="lead">Write on one side, see the result on the other. Saved automatically.</p>
-<div class="chips tabs" id="tabs" style="margin-bottom:12px"><button class="chip" data-v="w" aria-pressed="true" type="button">Write</button><button class="chip" data-v="p" aria-pressed="false" type="button">Preview</button></div>
-<div class="ed"><div class="card" id="cw"><div class="tools" id="tb"></div><textarea id="src" spellcheck="false" placeholder="# Your title&#10;&#10;Write **bold**, *italic*, lists, links and code."></textarea><div class="sub" id="wc" style="margin-top:8px"></div></div>
-<div class="card hide-m" id="cp"><div id="pv"></div></div></div>
-<div class="row"><button id="cph" type="button">Copy HTML</button><button id="dmd" class="g" type="button">Download .md</button><button id="dht" class="g" type="button">Download .html</button><button id="clr" class="d" type="button">Clear</button></div><p class="msg" id="msg" role="status" aria-live="polite"></p>
+<p class="lead">Write Markdown on one side, or edit the formatted result on the other. Both stay in step. Saved automatically.</p>
+<div class="chips tabs" id="tabs" style="margin-bottom:12px"><button class="chip" data-v="w" aria-pressed="true" type="button">Write</button><button class="chip" data-v="p" aria-pressed="false" type="button">Visual</button></div>
+<div class="ed"><div class="card" id="cw"><div class="pane-h"><b>Markdown</b><span>type or paste</span></div><div class="tools" id="tb"></div><textarea id="src" spellcheck="false" placeholder="# Your title&#10;&#10;Write **bold**, *italic*, lists, links and code."></textarea><div class="sub" id="wc" style="margin-top:8px"></div></div>
+<div class="card hide-m" id="cp"><div class="pane-h"><b>Visual</b><span>edit here too, Markdown follows</span></div><div id="pv" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Visual editor. Changes here are written back as Markdown." spellcheck="true"></div></div></div>
+<div class="row"><button id="cmd" type="button">Copy Markdown</button><button id="crt" type="button">Copy rich text</button><button id="prt" class="g" type="button">Paste as Markdown</button></div>
+<div class="row"><button id="cph" class="g" type="button">Copy HTML</button><button id="opn" class="g" type="button">Open file</button><button id="dmd" class="g" type="button">Download .md</button><button id="dht" class="g" type="button">Download .html</button><button id="clr" class="d" type="button">Clear</button><input id="opf" type="file" accept=".md,.markdown,.txt,.html,.htm,text/*" hidden></div><p class="msg" id="msg" role="status" aria-live="polite"></p>
 <section class="seo" aria-label="About this tool">
-<h2>Markdown editor with live preview</h2><p>Type Markdown and watch it turn into formatted text instantly. Copy the HTML, or download your work as a Markdown or HTML file. Your document is saved on your device as you type.</p>
+<h2>Markdown editor with live preview</h2><p>Type Markdown and watch it turn into formatted text instantly, or edit the formatted side and get Markdown back. Paste text from a web page, Word or Google Docs and it becomes Markdown. Copy Markdown, rich text or HTML, or download a Markdown or HTML file. Your document is saved on your device as you type.</p>
 </section>
 <footer role="none">Part of <a href="../">HeyTools</a>. Everything runs on your device.</footer>
 <nav class="hey-related" aria-label="More free tools from HeyTools" style="max-width:960px;margin:28px auto 0;padding:18px 16px 28px;font:14px/1.7 system-ui,sans-serif;text-align:center"><p style="margin:0 0 6px"><strong>More free tools from HeyTools</strong></p><p style="margin:0"><a href="../json-formatter/">JSON Formatter</a> · <a href="../color-picker/">Color Picker</a> · <a href="../encoder-hash/">Encode &amp; Hash</a> · <a href="../video-player/">Video Player</a> · <a href="../music-player/">Music Player</a> · <a href="../recorder/">Recorder</a></p><p style="margin:8px 0 0"><a href="../">All tools</a> · <a href="../privacy/">Privacy</a></p></nav>
@@ -106,6 +108,7 @@ const $=id=>document.getElementById(id),K='heytools.markdown.v1';
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function inline(s){s=esc(s);const codes=[];s=s.replace(/`([^`]+)`/g,(m,c)=>{codes.push(c);return '\u0000'+(codes.length-1)+'\u0000'});
  s=s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/__([^_]+)__/g,'<b>$1</b>').replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g,'$1<i>$2</i>').replace(/~~([^~]+)~~/g,'<s>$1</s>');
+ s=s.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s)]+|data:image\/[a-z+.-]+;base64,[A-Za-z0-9+\/=]+)\)/g,'<img alt="$1" src="$2">');
  s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
  return s.replace(/\u0000(\d+)\u0000/g,(m,i)=>'<code>'+codes[+i]+'</code>')}
 function md(src){const L=src.replace(/\r/g,'').split('\n');let out=[],i=0,para=[];
@@ -117,18 +120,94 @@ function md(src){const L=src.replace(/\r/g,'').split('\n');let out=[],i=0,para=[
   if(/^>\s?/.test(l)){flush();const buf=[];while(i<L.length&&/^>\s?/.test(L[i]))buf.push(L[i++].replace(/^>\s?/,''));out.push('<blockquote>'+md(buf.join('\n'))+'</blockquote>');continue}
   if(/^\s*([-*+])\s+/.test(l)){flush();const buf=[];while(i<L.length&&/^\s*([-*+])\s+/.test(L[i]))buf.push('<li>'+inline(L[i++].replace(/^\s*[-*+]\s+/,'').replace(/^\[( |x)\]\s/,(a,c)=>c==='x'?'☑ ':'☐ '))+'</li>');out.push('<ul>'+buf.join('')+'</ul>');continue}
   if(/^\s*\d+[.)]\s+/.test(l)){flush();const buf=[];while(i<L.length&&/^\s*\d+[.)]\s+/.test(L[i]))buf.push('<li>'+inline(L[i++].replace(/^\s*\d+[.)]\s+/,''))+'</li>');out.push('<ol>'+buf.join('')+'</ol>');continue}
+  if(/^\s*\|.*\|\s*$/.test(l)&&i+1<L.length&&/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(L[i+1])){flush();const cells=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());const hd=cells(l);i+=2;const rows=[];while(i<L.length&&/^\s*\|.*\|\s*$/.test(L[i]))rows.push(cells(L[i++]));
+   out.push('<table><thead><tr>'+hd.map(c=>'<th>'+inline(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+hd.map((_,k)=>'<td>'+inline(r[k]||'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>');continue}
   if(!l.trim()){flush();i++;continue}
   para.push(l);i++}
  flush();return out.join('\n')}
+
+/* ---- rich text / HTML -> Markdown ---- */
+function htmlToMd(root){
+ const fmt=(el,k)=>{const st=(el.getAttribute&&el.getAttribute('style')||'').toLowerCase();
+  if(k==='b')return /font-weight:\s*(bold|[6-9]00)/.test(st);if(k==='i')return /font-style:\s*italic/.test(st);if(k==='s')return /line-through/.test(st);return false};
+ const wrap=(m,t)=>{const lead=t.match(/^\s*/)[0],trail=t.match(/\s*$/)[0],c=t.trim();return c?lead+m+c+m+trail:t};
+ function inl(n){
+  if(n.nodeType===3)return n.nodeValue.replace(/\s+/g,' ');
+  if(n.nodeType!==1)return '';
+  const t=n.tagName.toLowerCase();if(/^(script|style|head|meta|link|title|svg|button)$/.test(t))return '';
+  if(t==='br')return '\n';
+  let c=Array.from(n.childNodes).map(inl).join('');
+  if(t==='b'||t==='strong'||(t==='span'&&fmt(n,'b')))c=wrap('**',c);
+  if(t==='i'||t==='em'||(t==='span'&&fmt(n,'i')))c=wrap('*',c);
+  if(t==='s'||t==='del'||t==='strike'||(t==='span'&&fmt(n,'s')))c=wrap('~~',c);
+  if(t==='code')return c.trim()?'`'+c.replace(/`/g,'')+'`':'';
+  if(t==='a'){const h=n.getAttribute('href')||'';return /^(https?:|mailto:)/i.test(h)&&c.trim()?'['+c.trim()+']('+h+')':c}
+  if(t==='img'){const u=n.getAttribute('src')||'';return /^(https?:|data:image\/)/i.test(u)?'!['+(n.getAttribute('alt')||'')+']('+u+')':''}
+  return c}
+ const BLOCK=/^(p|div|section|article|header|footer|main|figure|figcaption|center|dd|dt)$/;
+ function blocks(n,ind){
+  let out=[],buf='';const flush=()=>{const x=buf.replace(/[ \t]+\n/g,'\n').trim();if(x)out.push(x);buf=''};
+  Array.from(n.childNodes).forEach(ch=>{
+   if(ch.nodeType===3){buf+=ch.nodeValue.replace(/\s+/g,' ');return}
+   if(ch.nodeType!==1)return;
+   const t=ch.tagName.toLowerCase();
+   if(/^(script|style|head|meta|link|title|svg)$/.test(t))return;
+   if(/^h[1-6]$/.test(t)){flush();const x=inl(ch).replace(/\s+/g,' ').trim();if(x)out.push('#'.repeat(+t[1])+' '+x)}
+   else if(t==='pre'){flush();out.push('```\n'+ch.textContent.replace(/\n$/,'')+'\n```')}
+   else if(t==='ul'||t==='ol'){flush();out.push(list(ch,ind||''))}
+   else if(t==='blockquote'){flush();out.push(blocks(ch).join('\n\n').split('\n').map(l=>'> '+l).join('\n'))}
+   else if(t==='hr'){flush();out.push('---')}
+   else if(t==='table'){flush();out.push(table(ch))}
+   else if(BLOCK.test(t)){flush();const inner=blocks(ch,ind);if(inner.length)out.push(inner.join('\n\n'))}
+   else buf+=inl(ch)});
+  flush();return out}
+ function list(el,ind){const ord=el.tagName.toLowerCase()==='ol';let k=0;
+  return Array.from(el.children).filter(c=>c.tagName.toLowerCase()==='li').map(li=>{k++;
+   const sub=Array.from(li.children).filter(c=>/^(ul|ol)$/i.test(c.tagName)),own=Array.from(li.childNodes).filter(c=>!sub.includes(c));
+   const d=document.createElement('div');own.forEach(c=>d.appendChild(c.cloneNode(true)));
+   let txt=blocks(d).join(' ').replace(/\n+/g,' ').trim();
+   txt=txt.replace(/^☐\s*/,'[ ] ').replace(/^☑\s*/,'[x] ');
+   return ind+(ord?k+'. ':'- ')+txt+sub.map(u=>'\n'+list(u,ind+'  ')).join('')}).join('\n')}
+ function table(el){const rows=Array.from(el.querySelectorAll('tr')).map(r=>Array.from(r.children).map(c=>inl(c).replace(/\s+/g,' ').replace(/\|/g,'/').trim()));
+  if(!rows.length)return '';const w=Math.max.apply(null,rows.map(r=>r.length));const pad=r=>{while(r.length<w)r.push('');return '| '+r.join(' | ')+' |'};
+  return [pad(rows[0]),'| '+Array(w).fill('---').join(' | ')+' |'].concat(rows.slice(1).map(pad)).join('\n')}
+ const top=root.nodeType===9?root.body:root;
+ return blocks(top).join('\n\n').replace(/\n{3,}/g,'\n\n').trim()+'\n'}
+const parseHtml=h=>new DOMParser().parseFromString(h,'text/html');
+const RICH=/<(h[1-6]|b|strong|i|em|a|ul|ol|li|table|pre|code|blockquote|img|s|del)[\s>]|font-weight:\s*(bold|[6-9]00)|font-style:\s*italic/i;
 const TB=[['B','**','**','bold'],['I','*','*','italic'],['H','## ','','heading'],['• List','- ','','item'],['1. List','1. ','','item'],['Quote','> ','','quote'],['Code','`','`','code'],['Link','[','](https://)','text']];
 $('tb').innerHTML=TB.map((t,i)=>'<button class="g" type="button" data-i="'+i+'">'+t[0]+'</button>').join('');
-$('tb').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const t=TB[+b.dataset.i],s=$('src'),a=s.selectionStart,z=s.selectionEnd,sel=s.value.slice(a,z)||t[3];s.setRangeText(t[1]+sel+t[2],a,z,'select');s.focus();upd()};
-function upd(){const v=$('src').value;$('pv').innerHTML=md(v);const w=(v.trim()?v.trim().split(/\s+/).length:0);$('wc').textContent=w+' words · '+v.length+' characters';clearTimeout(upd.t);upd.t=setTimeout(()=>SAVE(K,v),400)}
+let lastPane='src';$('src').addEventListener('focus',()=>lastPane='src');$('pv').addEventListener('focus',()=>lastPane='pv');
+const VIS=[['bold'],['italic'],['formatBlock','H2'],['insertUnorderedList'],['insertOrderedList'],['formatBlock','BLOCKQUOTE'],null,'link'];
+$('tb').addEventListener('mousedown',e=>{if(lastPane==='pv'&&e.target.closest('[data-i]'))e.preventDefault()});
+$('tb').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;
+ if(lastPane==='pv'){const a=VIS[+b.dataset.i];$('pv').focus();
+  if(a==='link'){const u=prompt('Link address','https://');if(u&&/^(https?:|mailto:)/i.test(u))document.execCommand('createLink',false,u)}
+  else if(a===null){const sel=getSelection();if(sel.rangeCount){const t=sel.toString()||'code';document.execCommand('insertHTML',false,'<code>'+esc(t)+'</code>')}}
+  else document.execCommand(a[0],false,a[1]||null);
+  fromVisual();return}
+ const t=TB[+b.dataset.i],s=$('src'),a=s.selectionStart,z=s.selectionEnd,sel=s.value.slice(a,z)||t[3];s.setRangeText(t[1]+sel+t[2],a,z,'select');s.focus();upd()};
+function stats(v){const w=(v.trim()?v.trim().split(/\s+/).length:0);$('wc').textContent=w+' words · '+v.length+' characters';clearTimeout(upd.t);upd.t=setTimeout(()=>SAVE(K,v),400)}
+function fromVisual(){const v=htmlToMd($('pv'));$('src').value=v;stats(v)}
+$('pv').addEventListener('input',fromVisual);
+function upd(){const v=$('src').value;if(document.activeElement!==$('pv'))$('pv').innerHTML=md(v);const w=(v.trim()?v.trim().split(/\s+/).length:0);$('wc').textContent=w+' words · '+v.length+' characters';clearTimeout(upd.t);upd.t=setTimeout(()=>SAVE(K,v),400)}
 let v0='';try{v0=(await HeySecure.getJSON(K,'',{raw:true}))||''}catch(e){LOCK()}
 $('src').value=v0||'# Welcome\n\nThis is **HeyTools Markdown**. Edit this text and the preview updates.\n\n- Make lists\n- Add *emphasis* and `code`\n- Share the HTML\n\n> Your notes stay on this device.\n';
 $('src').addEventListener('input',upd);
 const file=(name,mime,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 const say=t=>$('msg').textContent=t;
+
+const insertMd=(t)=>{const s=$('src'),a=s.selectionStart,z=s.selectionEnd;s.setRangeText(t.replace(/\n$/,''),a,z,'end');upd()};
+$('src').addEventListener('paste',e=>{const h=e.clipboardData&&e.clipboardData.getData('text/html');if(h&&RICH.test(h)){e.preventDefault();insertMd(htmlToMd(parseHtml(h)));say('Formatted text pasted as Markdown.')}});
+$('pv').addEventListener('paste',e=>{e.preventDefault();const cd=e.clipboardData,h=cd&&cd.getData('text/html'),t=cd&&cd.getData('text/plain')||'';
+ const m=h&&RICH.test(h)?htmlToMd(parseHtml(h)):t;document.execCommand('insertHTML',false,md(m));fromVisual()});
+$('prt').onclick=async()=>{try{if(navigator.clipboard.read){const items=await navigator.clipboard.read();for(const it of items){if(it.types.includes('text/html')){const h=await(await it.getType('text/html')).text();if(RICH.test(h)){insertMd(htmlToMd(parseHtml(h)));say('Pasted as Markdown.');return}}}}
+  insertMd(await navigator.clipboard.readText());say('Pasted.')}catch(_){say('Your browser blocked that. Long-press the Markdown box and choose Paste instead.')}};
+$('cmd').onclick=()=>navigator.clipboard.writeText($('src').value).then(()=>say('Markdown copied.'),()=>say('Copy failed.'));
+$('crt').onclick=async()=>{const h=md($('src').value),t=$('src').value;try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})]);say('Rich text copied. Paste it into Docs, Word or an email.')}catch(_){try{await navigator.clipboard.writeText(t);say('Copied as Markdown (this browser cannot copy rich text).')}catch(__){say('Copy failed.')}}};
+$('opn').onclick=()=>$('opf').click();
+$('opf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>4e6){say('That file is too large (4 MB limit).');return}const t=await f.text();
+ const isH=/\.html?$/i.test(f.name)||/^\s*<(!doctype|html|body|div|p|h1)/i.test(t);$('src').value=isH?htmlToMd(parseHtml(t)):t;upd();say(isH?'HTML converted to Markdown.':'File opened.')};
 $('cph').onclick=()=>navigator.clipboard.writeText(md($('src').value)).then(()=>say('HTML copied.'),()=>say('Copy failed.'));
 $('dmd').onclick=()=>{file('document.md','text/markdown',$('src').value);say('Saving document.md')};
 $('dht').onclick=()=>{file('document.html','text/html','<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Document</title><body style="font:16px/1.6 system-ui;max-width:720px;margin:24px auto;padding:0 16px">'+md($('src').value)+'</body>');say('Saving document.html')};

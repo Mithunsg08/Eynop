@@ -3,6 +3,8 @@
 Format: newest first. Each release lists what changed for users. Build number = GitHub Actions run number shown in Settings.
 
 ## Unreleased
+- Markdown Editor: the two columns now line up (long lines no longer squeeze the writing box). The formatted side is editable and writes Markdown back; pasting formatted text from a web page, Word or Google Docs becomes Markdown. New buttons: Copy Markdown, Copy rich text (to paste into Docs or email), Paste as Markdown, Open file (.md, .txt or .html). Tables and images now render.
+- Website: every tool page has a slim bar at the top with Home, All tools, Features, Privacy, About and Open web app. It is not shown inside the Android app, the app shell or an installed web app.
 - Emulsion on phones: the picture now stays on screen while you edit. Tools open in a panel under the picture (Edit and Taller buttons for settings and more room), video has Media / Timeline / Clip settings tabs, and tapping an item on the picture opens its settings. Fixed the font list disappearing after switching tools.
 - Emulsion Add or Replace: Text, Shapes, Stickers, Photos and Backdrop have an "Add new" / "Replace" switch. After you add something, the next font, style, shape, sticker or photo replaces it; choose Add new to place another. Backdrop can be set or added as a layer.
 - To Do: all fields sit inside the padded container.
