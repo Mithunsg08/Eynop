@@ -19,7 +19,7 @@ import android.support.v4.media.MediaMetadataCompat;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
 
-/** Persistent media controls for the active HeyTools player. */
+/** Persistent media controls for the active Eynop player. */
 public class PlaybackService extends Service {
   public static final String CHANNEL = "heytools_playback";
   private static final int NOTIFICATION_ID = 7001;
@@ -81,7 +81,7 @@ public class PlaybackService extends Service {
   public static void seekAudioMs(int ms) { PlaybackService s = inst; try { if (s != null && s.audioPlayer != null) { s.audioPlayer.seekTo(Math.max(0, ms)); note(s, "seek to " + (ms / 1000) + "s"); } } catch (Exception e) { /* ignore */ } }
   public static int audioDurationMs() { PlaybackService s = inst; try { return s != null && s.audioPlayer != null ? s.audioPlayer.getDuration() : 0; } catch (Exception e) { return 0; } }
   public static boolean audioActive() { PlaybackService s = inst; return s != null && s.audioPlayer != null; }
-  private String title = "HeyTools";
+  private String title = "Eynop";
   private String artist = "Now playing";
   private boolean playing = true;
   private String lastSignature = "";
@@ -111,7 +111,7 @@ public class PlaybackService extends Service {
       NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
       if(Build.VERSION.SDK_INT>=26&&nm!=null){
         NotificationChannel ch=new NotificationChannel(CHANNEL,"Media controls",NotificationManager.IMPORTANCE_LOW);
-        ch.setDescription("Play, pause and skip HeyTools music");ch.setShowBadge(false);nm.createNotificationChannel(ch);
+        ch.setDescription("Play, pause and skip Eynop music");ch.setShowBadge(false);nm.createNotificationChannel(ch);
       }
     } catch (Exception e) { lastError="channel: "+e; }
   }
@@ -246,7 +246,7 @@ public class PlaybackService extends Service {
     NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
     if(Build.VERSION.SDK_INT>=26&&nm!=null){
       NotificationChannel ch=new NotificationChannel(CHANNEL,"Media controls",NotificationManager.IMPORTANCE_LOW);
-      ch.setDescription("Play, pause and skip HeyTools music");
+      ch.setDescription("Play, pause and skip Eynop music");
       ch.setShowBadge(false);nm.createNotificationChannel(ch);
     }
     updateMediaSession();
@@ -270,7 +270,7 @@ public class PlaybackService extends Service {
     int icon=getResources().getIdentifier("ic_stat_hey","drawable",getPackageName());
     if(icon==0)icon=android.R.drawable.ic_media_play;
     return new NotificationCompat.Builder(this,CHANNEL)
-      .setSmallIcon(icon).setContentTitle(title).setContentText(artist+" · HeyTools")
+      .setSmallIcon(icon).setContentTitle(title).setContentText(artist+" · Eynop")
       .setSubText("Now playing").setCategory(NotificationCompat.CATEGORY_TRANSPORT)
       .setVisibility(NotificationCompat.VISIBILITY_PUBLIC).setOnlyAlertOnce(true)
       .setOngoing(true).setAutoCancel(false)

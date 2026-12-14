@@ -1,15 +1,15 @@
-HeyTools Proprietary License
+Eynop Proprietary License
 Version 1.0
 
-Copyright (c) 2026 Mithunsg08 (HeyTools). All rights reserved.
+Copyright (c) 2026 Mithunsg08 (Eynop). All rights reserved.
 
-"HeyTools" means this repository and everything the owner created in it: the source code,
+"Eynop" means this repository and everything the owner created in it: the source code,
 HTML, CSS, JavaScript, Java and build scripts, the design and layout, the text, the icons,
-the share images, the name "HeyTools" and its logo, and the apps and websites built from them
+the share images, the name "Eynop" and its logo, and the apps and websites built from them
 (together, the "Software").
 
 1. WHAT YOU MAY DO
-   You may use the official HeyTools website and the official HeyTools app for your own personal,
+   You may use the official Eynop website and the official Eynop app for your own personal,
    non-commercial use, and you may read the source code in this repository to understand it or to
    report a problem. You may link to the official website.
 
@@ -27,8 +27,8 @@ the share images, the name "HeyTools" and its logo, and the apps and websites bu
       package name, or domain;
    f) reverse engineer, decompile, or extract assets from the apps, except where the law says you may
       despite this restriction;
-   g) use the HeyTools name, logo, or look in a way that suggests your product is HeyTools or is
-      endorsed by HeyTools;
+   g) use the Eynop name, logo, or look in a way that suggests your product is Eynop or is
+      endorsed by Eynop;
    h) copy the Software, its text, or its design to train, fine-tune, or build a competing product or a
       machine-learning dataset.
 
@@ -53,7 +53,7 @@ the share images, the name "HeyTools" and its logo, and the apps and websites bu
 
 7. OBTAINING PERMISSION
    To ask for permission (for example to reuse a tool), open an issue at
-   https://github.com/Mithunsg08/heytools/issues describing what you want to do.
+   https://github.com/Mithunsg08/eynop/issues describing what you want to do.
 
 This is a custom notice written for this project. It is not legal advice; the owner should have it
 reviewed by a lawyer before relying on it in a dispute.

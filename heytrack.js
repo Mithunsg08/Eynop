@@ -1,4 +1,4 @@
-/* HeyTools download counter. Counts downloads and the kind of device (phone, tablet, iPhone, computer).
+/* Eynop download counter. Counts downloads and the kind of device (phone, tablet, iPhone, computer).
    It sends no name, no email and no files, only an event name, the device type and a random id made on the device.
    It does nothing until HEY_TRACK_URL is set in track-config.js. */
 (function () {

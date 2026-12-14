@@ -1,4 +1,4 @@
-/* HeyTools skin (hey-skin.css): one look for the website, the app and every tool.
+/* Eynop skin (hey-skin.css): one look for the website, the app and every tool.
    Loaded as the LAST stylesheet in each tool's <head>:  <link rel="stylesheet" href="../hey-skin.css">
    - Palette: true black / pure white with elevated surfaces and hairline borders, one accent. Every colour is a --hs-* variable.
    - The defaults are declared with :where(:root) (specificity 0), so the app shell can set --hs-* inline on the

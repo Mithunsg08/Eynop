@@ -1,6 +1,6 @@
 # Storage classification
 
-> **This is a source review, not a certification.** It describes what the HeyTools source code does with stored data, as read by a person and checked by an automated scan (`node scripts/audit-storage.js`). It is not a penetration test, an independent audit, or a guarantee. A compromised or rooted device, or malicious code running inside the app while it is unlocked, can still expose data. Android's app sandbox and device encryption protect app-private files at rest in addition to anything described here.
+> **This is a source review, not a certification.** It describes what the Eynop source code does with stored data, as read by a person and checked by an automated scan (`node scripts/audit-storage.js`). It is not a penetration test, an independent audit, or a guarantee. A compromised or rooted device, or malicious code running inside the app while it is unlocked, can still expose data. Android's app sandbox and device encryption protect app-private files at rest in addition to anything described here.
 
 Everything stays on the device. No key below is sent to a server. The machine-readable version of this table is [`storage-policy.json`](storage-policy.json); CI fails if the source uses a storage key that is not listed there, or if a highly sensitive or personal entry is unencrypted without a written exception.
 
@@ -133,7 +133,7 @@ Everything stays on the device. No key below is sent to a server. The machine-re
 
 ## Findings
 
-- **Website vs app.** For every `App only` entry, the public website stores data in plain `localStorage`/IndexedDB on that browser. This includes notes, expenses, habits, clipboard, QR scan history, drafts, recordings and Geo Camera photos. This is by design in the source (`HeySecure.inApp()` checks), but it means website users get no at-rest encryption from HeyTools.
+- **Website vs app.** For every `App only` entry, the public website stores data in plain `localStorage`/IndexedDB on that browser. This includes notes, expenses, habits, clipboard, QR scan history, drafts, recordings and Geo Camera photos. This is by design in the source (`HeySecure.inApp()` checks), but it means website users get no at-rest encryption from Eynop.
 - **Intentionally unencrypted:** music and video library files and history, alarm times (web copy and native device-protected storage), diagnostic logs, and all general preferences.
 - **Session token:** the Spotify token (`mp_sp`) is not hs1-encrypted; it lives only in sessionStorage and is cleared when the session ends.
 - Unlock-state and key wrappers (`hs2meta`, `hs2quick`, `hs2dev`) are encrypted/wrapped by design and are not readable without the password or the device key.

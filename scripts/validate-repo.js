@@ -133,7 +133,7 @@ if (process.exitCode) {
 }
 
 /* ---------- privacy, security and SEO guards (added) ---------- */
-const BASE_URL = 'https://mithunsg08.github.io/heytools';
+const BASE_URL = 'https://eynop.com';
 const OFFLINE_OK_HOSTS = new Set(['fonts.googleapis.com']);   // never allowed, listed only so the message is clear
 let privacyProblems = 0;
 const problem = (m) => { privacyProblems++; fail(m); };

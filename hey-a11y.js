@@ -1,4 +1,4 @@
-/* HeyTools shared accessibility layer (hey-a11y.js). Load with <script src="../hey-a11y.js" defer></script>.
+/* Eynop shared accessibility layer (hey-a11y.js). Load with <script src="../hey-a11y.js" defer></script>.
    No dependencies, no network, no storage. Safe to load twice. What it does, for every tool:
    1. Dialogs: when a dialog opens (<dialog>, role=dialog, role=alertdialog, aria-modal) focus moves into it;
       for modal ones Tab/Shift+Tab stay inside and the page behind is made inert; Escape closes it when it has a

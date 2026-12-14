@@ -6,8 +6,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const BASE = 'https://mithunsg08.github.io/heytools';
-const APK = 'https://github.com/Mithunsg08/heytools/releases/download/android-latest/HeyTools.apk';
+const BASE = 'https://eynop.com';
+const APK = 'https://github.com/Mithunsg08/eynop/releases/download/android-latest/Eynop.apk';
 const sandbox = { window: {} };
 new Function('window', fs.readFileSync(path.join(root, 'app/tools.js'), 'utf8'))(sandbox.window);
 const CATS = sandbox.window.HEY_CATS, ALL = sandbox.window.HEY_TOOLS;
@@ -26,15 +26,17 @@ if (missing.length) { console.error('Missing features/screenshot for: ' + missin
 const N = local.length;
 
 const FONT = `<style>@font-face{font-family:"Geist";src:url(%fonts%fonts/geist-latin-ext.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:%EXT%}@font-face{font-family:"Geist";src:url(%fonts%fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:%LAT%}</style>`.replace('%EXT%', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF').replace('%LAT%', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD');
-/* Two themes only: pure white with black text, pure black with white text. data-theme is set before paint by THEME_INIT. */
-const THEME_KEY = 'heytools.site.theme.v1';
-const THEME_INIT = `<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t);d.style.colorScheme=t}())</script>`;
-const THEME_JS = `<script>(function(){var b=document.getElementById('themeBtn');if(!b)return;var d=document.documentElement;function cur(){return d.getAttribute('data-theme')==='dark'?'dark':'light'}function sync(){var t=cur();b.setAttribute('aria-label',t==='dark'?'Switch to white theme':'Switch to black theme');b.setAttribute('aria-pressed',t==='dark');var m=document.querySelectorAll('meta[name=theme-color]');for(var i=0;i<m.length;i++)m[i].setAttribute('content',t==='dark'?'#000000':'#ffffff')}b.addEventListener('click',function(){var t=cur()==='dark'?'light':'dark';d.setAttribute('data-theme',t);d.style.colorScheme=t;try{localStorage.setItem('${THEME_KEY}',t)}catch(e){}sync()});sync()}())</script>`;
-const THEME_BTN = `<button class="tt" id="themeBtn" type="button" aria-label="Switch theme"><svg class="tt-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg></button>`;
+/* Look: themes and fonts come from the app (app/app.js) so the website and the app always match. Sand + Lora is the default.
+   scripts/site-look.tpl.js is turned into site-look.js, which applies the saved look before paint and draws the picker. */
+const appSrc = fs.readFileSync(path.join(root, 'app/app.js'), 'utf8');
+const cut = (from, to) => { const a = appSrc.indexOf(from), b = appSrc.indexOf(to, a); if (a < 0 || b < 0) throw new Error('app.js changed: cannot find ' + from); return appSrc.slice(a, b); };
+const LOOK = new Function(cut('var THEMES = [', 'var themeById') + '\n' + cut('function lum(', 'function rgba(') + '\nvar SYS = ' + cut('var SYS = ', ';\n').slice(10) + ';\n' + cut('var FONTS = [', 'var fontById') + '\nreturn { THEMES: THEMES, FONTS: FONTS };')();
+const SAND = LOOK.THEMES.find((t) => t.id === 'sand'), LORA = LOOK.FONTS.find((t) => t.id === 'lora');
+fs.writeFileSync(path.join(root, 'site-look.js'), fs.readFileSync(path.join(__dirname, 'site-look.tpl.js'), 'utf8').replace('/*THEMES*/[]', JSON.stringify(LOOK.THEMES)).replace('/*FONTS*/[]', JSON.stringify(LOOK.FONTS)));
+const LOOK_SCRIPT = (up) => `<script src="${up}site-look.js"></script>`;
+const LOOK_BTN = `<button class="tt" id="lookBtn" type="button" aria-label="Change theme and font" title="Theme and font"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.5-1.2.2-2.3 1.5-2.3H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/></svg></button>`;
 const CSS = `
-:root{--bg:#fff;--ink:#000;--muted:#5f5f66;--line:rgba(0,0,0,.1);--hair:rgba(0,0,0,.08);--panel:#f6f6f8;--panel2:#ececf0;--blue:#0066cc;--blue2:#0057ad;--blue-ink:#fff;--tint:#f6f6f8;--ok:#1f7a35;--warn:#a04a00;--net:#c4001a;--r:16px;--btn-r:14px;--sf:"Geist",-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,system-ui,sans-serif;color-scheme:light}
-:root[data-theme=dark]{--blue-ink:#000;--bg:#000;--ink:#fff;--muted:#a1a1a8;--line:rgba(255,255,255,.12);--hair:rgba(255,255,255,.08);--panel:#0b0b0d;--panel2:#141417;--blue:#0a84ff;--blue2:#409cff;--tint:#0b0b0d;--ok:#30d158;--warn:#ff9f0a;--net:#ff453a;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme]){--blue-ink:#000;--bg:#000;--ink:#fff;--muted:#a1a1a8;--line:rgba(255,255,255,.12);--hair:rgba(255,255,255,.08);--panel:#0b0b0d;--panel2:#141417;--blue:#0a84ff;--blue2:#409cff;--tint:#0b0b0d;--ok:#30d158;--warn:#ff9f0a;--net:#ff453a;color-scheme:dark}}
+:root{--bg:${SAND.bg};--ink:${SAND.ink};--muted:${SAND.muted};--line:${SAND.line};--hair:${SAND.line};--panel:${SAND.panel};--panel2:${SAND.panel2};--blue:${SAND.accent};--blue2:${SAND.ink};--blue-ink:${SAND.accentInk};--tint:${SAND.panel};--ok:#1f7a35;--warn:#a04a00;--net:#c4001a;--r:18px;--btn-r:14px;--sf:${LORA.stack};color-scheme:light}
 *{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sf);letter-spacing:-.006em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums;transition:background-color .2s,color .2s}
 h1,h2,h3{font-family:var(--sf);line-height:1.1;margin:0;letter-spacing:-.02em;font-weight:600}
@@ -53,7 +55,7 @@ nav.m a.btn{opacity:1;background:var(--blue);color:var(--blue-ink);min-height:40
 .hero{padding:clamp(48px,9vw,110px) 0 clamp(20px,4vw,40px);text-align:center}
 .hero-g{display:block}.hero .lead{margin-left:auto;margin-right:auto}.hero .btns{justify-content:center}
 .pill{display:inline-block;font-weight:600;font-size:.95rem;color:var(--ink);margin:0 0 14px;letter-spacing:-.01em}
-h1{font-size:clamp(2.5rem,7.6vw,4.8rem);font-weight:600;letter-spacing:-.035em;line-height:1.04}h1 em{font-style:normal;color:var(--ink)}
+h1{font-size:clamp(2.1rem,7.6vw,4.8rem);font-weight:600;letter-spacing:-.035em;line-height:1.04}h1 em{font-style:normal;color:var(--ink)}
 .lead{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:46ch;margin:22px 0 32px;line-height:1.5;letter-spacing:-.01em}
 .btns{display:flex;flex-wrap:wrap;gap:12px}.fine{font-size:.85rem;color:var(--muted);margin:16px 0 0}
 .shots{display:flex;gap:clamp(12px,3vw,24px);justify-content:center;align-items:flex-start;margin-top:clamp(28px,5vw,56px)}
@@ -108,42 +110,60 @@ footer{padding:36px 0 56px;background:var(--panel);color:var(--muted);font-size:
 .srcs{font-size:.82rem;color:var(--muted);margin-top:14px;line-height:1.6}
 .det{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:18px}.det h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 6px;font-weight:600}.det ol,.det ul{margin:0;padding-left:1.15em;font-size:.92rem;color:var(--ink)}.det li{margin:3px 0}
 .data-line{font-size:.88rem;color:var(--muted);margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--panel)}
+
+.logo{display:inline-flex;align-items:center;gap:9px}.logo .mk{flex:none;border-radius:8px}
+.name-g{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;max-width:980px;margin:0 auto}@media(max-width:760px){.name-g{grid-template-columns:1fr}}
+.name-w{font-size:clamp(3rem,10vw,5.6rem);font-weight:700;letter-spacing:-.04em;line-height:1}.name-w small{display:block;font-size:.95rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:10px}
+.name-m{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;margin:0 0 10px;line-height:1.25}.name-g p{color:var(--muted);margin:0 0 10px}
+.cols.four{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.chain{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:0 auto 34px;max-width:980px;padding:0;list-style:none}
+.chain li.st{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;background:var(--panel);border:1px solid var(--hair);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.04)}.chain li.st span{font-size:1.4rem}
+.chain li.ar{color:var(--muted);font-size:1.5rem;font-weight:700}.chain li.go{background:var(--blue);color:var(--blue-ink);border-color:transparent}
+.fl-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px auto 0;max-width:900px;padding:0;list-style:none}.fl-tools li{padding:8px 14px;border-radius:99px;background:var(--panel);border:1px solid var(--hair);font-size:.92rem;font-weight:500}.fl-tools li small{color:var(--muted);font-weight:400}
+.facts{max-width:760px;margin:34px auto 0;padding:0;list-style:none;border:1px solid var(--hair);border-radius:var(--r);background:var(--panel);overflow:hidden}.facts li{display:flex;justify-content:space-between;gap:16px;padding:14px 20px;border-bottom:1px solid var(--hair)}.facts li:last-child{border:0}.facts b{font-weight:600}.facts span{color:var(--muted);text-align:right}.facts .y{color:var(--ok);font-weight:600}
+.sec-g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.contact{max-width:760px;margin:0 auto;text-align:center}.contact .mail{display:inline-block;font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700;letter-spacing:-.02em;margin:10px 0 14px;word-break:break-all}
+.pv .promise{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:22px 0}.pv .promise .card{margin:0;padding:20px;border-radius:16px}.pv .promise strong{display:block;margin-bottom:4px;color:var(--ink)}
+.pv .table-wrap{overflow-x:auto;border:1px solid var(--hair);border-radius:16px;background:var(--panel);margin:12px 0 24px}.pv table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}.pv th,.pv td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--hair);color:var(--ink)}.pv th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.pv tr:last-child td{border-bottom:0}
+.pv .tag{display:inline-block;padding:1px 9px;border-radius:99px;border:1px solid var(--line);font-size:.78rem;color:var(--muted)}.pv code{background:var(--panel2);padding:1px 6px;border-radius:6px;font-size:.88em}.pv li{margin:.35em 0}.prose.wide{max-width:860px}
 @media(max-width:760px){.calc{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 `;
-const NAV = (cur, up) => `<header class="top"><div class="wrap bar"><a class="logo" href="${up}">Hey<span>Tools</span></a><nav class="m" aria-label="Main"><a class="hide-s" href="${up}#tools"${cur === 'tools' ? ' aria-current="page"' : ''}>Tools</a><a href="${up}features/"${cur === 'features' ? ' aria-current="page"' : ''}>Features</a><a class="hide-s" href="${up}about/"${cur === 'about' ? ' aria-current="page"' : ''}>About</a><a class="hide-s" href="${up}privacy/">Privacy</a><a class="btn pri" href="${up}#get-app">Get the app</a>${THEME_BTN}</nav></div></header>`;
-const FOOT = (up) => `<footer><div class="wrap"><div class="fl"><a href="${up}">Home</a><a href="${up}features/">Features</a><a href="${up}about/">About</a><a href="${up}privacy/">Privacy</a><a href="https://github.com/Mithunsg08/heytools/blob/main/SECURITY.md" rel="noopener">Security</a><a href="${up}licenses/">Licenses</a><a href="https://github.com/Mithunsg08/heytools" rel="noopener">GitHub</a></div>© <span id="yr">2026</span> HeyTools. No accounts, no ads. Built to run on your device. Safeguards are listed honestly on the <a href="${up}privacy/">privacy page</a>; they are not a security certification.</div></footer><script>document.getElementById('yr').textContent=new Date().getFullYear()</script>${THEME_JS}`;
-const HEAD = ({ title, desc, url, up, ld, og = 'og/heytools.jpg' }) => `<!doctype html>
+const MARK = '<svg class="mk" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14213D"/><rect x="6" y="6" width="10" height="10" rx="3" fill="#FFC93C"/><rect x="16" y="16" width="10" height="10" rx="3" fill="#2B4EFF"/></svg>';
+const NAV = (cur, up) => `<header class="top"><div class="wrap bar"><a class="logo" href="${up}" aria-label="Eynop home">${MARK}Eynop</a><nav class="m" aria-label="Main"><a class="hide-s" href="${up}#tools"${cur === 'tools' ? ' aria-current="page"' : ''}>Tools</a><a href="${up}features/"${cur === 'features' ? ' aria-current="page"' : ''}>Features</a><a class="hide-s" href="${up}#heyflow">HeyFlow</a><a class="hide-s" href="${up}privacy/">Privacy</a><a class="hide-s" href="${up}security/">Security</a><a class="hide-s" href="${up}about/"${cur === 'about' ? ' aria-current="page"' : ''}>About</a><a class="btn pri" href="${up}#get-app">Get the app</a>${LOOK_BTN}</nav></div></header>`;
+const FOOT = (up) => `<footer><div class="wrap"><div class="fl"><a href="${up}">Home</a><a href="${up}features/">Features</a><a href="${up}about/">About</a><a href="${up}privacy/">Privacy</a><a href="${up}security/">Security</a><a href="${up}licenses/">Licenses</a><a href="https://github.com/Mithunsg08/eynop" rel="noopener">GitHub</a><a href="mailto:info@eynop.com">info@eynop.com</a></div>© <span id="yr">2026</span> Eynop: everything you need in one place. No accounts, no ads. Built to run on your device. Safeguards are listed honestly on the <a href="${up}privacy/">privacy page</a>; they are not a security certification.</div></footer><script>document.getElementById('yr').textContent=new Date().getFullYear()</script>`;
+const HEAD = ({ title, desc, url, up, ld, og = 'og/eynop.jpg' }) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${url}"><link rel="sitemap" type="application/xml" href="${BASE}/sitemap.xml"><meta name="author" content="HeyTools"><meta name="application-name" content="HeyTools"><meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark">
-<meta property="og:type" content="website"><meta property="og:site_name" content="HeyTools"><meta property="og:locale" content="en">
+<link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${url}"><link rel="sitemap" type="application/xml" href="${BASE}/sitemap.xml"><meta name="author" content="Eynop"><meta name="application-name" content="Eynop"><meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="${SAND.bg}"><meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Eynop"><meta property="og:locale" content="en">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${BASE}/${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(desc)}"><meta name="twitter:image" content="${BASE}/${og}">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314213D'/><rect x='6' y='6' width='10' height='10' rx='3' fill='%23FFC93C'/><rect x='16' y='16' width='10' height='10' rx='3' fill='%232B4EFF'/></svg>">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-${THEME_INIT}
+${LOOK_SCRIPT(up)}
+<link rel="preload" href="${up}fonts/lora-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="${up}fonts/lora-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${up}fonts/fonts.css">
 ${FONT.replace(/%fonts%/g, up)}
 <style>${CSS}</style></head><body><a class="skip" href="#main">Skip to content</a>`;
 
 const badge = (t) => { const [l, c] = NET[t.net] || NET.offline; return `<span class="bd ${c}">${l}</span>`; };
 const shot = (t, w) => `<img src="${w}screenshots/${t.id}.webp" alt="${esc(t.name)} screenshot" width="600" height="1077" loading="lazy" decoding="async">`;
 const FAQ = [
-  ['Is HeyTools really free? Do I need an account?', 'Yes, it is free, and there is no account, no sign-up and no advertising. You can open any tool straight away.'],
-  ['Where is my data stored?', 'On your device. Notes, trackers, expenses, recordings and photos are never sent to a HeyTools server, because there is no such server. In the Android app, private tool data is encrypted on the device.'],
+  ['Is Eynop really free? Do I need an account?', 'Yes, it is free, and there is no account, no sign-up and no advertising. You can open any tool straight away.'],
+  ['Where is my data stored?', 'On your device. Notes, trackers, expenses, recordings and photos are never sent to a Eynop server, because there is no such server. In the Android app, private tool data is encrypted on the device.'],
   ['Which tools use the internet?', `Mainly Music Player and Video Player (streaming, live TV, search), Geo Camera (weather, address, map), Earth’s Zipcode, Internet Speed and Media Downloads. Everything else works offline. The privacy page lists every service and what it receives.`],
   ['Can I lock my private data with a password or my fingerprint?', 'In the Android app you choose: a password (with optional fingerprint or face unlock, which needs the password to turn on), or no password, where the data is still encrypted with a key kept on the device and opens automatically.'],
   ['What happens if I forget my password?', 'It cannot be recovered, by design: nobody, including us, can open the encrypted data. You can erase it and start fresh, or restore an encrypted backup with that backup’s own password.'],
-  ['Is HeyTools security-certified?', 'No. It uses safeguards such as a Content Security Policy, blocked cleartext traffic, disabled Android backup, Android Keystore encryption, encrypted backups, dependency audits and source checks, all verified automatically. That is not a certification or an independent audit, and SECURITY.md lists the limits.'],
+  ['Is Eynop security-certified?', 'No. It uses safeguards such as a Content Security Policy, blocked cleartext traffic, disabled Android backup, Android Keystore encryption, encrypted backups, dependency audits and source checks, all verified automatically. That is not a certification or an independent audit, and SECURITY.md lists the limits.'],
   ['What is Anti-Theft Guard?', 'An Android-app-only tool. It watches for the charger being unplugged or the phone being snatched, locks the screen and sounds a loud alarm until you unlock. It cannot stop a hardware force-restart.'],
   ['Does it work offline?', `Yes, most of the ${N} tools do. Each tool shows whether it works offline, partly online or needs internet.`],
   ['What permissions does the Android app ask for, and why?', 'Only what a tool needs, when you use it: camera and microphone for recording and scanning, location for Geo Camera and Compass, notifications and exact alarms for reminders, and media access for the player. The Storage Analyzer can use Android’s All files access, which stays off until you switch it on in Android settings. The privacy page lists every permission.'],
-  ['Can the Clipboard Manager save everything I copy in the background?', 'Not in the background. Android 10 and later, and browsers, only let an app read the clipboard while it is open on screen. If you choose Allow all access, HeyTools saves your last 1000 copies whenever the tool is open or you return to it. If you copy several things in a row elsewhere, only the latest one is picked up. Choose Only paste manually if you prefer to decide each time.'],
-  ['Is HeyTools accessible with a screen reader?', 'We have worked to make it usable: keyboard access, labelled controls, focus handling in dialogs, spoken results in the calculator and text descriptions for the wheel and games, checked automatically on every change. It has not yet been tested on real TalkBack or VoiceOver devices and it is not a conformance certificate, so please tell us about any barrier you find.'],
-  ['Is HeyTools open source?', 'The source is public to read, but it is not open source: all rights are reserved and copying or redistributing it needs written permission. Bundled libraries keep their own open-source licenses, listed on the licenses page.'],
+  ['Can the Clipboard Manager save everything I copy in the background?', 'Not in the background. Android 10 and later, and browsers, only let an app read the clipboard while it is open on screen. If you choose Allow all access, Eynop saves your last 1000 copies whenever the tool is open or you return to it. If you copy several things in a row elsewhere, only the latest one is picked up. Choose Only paste manually if you prefer to decide each time.'],
+  ['Is Eynop accessible with a screen reader?', 'We have worked to make it usable: keyboard access, labelled controls, focus handling in dialogs, spoken results in the calculator and text descriptions for the wheel and games, checked automatically on every change. It has not yet been tested on real TalkBack or VoiceOver devices and it is not a conformance certificate, so please tell us about any barrier you find.'],
+  ['Is Eynop open source?', 'The source is public to read, but it is not open source: all rights are reserved and copying or redistributing it needs written permission. Bundled libraries keep their own open-source licenses, listed on the licenses page.'],
   ['How do I install it?', 'On Android, download the APK from the Get the app section. On iPhone, iPad and computers, open the web app and use Add to Home Screen or your browser’s install button.']
 ];
 
@@ -151,56 +171,56 @@ const FAQ = [
 function home() {
   const ldTools = local.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${BASE}/${t.id}/`, name: t.name }));
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Organization', '@id': BASE + '/#org', name: 'HeyTools', url: BASE + '/', logo: BASE + '/og/heytools.jpg', sameAs: ['https://github.com/Mithunsg08/heytools'] },
-    { '@type': 'WebSite', '@id': BASE + '/#site', name: 'HeyTools', url: BASE + '/', description: 'Free, private, local-first tools for your phone and browser.', publisher: { '@id': BASE + '/#org' }, inLanguage: 'en', potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: BASE + '/?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } },
-    { '@type': 'WebPage', '@id': BASE + '/#page', url: BASE + '/', name: `HeyTools: ${N} free private tools`, dateModified: '2026-12-08', isPartOf: { '@id': BASE + '/#site' }, about: { '@id': BASE + '/#org' }, breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'HeyTools', item: BASE + '/' }] } },
-    { '@type': 'HowTo', name: 'How to install HeyTools', description: 'Install HeyTools on Android, iPhone or a computer.', totalTime: 'PT2M', step: [{ '@type': 'HowToStep', name: 'Download', text: 'On Android, download HeyTools.apk from the Get the app section. On iPhone or a computer, open the web app.', url: BASE + '/#get-app' }, { '@type': 'HowToStep', name: 'Install', text: 'Allow installs from your browser once and tap Install on Android, or choose Add to Home Screen (iPhone) or your browser install button (computer).' }, { '@type': 'HowToStep', name: 'Open a tool', text: 'Pick any tool. Most work offline. Private data in the Android app is encrypted on your device.' }] },
-    { '@type': 'SoftwareApplication', name: 'HeyTools', softwareVersion: '1.0', operatingSystem: 'Android', applicationCategory: 'UtilitiesApplication', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, downloadUrl: APK, image: BASE + '/og/heytools.jpg', description: `One free app with ${N} private tools: video and music player, recorder, alarm clock, notes, geo camera, converters, calculators and an Anti-Theft Guard.` },
-    { '@type': 'ItemList', name: 'HeyTools tools', numberOfItems: N, itemListElement: ldTools },
+    { '@type': 'Organization', '@id': BASE + '/#org', name: 'Eynop', alternateName: 'Eynop: everything you need in one place', slogan: 'Everything you need in one place', email: 'info@eynop.com', contactPoint: { '@type': 'ContactPoint', email: 'info@eynop.com', contactType: 'customer support', availableLanguage: 'en' }, url: BASE + '/', logo: BASE + '/og/eynop.jpg', sameAs: ['https://github.com/Mithunsg08/eynop'] },
+    { '@type': 'WebSite', '@id': BASE + '/#site', name: 'Eynop', url: BASE + '/', description: 'Free, private, local-first tools for your phone and browser.', publisher: { '@id': BASE + '/#org' }, inLanguage: 'en', potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: BASE + '/?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } },
+    { '@type': 'WebPage', '@id': BASE + '/#page', url: BASE + '/', name: `Eynop: everything you need in one place`, dateModified: '2026-12-08', isPartOf: { '@id': BASE + '/#site' }, about: { '@id': BASE + '/#org' }, breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Eynop', item: BASE + '/' }] } },
+    { '@type': 'HowTo', name: 'How to install Eynop', description: 'Install Eynop on Android, iPhone or a computer.', totalTime: 'PT2M', step: [{ '@type': 'HowToStep', name: 'Download', text: 'On Android, download Eynop.apk from the Get the app section. On iPhone or a computer, open the web app.', url: BASE + '/#get-app' }, { '@type': 'HowToStep', name: 'Install', text: 'Allow installs from your browser once and tap Install on Android, or choose Add to Home Screen (iPhone) or your browser install button (computer).' }, { '@type': 'HowToStep', name: 'Open a tool', text: 'Pick any tool. Most work offline. Private data in the Android app is encrypted on your device.' }] },
+    { '@type': 'SoftwareApplication', name: 'Eynop', softwareVersion: '1.0', operatingSystem: 'Android', applicationCategory: 'UtilitiesApplication', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, downloadUrl: APK, image: BASE + '/og/eynop.jpg', description: `One free app with ${N} private tools: video and music player, recorder, alarm clock, notes, geo camera, converters, calculators and an Anti-Theft Guard.` },
+    { '@type': 'ItemList', name: 'Eynop tools', numberOfItems: N, itemListElement: ldTools },
     { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
   ] };
   const hero = ['video-player', 'music-player', 'geo-camera'].map((id) => local.find((t) => t.id === id)).filter(Boolean);
   const grid = local.map((t) => `<a class="tool" href="${t.id}/" data-id="${t.id}" data-cat="${t.cat}" data-q="${esc((t.name + ' ' + t.desc).toLowerCase())}"><div class="im">${shot(t, '')}</div><div class="tx"><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${badge(t)}</div></a>`).join('');
   const chips = `<button class="chip" aria-pressed="true" data-f="all">All ${N}</button>` + CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<button class="chip" aria-pressed="false" data-f="${c.id}">${esc(c.label)}</button>`).join('');
-  return HEAD({ title: `HeyTools: ${N} free private tools for your phone and browser`, desc: `Free app and website with ${N} private tools: video and music player, recorder, notes, alarms, converters and more. No account, no ads, works offline.`, url: BASE + '/', up: '', ld }) + NAV('', '') + `
+  return HEAD({ title: `Eynop: everything you need in one place`, desc: `Eynop puts ${N} free, private tools in one app: players, recorder, scanner, notes, alarms and converters. HeyFlow passes files between tools. No account, no ads.`, url: BASE + '/', up: '', ld }) + NAV('', '') + `
 <main id="main">
 <div class="hero"><div class="wrap hero-g"><div>
   <p class="pill">Free · No account · No ads</p>
-  <h1>Everyday tools.<br><em>Kept on your device.</em></h1>
-  <p class="lead">HeyTools is ${N} small, fast tools in one place: play your videos and music, record, take notes, set alarms, convert files, calculate and more. They run on your phone or in your browser, and your data stays with you.</p>
-  <div class="btns"><a class="btn pri" href="#get-app">Download for Android</a><a class="btn ghost" href="app/">Open the web app</a><a class="btn ghost" href="features/">See every feature</a></div>
+  <h1>Everything you need,<br><em>in one place.</em></h1>
+  <p class="lead">Eynop is ${N} small, fast tools in one app: play your videos and music, record, scan, take notes, set alarms, convert files and calculate. With HeyFlow, the result of one tool moves straight into the next. Your data stays on your device.</p>
+  <div class="btns"><a class="btn pri" href="#get-app">Download for Android</a><a class="btn ghost" href="app/">Open the web app</a><a class="btn ghost" href="#heyflow">See HeyFlow</a></div>
   <p class="fine">Some tools (streaming, weather, speed test, downloads) use the internet when you use them. <a href="privacy/">See exactly what is sent.</a></p>
 </div><div class="shots" aria-hidden="true">${hero.slice(0, 2).map((t) => `<div class="phone">${shot(t, '').replace('loading="lazy"', 'fetchpriority="high"')}</div>`).join('')}</div></div></div>
 
 <div class="wrap"><div class="stats"><div class="stat"><b>${N}</b><span>tools you can open today</span></div><div class="stat"><b>0</b><span>accounts, ads or trackers by default</span></div><div class="stat"><b>${local.filter((t) => t.net === 'offline').length}</b><span>tools that work fully offline</span></div><div class="stat"><b>AES-256</b><span>encryption for private data in the app</span></div></div></div>
 
-<section id="solve" class="alt"><div class="wrap"><div class="sh"><h2>What HeyTools solves</h2><p>Most phones are full of single-purpose apps that ask for an account, show ads, or upload what you give them. HeyTools replaces that pile with one app that does the job and stays out of your way.</p></div>
+<section id="name" class="alt"><div class="wrap"><div class="name-g"><div class="name-w">Eynop<small>everything you need in one place</small></div><div><p class="name-m">One name, one app, one place for the small jobs.</p><p>Most phones are full of single-purpose apps that each want an account, show ads or upload what you give them. Eynop replaces that pile with one small app: players, recorder, scanner, notes, alarms, converters and calculators, in one design that you can change to suit you.</p><p>The name is the promise: everything you need, in one place.</p></div></div></div></section>
+
+<section id="features-home"><div class="wrap"><div class="sh"><h2>What you get</h2><p>${N} tools, one app, and a few things that make them feel like one product.</p></div>
 <div class="cols">
-<div class="card"><span class="ico">🧰</span><h3>Too many apps</h3><p>Video and music players, a recorder, notes, timers, alarms, converters and calculators in one install, with one consistent design.</p></div>
-<div class="card"><span class="ico">🔒</span><h3>Privacy you can check</h3><p>No sign-up and no ad networks. Files you pick are processed on your device. Private data in the app is encrypted, and the privacy page lists every online service a tool can contact.</p></div>
+<div class="card"><span class="ico">🧰</span><h3>${N} tools, one install</h3><p>Video and music players, a recorder, notes and to-dos, alarms, a document scanner, image tools, calculators, trackers and games. <a href="features/">See every feature</a>.</p></div>
+<div class="card"><span class="ico">🔁</span><h3>HeyFlow</h3><p>Compatible tools pass your file straight to the next one, so you scan, compress and convert without picking the file again. <a href="#heyflow">How it works</a>.</p></div>
+<div class="card"><span class="ico">🔒</span><h3>Private by design</h3><p>No account, no ads, no Eynop server that receives your content. Private data in the Android app is encrypted on the device. <a href="#privacy">Privacy</a>.</p></div>
+<div class="card"><span class="ico">🛡️</span><h3>Built to be secure</h3><p>AES-256-GCM encryption, optional password and fingerprint, encrypted backups, signed updates and automated checks. <a href="#security">Security</a>.</p></div>
 <div class="card"><span class="ico">📴</span><h3>Works without signal</h3><p>${local.filter((t) => t.net === 'offline').length} tools work fully offline, and most others work offline for the parts that do not need the internet.</p></div>
-<div class="card"><span class="ico">⚡</span><h3>Fast and light</h3><p>Each tool is a small page that opens instantly. No bloated suite to wait for, and no account to create first.</p></div>
+<div class="card"><span class="ico">🎨</span><h3>Make it yours</h3><p>${LOOK.THEMES.length} themes and ${LOOK.FONTS.length} fonts, with Sand and Lora as the default. Use the paint button at the top to change them here, or in Settings in the app. The website and the app match.</p></div>
+<div class="card"><span class="ico">⏰</span><h3>Alarms and reminders</h3><p>Alarms that ring like a real alarm clock, notes with reminders, habit and water check-ins, and download notifications you can tap to open.</p></div>
+<div class="card"><span class="ico">💾</span><h3>Back up and restore</h3><p>Save your data to a password-protected file, restore it on another device, or delete everything in one tap.</p></div>
+<div class="card"><span class="ico">🪶</span><h3>Small and fast</h3><p>The Android download is ${APK_MB} MB for all ${N} tools, about ${(APK_MB / N).toFixed(2)} MB per tool. Each tool opens instantly.</p></div>
 </div></div></section>
 
+<section id="heyflow" class="alt"><div class="wrap"><div class="sh"><h2>HeyFlow: pass your file from tool to tool</h2><p>HeyFlow allows compatible tools to pass files directly between each other. Scan a page, compress it, change the format, make a PDF. No saving in between, no choosing the file again, no uploading.</p></div>
+<ol class="chain" aria-label="Example HeyFlow chain"><li class="st"><span>📄</span>Scan</li><li class="ar" aria-hidden="true">→</li><li class="st"><span>🗜️</span>Compress</li><li class="ar" aria-hidden="true">→</li><li class="st"><span>🖼️</span>Change format</li><li class="ar" aria-hidden="true">→</li><li class="st"><span>📑</span>Make a PDF</li><li class="ar" aria-hidden="true">→</li><li class="st go"><span>⬇️</span>Save once</li></ol>
+<div class="cols four">
+<div class="card"><span class="ico">1️⃣</span><h3>Make something</h3><p>Scan a document, take a Geo Camera photo, resize a picture, remove a background or record a video.</p></div>
+<div class="card"><span class="ico">➡️</span><h3>Tap “Next step”</h3><p>Before you save, a large card asks <b>What do you want to do next?</b> and shows only the tools that fit that file. Not interested? Tap Not now and download as usual.</p></div>
+<div class="card"><span class="ico">🔁</span><h3>It opens already loaded</h3><p>The next tool starts with your file in place, and the chain can go on as long as you like. Save only when you are happy.</p></div>
+<div class="card"><span class="ico">🔒</span><h3>Nothing leaves your device</h3><p>The hand-over is a short-lived copy in this browser’s own storage. It is deleted when the next tool picks it up, and it expires after a few hours.</p></div>
+</div>
+<ul class="fl-tools" aria-label="Tools that use HeyFlow"><li>Document Scanner <small>send and receive</small></li><li>Geo Camera <small>send</small></li><li>Image Compressor <small>send and receive</small></li><li>Image Resizer <small>send and receive</small></li><li>Image to PDF <small>send and receive</small></li><li>Background Removal <small>send and receive</small></li><li>Barcode Generate <small>send</small></li><li>Video Loop <small>send and receive</small></li><li>QR Scanner <small>receive</small></li><li>Recorder <small>receive</small></li><li>Emulsion <small>receive</small></li></ul>
+</div></section>
 
-<section id="flows"><div class="wrap"><div class="sh"><h2>Workflows: keep going without starting over</h2><p>Scan a page, compress it, turn it into a PDF, change the format. In HeyTools the result of one tool flows into the next. No saving, no choosing the file again, no uploading.</p></div>
-<div class="cols">
-<div class="card"><span class="ico">1️⃣</span><h3>Make something</h3><p>Scan a document, take a Geo Camera photo, resize a picture or record a video.</p></div>
-<div class="card"><span class="ico">➡️</span><h3>Tap “Next step”</h3><p>On the result screen, beside Download, a button asks what you want to do next and shows only the tools that fit that file: Compress, Resize or change format, Convert or make a PDF, Remove background, Read a QR code.</p></div>
-<div class="card"><span class="ico">🔁</span><h3>It opens already loaded</h3><p>The next tool starts with your file in place and the chain can continue. Save only when you are happy. Nothing leaves your device.</p></div>
-</div></div></section>
-
-<section id="why"><div class="wrap"><div class="sh"><h2>Why HeyTools, and what makes it different</h2><p>Plenty of good single-purpose apps exist. HeyTools is for people who would rather install one small app than fifty, and who want to know where their data goes.</p></div>
-<div class="why">
-<div class="card"><span class="ico">1️⃣</span><h3>One install, ${N} jobs</h3><p>Players, recorder, notes, alarms, scanners, converters and calculators share one design, one theme and one font choice you control in Settings.</p></div>
-<div class="card"><span class="ico">🔒</span><h3>No account, no ads, no HeyTools server</h3><p>There is nothing to sign in to and nothing to upload to us, because we run no server that receives your content. Optional anonymous counts are off until you turn them on.</p></div>
-<div class="card"><span class="ico">🧾</span><h3>Honest about the online parts</h3><p>The <a href="privacy/">privacy page</a> lists every outside service a tool can contact (streaming, weather, speed test, downloads) and what it receives. Each tool is labelled offline, partly online or needs internet.</p></div>
-<div class="card"><span class="ico">🪶</span><h3>Small</h3><p>The Android download is ${APK_MB} MB for all ${N} tools. That is about ${(APK_MB / N).toFixed(2)} MB per tool. Use the calculator below with your own numbers.</p></div>
-<div class="card"><span class="ico">🛠️</span><h3>Checked on every change</h3><p>Accessibility, storage, security and offline tests run automatically on each update. They are safeguards, not a certification or an independent audit.</p></div>
-<div class="card"><span class="ico">🚫</span><h3>What it is not</h3><p>No cloud sync between devices, no sharing or teamwork, and the players rely on your phone’s built-in decoders, so they handle fewer formats than a dedicated player. See the comparison sheets.</p></div>
-</div></div></section>
-
-<section id="storage" class="alt"><div class="wrap"><div class="sh"><h2>Storage calculator: many apps or one?</h2><p>Enter how many single-purpose apps you would otherwise install and roughly how big each one is. The HeyTools figure is measured; yours is your estimate.</p></div>
+<section id="storage" class="alt"><div class="wrap"><div class="sh"><h2>Storage calculator: many apps or one?</h2><p>Enter how many single-purpose apps you would otherwise install and roughly how big each one is. The Eynop figure is measured; yours is your estimate.</p></div>
 <div class="calc">
 <div class="box">
 <label for="nApps">Apps you would install <output id="nOut">50</output></label>
@@ -213,17 +233,17 @@ function home() {
 <div class="box res" aria-live="polite">
 <div class="row"><span>Your <b id="rN">50</b> separate apps</span><b id="rA">1.5 GB</b></div>
 <div><div class="bar2"><i id="barA" style="width:100%"></i></div></div>
-<div class="row"><span>HeyTools, all ${N} tools</span><b id="rH">${APK_MB} MB</b></div>
+<div class="row"><span>Eynop, all ${N} tools</span><b id="rH">${APK_MB} MB</b></div>
 <div><div class="bar2"><i id="barH" style="width:2%"></i></div></div>
 <div class="row hi"><span id="rLbl">You would save about</span><b id="rS">1.5 GB</b></div>
-<p class="fine" style="margin:0">HeyTools is ${APK_MB} MB to download (version 1.0, measured ${CHECKED}). Installed size and each app’s saved data are larger for both. HeyTools covers ${N} jobs; the apps you compare against may do more than the matching HeyTools tool.</p>
+<p class="fine" style="margin:0">Eynop is ${APK_MB} MB to download (version 1.0, measured ${CHECKED}). Installed size and each app’s saved data are larger for both. Eynop covers ${N} jobs; the apps you compare against may do more than the matching Eynop tool.</p>
 </div></div></div></section>
 
 <section id="compare"><div class="wrap"><div class="sh"><h2>Compare with popular apps</h2><p>Three short sheets. Where another app is better, the sheet says so. Facts about other apps were checked on ${CHECKED} and link to their sources; terms change, so check the app’s own page before you decide.</p></div>
 <div class="tabs2" role="tablist" aria-label="Comparison sheets"><button role="tab" aria-selected="true" aria-controls="sh1" id="t1" type="button">Video and music</button><button role="tab" aria-selected="false" aria-controls="sh2" id="t2" type="button" tabindex="-1">Notes and tasks</button><button role="tab" aria-selected="false" aria-controls="sh3" id="t3" type="button" tabindex="-1">What you give up</button></div>
 
 <div class="sheet" role="tabpanel" tabindex="0" id="sh1" aria-labelledby="t1"><table><caption class="srcs" style="caption-side:bottom;text-align:left;padding:12px 16px">VLC is built by the VideoLAN project; Spotify Free limits are from a SoundGuys comparison (12 June 2025). Sources below.</caption>
-<thead><tr><th scope="col">Video and music</th><th scope="col" class="us">HeyTools (Video and Music Player)</th><th scope="col">VLC for Android</th><th scope="col">Spotify Free</th></tr></thead><tbody>
+<thead><tr><th scope="col">Video and music</th><th scope="col" class="us">Eynop (Video and Music Player)</th><th scope="col">VLC for Android</th><th scope="col">Spotify Free</th></tr></thead><tbody>
 <tr><th scope="row">Price</th><td class="us y">Free</td><td class="y">Free</td><td class="y">Free plan with limits</td></tr>
 <tr><th scope="row">Account needed</th><td class="us y">No</td><td class="y">No</td><td class="n">Yes, a Spotify account</td></tr>
 <tr><th scope="row">Ads</th><td class="us y">None</td><td class="y">None</td><td class="n">Ads between songs</td></tr>
@@ -235,7 +255,7 @@ function home() {
 </tbody></table></div>
 
 <div class="sheet" role="tabpanel" tabindex="0" id="sh2" aria-labelledby="t2" hidden><table><caption class="srcs" style="caption-side:bottom;text-align:left;padding:12px 16px">Account and sync facts for Google Keep are from TechRadar (1 April 2024); Microsoft To Do from Microsoft’s support page. Sources below.</caption>
-<thead><tr><th scope="col">Notes and tasks</th><th scope="col" class="us">HeyTools (Notes and To-do, Habits, Expenses)</th><th scope="col">Google Keep</th><th scope="col">Microsoft To Do</th></tr></thead><tbody>
+<thead><tr><th scope="col">Notes and tasks</th><th scope="col" class="us">Eynop (Notes and To-do, Habits, Expenses)</th><th scope="col">Google Keep</th><th scope="col">Microsoft To Do</th></tr></thead><tbody>
 <tr><th scope="row">Account needed</th><td class="us y">No</td><td class="n">Yes, a Google account</td><td class="n">Yes: free with a personal Microsoft account; work or school accounts need a supported licence</td></tr>
 <tr><th scope="row">Sync across devices</th><td class="us n">No. Move data with an encrypted backup file</td><td class="y">Yes, while connected to the internet</td><td class="y">Yes, with your account</td></tr>
 <tr><th scope="row">Where data lives</th><td class="us y">On your device only; encrypted in the Android app</td><td>In your Google account</td><td>In your Microsoft account</td></tr>
@@ -244,13 +264,13 @@ function home() {
 <tr><th scope="row">Reminders</th><td class="us y">Notifications from the Android app</td><td>Yes</td><td>Yes</td></tr>
 </tbody></table></div>
 
-<div class="sheet" role="tabpanel" tabindex="0" id="sh3" aria-labelledby="t3" hidden><table><caption class="srcs" style="caption-side:bottom;text-align:left;padding:12px 16px">This sheet describes HeyTools only, so you can judge the trade-off.</caption>
-<thead><tr><th scope="col">If you need…</th><th scope="col" class="us">HeyTools</th><th scope="col">Better to use</th></tr></thead><tbody>
+<div class="sheet" role="tabpanel" tabindex="0" id="sh3" aria-labelledby="t3" hidden><table><caption class="srcs" style="caption-side:bottom;text-align:left;padding:12px 16px">This sheet describes Eynop only, so you can judge the trade-off.</caption>
+<thead><tr><th scope="col">If you need…</th><th scope="col" class="us">Eynop</th><th scope="col">Better to use</th></tr></thead><tbody>
 <tr><th scope="row">Notes on your phone and laptop</th><td class="us n">No sync between devices</td><td>An account-based notes app</td></tr>
 <tr><th scope="row">Playing every kind of video file</th><td class="us">Limited to what your phone can decode</td><td>A dedicated player such as VLC</td></tr>
 <tr><th scope="row">Working with other people</th><td class="us n">No sharing or accounts</td><td>A cloud tool built for teams</td></tr>
 <tr><th scope="row">A professional editor, scanner or recorder</th><td class="us">Everyday features only</td><td>A specialist app</td></tr>
-<tr><th scope="row">No account, no ads, data on the device</th><td class="us y">Yes</td><td>That is the case HeyTools is built for</td></tr>
+<tr><th scope="row">No account, no ads, data on the device</th><td class="us y">Yes</td><td>That is the case Eynop is built for</td></tr>
 <tr><th scope="row">One small install for many small jobs</th><td class="us y">${APK_MB} MB for ${N} tools</td><td>Separate apps add up: try the calculator above</td></tr>
 </tbody></table></div>
 <p class="srcs">Sources: <a href="https://www.soundguys.com/free-spotify-vs-premium-36632/" rel="noopener">SoundGuys, Spotify Free vs Premium</a> · <a href="https://www.techradar.com/computing/websites-apps/in-praise-of-google-keep-an-ode-to-the-digital-notebook-for-modern-minds" rel="noopener">TechRadar on Google Keep</a> · <a href="https://support.microsoft.com/en-us/Outlook/which-accounts-can-i-use-microsoft-to-do-with" rel="noopener">Microsoft: accounts for To Do</a> · <a href="https://www.videolan.org/vlc/" rel="noopener">VideoLAN: VLC</a>. Spotify and VLC account and ad details are as published on their own sites.</p>
@@ -262,11 +282,11 @@ function home() {
 ${ext.map((t) => `<p class="fine">Also from the maker: <a href="${t.external}" target="_blank" rel="noopener">${esc(t.name)}</a>, ${esc(t.desc.replace(/\.$/, ''))}. It has its own privacy policy.</p>`).join('')}
 </div></section>
 
-<section id="categories"><div class="wrap prose" style="max-width:860px"><div class="sh" style="text-align:left;margin-left:0"><h2>Free online tools for every day</h2><p>HeyTools groups its ${N} tools into the jobs people do most. Each one opens instantly, with no sign-up.</p></div>
+<section id="categories"><div class="wrap prose" style="max-width:860px"><div class="sh" style="text-align:left;margin-left:0"><h2>Free online tools for every day</h2><p>Eynop groups its ${N} tools into the jobs people do most. Each one opens instantly, with no sign-up.</p></div>
 ${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<h3 style="margin:28px 0 6px;font-size:1.4rem">${esc(c.label)}</h3><p>${local.filter((t) => t.cat === c.id).map((t) => `<a href="${t.id}/"><strong>${esc(t.name)}</strong></a> (${esc(t.desc.replace(/\.$/, '').toLowerCase())})`).join(', ')}.</p>`).join('')}
 </div></section>
 
-<section id="highlights" class="alt"><div class="wrap"><div class="sh"><h2>Highlights</h2><p>A few things people use HeyTools for most.</p></div>
+<section id="highlights" class="alt"><div class="wrap"><div class="sh"><h2>Highlights</h2><p>A few things people use Eynop for most.</p></div>
 <div class="cols">
 <div class="card"><span class="ico">▶️</span><h3>Video Player</h3><p>Import videos or folders, resume where you stopped, watch live TV from 100+ countries, search streaming sites, with a queue, picture-in-picture and subtitles.</p></div>
 <div class="card"><span class="ico">🎵</span><h3>Music Player</h3><p>A 3D vinyl player for your own audio files, plus Spotify, YouTube, SoundCloud, Apple Music and Deezer links.</p></div>
@@ -276,14 +296,26 @@ ${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<h3 style="m
 <div class="card"><span class="ico">📝</span><h3>Notes, trackers and money</h3><p>Notes, to-dos, habits, water, expenses and bill splitting, with reminders, all private.</p></div>
 </div><p class="fine center"><a href="features/">See screenshots and details for every tool →</a></p></div></section>
 
-<section id="privacy"><div class="wrap"><div class="sh"><h2>Privacy, with clear boundaries</h2><p>No account and no advertising is the promise. These three lines say where the honest edges are.</p></div>
+<section id="privacy"><div class="wrap"><div class="sh"><h2>Privacy, with clear boundaries</h2><p>No account and no advertising is the promise. These lines say where the honest edges are.</p></div>
 <div class="three">
 <div class="card"><b class="n">1</b><h3>Never leaves your device</h3><p>Notes, trackers, expenses, recordings, photos, passwords and settings. Files you pick are processed locally. Private data in the app is encrypted with a password you choose, or with a device-only key if you prefer no password.</p></div>
 <div class="card"><b class="n">2</b><h3>Sent only when you use an online feature</h3><p>Music and video streaming, live TV, weather and place lookups, the internet speed test and media downloads contact the services that provide them, and those services receive the request they need to answer.</p></div>
 <div class="card"><b class="n">3</b><h3>Optional analytics</h3><p>Anonymous download counts are off until you turn them on. When on, they send an event name, device type and a random number, never your files or notes.</p></div>
-</div><p class="fine center"><a href="privacy/">Read the full privacy page →</a> · Security checks are safeguards, not a certification: <a href="https://github.com/Mithunsg08/heytools/blob/main/SECURITY.md" rel="noopener">what they cover and what they don’t</a>.</p></div></section>
+</div>
+<ul class="facts" aria-label="Privacy at a glance"><li><b>Account or sign-up</b><span class="y">None</span></li><li><b>Advertising and ad networks</b><span class="y">None</span></li><li><b>Eynop server that receives your files or notes</b><span class="y">None exists</span></li><li><b>Tracking</b><span>Off until you opt in</span></li><li><b>Online tools</b><span>Labelled, and listed on the privacy page</span></li></ul>
+<p class="fine center"><a href="privacy/">Read the full privacy page →</a></p></div></section>
 
-<section id="get-app" class="alt"><div class="wrap"><div class="sh"><h2>Get HeyTools</h2><p>One app with every tool. It finds the videos and music on your phone, keeps playback going with the screen off, and sends alarm and reminder notifications.</p></div>
+<section id="security" class="alt"><div class="wrap"><div class="sh"><h2>Security you can read about</h2><p>Eynop protects what it stores and checks its own work. We describe the safeguards plainly, and say what they are not.</p></div>
+<div class="sec-g">
+<div class="card"><span class="ico">🔐</span><h3>Encrypted on the device</h3><p>In the Android app, private tool data is encrypted with AES-256-GCM. The key is kept in the Android Keystore, or derived from your password.</p></div>
+<div class="card"><span class="ico">🔑</span><h3>Your password, your fingerprint</h3><p>Choose a password, with optional fingerprint or face unlock, or none. A forgotten password cannot be recovered by anyone, by design.</p></div>
+<div class="card"><span class="ico">🗄️</span><h3>Encrypted backups</h3><p>Back up your data to a file protected by its own password, and restore it on another device. Delete all your data in one tap.</p></div>
+<div class="card"><span class="ico">🧱</span><h3>A hardened app</h3><p>No cleartext network traffic, Android backup disabled, WebView debugging off, and a Content Security Policy on every page.</p></div>
+<div class="card"><span class="ico">✍️</span><h3>Signed updates</h3><p>Every Android build is signed with the same key, so updates install over your current copy. The SHA-256 of each download is published.</p></div>
+<div class="card"><span class="ico">🧪</span><h3>Checked on every change</h3><p>Security, storage, accessibility and offline tests and dependency audits run automatically. They are safeguards, not a certification or an independent audit.</p></div>
+</div><p class="fine center">Found a problem? Email <a href=\"mailto:info@eynop.com\">info@eynop.com</a> or read the <a href=\"security/\">full security page</a>, including what the safeguards do not cover.</p></div></section>
+
+<section id="get-app" class="alt"><div class="wrap"><div class="sh"><h2>Get Eynop</h2><p>One app with every tool. It finds the videos and music on your phone, keeps playback going with the screen off, and sends alarm and reminder notifications.</p></div>
 <div class="getg">
 <div class="card" data-for="android"><h3>Android phone or tablet</h3><p>Free download. Your phone may ask once to allow installs from your browser, and Google Play Protect may offer to scan the app: tap <b>Scan</b> or <b>Install anyway</b>. If your browser says the file "may be harmful", that is its standard warning for any app that is not from the Play Store and is not yet widely downloaded. Tap <b>Download anyway</b>. Updates keep the same signature, so they install over your current copy.</p><p style="margin-top:14px"><a class="btn pri" data-apk data-where="hub-section" href="${APK}" download>Download for Android</a></p></div>
 <div class="card" data-for="ios"><h3>iPhone and iPad</h3><p>Open the web app, tap Share, then <b>Add to Home Screen</b>. Many tools run offline. App-only tools such as Anti-Theft Guard are Android only.</p><p style="margin-top:14px"><a class="btn ghost" href="app/">Open the web app</a></p></div>
@@ -291,11 +323,13 @@ ${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<h3 style="m
 </div></div></section>
 
 <section id="faq"><div class="wrap faq" style="margin:auto"><div class="sh"><h2>Questions</h2></div>${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
+
+<section id="contact" class="alt"><div class="wrap"><div class="contact"><h2>Say hello</h2><p>Questions, ideas for a tool, or a problem to report? Write to us. A real person reads it.</p><a class="mail" href="mailto:info@eynop.com">info@eynop.com</a><p class="fine">Please do not send passwords, recovery data or private files by email. Eynop cannot recover a forgotten password.</p></div></div></section>
 </main>` + FOOT('') + `
 <script>(function(){var n=document.getElementById('nApps'),a=document.getElementById('sApp');if(!n||!a)return;var H=${APK_MB},T=${N};function f(mb){return mb>=1024?(mb/1024).toFixed(mb>=10240?0:1)+' GB':Math.round(mb)+' MB'}
 function run(){var c=+n.value,s=+a.value,tot=c*s,sv=tot-H;document.getElementById('nOut').textContent=c;document.getElementById('sOut').textContent=s+' MB';document.getElementById('rN').textContent=c;document.getElementById('rA').textContent=f(tot);document.getElementById('rH').textContent=H+' MB';
 var m=Math.max(tot,H);document.getElementById('barA').style.width=Math.max(3,tot/m*100)+'%';document.getElementById('barH').style.width=Math.max(2,H/m*100)+'%';
-document.getElementById('rLbl').textContent=sv>=0?'You would save about':'HeyTools would take more by about';document.getElementById('rS').textContent=f(Math.abs(sv));
+document.getElementById('rLbl').textContent=sv>=0?'You would save about':'Eynop would take more by about';document.getElementById('rS').textContent=f(Math.abs(sv));
 [].forEach.call(document.querySelectorAll('.calc .pre button'),function(b){b.setAttribute('aria-pressed',String(+b.dataset.mb===s))})}
 n.oninput=a.oninput=run;[].forEach.call(document.querySelectorAll('.calc .pre button'),function(b){b.onclick=function(){a.value=b.dataset.mb;run()}});run();
 var tabs=[].slice.call(document.querySelectorAll('.tabs2 [role=tab]'));function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});t.focus()}
@@ -321,9 +355,9 @@ const CATINTRO = {
 const PERM_TXT = { video: 'Asks for access to your videos (a folder you choose).', audio: 'Asks for access to your music (a folder you choose).', camera: 'Asks for the camera.', mic: 'Asks for the microphone, and the camera or screen when you record video or screen.', motion: 'Uses the motion sensor.', geo: 'Asks for the camera and your location.', torch: 'Uses the camera light.' };
 function dataLine(t) {
   const keys = SPOL.keys.filter((k) => k.tool === t.id);
-  if (!keys.length) return 'HeyTools keeps nothing for this tool beyond what is on screen. There is no saved history.';
-  if (keys.some((k) => k.encrypted === 'app-only' || k.encrypted === true)) return 'Saved on this device only, never sent to HeyTools. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.';
-  return 'Settings and history are saved on this device only and are not sent to HeyTools.';
+  if (!keys.length) return 'Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.';
+  if (keys.some((k) => k.encrypted === 'app-only' || k.encrypted === true)) return 'Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.';
+  return 'Settings and history are saved on this device only and are not sent to Eynop.';
 }
 function detail(t) {
   const d = FDET[t.id]; if (!d) return '';
@@ -335,9 +369,9 @@ function detail(t) {
 /* ---------------- features page ---------------- */
 function features() {
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'ItemList', name: 'HeyTools tools and their features', numberOfItems: N, itemListElement: local.map((t, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'SoftwareApplication', name: t.name, url: BASE + '/' + t.id + '/', description: t.desc, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Android, iOS, Web', image: BASE + '/screenshots/' + t.id + '.webp', featureList: FD[t.id], offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } })) },
-    { '@type': 'CollectionPage', name: 'HeyTools features', dateModified: '2026-12-08', url: BASE + '/features/', description: `Screenshots and features of all ${N} HeyTools tools.`, isPartOf: { '@id': BASE + '/#site' } },
-    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'HeyTools', item: BASE + '/' }, { '@type': 'ListItem', position: 2, name: 'Features', item: BASE + '/features/' }] }
+    { '@type': 'ItemList', name: 'Eynop tools and their features', numberOfItems: N, itemListElement: local.map((t, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'SoftwareApplication', name: t.name, url: BASE + '/' + t.id + '/', description: t.desc, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Android, iOS, Web', image: BASE + '/screenshots/' + t.id + '.webp', featureList: FD[t.id], offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } })) },
+    { '@type': 'CollectionPage', name: 'Eynop features', dateModified: '2026-12-08', url: BASE + '/features/', description: `Screenshots and features of all ${N} Eynop tools.`, isPartOf: { '@id': BASE + '/#site' } },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Eynop', item: BASE + '/' }, { '@type': 'ListItem', position: 2, name: 'Features', item: BASE + '/features/' }] }
   ] };
   let body = '';
   for (const c of CATS) {
@@ -345,8 +379,8 @@ function features() {
     body += `<h2 class="cat-h" id="c-${c.id}">${esc(c.label)}</h2><p class="fine" style="max-width:70ch">${esc(CATINTRO[c.id] || '')}</p>` + ts.map((t) => `<article class="feat" id="${t.id}"><div class="phone">${shot(t, '../')}</div><div><h2>${esc(t.icon)} ${esc(t.name)}</h2><p style="margin:8px 0 10px;color:var(--muted)">${esc(t.desc)}</p>${badge(t)}${t.netNote ? `<p class="fine">${esc(t.netNote)}</p>` : ''}<ul>${FD[t.id].map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${detail(t)}<a class="btn pri" style="margin-top:16px" href="../${t.id}/">Open ${esc(t.name)}</a></div></article>`).join('');
   }
   const guardCard = guard ? `<article class="feat" id="${guard.id}"><div class="phone" style="display:grid;place-items:center;font-size:4rem;aspect-ratio:9/12;background:linear-gradient(160deg,#14213D,#2B4EFF)">🛡️</div><div><h2>${esc(guard.name)}</h2><p style="margin:8px 0 10px;color:var(--muted)">${esc(guard.desc)}</p><span class="bd ok">Android app only</span><ul><li>Arms when the phone is charging and sounds a loud alarm if the charger is unplugged</li><li>Detects a real snatch (carried away, not just picked up and put down), locks the screen and sounds the siren</li><li>Alarm keeps going until you unlock the phone, or until your own time limit</li><li>History log of events, kept on the device</li></ul><p class="fine">It cannot stop a hardware force-restart or the power menu; Android does not allow that without special powers.</p><a class="btn pri" href="../#get-app">Get the Android app</a></div></article>` : '';
-  return HEAD({ title: `HeyTools features: screenshots of all ${N} tools`, desc: `See what every HeyTools tool does, with screenshots: video and music player, recorder, geo camera, notes, trackers, converters, calculators, games and more. Free, private, no account.`, url: BASE + '/features/', up: '../', ld }) + NAV('features', '../') + `
-<main id="main"><div class="wrap"><div style="padding:clamp(28px,5vw,56px) 0 8px"><p class="crumb"><a href="../">HeyTools</a> › Features</p><h1 style="font-size:clamp(2.1rem,5vw,3.6rem)">Every tool. <em>In pictures.</em></h1><p class="lead">What each of the ${N} tools does, with a real screenshot. Labels show whether a tool works offline.</p>
+  return HEAD({ title: `Eynop features: screenshots of all ${N} tools`, desc: `See what every Eynop tool does, with screenshots: video and music player, recorder, geo camera, notes, trackers, converters, calculators, games and more. Free, private, no account.`, url: BASE + '/features/', up: '../', ld }) + NAV('features', '../') + `
+<main id="main"><div class="wrap"><div style="padding:clamp(28px,5vw,56px) 0 8px"><p class="crumb"><a href="../">Eynop</a> › Features</p><h1 style="font-size:clamp(2.1rem,5vw,3.6rem)">Every tool. <em>In pictures.</em></h1><p class="lead">What each of the ${N} tools does, with a real screenshot. Labels show whether a tool works offline.</p>
 <div class="tools-bar" aria-label="Jump to a category">${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#c-${c.id}">${esc(c.label)}</a>`).join('')}<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#${guard ? guard.id : ''}">App only</a></div></div>
 ${body}${guardCard}</div></main>` + FOOT('../') + `<script src="../track-config.js"></script><script src="../heytrack.js"></script></body></html>
 `;
@@ -360,29 +394,73 @@ if (require.main === module) console.log('Built index.html and features/index.ht
 /* ---------------- about page ---------------- */
 function about() {
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'AboutPage', name: 'About HeyTools', url: BASE + '/about/', isPartOf: { '@id': BASE + '/#site' }, about: { '@id': BASE + '/#org' } },
-    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'HeyTools', item: BASE + '/' }, { '@type': 'ListItem', position: 2, name: 'About', item: BASE + '/about/' }] }
+    { '@type': 'AboutPage', name: 'About Eynop', url: BASE + '/about/', isPartOf: { '@id': BASE + '/#site' }, about: { '@id': BASE + '/#org' } },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Eynop', item: BASE + '/' }, { '@type': 'ListItem', position: 2, name: 'About', item: BASE + '/about/' }] }
   ] };
-  return HEAD({ title: 'About HeyTools: private, local-first tools with no account or ads', desc: 'Why HeyTools exists: replace a pile of single-purpose apps with one free set of private tools. What we solve, how it works, what stays on your device and the honest limits.', url: BASE + '/about/', up: '../', ld }) + NAV('about', '../') + `
-<main id="main"><div class="wrap prose" style="padding-top:clamp(28px,5vw,56px)"><p class="crumb"><a href="../">HeyTools</a> › About</p>
+  return HEAD({ title: 'About Eynop: private, local-first tools with no account or ads', desc: 'Why Eynop exists: replace a pile of single-purpose apps with one free set of private tools. What we solve, how it works, what stays on your device and the honest limits.', url: BASE + '/about/', up: '../', ld }) + NAV('about', '../') + `
+<main id="main"><div class="wrap prose" style="padding-top:clamp(28px,5vw,56px)"><p class="crumb"><a href="../">Eynop</a> › About</p>
 <h1 style="font-size:clamp(2.1rem,5vw,3.4rem)">Small tools. <em>Big respect for your data.</em></h1>
-<p class="lead">HeyTools is a free collection of ${N} everyday tools for your phone and browser, built around three ideas: no account, no advertising, and your data stays on your device.</p>
+<p class="lead">Eynop is a free collection of ${N} everyday tools for your phone and browser, built around three ideas: no account, no advertising, and your data stays on your device.</p>
 <h2>What we are solving</h2>
-<ul><li><strong>App clutter.</strong> Players, recorders, notes, timers, converters and calculators usually come from different apps with different designs. HeyTools puts them in one place.</li>
+<ul><li><strong>App clutter.</strong> Players, recorders, notes, timers, converters and calculators usually come from different apps with different designs. Eynop puts them in one place.</li>
 <li><strong>Sign-ups and ads for simple jobs.</strong> Counting words or resizing an image should not need an account or an ad network.</li>
 <li><strong>Uploads you cannot verify.</strong> Where possible the work happens on your device, so there is no upload step to trust.</li>
 <li><strong>Private notes and trackers.</strong> Your notes, expenses, habits and recordings are yours. In the Android app they are encrypted on the device.</li></ul>
 <h2>How it works</h2>
-<p>Every tool is a self-contained page that runs in your browser. The Android app wraps the same tools, adds things a website cannot do (background playback, reliable alarms, notifications, Anti-Theft Guard) and encrypts private data. There is no HeyTools server that receives your content.</p>
+<p>Every tool is a self-contained page that runs in your browser. The Android app wraps the same tools, adds things a website cannot do (background playback, reliable alarms, notifications, Anti-Theft Guard) and encrypts private data. There is no Eynop server that receives your content.</p>
 <h2>Local-first, with honest edges</h2>
 <p>Some tools are useful because they go online: music and video streaming, live TV, weather and place lookups, the internet speed test, media downloads. Those services receive the requests needed to answer, only when you use that feature. The <a href="../privacy/">privacy page</a> separates what never leaves your device, what is sent when you use an online feature, and the optional anonymous download counts that are off by default.</p>
 <h2>Security, without overclaiming</h2>
-<p>HeyTools uses a Content Security Policy, blocks cleartext network traffic on Android, disables Android backup, keeps encryption keys in the Android Keystore, encrypts backups, audits dependencies and checks its own source automatically. These are safeguards, <strong>not a security certification or an independent audit</strong>. <a href="https://github.com/Mithunsg08/heytools/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> explains what each one does and does not cover, including limits such as Anti-Theft Guard being unable to stop a hardware force-restart.</p>
+<p>Eynop uses a Content Security Policy, blocks cleartext network traffic on Android, disables Android backup, keeps encryption keys in the Android Keystore, encrypts backups, audits dependencies and checks its own source automatically. These are safeguards, <strong>not a security certification or an independent audit</strong>. <a href="https://github.com/Mithunsg08/eynop/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> explains what each one does and does not cover, including limits such as Anti-Theft Guard being unable to stop a hardware force-restart.</p>
 <h2>Who makes it</h2>
-<p>HeyTools is built and maintained by one developer, Mithun. The code is public on <a href="https://github.com/Mithunsg08/heytools" rel="noopener">GitHub</a>, where you can report a problem or suggest a tool.</p>
+<p>Eynop is built and maintained by one developer, Mithun. The code is public on <a href="https://github.com/Mithunsg08/eynop" rel="noopener">GitHub</a>, where you can report a problem or suggest a tool.</p>
 <p class="btns" style="margin-top:28px"><a class="btn pri" href="../#get-app">Get the app</a><a class="btn ghost" href="../features/">See every feature</a><a class="btn ghost" href="../privacy/">Read the privacy page</a></p>
-</div></main>` + FOOT('../') + `<script src="../track-config.js"></script><script src="../heytrack.js"></script></body></html>
+<p style="margin-top:28px">Questions, ideas or a problem to report? Write to <a href="mailto:info@eynop.com">info@eynop.com</a>.</p></div></main>` + FOOT('../') + `<script src="../track-config.js"></script><script src="../heytrack.js"></script></body></html>
 `;
 }
+
+/* ---------------- privacy + security pages ---------------- */
+function crumbLd(name, url) { return { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', name, url, isPartOf: { '@id': BASE + '/#site' } }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Eynop', item: BASE + '/' }, { '@type': 'ListItem', position: 2, name, item: url }] }] }; }
+function privacy() {
+  const body = fs.readFileSync(path.join(__dirname, 'pages/privacy-main.html'), 'utf8').replace(/^<h1>/, '<h1 style="font-size:clamp(2.1rem,5vw,3.2rem)">');
+  return HEAD({ title: 'Eynop privacy: no accounts, no ads, your data stays on your device', desc: 'Eynop privacy in plain words: no accounts, no ads. Your notes, photos and files stay on your device. See exactly which tools use the internet and why.', url: BASE + '/privacy/', up: '../', ld: crumbLd('Privacy', BASE + '/privacy/') }) + NAV('privacy', '../') + `
+<main id="main"><div class="wrap prose wide pv" style="padding-top:clamp(28px,5vw,56px)"><p class="crumb"><a href="../">Eynop</a> › Privacy · <span>Last updated 28 November 2026</span></p>
+${body}</div></main>` + FOOT('../') + '</body></html>';
+}
+function mdInline(t) {
+  t = esc(t);
+  return t.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*\s][^*]*)\*/g, '<i>$1</i>').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
+}
+function mdToHtml(src) {
+  const L = src.split('\n'); const out = []; let i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (/^##\s/.test(l)) { out.push('<h2>' + mdInline(l.slice(3)) + '</h2>'); i++; continue; }
+    if (/^\|/.test(l) && /^\|[\s:-]+\|/.test(L[i + 1] || '')) {
+      const cells = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const head = cells(l); i += 2; const rows = [];
+      while (i < L.length && /^\|/.test(L[i])) rows.push(cells(L[i++]));
+      out.push('<div class="table-wrap" tabindex="0" role="region" aria-label="Safeguards table, scrollable"><table><thead><tr>' + head.map((c) => '<th scope="col">' + mdInline(c) + '</th>').join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + r.map((c) => '<td>' + mdInline(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'); continue;
+    }
+    if (/^-\s/.test(l)) { const it = []; while (i < L.length && /^-\s/.test(L[i])) it.push('<li>' + mdInline(L[i++].slice(2)) + '</li>'); out.push('<ul>' + it.join('') + '</ul>'); continue; }
+    if (!l.trim() || /^#\s/.test(l)) { i++; continue; }
+    const par = []; while (i < L.length && L[i].trim() && !/^(#|\||-\s)/.test(L[i])) par.push(L[i++]); out.push('<p>' + mdInline(par.join(' ')) + '</p>');
+  }
+  return out.join('\n');
+}
+function security() {
+  let md = fs.readFileSync(path.join(root, 'SECURITY.md'), 'utf8');
+  md = md.replace(/\n## Signing key[\s\S]*?(?=\n## )/, '\n').replace(/\n## Storage classification[\s\S]*$/, '\n');
+  const body = mdToHtml(md).replace(/<h2>Reporting a problem<\/h2>/, '<h2 id="report">Reporting a problem</h2>');
+  return HEAD({ title: 'Eynop security: encryption, safeguards and honest limits', desc: 'How Eynop protects your data: AES-256-GCM encryption on the device, optional password and fingerprint, encrypted backups, signed updates, and what the safeguards do not cover.', url: BASE + '/security/', up: '../', ld: crumbLd('Security', BASE + '/security/') }) + NAV('security', '../') + `
+<main id="main"><div class="wrap prose wide pv" style="padding-top:clamp(28px,5vw,56px)"><p class="crumb"><a href="../">Eynop</a> › Security</p>
+<h1 style="font-size:clamp(2.1rem,5vw,3.2rem)">Security, <em>described plainly</em></h1>
+<p class="lead">What Eynop does to protect what it stores, how we check it, and what none of it can promise. Contact: <a href="mailto:info@eynop.com">info@eynop.com</a>.</p>
+${body}</div></main>` + FOOT('../') + '</body></html>';
+}
+fs.mkdirSync(path.join(root, 'privacy'), { recursive: true });
+fs.writeFileSync(path.join(root, 'privacy/index.html'), privacy());
+fs.mkdirSync(path.join(root, 'security'), { recursive: true });
+fs.writeFileSync(path.join(root, 'security/index.html'), security());
 fs.mkdirSync(path.join(root, 'about'), { recursive: true });
 fs.writeFileSync(path.join(root, 'about/index.html'), about());

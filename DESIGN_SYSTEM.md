@@ -1,4 +1,4 @@
-# HeyTools design system
+# Eynop design system
 
 `hey-ui.css` (repo root) is a small, optional stylesheet for shared states. It does not restyle a tool: every class is prefixed `hey-` and every token is `--hey-*`, so it cannot clash with a tool's own CSS.
 

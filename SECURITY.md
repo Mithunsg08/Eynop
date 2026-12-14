@@ -2,11 +2,11 @@
 
 ## Reporting a problem
 
-Please open a private report through GitHub: **Security → Report a vulnerability** on this repository. If that is not available, open an issue that says only "security report" and no details, and the owner will reach out. Please do not post exploit details publicly.
+Email **info@eynop.com** with the word “security” in the subject, or open a private report through GitHub: **Security → Report a vulnerability** on this repository. If that is not available, open an issue that says only "security report" and no details, and the owner will reach out. Please do not post exploit details publicly.
 
 ## Safeguards are not a certification
 
-HeyTools uses the safeguards listed below and checks them automatically on every change. **They are safeguards, not a security certification.** HeyTools has not had an independent penetration test, formal audit or third-party certification (for example no ISO 27001, SOC 2 or OWASP MASVS attestation). Passing the automated checks means the listed properties were true when the check ran; it does not prove the app is free of vulnerabilities.
+Eynop uses the safeguards listed below and checks them automatically on every change. **They are safeguards, not a security certification.** Eynop has not had an independent penetration test, formal audit or third-party certification (for example no ISO 27001, SOC 2 or OWASP MASVS attestation). Passing the automated checks means the listed properties were true when the check ran; it does not prove the app is free of vulnerabilities.
 
 | Safeguard | What it does | What it does not do | Checked by |
 |---|---|---|---|
@@ -18,7 +18,7 @@ HeyTools uses the safeguards listed below and checks them automatically on every
 | Dependency audit | `npm audit` for the production dependencies of the Android build. | Only known, published advisories; does not cover vendored libraries or unknown flaws. | `.github/workflows/security.yml` |
 | Security source checks | `scripts/security-check.js` scans the source for risky patterns (unpinned or remote scripts, missing hardening). | Pattern matching, not a code audit. It can miss problems and can flag harmless code. | `.github/workflows/security.yml` |
 
-## How HeyTools is built to protect people
+## How Eynop is built to protect people
 
 - **No accounts or advertising SDKs.** One optional first-party download counter exists, off until the person opts in (`heytools.track.consent`); see the privacy page for exactly what it sends.
 - **Private data is encrypted on the device.** Password mode, or no-password mode (device-only key); optional fingerprint/face unlock that can only be turned on with the password. Details: `SECURITY_STORAGE_MIGRATION.md`.
@@ -38,7 +38,7 @@ Android only installs an update signed with the same key, so losing it forces ev
 
 ## Storage classification
 
-Every key and store HeyTools uses is classified (highly sensitive, personal, application preferences, temporary, public) in [STORAGE_CLASSIFICATION.md](STORAGE_CLASSIFICATION.md), with the machine-readable policy in [storage-policy.json](storage-policy.json). `node scripts/audit-storage.js` runs in CI and fails on any unclassified key or any unencrypted sensitive entry without a documented exception. This is a source review, not a certification.
+Every key and store Eynop uses is classified (highly sensitive, personal, application preferences, temporary, public) in [STORAGE_CLASSIFICATION.md](STORAGE_CLASSIFICATION.md), with the machine-readable policy in [storage-policy.json](storage-policy.json). `node scripts/audit-storage.js` runs in CI and fails on any unclassified key or any unencrypted sensitive entry without a documented exception. This is a source review, not a certification.
 
 ## Known limits
 

@@ -1,6 +1,6 @@
 # Android signing key
 
-The Android app must always be signed with the **same** key, otherwise phones that already have HeyTools
+The Android app must always be signed with the **same** key, otherwise phones that already have Eynop
 refuse to update it. The expected certificate fingerprint (SHA-256) is pinned in
 `.github/workflows/android.yml`:
 
@@ -39,7 +39,7 @@ period in which the cache copy was readable cannot be undone; there is no eviden
 
 ## If the key is ever lost
 Only needed if the secrets were deleted or the account was lost and there is no backup.
-1. Tell users first: use **Encrypted backup** inside HeyTools (Settings) and keep the `.htbackup` file and passphrase.
+1. Tell users first: use **Encrypted backup** inside Eynop (Settings) and keep the `.htbackup` file and passphrase.
 2. Generate a new key **outside** the repository, store the `.p12` and password in two separate safe places, and put them in
    the `ANDROID_KEYSTORE_BASE64` / `ANDROID_KEYSTORE_PASSWORD` secrets. Never commit, cache or upload it.
 3. Update the pinned SHA-256 fingerprint in this file and in `.github/workflows/android.yml` in the same change.

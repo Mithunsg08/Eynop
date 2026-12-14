@@ -2,7 +2,7 @@
   "name": "heytools-android",
   "private": true,
   "version": "1.0.0",
-  "description": "Android wrapper for HeyTools. Adds access to the videos and music stored on the phone.",
+  "description": "Android wrapper for Eynop. Adds access to the videos and music stored on the phone.",
   "dependencies": {
     "@capacitor/android": "8.6.3",
     "@capacitor/core": "8.6.3",

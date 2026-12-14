@@ -78,13 +78,13 @@
     clearLogs: function () { return P && P.clearLogs ? P.clearLogs() : Promise.resolve(); },
     getLogs: function () { return P && P.getLogs ? P.getLogs() : Promise.resolve(null); },
     cacheAudio: function (key, data, first) { return P.cacheAudio({ key: key, data: data, first: !!first }); },
-    startNativeAudio: function (source,title,artist,position) { try { var b=location.origin+"/_capacitor_file_"; if(String(source).indexOf(b)===0) source="file://"+decodeURIComponent(String(source).slice(b.length).split("?")[0]); } catch(e){} return P.startNativeAudio({source:source,title:title||"HeyTools",artist:artist||"Now playing",position:Math.max(0,Math.round(position||0))}); },
+    startNativeAudio: function (source,title,artist,position) { try { var b=location.origin+"/_capacitor_file_"; if(String(source).indexOf(b)===0) source="file://"+decodeURIComponent(String(source).slice(b.length).split("?")[0]); } catch(e){} return P.startNativeAudio({source:source,title:title||"Eynop",artist:artist||"Now playing",position:Math.max(0,Math.round(position||0))}); },
     getNativeAudioState: function () { return P.getNativeAudioState ? P.getNativeAudioState() : Promise.resolve({ active: false }); },
     onNativeMediaAction: function (cb) { try { return P.addListener('mediaAction', cb); } catch (e) { return null; } },
     onNativeAudioEnded: function (cb) { try { return P.addListener('audioEnded', cb); } catch (e) { return null; } },
     controlNativeAudio: function (action, position) { return P.controlNativeAudio({action:action||"pause",position:position||0}); },
-    startPlayback: function (title, artist, playing) { if (P && P.startPlayback) P.startPlayback({ title: title || 'HeyTools', artist: artist || 'Now playing', playing: playing !== false }).catch(function () {}); },
-    updatePlayback: function (title, artist, playing) { if (P && P.updatePlayback) P.updatePlayback({ title: title || 'HeyTools', artist: artist || 'Now playing', playing: playing !== false }).catch(function () {}); },
+    startPlayback: function (title, artist, playing) { if (P && P.startPlayback) P.startPlayback({ title: title || 'Eynop', artist: artist || 'Now playing', playing: playing !== false }).catch(function () {}); },
+    updatePlayback: function (title, artist, playing) { if (P && P.updatePlayback) P.updatePlayback({ title: title || 'Eynop', artist: artist || 'Now playing', playing: playing !== false }).catch(function () {}); },
     stopPlayback: function () { if (P && P.stopPlayback) P.stopPlayback().catch(function () {}); },
     /* Share a file through the Android share sheet. blob -> cache file -> Share. Older builds lack the plugins, so check hasShare. */
     hasShare: native && !!SH && !!FS,
@@ -97,11 +97,11 @@
           var safe = String(name || 'file').replace(/[^\w.\- ]+/g, '_');
           FS.writeFile({ path: 'share/' + Date.now() + '-' + safe, data: data, directory: 'CACHE', recursive: true })
             .then(function (w) {
-              return SH.share({ title: title || 'HeyTools', files: [w.uri], dialogTitle: title || 'Share' })
+              return SH.share({ title: title || 'Eynop', files: [w.uri], dialogTitle: title || 'Share' })
                 .catch(function (e) {
                   var m = String((e && e.message) || e || '');
                   if (/cancel|dismiss/i.test(m)) throw e;
-                  return SH.share({ title: title || 'HeyTools', url: w.uri, dialogTitle: title || 'Share' });   /* some Android versions only take a single url */
+                  return SH.share({ title: title || 'Eynop', url: w.uri, dialogTitle: title || 'Share' });   /* some Android versions only take a single url */
                 });
             })
             .then(resolve, reject);

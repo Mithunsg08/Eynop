@@ -21,7 +21,7 @@ public class HeyAlarmPlugin extends Plugin {
       result.put("exactPermission", AlarmScheduler.canScheduleExact(getContext()));
       call.resolve(result);
     } catch (SecurityException e) {
-      call.reject("Allow HeyTools under Settings > Alarms & reminders, then save the alarm again.", e);
+      call.reject("Allow Eynop under Settings > Alarms & reminders, then save the alarm again.", e);
     } catch (Exception e) {
       call.reject("Could not schedule alarms: " + e.getMessage(), e);
     }
@@ -58,11 +58,11 @@ public class HeyAlarmPlugin extends Plugin {
       AlarmScheduler.addTest(getContext());
       call.resolve();
     } catch (SecurityException e) {
-      call.reject("Allow HeyTools under Settings > Alarms & reminders first.", e);
+      call.reject("Allow Eynop under Settings > Alarms & reminders first.", e);
     } catch (Exception e) { call.reject("Could not start the test alarm: " + e.getMessage(), e); }
   }
 
-  /** True when Android does not restrict HeyTools in the background. Some phones stop alarms for restricted apps. */
+  /** True when Android does not restrict Eynop in the background. Some phones stop alarms for restricted apps. */
   @PluginMethod
   public void getBatteryState(PluginCall call) {
     try {
@@ -83,12 +83,12 @@ public class HeyAlarmPlugin extends Plugin {
       android.os.PowerManager pm = (android.os.PowerManager) c.getSystemService(android.content.Context.POWER_SERVICE);
       boolean ignoring = android.os.Build.VERSION.SDK_INT < 23 || (pm != null && pm.isIgnoringBatteryOptimizations(pkg));
       String opened = "";
-      /* 1. the system question "Allow HeyTools to always run in the background?" */
+      /* 1. the system question "Allow Eynop to always run in the background?" */
       if (!ignoring && android.os.Build.VERSION.SDK_INT >= 23 && startSafe(new android.content.Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, android.net.Uri.parse("package:" + pkg)))) opened = "dialog";
       /* 2. Xiaomi / Poco (HyperOS): the per-app page where "No restrictions" is chosen */
       if (opened.isEmpty()) {
         android.content.Intent mi = new android.content.Intent().setClassName("com.miui.powerkeeper", "com.miui.powerkeeper.ui.HiddenAppsConfigActivity");
-        mi.putExtra("package_name", pkg).putExtra("package_label", "HeyTools");
+        mi.putExtra("package_name", pkg).putExtra("package_label", "Eynop");
         if (startSafe(mi)) opened = "xiaomi";
       }
       if (opened.isEmpty() && startSafe(new android.content.Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))) opened = "list";
@@ -158,7 +158,7 @@ public class HeyAlarmPlugin extends Plugin {
   public void startWork(PluginCall call) {
     try {
       android.content.Intent i = new android.content.Intent(getContext(), KeepAliveService.class);
-      i.putExtra("title", call.getString("title", "HeyTools is working"));
+      i.putExtra("title", call.getString("title", "Eynop is working"));
       i.putExtra("text", call.getString("text", ""));
       if (android.os.Build.VERSION.SDK_INT >= 26) getContext().startForegroundService(i);
       else getContext().startService(i);

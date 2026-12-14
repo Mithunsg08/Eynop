@@ -81,7 +81,7 @@ public class ClipWatchService extends Service {
     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
     PendingIntent pi = PendingIntent.getActivity(c, ALERT_ID, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     Notification n = new NotificationCompat.Builder(c, ALERT_CHANNEL)
-      .setSmallIcon(icon(c)).setContentTitle("You copied something").setContentText("Tap to save it to HeyTools Clipboard")
+      .setSmallIcon(icon(c)).setContentTitle("You copied something").setContentText("Tap to save it to Eynop Clipboard")
       .setContentIntent(pi).setAutoCancel(true).setTimeoutAfter(90000).setShowWhen(true)
       .setPriority(NotificationCompat.PRIORITY_DEFAULT).setCategory(NotificationCompat.CATEGORY_MESSAGE)
       .setVisibility(NotificationCompat.VISIBILITY_SECRET).build();

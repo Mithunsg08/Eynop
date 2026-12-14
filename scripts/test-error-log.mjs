@@ -23,7 +23,7 @@ ok((await p.evaluate(() => JSON.parse(localStorage.getItem('heytools.errlog')).l
 await p.click('#topMenu'); await p.click('#flSettings'); await p.waitForTimeout(400);
 await p.click('#diagCopy'); await p.waitForTimeout(500);
 const clip = await p.evaluate(() => navigator.clipboard.readText());
-ok(/HeyTools diagnostics/.test(clip) && /flood/.test(clip), 'Copy error log puts the diagnostics on the clipboard');
+ok(/Eynop diagnostics/.test(clip) && /flood/.test(clip), 'Copy error log puts the diagnostics on the clipboard');
 await p.click('#diagClear'); await p.waitForTimeout(200);
 ok(await p.evaluate(() => localStorage.getItem('heytools.errlog') === null), 'Clear empties the log');
 await b.close(); srv.close(); process.exit(failed ? 1 : 0);

@@ -13,7 +13,7 @@ const LIBS = [
   ['JsBarcode', 'jsbarcode', '3.11.6', 'MIT', 'Barcode & QR', 'https://github.com/lindell/JsBarcode', 'Copyright (c) 2012-2020 Johan Lindell'],
   ['qrcode-generator', 'qrcode-generator', '1.4.4', 'MIT', 'Barcode & QR', 'https://github.com/kazuhikoarase/qrcode-generator', 'Copyright (c) 2009 Kazuhiko Arase'],
   ['jsPDF', 'jspdf', '2.5.1', 'MIT', 'Image to PDF', 'https://github.com/parallax/jsPDF'],
-  ['JSZip', 'jszip', '3.10.1', 'MIT (HeyTools uses it under the MIT option)', 'Image to PDF', 'https://stuk.github.io/jszip/'],
+  ['JSZip', 'jszip', '3.10.1', 'MIT (Eynop uses it under the MIT option)', 'Image to PDF', 'https://stuk.github.io/jszip/'],
   ['Lucide icons', 'lucide', '0.468.0', 'ISC', 'Earth ZIP code', 'https://lucide.dev'],
 ];
 const MIT = `Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
@@ -24,9 +24,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 let md = `# Third-party notices
 
-HeyTools itself is proprietary (see [LICENSE](LICENSE)). It includes, loads or depends on the open-source components below. **Each component stays under its own license**, shown here as required. HeyTools' license does not change, restrict or replace them.
+Eynop itself is proprietary (see [LICENSE](LICENSE)). It includes, loads or depends on the open-source components below. **Each component stays under its own license**, shown here as required. Eynop' license does not change, restrict or replace them.
 
-## 1. Libraries shipped inside HeyTools (\`vendor/\`)
+## 1. Libraries shipped inside Eynop (\`vendor/\`)
 
 | Component | Version | License | Used by | Source |
 | --- | --- | --- | --- | --- |
@@ -40,7 +40,7 @@ for (const l of LIBS) {
   md += `### ${l[0]} ${l[2]}\n\n\`\`\`text\n${text}\n\`\`\`\n\n`;
 }
 
-md += `## 2. Fonts shipped inside HeyTools (\`fonts/\`)
+md += `## 2. Fonts shipped inside Eynop (\`fonts/\`)
 
 All fonts come from the [Fontsource](https://fontsource.org) packages (latin subset) and are open-licensed under the SIL Open Font License 1.1 or the Apache License 2.0. The full list with each font's copyright line is in [fonts/LICENSES.md](fonts/LICENSES.md).
 
@@ -60,14 +60,14 @@ The Android app is built with [Capacitor](https://capacitorjs.com) (MIT) and its
 
 ## 5. Services
 
-Some tools call public web services (maps, weather, music and video catalogs). They are not part of HeyTools and have their own terms; see the [privacy page](https://mithunsg08.github.io/heytools/privacy/).
+Some tools call public web services (maps, weather, music and video catalogs). They are not part of Eynop and have their own terms; see the [privacy page](https://eynop.com/privacy/).
 `;
 fs.writeFileSync(path.join(root, 'THIRD_PARTY_NOTICES.md'), md + '\n');
 
 // fonts/LICENSES.md
 let fm = `# Font licenses
 
-These font files are served by HeyTools itself (nothing is loaded from Google). Each family keeps its own license and copyright, listed below. The SIL Open Font License 1.1 and the Apache License 2.0 are reproduced at the end.
+These font files are served by Eynop itself (nothing is loaded from Google). Each family keeps its own license and copyright, listed below. The SIL Open Font License 1.1 and the Apache License 2.0 are reproduced at the end.
 
 | Family | License | Copyright |
 | --- | --- | --- |
@@ -89,16 +89,16 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 fs.mkdirSync(path.join(root, 'licenses'), { recursive: true });
 fs.writeFileSync(path.join(root, 'licenses', 'index.html'), `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Open-source licenses – HeyTools</title>
-<meta name="description" content="Licenses and notices for the open-source libraries and fonts included in HeyTools.">
-<link rel="canonical" href="https://mithunsg08.github.io/heytools/licenses/"><meta name="color-scheme" content="light dark">
+<title>Open-source licenses – Eynop</title>
+<meta name="description" content="Licenses and notices for the open-source libraries and fonts included in Eynop.">
+<link rel="canonical" href="https://eynop.com/licenses/"><meta name="color-scheme" content="light dark">
 <style>:root{--bg:#F7F7FB;--ink:#14141F;--muted:#585872;--line:#E3E3EE;--panel:#fff}@media (prefers-color-scheme:dark){:root{--bg:#0E0E16;--ink:#F2F2F8;--muted:#A5A5BD;--line:#2A2A3A;--panel:#16161F}}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:860px;margin:0 auto;padding:24px 16px 56px}a{color:#5B3DF5}h1{letter-spacing:-.02em}
 pre{white-space:pre-wrap;word-wrap:break-word;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font:13px/1.55 ui-monospace,Menlo,Consolas,monospace}</style></head>
 <body><main><p><a href="../">← All tools</a> · <a href="../privacy/">Privacy</a></p>
 <h1>Open-source licenses</h1>
-<p>HeyTools is proprietary software. These components are included with it or used by it, and each keeps its own license.</p>
+<p>Eynop is proprietary software. These components are included with it or used by it, and each keeps its own license.</p>
 <pre>${esc(md)}</pre>
 <h2>Fonts</h2><pre>${esc(fm)}</pre></main></body></html>
 `);

@@ -9,30 +9,30 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)">
-<link rel="canonical" href="https://mithunsg08.github.io/heytools/storage-analyzer/">
+<link rel="canonical" href="https://eynop.com/storage-analyzer/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="HeyTools">
+<meta property="og:site_name" content="Eynop">
 <meta property="og:title" content="Storage Analyzer – Find Large, Old &amp; Duplicate Files Privately">
 <meta property="og:description" content="Free storage analyzer that runs in your browser. Pick a folder to see what takes space, find the largest, oldest and duplicate files, and clean up safely. Nothing is uploaded.">
-<meta property="og:url" content="https://mithunsg08.github.io/heytools/storage-analyzer/">
-<meta property="og:image" content="https://mithunsg08.github.io/heytools/og/storage-analyzer.jpg">
+<meta property="og:url" content="https://eynop.com/storage-analyzer/">
+<meta property="og:image" content="https://eynop.com/og/storage-analyzer.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Storage Analyzer – Find Large, Old &amp; Duplicate Files Privately">
 <meta name="twitter:description" content="Free storage analyzer that runs in your browser. Pick a folder to see what takes space, find the largest, oldest and duplicate files, and clean up safely. Nothing is uploaded.">
-<meta name="twitter:image" content="https://mithunsg08.github.io/heytools/og/storage-analyzer.jpg">
+<meta name="twitter:image" content="https://eynop.com/og/storage-analyzer.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","name":"Storage Analyzer","url":"https://mithunsg08.github.io/heytools/storage-analyzer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Pick a folder and see what takes space: size by type, largest files, old files and duplicates. Runs entirely in your browser."},
+{"@type":"WebApplication","name":"Storage Analyzer","url":"https://eynop.com/storage-analyzer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Pick a folder and see what takes space: size by type, largest files, old files and duplicates. Runs entirely in your browser."},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Can this tool see all the storage on my phone?","acceptedAnswer":{"@type":"Answer","text":"In a browser, no: a web page can only see the folder or files you choose. In the HeyTools Android app you can switch on Android's optional All files access to scan the whole phone or a common folder. It never reaches other apps' private data, and it stays off until you allow it in Android settings."}},
+{"@type":"Question","name":"Can this tool see all the storage on my phone?","acceptedAnswer":{"@type":"Answer","text":"In a browser, no: a web page can only see the folder or files you choose. In the Eynop Android app you can switch on Android's optional All files access to scan the whole phone or a common folder. It never reaches other apps' private data, and it stays off until you allow it in Android settings."}},
 {"@type":"Question","name":"Do my files leave my device?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is processed in your browser. There are no uploads and no network requests. File contents are only read to compare duplicates."}},
 {"@type":"Question","name":"Can it delete files?","acceptedAnswer":{"@type":"Answer","text":"Only if your browser supports the File System Access API and you opened the folder with the folder button, or in the Android app after you turn on All files access. Deletion always needs your explicit confirmation of each file. Otherwise the tool shows where the files are and can export a CSV list."}},
 {"@type":"Question","name":"How are duplicates detected?","acceptedAnswer":{"@type":"Answer","text":"Files with the same size are compared by a SHA-256 hash. For files over 200 MB only the first and last 4 MB plus the size are hashed, and the result is labelled likely duplicate."}},
-{"@type":"Question","name":"Why does the scan not show my phone's total storage?","acceptedAnswer":{"@type":"Answer","text":"Browsers do not expose device free space. The HeyTools own storage card shows only what this website itself uses in your browser."}}]}]}
+{"@type":"Question","name":"Why does the scan not show my phone's total storage?","acceptedAnswer":{"@type":"Answer","text":"Browsers do not expose device free space. The Eynop own storage card shows only what this website itself uses in your browser."}}]}]}
 </script>
 <style>
 :root{--bg:#fff;--surface:#fff;--soft:#F5F5F6;--ink:#0B0B0C;--muted:#6A6A73;--line:#E6E6E9;--btn:#0B0B0C;--btn-ink:#fff;--bad:#C62828;--ok:#1B7F4B;--shadow:0 1px 2px rgba(0,0,0,.05),0 12px 32px -18px rgba(0,0,0,.2)}
@@ -155,7 +155,7 @@ footer{color:var(--muted);font-size:.85rem;padding:26px 0 0;text-align:center}
 <div class="row-btns" id="natChips" style="justify-content:flex-start"></div>
 </div>
 <div class="note" id="capNote"></div>
-<p class="muted" style="font-size:.85rem;margin:8px 0 0">In a browser, HeyTools only sees what you choose. In the Android app you can also turn on optional full access in Android settings. Either way it reads sizes and names only, it reads sizes and names only, and nothing leaves your phone. Choose a bigger folder (for example Downloads or DCIM) to analyse more.</p>
+<p class="muted" style="font-size:.85rem;margin:8px 0 0">In a browser, Eynop only sees what you choose. In the Android app you can also turn on optional full access in Android settings. Either way it reads sizes and names only, it reads sizes and names only, and nothing leaves your phone. Choose a bigger folder (for example Downloads or DCIM) to analyse more.</p>
 <div id="startErr" class="err hidden" role="alert"></div>
 </section>
 
@@ -185,10 +185,10 @@ footer{color:var(--muted);font-size:.85rem;padding:26px 0 0;text-align:center}
 </section>
 
 <section class="card stor" id="storCard" style="margin-top:16px">
-<h2 class="s">HeyTools own storage</h2>
+<h2 class="s">Eynop own storage</h2>
 <div id="storTxt" class="muted">Checking&hellip;</div>
 <div class="prog" aria-hidden="true"><i id="storBar"></i></div>
-<small class="muted">This is only what HeyTools itself keeps in this browser. It is not your phone's total storage, which websites cannot read.</small>
+<small class="muted">This is only what Eynop itself keeps in this browser. It is not your phone's total storage, which websites cannot read.</small>
 </section>
 
 <section class="card" style="margin-top:16px">
@@ -200,7 +200,7 @@ footer{color:var(--muted);font-size:.85rem;padding:26px 0 0;text-align:center}
 <details><summary>Why are the numbers different from my phone's Settings?</summary><p>Your phone counts apps, caches and system data that a web page cannot see. This tool counts only what you pick.</p></details>
 </section>
 </main>
-<footer>Runs offline in your browser &middot; HeyTools</footer>
+<footer>Runs offline in your browser &middot; Eynop</footer>
 </div>
 
 <div class="selbar hidden" id="selbar"><div>
@@ -248,7 +248,7 @@ if(FSA)show('pickDirRO',true);
  var t=$('storTxt');
  try{navigator.storage.estimate().then(function(e){
   var u=e.usage||0,q=e.quota||0;
-  t.textContent=fmt(u)+' used'+(q?' of '+fmt(q)+' available to HeyTools':'');
+  t.textContent=fmt(u)+' used'+(q?' of '+fmt(q)+' available to Eynop':'');
   $('storBar').style.width=q?Math.max(1,Math.min(100,u/q*100))+'%':'0';
  }).catch(function(){t.textContent='Not available in this browser.'})}
  catch(e){t.textContent='Not available in this browser.'}
@@ -277,7 +277,7 @@ async function walk(dir,prefix){
 async function scanHandle(){
  var h;
  try{h=await window.showDirectoryPicker({id:'heytools-storage'})}
- catch(e){if(e&&e.name==='AbortError')return;err(e&&e.name==='SecurityError'?'This browser blocked the folder picker here. Try "Choose files", or open HeyTools in your browser directly.':'Could not open that folder: '+(e&&e.message||e));return}
+ catch(e){if(e&&e.name==='AbortError')return;err(e&&e.name==='SecurityError'?'This browser blocked the folder picker here. Try "Choose files", or open Eynop in your browser directly.':'Could not open that folder: '+(e&&e.message||e));return}
  beginScan();seen=0;seenSize=0;S.rootName=h.name;S.rootHandle=h;S.canDelete=true;
  try{await walk(h,h.name+'/')}catch(e){S.skipped++}
  finish();
@@ -369,7 +369,7 @@ async function natRefresh(){
  if(!st.supported){$('natMsg').textContent='This Android version has no full access option. Use "Choose files" instead.';return}
  natRoot=st.root;S.devTotal=st.total||0;S.devFree=st.free||0;
  if(!st.granted){
-  $('natMsg').textContent='To scan your phone, Android needs you to turn on "Allow access to manage all files" for HeyTools. A settings page will open. Switch it on, then come back here. HeyTools only reads names and sizes. Nothing leaves your phone, and nothing is deleted without your confirmation.';
+  $('natMsg').textContent='To scan your phone, Android needs you to turn on "Allow access to manage all files" for Eynop. A settings page will open. Switch it on, then come back here. Eynop only reads names and sizes. Nothing leaves your phone, and nothing is deleted without your confirmation.';
   var b=el('button',{cls:'btn primary',type:'button',text:'Allow full access'});
   b.onclick=function(){natWaiting=true;NAT.storageRequestAll().catch(function(e){$('natMsg').textContent='Could not open the settings page: '+(e&&e.message||e)})};
   chips.appendChild(b);return;

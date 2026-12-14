@@ -1,4 +1,4 @@
-# HeyTools private dashboard
+# Eynop private dashboard
 
 Shows how many times the app was downloaded and on what kind of device (Android phone, Android tablet,
 iPhone, iPad, Windows, Mac, ...). Only the person who knows the email and password can open it.

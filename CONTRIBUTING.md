@@ -1,4 +1,4 @@
-# Working on HeyTools
+# Working on Eynop
 
 All rights are reserved (see LICENSE), so please ask before sending code. Reports are always welcome.
 

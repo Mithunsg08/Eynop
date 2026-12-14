@@ -15,7 +15,7 @@ await p.reload(); await p.waitForTimeout(300);
 ok(await p.locator('.row').nth(0).locator('input[value=pass]').isChecked() && (await p.locator('.row').nth(1).locator('.note').inputValue()).includes('rang late'), 'answers and notes survive a reload');
 await p.click('#copy'); await p.waitForTimeout(300);
 const clip = await p.evaluate(() => navigator.clipboard.readText());
-ok(/## HeyTools device test/.test(clip) && /\| FAIL \| rang late \/ by 2 min \|/.test(clip) && /Pass/.test(clip), 'the copied report is a Markdown table with the note (pipe characters removed)');
+ok(/## Eynop device test/.test(clip) && /\| FAIL \| rang late \/ by 2 min \|/.test(clip) && /Pass/.test(clip), 'the copied report is a Markdown table with the note (pipe characters removed)');
 await p.evaluate(() => document.getElementById('issue').dispatchEvent(new MouseEvent('click', { bubbles: true })));
 ok(/issues\/new\?title=.*&body=.*FAIL/.test(await p.getAttribute('#issue', 'href')), 'the issue link is prefilled with the report');
 p.on('dialog', (d) => d.accept()); await p.click('#clear'); await p.waitForTimeout(200);

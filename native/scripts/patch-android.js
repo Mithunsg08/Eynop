@@ -111,7 +111,7 @@ const playbackTestSource = path.resolve(__dirname, '../tests/PlaybackServiceTest
 fs.copyFileSync(playbackTestSource, path.join(testTargetDir, 'PlaybackServiceTest.java'));
 fs.writeFileSync(mp, m);
 
-/* App icon: the HeyTools logo from app/icons. Resized with ImageMagick when available, otherwise copied as is. */
+/* App icon: the Eynop logo from app/icons. Resized with ImageMagick when available, otherwise copied as is. */
 (function () {
   const icon = path.resolve(__dirname, '../../app/icons/icon-512.png');
   const res = path.join(root, 'app/src/main/res');
@@ -129,7 +129,7 @@ fs.writeFileSync(mp, m);
   }
 })();
 
-/* Launch screen: replace the default Capacitor logo with the HeyTools logo on a plain background. */
+/* Launch screen: replace the default Capacitor logo with the Eynop logo on a plain background. */
 (function () {
   const icon = path.resolve(__dirname, '../../app/icons/icon-512.png');
   const res = path.join(root, 'app/src/main/res');
@@ -203,6 +203,6 @@ fs.writeFileSync(mp, m);
   if (!g.includes('androidx.test:runner')) g = g.replace('dependencies {', "dependencies {\n    androidTestImplementation 'androidx.test:runner:1.6.2'\n    androidTestImplementation 'androidx.test.ext:junit:1.2.1'");
   if (!g.includes('checkReleaseBuilds')) g = g.replace('android {\n    namespace', 'android {\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n    namespace');
   fs.writeFileSync(gp, g);
-  console.log('Version', run, process.env.HEY_KEYSTORE ? '(signed with the HeyTools key)' : '(default debug signing)');
+  console.log('Version', run, process.env.HEY_KEYSTORE ? '(signed with the Eynop key)' : '(default debug signing)');
 })();
 console.log('Android project patched.');

@@ -460,8 +460,8 @@
   function setPermDone(id) { try { localStorage.setItem(PKEY + id, '1'); } catch (e) { /* ignore */ } }
   var pendingFiles = null;
   var GATE = {
-    video:  { title: 'Allow access to your videos', web: 'Pick the folder where your videos live (for example Movies or DCIM). HeyTools lists every video inside it. Files are never uploaded.', nat: 'HeyTools will find every video on this phone so you can play them. Files are never uploaded.', ok: 'Allow access' },
-    audio:  { title: 'Allow access to your music', web: 'Pick your Music folder. HeyTools adds every song inside it to the player. Files are never uploaded.', nat: 'HeyTools will find every song on this phone so you can play them. Files are never uploaded.', ok: 'Allow access' },
+    video:  { title: 'Allow access to your videos', web: 'Pick the folder where your videos live (for example Movies or DCIM). Eynop lists every video inside it. Files are never uploaded.', nat: 'Eynop will find every video on this phone so you can play them. Files are never uploaded.', ok: 'Allow access' },
+    audio:  { title: 'Allow access to your music', web: 'Pick your Music folder. Eynop adds every song inside it to the player. Files are never uploaded.', nat: 'Eynop will find every song on this phone so you can play them. Files are never uploaded.', ok: 'Allow access' },
     camera: { title: 'Allow the camera', web: 'The scanner reads codes from your camera on this device. Nothing is recorded or uploaded.', nat: 'The scanner reads codes from your camera on this device. Nothing is recorded or uploaded.', ok: 'Allow camera' },
     mic:    { title: 'Allow microphone and camera', web: 'The recorder needs these to capture voice and video. Recordings stay on your device.', nat: 'The recorder needs these to capture voice and video. Recordings stay on your device.', ok: 'Allow access' },
     torch:  { title: 'Allow the camera for the torch', web: 'Phones switch the flashlight through the camera. Nothing is recorded or saved.', nat: 'Phones switch the flashlight through the camera. Nothing is recorded or saved.', ok: 'Allow camera' },
@@ -642,7 +642,7 @@
   function diagText() {
     var info = NATIVE.appInfo ? NATIVE.appInfo().catch(function () { return null; }) : Promise.resolve(null);
     return info.then(function (i) {
-      return 'HeyTools diagnostics\n' + (i ? 'Build ' + i.build + ' (v' + i.version + ')\n' : 'Web app\n') + navigator.userAgent + '\nTheme ' + PREFS.theme + ', font ' + PREFS.font + '\n\n' + (errLoad().join('\n') || 'No errors recorded.');
+      return 'Eynop diagnostics\n' + (i ? 'Build ' + i.build + ' (v' + i.version + ')\n' : 'Web app\n') + navigator.userAgent + '\nTheme ' + PREFS.theme + ', font ' + PREFS.font + '\n\n' + (errLoad().join('\n') || 'No errors recorded.');
     });
   }
   function mediaEls(f) {
@@ -887,7 +887,7 @@
     var prev = current; if (prev && prev !== t.id) leave(prev);
     current = t.id;
     $('home').hidden = true; $('frameWrap').hidden = false;
-    $('title').textContent = t.name; document.title = t.name + ' | HeyTools';
+    $('title').textContent = t.name; document.title = t.name + ' | Eynop';
     editing = false; document.body.classList.remove('editing');
     recordRecent(t.id); rememberLast(t.id); setChrome(); renderNav();
     if (frames[t.id]) { hideGate(); showFrame(t.id); loading.classList.add('done'); }          // still running: just show it again
@@ -898,8 +898,8 @@
     var prev = current; current = null;
     if (prev) leave(prev);
     showFrame(null); $('frameWrap').hidden = true; hideGate();
-    $('home').hidden = false; $('title').textContent = 'HeyTools';
-    document.title = 'HeyTools | All your private tools in one app';
+    $('home').hidden = false; $('title').textContent = 'Eynop';
+    document.title = 'Eynop | All your private tools in one app';
     rememberLast(null); setChrome(); render(); syncPlayback();
   }
   function route() {
@@ -909,7 +909,7 @@
   }
 
   /* hide the page text (guides, FAQs, footers) so only the tool shows */
-  /* tools that share the HeyTools design follow the theme chosen in the app */
+  /* tools that share the Eynop design follow the theme chosen in the app */
   /* tools whose page carries its own full UI (players) are not forced through the shared in-app layer */
   var OWN_UI = { 'video-player': 1, 'music-player': 1 };
   function markApp(t, d) {
@@ -1279,7 +1279,7 @@
   }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var BK_INPUT = 'width:100%;box-sizing:border-box;margin-top:8px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit';
-  var BK_FORGOT = '<p class="hint" style="margin-top:10px"><b>Forgot your backup password?</b> A backup cannot be opened without its password. Nobody, including HeyTools, can recover it or reset it, because the file is locked on your device and we never see the password. Keep it somewhere safe.</p>';
+  var BK_FORGOT = '<p class="hint" style="margin-top:10px"><b>Forgot your backup password?</b> A backup cannot be opened without its password. Nobody, including Eynop, can recover it or reset it, because the file is locked on your device and we never see the password. Keep it somewhere safe.</p>';
   /* One small dialog for both flows. Returns { body, foot, close } */
   function bkSheet(title) {
     var wrap = document.createElement('div'); wrap.className = 'sheet-wrap'; wrap.id = 'bkWrap';
@@ -1335,7 +1335,7 @@
           var file = null; try { file = new File([r.text], name, { type: 'application/octet-stream' }); } catch (e) { /* no File constructor */ }
           if (file && navigator.canShare && navigator.share) { try { if (navigator.canShare({ files: [file] })) {
             var sh = box.querySelector('#bkShare'); sh.hidden = false;
-            sh.addEventListener('click', function () { navigator.share({ files: [file], title: 'HeyTools backup' }).catch(function () { /* cancelled */ }); });
+            sh.addEventListener('click', function () { navigator.share({ files: [file], title: 'Eynop backup' }).catch(function () { /* cancelled */ }); });
           } } catch (e) { /* sharing unavailable */ } }
         }, function (e) {
           pw = ''; pw2 = ''; s.busy(false);
@@ -1344,7 +1344,7 @@
           box.querySelector('#bkNo2').addEventListener('click', s.close);
         });
       });
-    }, function () { box.innerHTML = '<p class="set-s">Could not read your data. Unlock HeyTools and try again.</p><div class="row-btns"><button class="btn" id="bkNo" type="button">Close</button></div>'; box.querySelector('#bkNo').addEventListener('click', s.close); });
+    }, function () { box.innerHTML = '<p class="set-s">Could not read your data. Unlock Eynop and try again.</p><div class="row-btns"><button class="btn" id="bkNo" type="button">Close</button></div>'; box.querySelector('#bkNo').addEventListener('click', s.close); });
   }
 
   function startRestore(text) {
@@ -1407,7 +1407,7 @@
   $('restoreBtn').addEventListener('click', function () { $('restoreFile').click(); });
   $('restoreFile').addEventListener('change', function (e) {
     var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
-    if (f.size > 32 * 1024 * 1024) { toast('That file is too large to be a HeyTools backup'); return; }
+    if (f.size > 32 * 1024 * 1024) { toast('That file is too large to be a Eynop backup'); return; }
     var fr = new FileReader();
     fr.onload = function () { startRestore(String(fr.result)); };
     fr.onerror = function () { toast('Could not read that file'); };
@@ -1424,29 +1424,29 @@
   }
 
   /* ---------- app version, updates, download button ---------- */
-  var APK_URL = window.HEY_APK_URL || 'https://github.com/Mithunsg08/heytools/releases/download/android-latest/HeyTools.apk';
-  var REL_API = 'https://api.github.com/repos/Mithunsg08/heytools/releases/tags/android-latest';
+  var APK_URL = window.HEY_APK_URL || 'https://github.com/Mithunsg08/eynop/releases/download/android-latest/Eynop.apk';
+  var REL_API = 'https://api.github.com/repos/Mithunsg08/eynop/releases/tags/android-latest';
   var BUILD = { run: 0, built: 0 }, isAndroid = /android/i.test(navigator.userAgent);
   function loadBuild() {
     if (!NATIVE.isNative) return Promise.resolve();
     return fetch('build.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) BUILD = j; }).catch(function () {});
   }
   function setVerInfo() {
-    $('verInfo').textContent = NATIVE.isNative ? 'HeyTools 1.0 for Android' + (BUILD.run ? ' · build ' + BUILD.run : '') : 'HeyTools 1.0 on the web.';
+    $('verInfo').textContent = NATIVE.isNative ? 'Eynop 1.0 for Android' + (BUILD.run ? ' · build ' + BUILD.run : '') : 'Eynop 1.0 on the web.';
     $('getAppBtn2').hidden = !(isAndroid && !NATIVE.isNative);
     $('checkUpdate').hidden = !NATIVE.isNative;
     if (!NATIVE.isNative && isAndroid && !standalone) $('getApp').hidden = false;
   }
   function showUpdate(latest, asset) {
     var id = String(latest || asset.updated_at);
-    $('updateMsg').textContent = 'A new version of HeyTools is ready.';
+    $('updateMsg').textContent = 'A new version of Eynop is ready.';
     $('updateBar').hidden = false;
     $('updateGo').onclick = function () { if (window.HeyTrack) HeyTrack.event('update_click'); NATIVE.openUrl(APK_URL); };
     $('updateLater').onclick = function () { $('updateBar').hidden = true; };
     if (get('heytools.update.seen', '') !== id) {                   // tell the person once per new version
       put('heytools.update.seen', id);
       if (window.HeyNotify && HeyNotify.isNative) HeyNotify.requestPermission().then(function () {
-        HeyNotify.schedule([{ id: 99001, title: 'HeyTools update ready', body: 'Open HeyTools to download the new version.', at: Date.now() + 1500 }]);
+        HeyNotify.schedule([{ id: 99001, title: 'Eynop update ready', body: 'Open Eynop to download the new version.', at: Date.now() + 1500 }]);
       });
     }
   }
@@ -1612,9 +1612,9 @@
   $('optAutoUpd').addEventListener('change', function (e) { PREFS.autoUpdate = e.target.checked; savePrefs(); syncUpdateFlag(); });
   syncUpdateFlag();
 
-  /* delete everything HeyTools keeps on this device */
+  /* delete everything Eynop keeps on this device */
   $('wipeBtn').addEventListener('click', function () {
-    if (!confirm('Delete ALL HeyTools data on this device? This removes notes, to-dos, habits, expenses, alarms, saved recordings, photos kept inside HeyTools, and every setting. It cannot be undone.')) return;
+    if (!confirm('Delete ALL Eynop data on this device? This removes notes, to-dos, habits, expenses, alarms, saved recordings, photos kept inside Eynop, and every setting. It cannot be undone.')) return;
     if (!confirm('Last check: really delete everything?')) return;
     var jobs = [];
     Object.keys(frames).forEach(function (k) { dropFrame(k); });
@@ -1701,13 +1701,13 @@
       if (el) return;
       el = document.createElement('div');
       el.style.cssText = 'position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#f3f1ff;font-family:system-ui,sans-serif;background:radial-gradient(120% 90% at 50% 0%,#2a1f4d 0%,#0e1020 60%,#070810 100%)';
-      el.innerHTML = '<div style="width:72px;height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:36px;background:linear-gradient(135deg,#8b7bff,#ff7bd0)">🔒</div><div style="font-size:22px;font-weight:700">HeyTools is locked</div><div style="color:#c9c5e6;font-size:14px">Use your fingerprint, face or phone lock to open it.</div><button type="button" id="alGo" style="margin-top:8px;padding:14px 28px;border:0;border-radius:14px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,#7c6bff,#ff6bc8)">Unlock</button>';
+      el.innerHTML = '<div style="width:72px;height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:36px;background:linear-gradient(135deg,#8b7bff,#ff7bd0)">🔒</div><div style="font-size:22px;font-weight:700">Eynop is locked</div><div style="color:#c9c5e6;font-size:14px">Use your fingerprint, face or phone lock to open it.</div><button type="button" id="alGo" style="margin-top:8px;padding:14px 28px;border:0;border-radius:14px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,#7c6bff,#ff6bc8)">Unlock</button>';
       document.body.appendChild(el);
       el.querySelector('#alGo').onclick = tryUnlock;
     }
     function tryUnlock() {
       if (authing) return;
-      ask('HeyTools', 'Unlock to open the app').then(function (ok) {
+      ask('Eynop', 'Unlock to open the app').then(function (ok) {
         if (ok === true || ok === 'no_lock') { locked = false; if (el) { el.remove(); el = null; } }   // no phone lock set anymore: do not trap the person out
       });
     }
@@ -1723,7 +1723,7 @@
       AL.isAvailable().then(function (r) {
         if (want && !(r && r.available)) { box.checked = false; alert('Set a screen lock first (fingerprint, face, PIN or pattern) in Android Settings, then try again.'); return; }
         /* turning it on or off needs the phone lock, so nobody else can switch it off */
-        ask('HeyTools', want ? 'Confirm to turn on app lock' : 'Confirm to turn off app lock').then(function (ok) {
+        ask('Eynop', want ? 'Confirm to turn on app lock' : 'Confirm to turn off app lock').then(function (ok) {
           if (ok === true) setEnabled(want); else box.checked = !want;
         });
       }, function () { box.checked = !want; });

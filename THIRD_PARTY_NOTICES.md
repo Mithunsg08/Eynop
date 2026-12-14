@@ -1,8 +1,8 @@
 # Third-party notices
 
-HeyTools itself is proprietary (see [LICENSE](LICENSE)). It includes, loads or depends on the open-source components below. **Each component stays under its own license**, shown here as required. HeyTools' license does not change, restrict or replace them.
+Eynop itself is proprietary (see [LICENSE](LICENSE)). It includes, loads or depends on the open-source components below. **Each component stays under its own license**, shown here as required. Eynop' license does not change, restrict or replace them.
 
-## 1. Libraries shipped inside HeyTools (`vendor/`)
+## 1. Libraries shipped inside Eynop (`vendor/`)
 
 | Component | Version | License | Used by | Source |
 | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@ HeyTools itself is proprietary (see [LICENSE](LICENSE)). It includes, loads or d
 | JsBarcode | 3.11.6 | MIT | Barcode & QR | https://github.com/lindell/JsBarcode |
 | qrcode-generator | 1.4.4 | MIT | Barcode & QR | https://github.com/kazuhikoarase/qrcode-generator |
 | jsPDF | 2.5.1 | MIT | Image to PDF | https://github.com/parallax/jsPDF |
-| JSZip | 3.10.1 | MIT (HeyTools uses it under the MIT option) | Image to PDF | https://stuk.github.io/jszip/ |
+| JSZip | 3.10.1 | MIT (Eynop uses it under the MIT option) | Image to PDF | https://stuk.github.io/jszip/ |
 | Lucide icons | 0.468.0 | ISC | Earth ZIP code | https://lucide.dev |
 
 ### fabric.js 5.3.0
@@ -788,7 +788,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
-## 2. Fonts shipped inside HeyTools (`fonts/`)
+## 2. Fonts shipped inside Eynop (`fonts/`)
 
 All fonts come from the [Fontsource](https://fontsource.org) packages (latin subset) and are open-licensed under the SIL Open Font License 1.1 or the Apache License 2.0. The full list with each font's copyright line is in [fonts/LICENSES.md](fonts/LICENSES.md).
 
@@ -811,5 +811,5 @@ The Android app is built with [Capacitor](https://capacitorjs.com) (MIT) and its
 
 ## 5. Services
 
-Some tools call public web services (maps, weather, music and video catalogs). They are not part of HeyTools and have their own terms; see the [privacy page](https://mithunsg08.github.io/heytools/privacy/).
+Some tools call public web services (maps, weather, music and video catalogs). They are not part of Eynop and have their own terms; see the [privacy page](https://eynop.com/privacy/).
 

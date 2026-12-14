@@ -7,7 +7,7 @@
    - sitemap.xml rebuilt from the tool list */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.join(__dirname, '..');
-const BASE = 'https://mithunsg08.github.io/heytools';
+const BASE = 'https://eynop.com';
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(root, 'app/tools.js'), 'utf8'), ctx);
 const TOOLS = ctx.window.HEY_TOOLS, CATS = ctx.window.HEY_CATS;
@@ -46,7 +46,7 @@ for (const t of TOOLS) {
     if (re.test(h)) h = h.replace(re, tag); else need.push(tag);
   };
   const canon = t.id === 'earth-zipcode' ? 'https://earthszipcode.com/' : url;
-  setMeta('property', 'og:type', 'website'); setMeta('property', 'og:site_name', 'HeyTools');
+  setMeta('property', 'og:type', 'website'); setMeta('property', 'og:site_name', 'Eynop');
   setMeta('property', 'og:title', title); setMeta('property', 'og:description', desc);
   setMeta('property', 'og:url', canon); setMeta('property', 'og:image', img);
   setMeta('property', 'og:image:width', '1200'); setMeta('property', 'og:image:height', '630');
@@ -58,7 +58,7 @@ for (const t of TOOLS) {
   if (!/application\/ld\+json/.test(h)) {
     const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, url: canon, description: desc,
       applicationCategory: LD_CAT[t.cat] || 'UtilitiesApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript',
-      isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'HeyTools', url: BASE + '/' } };
+      isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@type': 'Organization', name: 'Eynop', url: BASE + '/' } };
     h = h.replace('</head>', `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n</head>`);
   }
 
@@ -66,7 +66,7 @@ for (const t of TOOLS) {
   h = h.replace(/\n?<(footer|nav) class="hey-related"[^>]*>[\s\S]*?<\/\1>\n?/g, '');
   const rel = TOOLS.filter(x => x.id !== t.id && !x.external && x.cat === t.cat).concat(TOOLS.filter(x => x.id !== t.id && !x.external && x.cat !== t.cat)).slice(0, 6);
   const links = rel.map(x => `<a href="../${x.id}/">${esc(x.name)}</a>`).join(' · ');
-  const block = `<nav class="hey-related" aria-label="More free tools from HeyTools" style="max-width:960px;margin:28px auto 0;padding:18px 16px 28px;font:14px/1.7 system-ui,sans-serif;text-align:center"><p style="margin:0 0 6px"><strong>More free tools from HeyTools</strong></p><p style="margin:0">${links}</p><p style="margin:8px 0 0"><a href="../">All tools</a> · <a href="../privacy/">Privacy</a></p></nav>\n`;
+  const block = `<nav class="hey-related" aria-label="More free tools from Eynop" style="max-width:960px;margin:28px auto 0;padding:18px 16px 28px;font:14px/1.7 system-ui,sans-serif;text-align:center"><p style="margin:0 0 6px"><strong>More free tools from Eynop</strong></p><p style="margin:0">${links}</p><p style="margin:8px 0 0"><a href="../">All tools</a> · <a href="../privacy/">Privacy</a></p></nav>\n`;
   // placed right after the page's own footer, so it sits in the same layout slot. Full-screen app-style tools without a footer are left alone.
   const scriptRanges = [...h.matchAll(/<script\b[\s\S]*?<\/script>/gi)].map(m => [m.index, m.index + m[0].length]);
   const inScript = i => scriptRanges.some(([a, b]) => i >= a && i < b);

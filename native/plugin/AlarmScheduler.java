@@ -16,7 +16,7 @@ final class AlarmScheduler {
   private static final String KEY = "alarms";
   private AlarmScheduler() {}
 
-  /** HeyTools schedules alarms with AlarmManager.setAlarmClock(), which Android exempts from the "Alarms & reminders"
+  /** Eynop schedules alarms with AlarmManager.setAlarmClock(), which Android exempts from the "Alarms & reminders"
    *  permission. So alarms never need that switch; the permission is only reported for information. */
   static boolean canScheduleExact(Context c) { return true; }
 

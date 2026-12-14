@@ -7,7 +7,7 @@
 <meta name="description" content="Track your daily water intake, set a goal and get drink reminders. Free, private and works offline.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#F5F5F7">
-<link rel="canonical" href="https://mithunsg08.github.io/heytools/water-tracker/">
+<link rel="canonical" href="https://eynop.com/water-tracker/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free Water Tracker – Daily Intake Goal &amp; Drink Reminders">
 <meta property="og:description" content="Track your daily water intake, set a goal and get drink reminders. Free, private and works offline.">
@@ -66,15 +66,15 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 .days{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:10px}.days div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.7rem;color:var(--muted)}.days i{display:block;width:100%;border-radius:8px 8px 3px 3px;background:var(--accent);min-height:3px;opacity:.85}
 </style>
 <script src="../install-prompt.js" defer></script>
-<meta property="og:site_name" content="HeyTools">
-<meta property="og:url" content="https://mithunsg08.github.io/heytools/water-tracker/">
-<meta property="og:image" content="https://mithunsg08.github.io/heytools/og/water-tracker.jpg">
+<meta property="og:site_name" content="Eynop">
+<meta property="og:url" content="https://eynop.com/water-tracker/">
+<meta property="og:image" content="https://eynop.com/og/water-tracker.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Water Tracker – Daily Intake Goal &amp; Drink Reminders">
 <meta name="twitter:description" content="Track your daily water intake, set a goal and get drink reminders. Free, private and works offline.">
-<meta name="twitter:image" content="https://mithunsg08.github.io/heytools/og/water-tracker.jpg"><style id="hey-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<meta name="twitter:image" content="https://eynop.com/og/water-tracker.jpg"><style id="hey-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 <link rel="stylesheet" href="../hey-skin.css">
 <link rel="stylesheet" href="../hey-a11y.css">
 <script src="../hey-a11y.js" defer></script>
@@ -94,8 +94,8 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 <section class="seo" aria-label="About this tool">
 <h2>Water intake tracker</h2><p>Log each glass of water, set a daily goal and see your last seven days. Reminders can nudge you through the day. Everything is saved on your device.</p>
 </section>
-<footer role="none">Part of <a href="../">HeyTools</a>. Everything runs on your device.</footer>
-<nav class="hey-related" aria-label="More free tools from HeyTools" style="max-width:960px;margin:28px auto 0;padding:18px 16px 28px;font:14px/1.7 system-ui,sans-serif;text-align:center"><p style="margin:0 0 6px"><strong>More free tools from HeyTools</strong></p><p style="margin:0"><a href="../expense-tracker/">Expense Tracker</a> · <a href="../habit-tracker/">Habit Tracker</a> · <a href="../focus-timer/">Focus Timer</a> · <a href="../alarm-clock/">Alarm Clock</a> · <a href="../notes-to-do-list/">Notes &amp; To Do</a> · <a href="../world-clock/">World Clock &amp; Stopwatch</a></p><p style="margin:8px 0 0"><a href="../">All tools</a> · <a href="../privacy/">Privacy</a></p></nav>
+<footer role="none">Part of <a href="../">Eynop</a>. Everything runs on your device.</footer>
+<nav class="hey-related" aria-label="More free tools from Eynop" style="max-width:960px;margin:28px auto 0;padding:18px 16px 28px;font:14px/1.7 system-ui,sans-serif;text-align:center"><p style="margin:0 0 6px"><strong>More free tools from Eynop</strong></p><p style="margin:0"><a href="../expense-tracker/">Expense Tracker</a> · <a href="../habit-tracker/">Habit Tracker</a> · <a href="../focus-timer/">Focus Timer</a> · <a href="../alarm-clock/">Alarm Clock</a> · <a href="../notes-to-do-list/">Notes &amp; To Do</a> · <a href="../world-clock/">World Clock &amp; Stopwatch</a></p><p style="margin:8px 0 0"><a href="../">All tools</a> · <a href="../privacy/">Privacy</a></p></nav>
 
 
 </div>
@@ -126,13 +126,13 @@ $('gl').onclick=e=>{const b=e.target.closest('[data-ml]');if(!b)return;const n=n
 $('undo').onclick=()=>{log().pop();save();draw()};
 $('goal').value=st.goal;
 $('goal').onchange=()=>{st.goal=Math.max(500,Math.min(8000,+$('goal').value||2500));$('goal').value=st.goal;save();draw()};
-HeyRemind.mount($('remind'),{group:'water',heading:'Drink reminders',title:'Time for some water 💧',body:'Tap to log a glass in HeyTools.',kind:'water',base:602000,alarmBase:302000000,
+HeyRemind.mount($('remind'),{group:'water',heading:'Drink reminders',title:'Time for some water 💧',body:'Tap to log a glass in Eynop.',kind:'water',base:602000,alarmBase:302000000,
  defaults:{mode:'p120',start:'time',startTime:'08:00',end:'21:00',on:true},
  migrate:()=>{const h=+st.ev;if(!h)return{on:false};return{on:true,mode:h===1?'p60':h===2?'p120':'custom',cH:h,cM:0,start:'time',startTime:st.st||'08:00',end:st.en||'21:00'}}});
 function handleWaterAction(action,n){
   if(!n||!n.extra||n.extra.group!=='water')return;
   if(action==='log'){const d=new Date();log().push({ml:250,t:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')});save();draw();}
-  else if(action==='snooze')HeyNotify.schedule([{id:899999,title:'Time for some water 💧',body:'Tap to log a glass in HeyTools.',at:Date.now()+3600000,group:'water-snooze',kind:'water'}]);
+  else if(action==='snooze')HeyNotify.schedule([{id:899999,title:'Time for some water 💧',body:'Tap to log a glass in Eynop.',at:Date.now()+3600000,group:'water-snooze',kind:'water'}]);
  }
  function receiveWaterAction(e){if(e.origin!==location.origin||!e.data||e.data.type!=='heytools:notification-action'||!e.data.payload||!['water','water-snooze'].includes(e.data.payload.group))return;handleWaterAction(e.data.payload.action,e.data.payload.notification)}
  window.addEventListener('message',receiveWaterAction);

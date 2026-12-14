@@ -1,4 +1,4 @@
-/* HeyBackup: encrypted backup and restore logic for HeyTools (no DOM, no storage of its own; the app passes in the data and a storage adapter).
+/* HeyBackup: encrypted backup and restore logic for Eynop (no DOM, no storage of its own; the app passes in the data and a storage adapter).
    File = JSON envelope (AES-256-GCM, key from the backup password with PBKDF2-SHA-256). Inside: { app, v, saved, build, manifest, data }.
    Manifest: format, app, build, created, per-group counts, item total and the SHA-256 of the data. Older backups (no manifest) still restore. */
 (function (root) {
@@ -119,25 +119,25 @@
     try { j = JSON.parse(text); }
     catch (e) {
       return Promise.reject(/^\s*\{\s*"app"\s*:\s*"heytools(-encrypted-backup)?"/.test(String(text).slice(0, 80))
-        ? err('damaged', 'This backup file is cut short or damaged and cannot be read.') : err('not-backup', 'This is not a HeyTools backup file.'));
+        ? err('damaged', 'This backup file is cut short or damaged and cannot be read.') : err('not-backup', 'This is not a Eynop backup file.'));
     }
-    if (!j || typeof j !== 'object' || Array.isArray(j)) return Promise.reject(err('not-backup', 'This is not a HeyTools backup file.'));
+    if (!j || typeof j !== 'object' || Array.isArray(j)) return Promise.reject(err('not-backup', 'This is not a Eynop backup file.'));
     var step;
     if (j.app === ENV_APP) {
-      if (typeof j.v === 'number' && j.v > 1) return Promise.reject(err('newer', 'This backup was made by a newer HeyTools. Update the app, then try again. Nothing was changed.'));
+      if (typeof j.v === 'number' && j.v > 1) return Promise.reject(err('newer', 'This backup was made by a newer Eynop. Update the app, then try again. Nothing was changed.'));
       if (j.v !== 1 || j.cipher !== 'AES-256-GCM' || j.kdf !== 'PBKDF2-SHA-256' || !Number.isInteger(j.iterations) || j.iterations < 200000 || j.iterations > 1000000)
-        return Promise.reject(err('damaged', 'This backup file is damaged or uses settings HeyTools does not recognise.'));
+        return Promise.reject(err('damaged', 'This backup file is damaged or uses settings Eynop does not recognise.'));
       step = Promise.resolve().then(function () { return decryptEnvelope(j, password || ''); }).then(function (plain) {
         try { return JSON.parse(new TextDecoder().decode(plain)); } catch (e) { throw err('damaged', 'This backup file is damaged and cannot be read.'); }
       });
     } else if (j.app === 'heytools') {
       step = Promise.resolve(j);
-    } else return Promise.reject(err('not-backup', 'This is not a HeyTools backup file.'));
+    } else return Promise.reject(err('not-backup', 'This is not a Eynop backup file.'));
     var plainFile = j.app === 'heytools';
     return step.then(function (p) {
-      if (!p || p.app !== 'heytools' || !p.data || typeof p.data !== 'object' || Array.isArray(p.data)) throw err('not-backup', 'This is not a HeyTools backup file.');
+      if (!p || p.app !== 'heytools' || !p.data || typeof p.data !== 'object' || Array.isArray(p.data)) throw err('not-backup', 'This is not a Eynop backup file.');
       var fmt = p.manifest && typeof p.manifest.format === 'number' ? p.manifest.format : p.v;
-      if (typeof fmt === 'number' && fmt > FORMAT) throw err('newer', 'This backup was made by a newer HeyTools (format ' + fmt + '; this version reads up to ' + FORMAT + '). Update the app, then try again. Nothing was changed.');
+      if (typeof fmt === 'number' && fmt > FORMAT) throw err('newer', 'This backup was made by a newer Eynop (format ' + fmt + '; this version reads up to ' + FORMAT + '). Update the app, then try again. Nothing was changed.');
       var data = {}, all = Object.keys(p.data);
       var legacy = !p.manifest;
       if (!legacy) {
@@ -160,7 +160,7 @@
       var n = Object.keys(data).length, total = 0;
       Object.keys(data).forEach(function (k) { total += data[k].length; });
       if (!n) throw err('empty', 'There is nothing to restore in that file.');
-      if (n > MAX_KEYS || total > MAX_TOTAL) throw err('toobig', 'That backup is larger than HeyTools allows.');
+      if (n > MAX_KEYS || total > MAX_TOTAL) throw err('toobig', 'That backup is larger than Eynop allows.');
       return { payload: p, manifest: p.manifest || null, legacy: legacy, unencrypted: plain, data: data, items: n,
                date: p.manifest && p.manifest.created || p.saved || null, build: p.manifest && p.manifest.build || p.build || 0 };
     }

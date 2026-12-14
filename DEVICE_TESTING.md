@@ -21,5 +21,5 @@ Automated tests check logic only. They cannot prove an alarm rings on every phon
 | Clipboard | Allow all access captures copies while the tool is open; the notification button "Save what you just copied" works with the app closed and locked; merge joins items with a blank line |
 | Alarm tones | A custom tone you add rings with the app closed and after a restart; removing it falls back to Classic |
 | Theme and font | Choosing a theme and a font in Settings changes every tool, including one already open; both survive a restart |
-| Install | `sha256sum -c HeyTools.apk.sha256` matches the downloaded APK; the update installs over the old build |
+| Install | `sha256sum -c Eynop.apk.sha256` matches the downloaded APK; the update installs over the old build |
 | TalkBack | Home, Settings, a calculator, a player and the clipboard merge flow can be used without looking |

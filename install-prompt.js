@@ -1,7 +1,7 @@
-/* HeyTools install prompt.
+/* Eynop install prompt.
    Add to any page with:  <script src="../install-prompt.js" defer></script>   (use "install-prompt.js" on the home page)
 
-   - Shows a small "Install HeyTools app" button when the page is open in a normal browser tab.
+   - Shows a small "Install Eynop app" button when the page is open in a normal browser tab.
    - Stays hidden inside the installed app, and inside the app's own frames.
    - Links the app manifest and registers the offline service worker so the browser offers installation
      from any page, not just /app/.
@@ -30,7 +30,7 @@
   var BASE;
   try { BASE = new URL('./', script ? script.src : location.href).href; } catch (e) { return; }
   var APP_URL = BASE + 'app/';
-  var APK_URL = window.HEY_APK_URL || 'https://github.com/Mithunsg08/heytools/releases/download/android-latest/HeyTools.apk';
+  var APK_URL = window.HEY_APK_URL || 'https://github.com/Mithunsg08/eynop/releases/download/android-latest/Eynop.apk';
   var isAndroid = /android/i.test(navigator.userAgent);
   /* load the download counter so a click on the button is counted */
   (function () {
@@ -92,9 +92,9 @@
       '.x{flex:none;width:30px;height:30px;border-radius:8px;font-size:18px;opacity:.8}' +
       '.x:hover{opacity:1;background:rgba(255,255,255,.1)}' +
       '</style>' +
-      '<div class="box" role="region" aria-label="Install the HeyTools app">' +
+      '<div class="box" role="region" aria-label="Install the Eynop app">' +
       '<button class="go" type="button"><span class="ico" aria-hidden="true"><i></i></span>' +
-      '<span>' + (isIOS ? 'Get the HeyTools app' : isAndroid ? 'Get the Android app' : 'Install HeyTools app') + '</span></button>' +
+      '<span>' + (isIOS ? 'Get the Eynop app' : isAndroid ? 'Get the Android app' : 'Install Eynop app') + '</span></button>' +
       '<button class="x" type="button" aria-label="Dismiss">&#10005;</button>' +
       '</div>';
 

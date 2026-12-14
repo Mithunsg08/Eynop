@@ -112,7 +112,7 @@ public class ClipboardQueuePlugin extends Plugin {
     NotificationCompat.Builder b = new NotificationCompat.Builder(c, CHANNEL)
       .setSmallIcon(icon)
       .setContentTitle("Save what you just copied")
-      .setContentText("Tap to add it to HeyTools Clipboard")
+      .setContentText("Tap to add it to Eynop Clipboard")
       .setContentIntent(pi)
       .setOngoing(true)
       .setOnlyAlertOnce(true)

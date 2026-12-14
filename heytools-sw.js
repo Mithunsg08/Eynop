@@ -1,4 +1,4 @@
-/* HeyTools app service worker.
+/* Eynop app service worker.
    Lives at the site root so its scope covers /app/ AND every tool folder.
    - Install: caches only the small app shell, so the app is ready fast.
    - The app then asks this worker (message 'precache-tools') to save every tool, font and library in the background.
@@ -6,7 +6,7 @@
    - Fonts and libraries are shipped with the app. Nothing is fetched from Google or a CDN.
    - Everything else (speed tests, streams, APIs, range requests) goes straight to the network.
    Bump VERSION whenever the app shell or any tool implementation changes. */
-const VERSION = 'heytools-app-v97';
+const VERSION = 'heytools-app-v98';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const TOOLS = [

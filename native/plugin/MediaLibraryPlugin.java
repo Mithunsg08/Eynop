@@ -211,7 +211,7 @@ public class MediaLibraryPlugin extends Plugin {
       PlaybackService.note(getContext(),"app asked Android to play "+(source.length()>40?source.substring(0,40):source));
       if (!(source.startsWith("https://") || source.startsWith("http://") || source.startsWith("file://") || source.startsWith("content://"))) { call.reject("Only direct audio URLs and Android media URIs support native background playback."); return; }
       Intent i=new Intent(getContext(),PlaybackService.class).setAction("com.heytools.PLAY_URL");
-      i.putExtra("source",source); i.putExtra("title",call.getString("title","HeyTools")); i.putExtra("artist",call.getString("artist","Now playing"));
+      i.putExtra("source",source); i.putExtra("title",call.getString("title","Eynop")); i.putExtra("artist",call.getString("artist","Now playing"));
       i.putExtra("position", Math.max(0, call.getInt("position", 0)));
       if(PlaybackService.isRunning||Build.VERSION.SDK_INT<26)getContext().startService(i);else getContext().startForegroundService(i);
       call.resolve();
@@ -247,7 +247,7 @@ public class MediaLibraryPlugin extends Plugin {
   public void startPlayback(PluginCall call) {
     try {
       Intent i = new Intent(getContext(), PlaybackService.class);
-      i.putExtra("title", call.getString("title", "HeyTools"));
+      i.putExtra("title", call.getString("title", "Eynop"));
       i.putExtra("artist", call.getString("artist", "Now playing"));
       i.putExtra("playing", call.getBoolean("playing", true));
       if (Build.VERSION.SDK_INT >= 26) getContext().startForegroundService(i);
@@ -262,7 +262,7 @@ public class MediaLibraryPlugin extends Plugin {
   public void updatePlayback(PluginCall call) {
     try {
       Intent i = new Intent(getContext(), PlaybackService.class);
-      i.putExtra("title", call.getString("title", "HeyTools"));
+      i.putExtra("title", call.getString("title", "Eynop"));
       i.putExtra("artist", call.getString("artist", "Now playing"));
       i.putExtra("playing", call.getBoolean("playing", true));
       if (PlaybackService.isRunning) getContext().startService(i);

@@ -1,0 +1,91 @@
+<h1>Your data stays yours, with clear limits</h1>
+  <p class="lead">Eynop has no accounts and no advertising, and works local-first. But some tools exist to talk to the internet (streaming, weather, speed tests, downloads). This page separates three things so you can judge each one: what <b>never leaves your device</b>, what is sent <b>only when you use an online feature</b>, and what is <b>optional analytics</b>.</p>
+
+  <div class="promise" role="list">
+    <div class="card" role="listitem"><strong>1 · Never leaves your device</strong>Your notes, trackers, expenses, recordings, photos, passwords and settings.</div>
+    <div class="card" role="listitem"><strong>2 · Sent only when you use an online feature</strong>Searches and links go straight from your device to the service that provides that feature.</div>
+    <div class="card" role="listitem"><strong>3 · Optional analytics</strong>Anonymous download counts. Off until you switch them on.</div>
+  </div>
+
+  <h2 id="local">1. Information that never leaves your device</h2>
+  <p>Eynop has no server that receives your tool data and no account system, so we cannot read it, recover it or share it. This stays on the device:</p>
+  <ul>
+    <li>Notes and to-dos, habit, water, focus, breathing, tally, timer and spin-wheel data, expense and bill-splitting records, Markdown drafts, and word-counter text.</li>
+    <li>Voice, video and screen recordings (Recorder) and Geo Camera photos.</li>
+    <li>Alarms, Anti-Theft Guard settings and its event history, theme, layout and other preferences.</li>
+    <li>Files you pick in the video, music, image, PDF, QR, hashing, converter, JSON and password tools. These tools process the file in your browser or app; the file is not uploaded.</li>
+    <li>Your data password, your fingerprint or face (Android keeps these; the app only learns "confirmed" or "not confirmed"), and the encryption keys.</li>
+  </ul>
+  <div class="card"><b>How it is protected on the device.</b> Private tool data is always encrypted (AES-256-GCM). You choose how it opens:
+    <ul>
+      <li><b>Password.</b> A key derived from your password (PBKDF2-SHA-256, 600,000 rounds) unlocks a random data key. Forget the password and nobody can open the data, including us. You can optionally add fingerprint or face unlock; it can only be turned on by entering the password, and typing the password never triggers the fingerprint prompt.</li>
+      <li><b>No password.</b> The data is still encrypted, but the key is kept by Android Keystore (the app) or a non-extractable browser key on this device and the data opens automatically. This protects copied files and backups, not a phone that is unlocked in someone’s hand.</li>
+    </ul>
+    Backups you export are encrypted with their own password (AES-256-GCM) and need that password to restore. Not encrypted: video and music library files, alarm times, and general preferences. Encryption does not protect against malware running as you, a rooted phone that is unlocked, or someone who knows your password. If you uninstall the app or clear its storage, the data is gone unless you made a backup.</div>
+
+  <h2 id="online">2. Information sent only when you use an online feature</h2>
+  <p>Nothing here is sent in the background. A request is made only when you open or use that feature. The service receives what it needs to answer (the search words, link, coordinates or file request), plus what any website receives: your IP address, your browser or app type and the time. Those services have their own privacy policies, and Eynop does not control them.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Data table 1, scrollable"><table>
+    <thead><tr><th>Feature</th><th>Who receives the request</th><th>What it receives</th></tr></thead>
+    <tbody>
+      <tr><td>Music streaming and search (Music Player)</td><td>Audius, Deezer, Google Drive (links you paste), YouTube thumbnails (i.ytimg.com), Apple iTunes search, Openverse, Internet Archive, YouTube, SoundCloud and Apple Music embeds, public Piped servers; Spotify only if you connect it</td><td>Your search words, or the song you open. Spotify uses PKCE; its tokens are held in tab-scoped session storage and cleared when the session ends. Songs on your phone are played locally.</td></tr>
+      <tr><td>Video streaming, live TV and subtitles (Video Player)</td><td>YouTube (incl. thumbnails), Dailymotion, Vimeo, Twitch, Internet Archive, OpenSubtitles, public Piped servers, the public IPTV channel list and each channel’s own stream host</td><td>The link, search or channel you open, and the stream request itself. Videos from your device are never uploaded.</td></tr>
+      <tr><td>Weather, place name, map and time zone (Geo Camera)</td><td>Open-Meteo, OpenStreetMap Nominatim, Esri ArcGIS map tiles, timeapi.io / worldtimeapi.org, flagcdn.com</td><td>Your approximate coordinates when you use the camera or locate buttons. Photos themselves stay on the phone.</td></tr>
+      <tr><td>Places and ZIP codes (Earth ZIP code)</td><td>OpenStreetMap Nominatim, cdn.tailwindcss.com (page styling helper)</td><td>The place or ZIP code you search for.</td></tr>
+      <tr><td>Internet speed test</td><td>Cloudflare speed test, ipify.org</td><td>Test traffic, and a request that returns your public IP address.</td></tr>
+      <tr><td>Media downloads</td><td>The website of the link you paste</td><td>A request from your device straight to that site. Nothing passes through Eynop. Only download content you have the right to download.</td></tr>
+      <tr><td>Image to PDF (Word, Excel, PowerPoint or video conversion only)</td><td>cdnjs, jsDelivr</td><td>Only helper code is downloaded. Your files stay on the device.</td></tr>
+      <tr><td>Live TV player code</td><td>jsDelivr (hls.js)</td><td>Only the player library is downloaded when you open Video Player online.</td></tr>
+      <tr><td>OpsReveal (link)</td><td>opsreveal.preventloss.org</td><td>Opens a separate website with its own privacy policy. Nothing from Eynop tools is sent.</td></tr>
+      <tr><td>Update check (Android app)</td><td>GitHub</td><td>A normal request for the public release page. Turn it off in Settings → Privacy &amp; data. Updates are never installed without your tap.</td></tr>
+      <tr><td>Website hosting</td><td>GitHub Pages</td><td>When you open the Eynop website, GitHub receives an ordinary page request, as for any website.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Everything not in this table works offline (this includes Background Removal, whose AI model ships inside the app). Fonts and the code libraries of the offline tools are included in the app; they are not loaded from Google or any CDN.</p>
+
+  <h2 id="analytics">3. Optional analytics and telemetry</h2>
+  <p>Eynop includes one optional counter, <b>off by default</b>. It starts only if you choose “Share anonymous download counts” (Settings or first run), and turning it off stops it immediately.</p>
+  <ul>
+    <li><b>Sent when on:</b> an event name (for example <code>download_click</code> or <code>app_open</code>), a device type such as “Android phone”, whether it came from the app or a browser, a random number made on your device, the page name, and a timestamp.</li>
+    <li><b>Never sent:</b> your name, email, files, notes, searches, location or contacts.</li>
+    <li><b>Where it goes:</b> a private script owned by the project maintainer (Google Apps Script), which keeps the counts. Google receives the request like any web host does, including your IP address.</li>
+    <li>There are no advertising SDKs, no cross-app tracking and no crash-reporting service.</li>
+  </ul>
+
+  <h2>Permissions the Android app may ask for</h2>
+  <p>Each permission is asked for only when a tool needs it, and you can refuse or withdraw it in your phone settings.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Data table 2, scrollable"><table>
+    <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Notifications</td><td>Alarms, timers and reminders (to-do, water, habits, focus). Created on your phone, never through a server.</td></tr>
+      <tr><td>Exact alarms, full-screen alerts, start after reboot, wake lock, vibrate</td><td>So an alarm rings on time, even with the screen off or after the phone restarts.</td></tr>
+      <tr><td>Photos, videos and music (media access)</td><td>Video Player and Music Player list the files on your phone. They are played locally and never uploaded.</td></tr>
+      <tr><td>Camera</td><td>Geo Camera, QR Scanner and Flashlight. Pictures stay on your phone.</td></tr>
+      <tr><td>Microphone</td><td>Recorder only. Recordings stay on your phone.</td></tr>
+      <tr><td>Location</td><td>Geo Camera (stamp on photos), Compass and Earth ZIP code, only when you tap the locate or camera buttons.</td></tr>
+      <tr><td>Motion and orientation sensors</td><td>Compass and Spirit Level.</td></tr>
+      <tr><td>Device administrator (force-lock only), foreground service</td><td>Anti-Theft Guard locks the screen when it sounds the alarm. It cannot read or erase anything, and it is only active when you switch the guard on.</td></tr>
+      <tr><td>All files access (optional)</td><td>Storage Analyzer only, and only after you switch it on in Android settings. It reads file names, sizes and dates, and file contents only to find duplicates on your phone. Nothing is uploaded, and a file is deleted only after you confirm it. Without it, you can still pick files or use the browser folder picker.</td></tr>
+      <tr><td>Clipboard (no permission needed)</td><td>Clipboard Manager reads the clipboard only while it is open on screen, when you choose Allow all access or tap Paste &amp; save, or for a moment when you tap its optional notification button. That button keeps the text in a small queue in the app&#39;s private storage until the tool opens and moves it into the encrypted history. History stays on your phone.</td></tr>
+      <tr><td>Foreground service (media playback)</td><td>Keeps music and video playing with the screen off.</td></tr><td>Keeps music and video playing with the screen off.</td></tr>
+      <tr><td>Internet and network state</td><td>Only for the online features in section 2, and for update checks.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Notifications</h2>
+  <p>Notifications are made locally by the app, not through a server. In Settings → Notifications you can switch off everything or one kind, set quiet hours, send a test, and check that your phone lets alarms ring on time.</p>
+
+  <h2>Delete everything</h2>
+  <p>Settings → Privacy &amp; data → Delete all my data removes everything Eynop holds on the device, cancels every reminder and alarm, and resets the app. Photos that Geo Camera already saved to your Gallery belong to the Gallery and are not removed. Uninstalling the app also removes its data.</p>
+
+  <h2>What this page is not</h2>
+  <p>These are statements about how Eynop is built, checked by automated tests in the open repository. They are not a security certification or an independent audit. See <a href="https://github.com/Mithunsg08/eynop/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> for the safeguards and their limits.</p>
+
+  <h2>Children</h2>
+  <p>Eynop does not ask for personal information and has no accounts or chat, so there is nothing to collect from anyone, including children.</p>
+
+  <h2>Licenses</h2>
+  <p>Eynop is proprietary software and includes open-source libraries and fonts that keep their own licenses. See the <a href="../licenses/">open-source licenses page</a>.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this page changes in a way that affects you, the date at the top changes too. Questions or security reports: email <a href="mailto:info@eynop.com">info@eynop.com</a>, or open an issue at <a href="https://github.com/Mithunsg08/eynop/issues" rel="noopener">github.com/Mithunsg08/eynop</a>. For a security problem, please read <a href="https://github.com/Mithunsg08/eynop/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a> first.</p>

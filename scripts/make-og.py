@@ -26,13 +26,21 @@ for tid, name, cat, desc in tools:
             t = (x / 1200 * 0.6 + y / 630 * 0.4)
             px[x, y] = tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3))
     d = ImageDraw.Draw(im)
-    d.text((70, 64), 'HeyTools', font=ImageFont.truetype(B, 40), fill=(255, 255, 255))
+    d.text((70, 64), 'Eynop', font=ImageFont.truetype(B, 40), fill=(255, 255, 255))
     d.text((70, 112), 'Free. Private. Works offline.', font=ImageFont.truetype(R, 28), fill=(255, 255, 255, 200))
     f = ImageFont.truetype(B, 92 if len(name) < 16 else 72)
     d.text((70, 250), name, font=f, fill=(255, 255, 255))
     y = 380
     for line in wrap(d, desc.replace("\\'", "'"), ImageFont.truetype(R, 38), 1060):
         d.text((70, y), line, font=ImageFont.truetype(R, 38), fill=(255, 255, 255)); y += 52
-    d.text((70, 560), 'mithunsg08.github.io/heytools', font=ImageFont.truetype(R, 28), fill=(255, 255, 255))
+    d.text((70, 560), 'eynop.com', font=ImageFont.truetype(R, 28), fill=(255, 255, 255))
     im.save(os.path.join(root, 'og', tid + '.jpg'), quality=80, optimize=True, progressive=True)
-print('made', len(tools), 'cards')
+# Home / brand card
+im = Image.new('RGB', (1200, 630), '#F6EFE2'); d = ImageDraw.Draw(im)
+d.rounded_rectangle((70, 70, 190, 190), radius=34, fill='#14213D'); d.rounded_rectangle((90, 90, 142, 142), radius=14, fill='#FFC93C'); d.rounded_rectangle((118, 118, 170, 170), radius=14, fill='#2B4EFF')
+d.text((70, 250), 'Eynop', font=ImageFont.truetype(B, 150), fill='#2A2218')
+d.text((74, 430), 'Everything you need in one place.', font=ImageFont.truetype(R, 46), fill='#5F5544')
+d.text((74, 500), 'Free, private tools for your phone and browser. No account, no ads.', font=ImageFont.truetype(R, 28), fill='#5F5544')
+d.text((74, 565), 'eynop.com', font=ImageFont.truetype(B, 30), fill='#8A5A12')
+im.save(os.path.join(root, 'og', 'eynop.jpg'), quality=82, optimize=True, progressive=True)
+print('made', len(tools), 'cards + brand card')

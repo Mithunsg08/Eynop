@@ -505,7 +505,7 @@
    "When a timer ends you hear a chime and your phone vibrates, if it can."
   ],
   "limits": [
-   "Alerts when the page is closed need the HeyTools app or browser notification permission.",
+   "Alerts when the page is closed need the Eynop app or browser notification permission.",
    "A time of zero is not accepted. Timers have no snooze."
   ]
  },
@@ -523,7 +523,7 @@
   ],
   "limits": [
    "Amounts are in ml only.",
-   "Reminders need the HeyTools app or a browser that allows notifications."
+   "Reminders need the Eynop app or a browser that allows notifications."
   ]
  },
  "sleep-calculator": {

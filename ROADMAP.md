@@ -1,4 +1,4 @@
-# HeyTools roadmap (checked against the code, 10 Dec 2026)
+# Eynop roadmap (checked against the code, 10 Dec 2026)
 
 Principle: make the 48 web tools (plus the app-only Anti-Theft Guard, 50 entries in the registry including the external OpsReveal link) dependable, private and polished before adding more. Scores and ratings are intentionally not included: they cannot be measured from the code.
 

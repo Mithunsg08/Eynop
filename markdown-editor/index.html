@@ -7,7 +7,7 @@
 <meta name="description" content="Write Markdown with a live preview, copy the HTML or download your file. Autosaves on your device. Free and offline.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#F5F5F7">
-<link rel="canonical" href="https://mithunsg08.github.io/heytools/markdown-editor/">
+<link rel="canonical" href="https://eynop.com/markdown-editor/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free Markdown Editor – Live Preview, Copy HTML, Download">
 <meta property="og:description" content="Write Markdown with a live preview, copy the HTML or download your file. Autosaves on your device. Free and offline.">
@@ -69,15 +69,15 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 #pv blockquote{margin:.8em 0;padding:.2em 14px;border-left:4px solid var(--accent);color:var(--muted)}#pv a{color:var(--accent)}#pv hr{border:0;border-top:1px solid var(--line);margin:1.2em 0}#pv ul,#pv ol{padding-left:1.4em}
 </style>
 <script src="../install-prompt.js" defer></script>
-<meta property="og:site_name" content="HeyTools">
-<meta property="og:url" content="https://mithunsg08.github.io/heytools/markdown-editor/">
-<meta property="og:image" content="https://mithunsg08.github.io/heytools/og/markdown-editor.jpg">
+<meta property="og:site_name" content="Eynop">
+<meta property="og:url" content="https://eynop.com/markdown-editor/">
+<meta property="og:image" content="https://eynop.com/og/markdown-editor.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Markdown Editor – Live Preview, Copy HTML, Download">
 <meta name="twitter:description" content="Write Markdown with a live preview, copy the HTML or download your file. Autosaves on your device. Free and offline.">
-<meta name="twitter:image" content="https://mithunsg08.github.io/heytools/og/markdown-editor.jpg"><style id="hey-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<meta name="twitter:image" content="https://eynop.com/og/markdown-editor.jpg"><style id="hey-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 <link rel="stylesheet" href="../hey-skin.css">
 <link rel="stylesheet" href="../hey-a11y.css">
 <script src="../hey-a11y.js" defer></script>
@@ -95,8 +95,8 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 <section class="seo" aria-label="About this tool">
 <h2>Markdown editor with live preview</h2><p>Type Markdown and watch it turn into formatted text instantly, or edit the formatted side and get Markdown back. Paste text from a web page, Word or Google Docs and it becomes Markdown. Copy Markdown, rich text or HTML, or download a Markdown or HTML file. Your document is saved on your device as you type.</p>
 </section>
-<footer role="none">Part of <a href="../">HeyTools</a>. Everything runs on your device.</footer>
-<nav class="hey-related" aria-label="More free tools from HeyTools" style="max-width:960px;margin:28px auto 0;padding:18px 16px 28px;font:14px/1.7 system-ui,sans-serif;text-align:center"><p style="margin:0 0 6px"><strong>More free tools from HeyTools</strong></p><p style="margin:0"><a href="../json-formatter/">JSON Formatter</a> · <a href="../color-picker/">Color Picker</a> · <a href="../encoder-hash/">Encode &amp; Hash</a> · <a href="../video-player/">Video Player</a> · <a href="../music-player/">Music Player</a> · <a href="../recorder/">Recorder</a></p><p style="margin:8px 0 0"><a href="../">All tools</a> · <a href="../privacy/">Privacy</a></p></nav>
+<footer role="none">Part of <a href="../">Eynop</a>. Everything runs on your device.</footer>
+<nav class="hey-related" aria-label="More free tools from Eynop" style="max-width:960px;margin:28px auto 0;padding:18px 16px 28px;font:14px/1.7 system-ui,sans-serif;text-align:center"><p style="margin:0 0 6px"><strong>More free tools from Eynop</strong></p><p style="margin:0"><a href="../json-formatter/">JSON Formatter</a> · <a href="../color-picker/">Color Picker</a> · <a href="../encoder-hash/">Encode &amp; Hash</a> · <a href="../video-player/">Video Player</a> · <a href="../music-player/">Music Player</a> · <a href="../recorder/">Recorder</a></p><p style="margin:8px 0 0"><a href="../">All tools</a> · <a href="../privacy/">Privacy</a></p></nav>
 
 
 </div>
@@ -192,7 +192,7 @@ function fromVisual(){const v=htmlToMd($('pv'));$('src').value=v;stats(v)}
 $('pv').addEventListener('input',fromVisual);
 function upd(){const v=$('src').value;if(document.activeElement!==$('pv'))$('pv').innerHTML=md(v);const w=(v.trim()?v.trim().split(/\s+/).length:0);$('wc').textContent=w+' words · '+v.length+' characters';clearTimeout(upd.t);upd.t=setTimeout(()=>SAVE(K,v),400)}
 let v0='';try{v0=(await HeySecure.getJSON(K,'',{raw:true}))||''}catch(e){LOCK()}
-$('src').value=v0||'# Welcome\n\nThis is **HeyTools Markdown**. Edit this text and the preview updates.\n\n- Make lists\n- Add *emphasis* and `code`\n- Share the HTML\n\n> Your notes stay on this device.\n';
+$('src').value=v0||'# Welcome\n\nThis is **Eynop Markdown**. Edit this text and the preview updates.\n\n- Make lists\n- Add *emphasis* and `code`\n- Share the HTML\n\n> Your notes stay on this device.\n';
 $('src').addEventListener('input',upd);
 const file=(name,mime,text)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 const say=t=>$('msg').textContent=t;

@@ -1,4 +1,4 @@
-/* HeyTools alarm tones. One recipe per tone, used two ways:
+/* Eynop alarm tones. One recipe per tone, used two ways:
    - in the browser: HeyTones.play(id) synthesises it with WebAudio (preview, and ringing while a page is open)
    - in the Android build: native/scripts/patch-android.js renders the same recipes to WAV files for notification sounds. */
 (function (root, factory) {

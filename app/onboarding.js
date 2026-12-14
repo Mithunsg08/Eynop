@@ -1,4 +1,4 @@
-/* HeyTools first-run welcome. Three short screens, skippable, shown once.
+/* Eynop first-run welcome. Three short screens, skippable, shown once.
    The "done" flag is heytools.onboarded.v1 (listed in storage-policy.json, class preferences, unencrypted).
    No permission is requested here: each tool asks only when you use a feature that needs it. */
 (function () {
@@ -26,7 +26,7 @@
     { id: 'phone', label: '📱 Keep my phone safe', tools: ['charge-guard', 'storage-analyzer', 'privacy-dashboard'] }
   ];
   var SCREENS = [
-    { ico: '🔒', title: 'Welcome to HeyTools', text: 'No ads. No account. Your notes, trackers and files stay on this device.', hint: 'Two quick questions to put the right tools first. You can change this any time.' },
+    { ico: '🔒', title: 'Welcome to Eynop', text: 'No ads. No account. Your notes, trackers and files stay on this device.', hint: 'Two quick questions to put the right tools first. You can change this any time.' },
     { ico: '🧭', title: 'What do you want to do?', text: 'Pick any that fit.', q: Q1 },
     { ico: '⭐', title: 'Which of these do you need every day?', text: 'Pick any that fit, or skip.', q: Q2 },
     { ico: '✨', title: 'You are set', text: 'Your tools are arranged. Camera, microphone and location are only requested when a tool needs one. After setup the app asks once to allow notifications, which alarms, reminders and update alerts need.', hint: 'Privacy and lock options are in Settings whenever you want them.', settings: true }

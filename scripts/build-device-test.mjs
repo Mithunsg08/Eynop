@@ -9,7 +9,7 @@ const rows = md.split('\n').filter((l) => /^\|/.test(l) && !/^\|\s*(Area|---)/.t
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>HeyTools device test</title>
+<title>Eynop device test</title>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#0a0a0c;--muted:#5b5b63;--line:#d8d8de;--panel:#f6f6f8;--blue:#0066cc;--ok:#1a7431;--bad:#c4001a}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--ink:#f5f5f7;--muted:#a1a1a8;--line:#2a2a2e;--panel:#0b0b0d;--blue:#0a84ff;--ok:#30d158;--bad:#ff6a5f}}
@@ -24,8 +24,8 @@ input.note{width:100%;box-sizing:border-box;min-height:44px;margin-top:10px;padd
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 button,a.b{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--blue);color:#fff;font:600 .95rem inherit;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}button.g{background:var(--bg);color:var(--ink)}
 </style></head><body><main>
-<h1>HeyTools device test</h1>
-<p>Open this page on the phone you are testing, ideally inside the HeyTools app. Do each test from the list, then mark it. Your answers stay on this phone until you copy them.</p>
+<h1>Eynop device test</h1>
+<p>Open this page on the phone you are testing, ideally inside the Eynop app. Do each test from the list, then mark it. Your answers stay on this phone until you copy them.</p>
 <div class="dev" id="dev" aria-label="Device details">Detecting device...</div>
 <div id="list">
 ${rows.map(([area, test], i) => `<section class="row" data-i="${i}"><h2>${esc(area)}</h2><p>${esc(test)}</p><div class="opts" role="radiogroup" aria-label="${esc(area)} result"><label><input type="radio" name="r${i}" value="pass"><span class="p">Pass</span></label><label><input type="radio" name="r${i}" value="fail"><span class="f">Fail</span></label><label><input type="radio" name="r${i}" value="skip"><span class="n">Not tested</span></label></div><input class="note" type="text" aria-label="Note for ${esc(area)}" placeholder="What happened? (optional)" maxlength="200"></section>`).join('\n')}
@@ -42,9 +42,9 @@ rows.forEach(function(r,i){var s=st[i]||{};if(s.r){var el=r.querySelector('input
 r.addEventListener('change',save);r.addEventListener('input',save)});
 function save(){rows.forEach(function(r,i){var c=r.querySelector('input:checked');st[i]={r:c?c.value:'',n:r.querySelector('.note').value}});try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}sum()}
 function sum(){var p=0,f=0,n=0;rows.forEach(function(r,i){var v=(st[i]||{}).r;if(v==='pass')p++;else if(v==='fail')f++;else if(v==='skip')n++});document.getElementById('sum').textContent=p+' pass, '+f+' fail, '+n+' not tested, '+(rows.length-p-f-n)+' left'}
-function report(){var out=['## HeyTools device test','',info(),'','| Area | Result | Note |','|---|---|---|'];rows.forEach(function(r,i){var s=st[i]||{};var v={pass:'Pass',fail:'FAIL',skip:'Not tested'}[s.r]||'Not answered';out.push('| '+r.querySelector('h2').textContent+' | '+v+' | '+(s.n||'').replace(/\\|/g,'/')+' |')});return out.join('\\n')}
+function report(){var out=['## Eynop device test','',info(),'','| Area | Result | Note |','|---|---|---|'];rows.forEach(function(r,i){var s=st[i]||{};var v={pass:'Pass',fail:'FAIL',skip:'Not tested'}[s.r]||'Not answered';out.push('| '+r.querySelector('h2').textContent+' | '+v+' | '+(s.n||'').replace(/\\|/g,'/')+' |')});return out.join('\\n')}
 document.getElementById('copy').onclick=function(){var t=report(),b=this;(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Copied'},function(){window.prompt('Copy this report',t)});setTimeout(function(){b.textContent='Copy report'},1800)};
-document.getElementById('issue').onclick=function(){this.href='https://github.com/Mithunsg08/heytools/issues/new?title='+encodeURIComponent('Device test: '+(/;\\s*([^;)]+)\\s+Build/.exec(navigator.userAgent)||[0,'phone'])[1])+'&body='+encodeURIComponent(report().slice(0,6000))};
+document.getElementById('issue').onclick=function(){this.href='https://github.com/Mithunsg08/eynop/issues/new?title='+encodeURIComponent('Device test: '+(/;\\s*([^;)]+)\\s+Build/.exec(navigator.userAgent)||[0,'phone'])[1])+'&body='+encodeURIComponent(report().slice(0,6000))};
 document.getElementById('clear').onclick=function(){if(!confirm('Clear all answers on this page?'))return;st={};try{localStorage.removeItem(KEY)}catch(e){}rows.forEach(function(r){r.querySelectorAll('input').forEach(function(i){if(i.type==='radio')i.checked=false;else i.value=''})});sum()};
 save();})();
 </script></body></html>

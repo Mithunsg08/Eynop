@@ -24,8 +24,8 @@ import org.json.JSONObject;
 
 /** Runs every few hours, even when the app is closed. If a newer build was published it shows a notification that opens the download. */
 public class UpdateWorker extends Worker {
-  private static final String RELEASE_API = "https://api.github.com/repos/Mithunsg08/heytools/releases/tags/android-latest";
-  private static final String APK_URL = "https://github.com/Mithunsg08/heytools/releases/download/android-latest/HeyTools.apk";
+  private static final String RELEASE_API = "https://api.github.com/repos/Mithunsg08/eynop/releases/tags/android-latest";
+  private static final String APK_URL = "https://github.com/Mithunsg08/eynop/releases/download/android-latest/Eynop.apk";
   private static final String CHANNEL = "heytools_updates";
 
   public UpdateWorker(@NonNull Context context, @NonNull WorkerParameters params) {
@@ -70,7 +70,7 @@ public class UpdateWorker extends Worker {
     NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
     if (Build.VERSION.SDK_INT >= 26 && nm != null) {
       NotificationChannel ch = new NotificationChannel(CHANNEL, "App updates", NotificationManager.IMPORTANCE_DEFAULT);
-      ch.setDescription("Tells you when a new version of HeyTools is ready");
+      ch.setDescription("Tells you when a new version of Eynop is ready");
       nm.createNotificationChannel(ch);
     }
     Intent open = new Intent(Intent.ACTION_VIEW, Uri.parse(APK_URL));
@@ -79,7 +79,7 @@ public class UpdateWorker extends Worker {
     PendingIntent pi = PendingIntent.getActivity(ctx, 0, open, flags);
     android.app.Notification n = new NotificationCompat.Builder(ctx, CHANNEL)
       .setSmallIcon(android.R.drawable.stat_sys_download_done)
-      .setContentTitle("HeyTools update ready")
+      .setContentTitle("Eynop update ready")
       .setContentText("A new version (build " + latest + ") is ready. Tap to download.")
       .setContentIntent(pi)
       .setAutoCancel(true)

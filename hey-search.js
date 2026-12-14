@@ -1,4 +1,4 @@
-/* HeyTools smart search. Shared by the app (app/app.js) and the website home page.
+/* Eynop smart search. Shared by the app (app/app.js) and the website home page.
    Forgiving on purpose: "bg remove", "remove background", "backgrnd", "cutout" and "bgr" all find Background Removal.
    How a tool is scored for a query:
    - every word you type must match something about the tool (name, keywords, description, category);

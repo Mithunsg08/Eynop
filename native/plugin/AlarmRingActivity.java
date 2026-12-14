@@ -75,7 +75,7 @@ public class AlarmRingActivity extends Activity {
     root.addView(sn, lp); root.addView(st, lp);
     final boolean locked = ((KeyguardManager) getSystemService(KEYGUARD_SERVICE)).isKeyguardLocked();
     if (!locked) {
-      Button open = glass("Open HeyTools", Color.TRANSPARENT, Color.argb(220, 255, 255, 255), d);
+      Button open = glass("Open Eynop", Color.TRANSPARENT, Color.argb(220, 255, 255, 255), d);
       root.addView(open, lp);
       open.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
         stopRing();

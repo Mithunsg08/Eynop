@@ -193,7 +193,7 @@ public class ScreenRecordService extends Service {
     NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
     if (nm == null) return;
     NotificationChannel ch = new NotificationChannel(CHANNEL, "Screen recording", NotificationManager.IMPORTANCE_LOW);
-    ch.setDescription("Shown while HeyTools records your screen");
+    ch.setDescription("Shown while Eynop records your screen");
     ch.setShowBadge(false);
     nm.createNotificationChannel(ch);
   }

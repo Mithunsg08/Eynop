@@ -83,7 +83,7 @@ function finish() {
 fs.writeFileSync(path.join(out, 'app', 'build.json'), JSON.stringify({ run: Number(process.env.GITHUB_RUN_NUMBER || 0), sha: (process.env.GITHUB_SHA || '').slice(0, 7), built: Date.now() }));
 fs.writeFileSync(path.join(out, 'index.html'),
   '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-  '<title>HeyTools</title><script>location.replace("app/index.html")</script>');
+  '<title>Eynop</title><script>location.replace("app/index.html")</script>');
 console.log('Web files copied to', out);
 }
 

@@ -28,7 +28,7 @@ public class ClipCaptureActivity extends Activity {
         msg = "Nothing copied to save";
       } else {
         int n = ClipboardQueuePlugin.add(this, t.toString());
-        msg = n < 0 ? "Already saved" : "Saved to HeyTools Clipboard";
+        msg = n < 0 ? "Already saved" : "Saved to Eynop Clipboard";
       }
     } catch (Exception e) {
       msg = "Could not read the clipboard";

@@ -12,7 +12,7 @@ import android.os.PowerManager;
 import androidx.core.app.NotificationCompat;
 
 /**
- * Keeps HeyTools running while a long job is busy (compressing, removing a background, downloading a model),
+ * Keeps Eynop running while a long job is busy (compressing, removing a background, downloading a model),
  * so Android does not stop it as soon as you switch to another app. Shows a quiet ongoing notification.
  */
 public class KeepAliveService extends Service {
@@ -30,7 +30,7 @@ public class KeepAliveService extends Service {
       stopSelf();
       return START_NOT_STICKY;
     }
-    String title = intent != null && intent.getStringExtra("title") != null ? intent.getStringExtra("title") : "HeyTools is working";
+    String title = intent != null && intent.getStringExtra("title") != null ? intent.getStringExtra("title") : "Eynop is working";
     String text = intent != null && intent.getStringExtra("text") != null ? intent.getStringExtra("text") : "";
     createChannel();
     int icon = getResources().getIdentifier("ic_stat_hey", "drawable", getPackageName());

@@ -15,7 +15,7 @@ const want = "/* generated from version.json by scripts/sync-version.js, do not 
 if (check) { let have = ''; try { have = read('app/version.js'); } catch (e) { /* missing */ } if (have !== want) fail('app/version.js is out of date. Run: node scripts/sync-version.js'); }
 else fs.writeFileSync(path.join(root, 'app/version.js'), want);
 /* nothing else may carry its own copy of the number */
-if (/versionName "1\.0"|test "\$ACTUAL_NAME" = "1\.0"|HeyTools 1\.0 ·/.test(read('native/scripts/patch-android.js') + read('.github/workflows/android.yml'))) fail('a build file still hard-codes the version; read it from version.json');
+if (/versionName "1\.0"|test "\$ACTUAL_NAME" = "1\.0"|Eynop 1\.0 ·/.test(read('native/scripts/patch-android.js') + read('.github/workflows/android.yml'))) fail('a build file still hard-codes the version; read it from version.json');
 if (!/^## Unreleased/m.test(read('CHANGELOG.md'))) fail('CHANGELOG.md needs a "## Unreleased" section (the release notes are cut from it)');
 if (!/app\/version\.js|\.\/app\/version\.js/.test(read('heytools-sw.js'))) fail('app/version.js is not in the service worker precache');
 console.log(bad ? bad + ' version problem(s)' : 'PASS: version ' + version + ' is consistent (version.json, app/version.js, build, changelog)');

@@ -14,7 +14,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 
 /**
  * App lock: asks Android to confirm the phone's own screen lock (fingerprint, face, PIN, pattern or password),
- * exactly as the lock screen does. HeyTools never sees or stores the PIN or the biometric data.
+ * exactly as the lock screen does. Eynop never sees or stores the PIN or the biometric data.
  */
 @CapacitorPlugin(name = "AppLock")
 public class AppLockPlugin extends Plugin {
@@ -32,7 +32,7 @@ public class AppLockPlugin extends Plugin {
     try {
       KeyguardManager k = km();
       if (k == null || !k.isDeviceSecure()) { call.reject("no_lock"); return; }
-      Intent i = k.createConfirmDeviceCredentialIntent(call.getString("title", "HeyTools"), call.getString("subtitle", "Unlock to continue"));
+      Intent i = k.createConfirmDeviceCredentialIntent(call.getString("title", "Eynop"), call.getString("subtitle", "Unlock to continue"));
       if (i == null) { call.reject("no_lock"); return; }
       startActivityForResult(call, i, "authResult");
     } catch (Exception e) { call.reject("Could not open the lock screen: " + e.getMessage(), e); }

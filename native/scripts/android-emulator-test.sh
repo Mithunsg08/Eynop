@@ -22,10 +22,10 @@ adb shell monkey -p com.heytools.app 1
 sleep 25
 adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -q 'com.heytools.app'
 adb shell uiautomator dump /sdcard/window.xml >/dev/null
-adb shell cat /sdcard/window.xml | grep -q 'HeyTools'
+adb shell cat /sdcard/window.xml | grep -q 'Eynop'
 
 if adb logcat -d -t 5000 | grep -E 'FATAL EXCEPTION.*main|Process: com.heytools.app'; then
-  echo "HeyTools crashed during Android 16 launch smoke test."
+  echo "Eynop crashed during Android 16 launch smoke test."
   exit 1
 fi
 

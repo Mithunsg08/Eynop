@@ -12,7 +12,7 @@ const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'app/tools.js'), 'utf8');
 const start = html.indexOf('window.HEY_TOOLS = [');
 const end = html.indexOf('];', start);
-if (start < 0 || end < 0) throw new Error('Could not read the HeyTools registry');
+if (start < 0 || end < 0) throw new Error('Could not read the Eynop registry');
 const source = html.slice(start, end);
 const ids = [...source.matchAll(/\bid:\s*'([^']+)'/g)].map(x => x[1]);
 const external = new Set([...source.matchAll(/\{[^{}]*\bid:\s*'([^']+)'[^{}]*\bexternal:/gs)].map(x => x[1]));
@@ -32,7 +32,7 @@ const base = process.env.HEYTOOLS_BASE_URL || 'http://127.0.0.1:8000/';
     const count = await page.evaluate(() => window.HEY_TOOLS.filter(t => !t.external).length);
     if (count !== local.length) throw new Error('Homepage registry count mismatch: ' + count + ' vs ' + local.length);
     const title = await page.title();
-    if (!/HeyTools/i.test(title)) throw new Error('Unexpected homepage title: ' + title);
+    if (!/Eynop/i.test(title)) throw new Error('Unexpected homepage title: ' + title);
     console.log('PASS homepage loads and registers ' + count + ' local tools');
 
     for (const id of local) {

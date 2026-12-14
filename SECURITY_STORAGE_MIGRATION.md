@@ -40,7 +40,7 @@ These contain binary media or structured metadata and cannot be considered prote
 1. Use Android Keystore AES-GCM keys for Android-private application data. Do not export the key to JavaScript.
 2. Use a separate WebCrypto key strategy for browser/PWA installs; browser storage encryption is defense-in-depth, not hardware-backed.
 3. Replace synchronous localStorage access for protected records with an asynchronous repository and refactor every consumer to await initialization/read/write. Do not add a synchronous JavaScript bridge for encryption: Android JavaScript interfaces are exposed to frames and do not provide reliable per-frame origin isolation.
-4. Encrypt IndexedDB payloads (including media blobs) before persistence, with random nonces and authenticated record metadata. Do not claim external Gallery/MediaStore files are encrypted by HeyTools.
+4. Encrypt IndexedDB payloads (including media blobs) before persistence, with random nonces and authenticated record metadata. Do not claim external Gallery/MediaStore files are encrypted by Eynop.
 5. Preserve alarm scheduling, reboot rescheduling, one-off/repeating alarms, snooze and ring delivery. Keep the minimum data required for direct-boot scheduling available to the receiver.
 6. Preserve encrypted backup/restore and make it export/import through the secure repository, rather than reading raw localStorage keys.
 7. Fail closed for protected writes if encryption is unavailable; never silently fall back to plaintext. Provide a clear recovery/error path.
@@ -61,7 +61,7 @@ This audit is based on source inspection, not a penetration test or independent 
 
 ## Implementation status (current)
 
-Implemented in `heysecure.js` and used inside the HeyTools app (native app and the app shell, including the installed PWA):
+Implemented in `heysecure.js` and used inside the Eynop app (native app and the app shell, including the installed PWA):
 
 - **Password-based key.** The person sets one password. A random 256-bit data key encrypts every record (AES-256-GCM). That key is itself wrapped with a key derived from the password (PBKDF2-SHA-256, 600,000 rounds, random salt). Nothing recoverable is stored: a forgotten password means the data stays unreadable, and "Forgot password" erases it.
 - **Quick unlock.** On Android the data key can also be kept in the Android Keystore (`SecureStoragePlugin`) and released only after the phone's own lock screen (fingerprint, face, PIN or pattern) confirms the person. Turning it on needs the password once. The password always still works.

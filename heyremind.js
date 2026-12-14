@@ -1,4 +1,4 @@
-/* HeyTools reminder control, shared by Habit Tracker, Water Tracker, Breathing, Notes and To Do and the Alarm Clock.
+/* Eynop reminder control, shared by Habit Tracker, Water Tracker, Breathing, Notes and To Do and the Alarm Clock.
    plan(cfg, now) turns a plain settings object into times; mount() draws the control; apply() hands the times to HeyNotify.
    "Ring like an alarm" is off by default: reminders are gentle notifications unless the person turns it on. */
 (function (root) {
@@ -143,7 +143,7 @@
     var tLab = el('label', { for: 'hr-t' + n }, [el('span', { text: 'Start at' }), tIn]), eLab = el('label', { for: 'hr-e' + n }, [el('span', { text: 'Stop at (optional)' }), eIn]);
     timeRow.appendChild(tLab); timeRow.appendChild(eLab); fsStart.appendChild(timeRow);
     var alarmBox = el('div', { class: 'hr-alarm' }), aSw = el('button', { type: 'button', role: 'switch', class: 'hr-sw', 'aria-checked': 'false' }, [el('span', { text: 'Ring like an alarm' }), el('i', { 'aria-hidden': 'true' })]);
-    alarmBox.appendChild(aSw); alarmBox.appendChild(el('p', { class: 'hr-help', text: 'Off by default. When on, each reminder rings like the Alarm Clock, with Snooze and Stop, until you answer it. Works in the HeyTools Android app.' }));
+    alarmBox.appendChild(aSw); alarmBox.appendChild(el('p', { class: 'hr-help', text: 'Off by default. When on, each reminder rings like the Alarm Clock, with Snooze and Stop, until you answer it. Works in the Eynop Android app.' }));
     body.appendChild(fsHow); body.appendChild(fsStart); body.appendChild(alarmBox); body.appendChild(msg);
     var head = el('div', { class: 'hr-top' }, [el('h2', { text: opts.heading || 'Reminders', id: 'hr-h' + n + 'x' }), sw]);
     host.classList.add('hr'); host.appendChild(head); host.appendChild(body);
@@ -162,7 +162,7 @@
       if (cfg.on && !cfg.startedAt) cfg.startedAt = Date.now();
       save(g, cfg); paint(); msg.textContent = describe(cfg);
       var N = root.HeyNotify;
-      var go = function (r) { if (r === 'denied') msg.textContent = 'Notifications are blocked. Allow HeyTools in your phone settings to get reminders.'; return apply(g, cfg); };
+      var go = function (r) { if (r === 'denied') msg.textContent = 'Notifications are blocked. Allow Eynop in your phone settings to get reminders.'; return apply(g, cfg); };
       if (cfg.on && N && N.requestPermission) { return N.requestPermission().then(function (r) { if (cfg.alarm && N.requestExactPermission) return N.requestExactPermission().then(function () { return r; }); return r; }).then(go); }
       return go('granted');
     }

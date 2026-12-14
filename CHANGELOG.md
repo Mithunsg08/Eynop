@@ -3,6 +3,9 @@
 Format: newest first. Each release lists what changed for users. Build number = GitHub Actions run number shown in Settings.
 
 ## Unreleased
+- Renamed HeyTools to **Eynop** (everything you need in one place). The website is now https://eynop.com/ and the repository is Mithunsg08/eynop. Contact: info@eynop.com. The Android package name and stored data keep their old identifiers so updates install over existing copies; the release publishes `Eynop.apk` plus a `HeyTools.apk` copy for apps installed before the rename.
+- New homepage: the meaning of the name, a features section, a HeyFlow section with an example chain and the list of tools that use it, expanded privacy and security sections, install options, and a contact section. Sand and Lora stay the default, with all themes and fonts available from the paint button.
+- Privacy page now uses the same Sand and Lora look and theme and font picker as the rest of the site. New Security page (from SECURITY.md) at /security/.
 - Markdown Editor: the two columns now line up (long lines no longer squeeze the writing box). The formatted side is editable and writes Markdown back; pasting formatted text from a web page, Word or Google Docs becomes Markdown. New buttons: Copy Markdown, Copy rich text (to paste into Docs or email), Paste as Markdown, Open file (.md, .txt or .html). Tables and images now render.
 - Website: every tool page has a slim bar at the top with Home, All tools, Features, Privacy, About and Open web app. It is not shown inside the Android app, the app shell or an installed web app.
 - Emulsion on phones: the picture now stays on screen while you edit. Tools open in a panel under the picture (Edit and Taller buttons for settings and more room), video has Media / Timeline / Clip settings tabs, and tapping an item on the picture opens its settings. Fixed the font list disappearing after switching tools.
@@ -38,7 +41,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 - Geo Camera: the shape tag no longer wraps, the mode row scrolls and centres properly on narrow screens, and the coordinates line fits the stamp.
 - Settings has a Font picker (10 fonts); font and theme now reach every open tool at once.
 - Alignment fixes in shared tool styles (tables, form rows, notice buttons, empty states).
-- Website: storage calculator, "why HeyTools", three comparison sheets with sources, and a detailed features page (how to use, good to know, limits, where your data lives). Screenshots retaken inside the app.
+- Website: storage calculator, "why Eynop", three comparison sheets with sources, and a detailed features page (how to use, good to know, limits, where your data lives). Screenshots retaken inside the app.
 - Smarter search (app and website): finds tools by what you mean, not only the exact name — "bg remove", "compres photo", "mp3", "wake up", typos, synonyms and initials. Tested with 130+ queries (`scripts/test-search.js`).
 - Fixed: the APK did not bundle hey-skin.css and hey-ui.css (stylesheets at the repo root were skipped), so tools inside the app were unstyled compared with the website. Now bundled, and a validation check guards it.
 - Geo Camera rebuilt: viewfinder with icon row, map + address stamp card, zoom chips, Photo/Video/Reports/Share modes, Preview, Locations, Default fields, Templates, baked-in stamps, CSV reports.

@@ -1,4 +1,4 @@
-/* HeyFlow: carry a file from one HeyTools tool to the next without saving and choosing it again.
+/* HeyFlow: carry a file from one Eynop tool to the next without saving and choosing it again.
    After a tool saves an image, PDF, video or audio file, a "Next step" bar offers the tools that make sense for it
    (compress, resize or change format, make a PDF, remove background...). The file travels through this device's own
    browser storage, so nothing is uploaded. The receiving tool loads it into its normal file picker automatically. */

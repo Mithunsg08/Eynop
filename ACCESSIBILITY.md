@@ -1,6 +1,6 @@
 # Accessibility notes
 
-HeyTools aims for WCAG 2.2 AA in its web interfaces. This file records what is automatically checked, what was fixed, and what has **not** been verified. It is **not a WCAG conformance claim or certification**. Automated tests catch only part of the real barriers, and **no test here replaces TalkBack, VoiceOver or testing with disabled users**. Nothing below was tested on a real screen reader.
+Eynop aims for WCAG 2.2 AA in its web interfaces. This file records what is automatically checked, what was fixed, and what has **not** been verified. It is **not a WCAG conformance claim or certification**. Automated tests catch only part of the real barriers, and **no test here replaces TalkBack, VoiceOver or testing with disabled users**. Nothing below was tested on a real screen reader.
 
 ## How it is checked (all run in CI)
 | Check | Script | Covers |

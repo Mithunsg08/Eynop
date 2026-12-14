@@ -1,4 +1,4 @@
-/* HeySecure: encryption for private HeyTools data, with two unlock modes:
+/* HeySecure: encryption for private Eynop data, with two unlock modes:
    - Password (recommended): see below. Optional fingerprint/face quick unlock, which can only be turned on with the password.
    - No password: the same AES-256-GCM encryption, but the data key is kept by the Android Keystore (app) or a non-extractable
      WebCrypto key (browser) on this device only, and opens automatically. It protects copied files and backups, not a phone that is
@@ -235,7 +235,7 @@
     var el = d.createElement('div'); el.id = 'hs-lock'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     var setup = mode === 'setup', broken = mode === 'devicefail';
     if (broken) {
-      el.innerHTML = '<style>' + CSS + '</style><div id="hs-card"><div id="hs-ico">⚠️</div><h2>Can\u2019t open your data</h2><p>HeyTools could not get this device\u2019s encryption key. Try again. If the phone was reset or the key was lost, the data cannot be opened.</p><div id="hs-err" role="alert"></div><button id="hs-go" type="button">Try again</button><button id="hs-forgot" type="button">Erase data and start fresh</button></div>';
+      el.innerHTML = '<style>' + CSS + '</style><div id="hs-card"><div id="hs-ico">⚠️</div><h2>Can\u2019t open your data</h2><p>Eynop could not get this device\u2019s encryption key. Try again. If the phone was reset or the key was lost, the data cannot be opened.</p><div id="hs-err" role="alert"></div><button id="hs-go" type="button">Try again</button><button id="hs-forgot" type="button">Erase data and start fresh</button></div>';
       d.body.appendChild(el);
       el.querySelector('#hs-go').onclick = function () { say(''); HS.unlockDevice().then(function () { el.remove(); done(); }, function (e) { say(e && e.message || 'Still not working'); }); };
       function say(m) { el.querySelector('#hs-err').textContent = m || ''; }
@@ -246,7 +246,7 @@
       return true;
     }
     el.innerHTML = '<style>' + CSS + '</style><div id="hs-card"><div id="hs-ico">🔐</div>' +
-      '<h2>' + (setup ? 'Protect your data' : 'Unlock HeyTools') + '</h2>' +
+      '<h2>' + (setup ? 'Protect your data' : 'Unlock Eynop') + '</h2>' +
       '<p>' + (setup ? 'Choose a password. Your notes, expenses and habits are encrypted with it on this device.' : 'Enter your password to open your private data.') + '</p>' +
       (!setup && HS.quickReady() ? '<button id="hs-quick" type="button" style="width:100%;padding:14px;margin:0 0 12px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:16px;font-weight:700">🔓 Unlock with fingerprint or face</button><p style="margin:-4px 0 10px">or enter your password</p>' : '') +
       '<form id="hs-form" autocomplete="off"><div class="hs-f"><input id="hs-pw" type="password" placeholder="' + (setup ? 'New password (10+ characters)' : 'Password') + '" autocomplete="' + (setup ? 'new-password' : 'current-password') + '"><button type="button" id="hs-eye" aria-label="Show password">👁</button></div>' +
@@ -279,7 +279,7 @@
       rb.onclick = function () { say(''); rf.click(); };
       rf.onchange = function () {
         var f = rf.files && rf.files[0]; rf.value = ''; if (!f) return;
-        if (f.size > 32 * 1024 * 1024) return say('That file is too large to be a HeyTools backup');
+        if (f.size > 32 * 1024 * 1024) return say('That file is too large to be a Eynop backup');
         var fr = new root.FileReader();
         fr.onerror = function () { say('Could not read that file'); };
         fr.onload = function () {
@@ -326,7 +326,7 @@
     isSetUp: function () { return !!mode(); },
     /* 'password', 'device' (no password, still encrypted) or null before the first setup */
     mode: mode,
-    /* true inside the HeyTools app (native app, or a tool page shown inside the app shell). Public website pages return false and do not keep private text. */
+    /* true inside the Eynop app (native app, or a tool page shown inside the app shell). Public website pages return false and do not keep private text. */
     inApp: function () {
       try { if (root.top && root.top !== root && root.top.HeySecure && root.top.HeySecure.__core) return true; } catch (e) {}
       try { var c = root.Capacitor; return !!(c && c.isNativePlatform && c.isNativePlatform()); } catch (e) { return false; }
@@ -479,7 +479,7 @@
     disableQuick: function () { var s = store(); if (s) s.removeItem(QUICK); return Promise.resolve(true); },
     unlockQuick: function () {
       if (!HS.quickReady()) return Promise.reject(new Error('Fingerprint unlock is not set up'));
-      return pluginNamed('AppLock').authenticate({ title: 'HeyTools', subtitle: 'Unlock your private data' }).then(function (r) {
+      return pluginNamed('AppLock').authenticate({ title: 'Eynop', subtitle: 'Unlock your private data' }).then(function (r) {
         if (!r || !r.ok) throw new Error('Not confirmed');
         return nativeBackend.decrypt(QUICK, JSON.parse(store().getItem(QUICK)));
       }).then(function (b) { return importDek(unb64(b)); }).then(function (k) {

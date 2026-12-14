@@ -1,4 +1,4 @@
-/* HeyTools shared UI (hey-ui.css). Optional, prefixed, safe to load next to any tool's own styles.
+/* Eynop shared UI (hey-ui.css). Optional, prefixed, safe to load next to any tool's own styles.
    Everything is hey-* so it can not clash. Tokens are on :root as --hey-*; override them on .hey-scope or any element.
    See DESIGN_SYSTEM.md. */
 :root{

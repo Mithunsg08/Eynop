@@ -1,4 +1,4 @@
-/* HeyTools notification broker.
+/* Eynop notification broker.
    Android alarms use the native AlarmManager/AlarmClock path so they survive process death and reboot.
    Other reminders use Capacitor Local Notifications. Browser timers are best-effort while the page remains open. */
 (function () {
@@ -38,7 +38,7 @@
   function ensureChannels(){
     if(!native)return Promise.resolve();
     if(channelsReady)return channelsReady;
-    var T=window.HeyTones,jobs=[LN.createChannel({id:CHANNEL_DEFAULT,name:'Reminders',description:'HeyTools reminders and timers',importance:4,visibility:1,vibration:true})];
+    var T=window.HeyTones,jobs=[LN.createChannel({id:CHANNEL_DEFAULT,name:'Reminders',description:'Eynop reminders and timers',importance:4,visibility:1,vibration:true})];
     if(T)T.list.forEach(function(t){jobs.push(LN.createChannel({id:'tone_'+t.id,name:'Alarm: '+t.name,description:'Alarm tone '+t.name,sound:'tone_'+t.id+'.wav',importance:5,visibility:1,vibration:true,lights:true}));});
     channelsReady=Promise.all(jobs.map(function(p){return p.catch(function(){});})).then(function(){return LN.registerActionTypes({types:ACTION_TYPES}).catch(function(){});});
     return channelsReady;
@@ -277,7 +277,7 @@
     if(!prefs().all)return Promise.resolve('off');
     return requestPermission().then(function(r){
       if(r!=='granted'){openNotificationSettings();return 'denied';}
-      return schedule([{id:99002,title:'HeyTools test',body:'Notifications are working on this device.',at:Date.now()+3000,group:'test'}]).then(function(){return 'sent';});
+      return schedule([{id:99002,title:'Eynop test',body:'Notifications are working on this device.',at:Date.now()+3000,group:'test'}]).then(function(){return 'sent';});
     });
   }
   /* a real alarm 60 seconds from now, using the same exact-alarm path as the Alarm Clock tool */
