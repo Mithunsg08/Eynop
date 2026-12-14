@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>HTML Sitemap | Eynop – Everything You Need</title>
+
+  <meta name="description"
+    content="Explore the complete Eynop sitemap. Find free online tools, productivity utilities, calculators, media tools, privacy information and more.">
+
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://eynop.com/sitemap/">
+
+  <meta name="theme-color" content="#F4EFE6">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Eynop">
+  <meta property="og:title" content="Eynop Sitemap">
+  <meta property="og:description"
+    content="Explore all free tools and pages available on Eynop.">
+  <meta property="og:url" content="https://eynop.com/sitemap/">
+
+  <style>
+    :root {
+      --bg: #F4EFE6;
+      --surface: #FFFFFF;
+      --text: #20231F;
+      --muted: #77796F;
+      --accent: #315C48;
+      --border: #E6E1D7;
+      --shadow: 0 8px 30px rgba(32, 35, 31, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(1080px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    header {
+      padding: 25px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 850;
+      letter-spacing: -1.5px;
+      color: var(--text);
+    }
+
+    .nav a {
+      margin-left: 20px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .hero {
+      padding: 75px 0 45px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 13px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 7vw, 60px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .search {
+      display: block;
+      width: min(550px, 100%);
+      margin: 30px auto 0;
+      padding: 15px 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      outline-offset: 3px;
+    }
+
+    .search:focus {
+      border-color: var(--accent);
+    }
+
+    .section {
+      padding: 22px 0;
+    }
+
+    .section-title {
+      margin: 0 0 18px;
+      font-family: Georgia, serif;
+      font-size: 27px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin: 0 0 15px;
+      font-size: 18px;
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 15px;
+    }
+
+    .links a {
+      font-size: 14px;
+      font-weight: 550;
+    }
+
+    .primary-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .primary-links a {
+      padding: 10px 15px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .empty {
+      display: none;
+      padding: 30px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .seo-note {
+      margin: 35px 0;
+      padding: 24px;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    footer a {
+      margin: 0 8px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 650px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .links {
+        grid-template-columns: 1fr;
+      }
+
+      .nav a {
+        margin-left: 8px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding-top: 50px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="/">EYNOP.</a>
+
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/features/">Features</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <span class="eyebrow">Explore Eynop</span>
+
+    <h1>Website Sitemap</h1>
+
+    <p>
+      Everything you need, in one place.
+      Explore all Eynop pages, free online tools,
+      productivity utilities and resources.
+    </p>
+
+    <input
+      class="search"
+      type="search"
+      id="siteSearch"
+      placeholder="Search for a page or tool..."
+      aria-label="Search sitemap"
+    >
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Main Pages</h2>
+
+    <div class="primary-links">
+      <a href="/">Home</a>
+      <a href="/app/">Web App</a>
+      <a href="/features/">All Features</a>
+      <a href="/about/">About Eynop</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/security/">Security</a>
+      <a href="/licenses/">Open Source Licenses</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Explore All Tools</h2>
+
+    <div class="grid" id="sitemapGrid">
+
+      <!-- MEDIA -->
+      <article class="card sitemap-card">
+        <h3>🎬 Media & Entertainment</h3>
+        <div class="links">
+          <a href="/video-player/">Video Player</a>
+          <a href="/music-player/">Music Player</a>
+          <a href="/recorder/">Recorder</a>
+          <a href="/geo-camera/">Geo Camera</a>
+          <a href="/emulsion/">Emulsion</a>
+          <a href="/video-loop/">Video Loop</a>
+          <a href="/media-downloads/">Media Downloads</a>
+        </div>
+      </article>
+
+      <!-- IMAGE AND PDF -->
+      <article class="card sitemap-card">
+        <h3>🖼️ Image & PDF Tools</h3>
+        <div class="links">
+          <a href="/image-compress/">Image Compressor</a>
+          <a href="/image-to-pdf-converter/">Image to PDF</a>
+          <a href="/background-removal/">Background Removal</a>
+          <a href="/barcode-generate/">Barcode & QR Maker</a>
+          <a href="/document-scanner/">Document Scanner</a>
+          <a href="/image-resizer/">Image Resizer</a>
+        </div>
+      </article>
+
+      <!-- DAILY LIFE -->
+      <article class="card sitemap-card">
+        <h3>📅 Daily Life & Productivity</h3>
+        <div class="links">
+          <a href="/expense-tracker/">Expense Tracker</a>
+          <a href="/habit-tracker/">Habit Tracker</a>
+          <a href="/focus-timer/">Focus Timer</a>
+          <a href="/alarm-clock/">Alarm Clock</a>
+          <a href="/notes-to-do-list/">Notes & To Do</a>
+          <a href="/world-clock/">World Clock & Stopwatch</a>
+          <a href="/countdown-timers/">Countdown Timers</a>
+          <a href="/water-tracker/">Water Tracker</a>
+          <a href="/sleep-calculator/">Sleep Calculator</a>
+          <a href="/breathing/">Breathing Exercise</a>
+          <a href="/tally-counter/">Tally Counter</a>
+          <a href="/split-bills/">Split Bills</a>
+        </div>
+      </article>
+
+      <!-- UTILITIES -->
+      <article class="card sitemap-card">
+        <h3>🛠️ Everyday Utilities</h3>
+        <div class="links">
+          <a href="/calculator/">Calculator Suite</a>
+          <a href="/scientific-calculator/">Scientific Calculator</a>
+          <a href="/unit-converter/">Unit Converter</a>
+          <a href="/word-counter/">Word Counter</a>
+          <a href="/password-generator/">Password Generator</a>
+          <a href="/qr-scanner/">QR & Barcode Scanner</a>
+          <a href="/clipboard-manager/">Clipboard Manager</a>
+          <a href="/storage-analyzer/">Storage Analyzer</a>
+          <a href="/privacy-dashboard/">Privacy Dashboard</a>
+          <a href="/compass/">Compass</a>
+          <a href="/spirit-level/">Spirit Level</a>
+          <a href="/internet-speed/">Internet Speed Test</a>
+          <a href="/earth-zipcode/">Earth's Zipcode</a>
+          <a href="/flashlight/">Flashlight</a>
+          <a href="/date-calculator/">Date Calculator</a>
+        </div>
+      </article>
+
+      <!-- DEVELOPER -->
+      <article class="card sitemap-card">
+        <h3>💻 Developer & Design Tools</h3>
+        <div class="links">
+          <a href="/json-formatter/">JSON Formatter</a>
+          <a href="/color-picker/">Color Picker</a>
+          <a href="/encoder-hash/">Encode & Hash</a>
+          <a href="/markdown-editor/">Markdown Editor</a>
+        </div>
+      </article>
+
+      <!-- GAMES -->
+      <article class="card sitemap-card">
+        <h3>🎮 Games & Entertainment</h3>
+        <div class="links">
+          <a href="/spin-wheel/">Spin Wheel</a>
+          <a href="/typing-test/">Typing Test</a>
+          <a href="/cyber-rush/">Cyber Rush</a>
+          <a href="/dice-roller/">Dice Roller</a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="empty" id="emptyMessage">
+      No matching pages found. Try another search.
+    </p>
+
+  </section>
+
+  <section class="seo-note">
+    <h2>About Eynop</h2>
+
+    <p>
+      Eynop brings together free online tools and productivity
+      utilities in one convenient place. From calculators and
+      image tools to media players, document scanners and
+      everyday productivity tools, Eynop helps you do more
+      with fewer apps.
+    </p>
+
+    <p>
+      Explore our <a href="/features/">complete features</a>,
+      learn about our <a href="/privacy/">privacy practices</a>,
+      and read our <a href="/security/">security information</a>.
+    </p>
+
+    <p>
+      Looking for the search engine sitemap?
+      Visit our <a href="/sitemap.xml">XML Sitemap</a>.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>
+      <a href="/">Home</a>
+      <a href="/features/">Features</a>
+      <a href="/about/">About</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/security/">Security</a>
+      <a href="/sitemap.xml">XML Sitemap</a>
+    </p>
+
+    <p>
+      © <span id="year">2026</span> Eynop.
+      Everything you need, in one place.
+    </p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const search = document.getElementById("siteSearch");
+    const cards = Array.from(
+      document.querySelectorAll(".sitemap-card")
+    );
+    const empty = document.getElementById("emptyMessage");
+
+    search.addEventListener("input", function () {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+
+      cards.forEach(function (card) {
+        const matches = card.textContent
+          .toLowerCase()
+          .includes(query);
+
+        card.hidden = !matches;
+
+        if (matches) visible++;
+      });
+
+      empty.style.display = visible === 0 ? "block" : "none";
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  })();
+</script>
+
+</body>
+</html>
