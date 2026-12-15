@@ -8,7 +8,7 @@ const args = process.argv.slice(2), withTools = args.includes('--tools') || args
 const srv = await startServer(); const b = await chromium.launch(); let failed = 0;
 const ctx = await b.newContext({ viewport: { width: 320, height: 640 }, serviceWorkers: 'block', deviceScaleFactor: 1 });
 const p = await ctx.newPage();
-await p.addInitScript(() => { localStorage.setItem('eynop.onboarded.v1', 'true'); localStorage.setItem('eynop.prefs.v2', JSON.stringify({ theme: 'light', themeAutoV1: 1, resume: false })); });
+await p.addInitScript((ids) => { ids.forEach((i) => localStorage.setItem('eynop.perm.' + i, '1')); localStorage.setItem('eynop.onboarded.v1', 'true'); localStorage.setItem('eynop.prefs.v2', JSON.stringify({ theme: 'light', themeAutoV1: 1, resume: false })); }, webTools().map((t) => t.id));
 await p.goto(srv.base + 'app/'); await p.waitForSelector('#hs-pw', { timeout: 4000 }).then(async () => { await p.fill('#hs-pw', 'correct-horse-9'); await p.fill('#hs-pw2', 'correct-horse-9'); await p.click('#hs-go'); await p.waitForTimeout(1200); }).catch(() => {});
 const ZOOM = 'html{font-size:200% !important}';
 // measure inside a document: page overflow plus visible controls whose right edge is past the viewport

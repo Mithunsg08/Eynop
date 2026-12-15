@@ -58,11 +58,13 @@ const FORCE = () => { // show common hidden overlays so their text is scanned to
 for (const id of ids) {
   await p.goto(srv.base + 'app/#/' + id); await p.waitForTimeout(1600);
   const f = p.frames().find(x => x !== p.mainFrame() && x.url().includes('/' + id + '/')); if (!f) { console.log('  skip ' + id + ' (no frame)'); continue; }
+  let toolBad = 0;
   for (const mode of ['page', 'overlays']) {
     if (mode === 'overlays') { await f.evaluate(FORCE).catch(() => {}); await p.waitForTimeout(1600); }
     const res = await f.evaluate(SCAN).catch(e => [{ t: 'scan error ' + e.message, ratio: 0 }]);
-    if (res.length) { failed += res.length; console.log(`  FAIL ${id} (${mode}) ${res.length} low-contrast text`); res.slice(0, 6).forEach(r => console.log(`       ${r.ratio}:1  "${r.t}"  ${r.sel}  ${r.fg} on ${r.bg}`)); }
+    if (res.length) { toolBad += res.length; failed += res.length; console.log(`  FAIL ${id} (${mode}) ${res.length} low-contrast text`); res.slice(0, 6).forEach(r => console.log(`       ${r.ratio}:1  "${r.t}"  ${r.sel}  ${r.fg} on ${r.bg}`)); }
   }
+  if (!toolBad) console.log('  PASS ' + id);
 }
 await b.close(); srv.close && srv.close();
 console.log(failed ? `\n${failed} low-contrast spots` : 'PASS: all text is readable');
