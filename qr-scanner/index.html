@@ -144,7 +144,7 @@ async function init(){
  let f;try{f=await BarcodeDetector.getSupportedFormats()}catch(e){f=['qr_code']}
  det=new BarcodeDetector({formats:f});return true}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const HK='heytools.qr.history.v1';let hist=[],locked=false;
+const HK='eynop.qr.history.v1';let hist=[],locked=false;
 try{const h=await HeySecure.getJSON(HK,[]);hist=Array.isArray(h)?h:[]}catch(e){locked=true;setTimeout(()=>alert('Your scan history could not be unlocked, so it will not be saved to avoid overwriting it. Please restart the app.'),300)}
 const saveH=()=>{if(locked)return;HeySecure.setJSON(HK,hist).catch(e=>{HeySecure.onError(e);if(!saveH.w){saveH.w=1;alert('Could not save securely: '+(e&&e.message))}})};
 const SHORT=['bit.ly','t.co','tinyurl.com','goo.gl','is.gd','ow.ly'];

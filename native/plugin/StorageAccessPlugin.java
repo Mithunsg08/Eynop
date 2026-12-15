@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -206,7 +206,7 @@ public class StorageAccessPlugin extends Plugin {
         done.put("cancelled", scanCancel); done.put("skippedPaths", skipList); done.put("error", error);
         notifyListeners("scanDone", done);
       }
-    }, "heytools-scan").start();
+    }, "eynop-scan").start();
   }
 
   @PluginMethod
@@ -305,6 +305,6 @@ public class StorageAccessPlugin extends Plugin {
           call.resolve(r);
         } catch (Exception e) { call.reject(String.valueOf(e.getMessage())); }
       }
-    }, "heytools-hash").start();
+    }, "eynop-hash").start();
   }
 }

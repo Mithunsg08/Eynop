@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.Manifest;
 import android.os.Build;
@@ -49,7 +49,7 @@ public class MainActivity extends BridgeActivity {
     dispatchToolOpen(intent);
   }
 
-  private void runWhenHeyToolsReady(final String javascript) {
+  private void runWhenEynopReady(final String javascript) {
     final Handler handler = new Handler(Looper.getMainLooper());
     final Runnable[] task = new Runnable[1];
     task[0] = new Runnable() {
@@ -60,7 +60,7 @@ public class MainActivity extends BridgeActivity {
       @Override public void run() {
         try {
           if (getBridge() == null || getBridge().getWebView() == null) { retry(); return; }
-          String wrapped = "(function(){if(!window.__HEYTOOLS_READY)return false;" + javascript + ";return true;})()";
+          String wrapped = "(function(){if(!window.__EYNOP_READY)return false;" + javascript + ";return true;})()";
           getBridge().getWebView().evaluateJavascript(wrapped, value -> {
             if (!"true".equals(value)) retry();
           });
@@ -83,24 +83,24 @@ public class MainActivity extends BridgeActivity {
   }
 
   private void dispatchAlarmOpen(final Intent intent) {
-    if (intent == null || !"com.heytools.ALARM_OPEN".equals(intent.getAction())) return;
-    runWhenHeyToolsReady("location.hash='#/alarm-clock'");
+    if (intent == null || !"com.eynop.ALARM_OPEN".equals(intent.getAction())) return;
+    runWhenEynopReady("location.hash='#/alarm-clock'");
   }
 
   /** The home-screen widget asks to open one tool. Only plain tool ids are accepted. */
   private void dispatchToolOpen(final Intent intent) {
-    if (intent == null || !HeyToolsWidget.ACTION_OPEN_TOOL.equals(intent.getAction())) return;
-    String id = intent.getStringExtra(HeyToolsWidget.EXTRA_TOOL);
+    if (intent == null || !EynopWidget.ACTION_OPEN_TOOL.equals(intent.getAction())) return;
+    String id = intent.getStringExtra(EynopWidget.EXTRA_TOOL);
     if (id == null || !id.matches("[a-z0-9-]{1,40}")) return;
-    runWhenHeyToolsReady("location.hash='#/" + id + "'");
+    runWhenEynopReady("location.hash='#/" + id + "'");
   }
 
   private void dispatchMediaAction(final Intent intent) {
-    if (intent == null || intent.getAction() == null || !intent.getAction().startsWith("com.heytools.MEDIA_")) return;
-    final String action = intent.getAction().substring("com.heytools.MEDIA_".length()).toLowerCase(java.util.Locale.US);
+    if (intent == null || intent.getAction() == null || !intent.getAction().startsWith("com.eynop.MEDIA_")) return;
+    final String action = intent.getAction().substring("com.eynop.MEDIA_".length()).toLowerCase(java.util.Locale.US);
     if (!("play".equals(action) || "pause".equals(action) || "toggle".equals(action) ||
           "next".equals(action) || "previous".equals(action) || "open".equals(action))) return;
-    runWhenHeyToolsReady("window.dispatchEvent(new CustomEvent('heytools:media-action',{detail:{action:'" + action + "'}}))");
+    runWhenEynopReady("window.dispatchEvent(new CustomEvent('eynop:media-action',{detail:{action:'" + action + "'}}))");
   }
 
   private void requestNotificationPermissionIfNeeded() {
@@ -122,14 +122,14 @@ public class MainActivity extends BridgeActivity {
       .setConstraints(network)
       .build();
     WorkManager.getInstance(this).enqueueUniqueWork(
-      "heytools-update-check-now", ExistingWorkPolicy.KEEP, immediate);
+      "eynop-update-check-now", ExistingWorkPolicy.KEEP, immediate);
 
     // Keep checking periodically while the app is not open.
     PeriodicWorkRequest periodic = new PeriodicWorkRequest.Builder(UpdateWorker.class, 3, TimeUnit.HOURS)
       .setConstraints(network)
       .build();
     WorkManager.getInstance(this).enqueueUniquePeriodicWork(
-      "heytools-update-check", ExistingPeriodicWorkPolicy.KEEP, periodic);
+      "eynop-update-check", ExistingPeriodicWorkPolicy.KEEP, periodic);
   }
 
   @Override

@@ -19,7 +19,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.clipboard.v1",
+   "pattern": "eynop.clipboard.v1",
    "class": "highly-sensitive",
    "encrypted": "app-only",
    "tool": "clipboard-manager",
@@ -28,7 +28,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.expenses.v1",
+   "pattern": "eynop.expenses.v1",
    "class": "highly-sensitive",
    "encrypted": "app-only",
    "tool": "expense-tracker",
@@ -37,7 +37,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.habits.v1",
+   "pattern": "eynop.habits.v1",
    "class": "highly-sensitive",
    "encrypted": "app-only",
    "tool": "habit-tracker",
@@ -55,7 +55,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.markdown.v1",
+   "pattern": "eynop.markdown.v1",
    "class": "highly-sensitive",
    "encrypted": "app-only",
    "tool": "markdown-editor",
@@ -73,7 +73,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.qr.history.v1",
+   "pattern": "eynop.qr.history.v1",
    "class": "highly-sensitive",
    "encrypted": "app-only",
    "tool": "qr-scanner",
@@ -100,7 +100,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "idb:heytools-flow",
+   "pattern": "idb:eynop-flow",
    "class": "personal",
    "encrypted": false,
    "tool": "eynop-flow",
@@ -109,7 +109,7 @@
    "exception": "Short-lived hand-off copy of a file the person just saved themselves, kept only in this browser's own storage and deleted on use or after 6 hours; nothing is uploaded."
   },
   {
-   "pattern": "idb:heytools-storage-last",
+   "pattern": "idb:eynop-storage-last",
    "class": "personal",
    "encrypted": false,
    "tool": "storage-analyzer",
@@ -189,7 +189,7 @@
    "exception": "Held in sessionStorage only, so it is cleared when the tab or app session ends; never in localStorage, never backed up. It is a revocable, scope-limited token, not encrypted with hs1."
   },
   {
-   "pattern": "heytools.water.v1",
+   "pattern": "eynop.water.v1",
    "class": "personal",
    "encrypted": "app-only",
    "tool": "water-tracker",
@@ -198,7 +198,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.focus.v1",
+   "pattern": "eynop.focus.v1",
    "class": "personal",
    "encrypted": "app-only",
    "tool": "focus-timer",
@@ -207,7 +207,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.breath.v1",
+   "pattern": "eynop.breath.v1",
    "class": "personal",
    "encrypted": "app-only",
    "tool": "breathing",
@@ -216,7 +216,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.tally.v1",
+   "pattern": "eynop.tally.v1",
    "class": "personal",
    "encrypted": "app-only",
    "tool": "tally-counter",
@@ -225,7 +225,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.timers.v1",
+   "pattern": "eynop.timers.v1",
    "class": "personal",
    "encrypted": "app-only",
    "tool": "countdown-timers",
@@ -234,7 +234,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.wheel.v1",
+   "pattern": "eynop.wheel.v1",
    "class": "personal",
    "encrypted": "app-only",
    "tool": "spin-wheel",
@@ -243,7 +243,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.split.v1",
+   "pattern": "eynop.split.v1",
    "class": "personal",
    "encrypted": "app-only",
    "tool": "split-bills",
@@ -252,7 +252,7 @@
    "exception": "On the public website (not the installed app) HeySecure intentionally keeps this record as plain local-only browser storage; encryption with a data password applies inside the Android app only."
   },
   {
-   "pattern": "heytools.typing.v1",
+   "pattern": "eynop.typing.v1",
    "class": "personal",
    "encrypted": false,
    "tool": "typing-test",
@@ -261,7 +261,7 @@
    "exception": "Typing speed scores only, no text is stored; intentionally plain so the test works without unlocking."
   },
   {
-   "pattern": "heytools.alarms.v1",
+   "pattern": "eynop.alarms.v1",
    "class": "personal",
    "encrypted": false,
    "tool": "alarm-clock",
@@ -270,7 +270,7 @@
    "exception": "Intentionally unencrypted: alarms must be readable immediately and by the native scheduler; they contain times and labels only."
   },
   {
-   "pattern": "sharedprefs:heytools_native_alarms",
+   "pattern": "sharedprefs:eynop_native_alarms",
    "class": "personal",
    "encrypted": false,
    "tool": "native",
@@ -284,11 +284,11 @@
    "encrypted": false,
    "tool": "native",
    "kind": "sharedprefs",
-   "why": "JSON array key inside heytools_native_alarms.",
-   "exception": "Same as heytools_native_alarms: direct-boot alarm schedule, intentionally unencrypted."
+   "why": "JSON array key inside eynop_native_alarms.",
+   "exception": "Same as eynop_native_alarms: direct-boot alarm schedule, intentionally unencrypted."
   },
   {
-   "pattern": "sharedprefs:heytools_clipq",
+   "pattern": "sharedprefs:eynop_clipq",
    "class": "personal",
    "encrypted": false,
    "tool": "clipboard-manager",
@@ -297,7 +297,7 @@
    "exception": "Not encrypted while waiting (the app cannot unlock the encrypted history in the background). It is app-private, excluded from backup, and emptied into the encrypted history the next time the Clipboard Manager opens."
   },
   {
-   "pattern": "sharedprefs:heytools_alarm_log",
+   "pattern": "sharedprefs:eynop_alarm_log",
    "class": "personal",
    "encrypted": false,
    "tool": "native",
@@ -306,7 +306,7 @@
    "exception": "Diagnostic log of alarm fire times; no content, intentionally unencrypted so it works at boot."
   },
   {
-   "pattern": "sharedprefs:heytools_play_log",
+   "pattern": "sharedprefs:eynop_play_log",
    "class": "personal",
    "encrypted": false,
    "tool": "native",
@@ -315,7 +315,7 @@
    "exception": "Diagnostic log; intentionally unencrypted, can be cleared from the app."
   },
   {
-   "pattern": "heytools.devicetest.v1",
+   "pattern": "eynop.devicetest.v1",
    "class": "preferences",
    "encrypted": false,
    "tool": "device-test",
@@ -324,7 +324,7 @@
    "exception": "Plain local storage; holds only the tester's own test answers and is cleared with Start over."
   },
   {
-   "pattern": "heytools.errlog",
+   "pattern": "eynop.errlog",
    "class": "temporary",
    "encrypted": false,
    "tool": "app",
@@ -333,7 +333,7 @@
    "exception": "Diagnostic log; holds no typed text, stays on the device, copied only when the user taps Copy error log, cleared by the user or Delete all data."
   },
   {
-   "pattern": "heytools.playlog",
+   "pattern": "eynop.playlog",
    "class": "personal",
    "encrypted": false,
    "tool": "app",
@@ -342,7 +342,7 @@
    "exception": "Diagnostic log; intentionally unencrypted, cleared by the user or Delete all data."
   },
   {
-   "pattern": "sharedprefs:heytools_guard",
+   "pattern": "sharedprefs:eynop_guard",
    "class": "personal",
    "encrypted": false,
    "tool": "charge-guard",
@@ -450,7 +450,7 @@
    "exception": "Intentionally unencrypted: media library files; encrypting would break playback and large-file performance."
   },
   {
-   "pattern": "heytools.recent.v1",
+   "pattern": "eynop.recent.v1",
    "class": "personal",
    "encrypted": false,
    "tool": "app",
@@ -459,7 +459,7 @@
    "exception": "Which tools were opened recently; low sensitivity, intentionally plain for fast startup."
   },
   {
-   "pattern": "heytools.last.v1",
+   "pattern": "eynop.last.v1",
    "class": "personal",
    "encrypted": false,
    "tool": "app",
@@ -468,7 +468,7 @@
    "exception": "Low sensitivity, intentionally plain for fast startup."
   },
   {
-   "pattern": "heytools.iid",
+   "pattern": "eynop.iid",
    "class": "personal",
    "encrypted": false,
    "tool": "heytrack",
@@ -486,7 +486,7 @@
    "exception": "Speed numbers only; intentionally plain."
   },
   {
-   "pattern": "heytools.site.look.v1",
+   "pattern": "eynop.site.look.v1",
    "class": "preferences",
    "encrypted": false,
    "tool": "website",
@@ -494,7 +494,7 @@
    "why": "Website theme and font choice, read before paint to avoid a flash; separate from the app; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.site.theme.v1",
+   "pattern": "eynop.site.theme.v1",
    "class": "preferences",
    "encrypted": false,
    "tool": "website",
@@ -502,7 +502,7 @@
    "why": "Website theme choice (light or dark) read in <head> before paint to avoid a flash; separate from the app; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.prefs.v2",
+   "pattern": "eynop.prefs.v2",
    "class": "preferences",
    "encrypted": false,
    "tool": "app",
@@ -510,7 +510,7 @@
    "why": "App theme/layout preferences (read before startup by theme-init.js); no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.layout.v1",
+   "pattern": "eynop.layout.v1",
    "class": "preferences",
    "encrypted": false,
    "tool": "app",
@@ -518,7 +518,7 @@
    "why": "Home screen tool order, hidden and pinned tools; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.onboarded.v1",
+   "pattern": "eynop.onboarded.v1",
    "class": "preferences",
    "encrypted": false,
    "tool": "app",
@@ -526,7 +526,7 @@
    "why": "Onboarding finished flag; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.note.closed.v1",
+   "pattern": "eynop.note.closed.v1",
    "class": "preferences",
    "encrypted": false,
    "tool": "app",
@@ -534,7 +534,7 @@
    "why": "Whether the home screen tip was closed; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.notif.asked",
+   "pattern": "eynop.notif.asked",
    "class": "preferences",
    "encrypted": false,
    "tool": "app",
@@ -542,7 +542,7 @@
    "why": "Notification prompt shown flag; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.notif.prefs.v1",
+   "pattern": "eynop.notif.prefs.v1",
    "class": "preferences",
    "encrypted": false,
    "tool": "heynotify",
@@ -550,7 +550,7 @@
    "why": "Reminder notification preferences; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.update.seen",
+   "pattern": "eynop.update.seen",
    "class": "preferences",
    "encrypted": false,
    "tool": "app",
@@ -558,7 +558,7 @@
    "why": "Last update version the person saw; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.update.checked",
+   "pattern": "eynop.update.checked",
    "class": "preferences",
    "encrypted": false,
    "tool": "app",
@@ -566,7 +566,7 @@
    "why": "Last update check time; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.perm.*",
+   "pattern": "eynop.perm.*",
    "class": "preferences",
    "encrypted": false,
    "tool": "app",
@@ -574,7 +574,7 @@
    "why": "Per-tool permission explainer shown flags; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.applock",
+   "pattern": "eynop.applock",
    "class": "preferences",
    "encrypted": false,
    "tool": "app",
@@ -582,7 +582,7 @@
    "why": "App lock on/off flag (the lock itself is Android biometric); no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.track.consent",
+   "pattern": "eynop.track.consent",
    "class": "preferences",
    "encrypted": false,
    "tool": "privacy-dashboard",
@@ -590,7 +590,7 @@
    "why": "Download counting consent flag; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.install.dismissed",
+   "pattern": "eynop.install.dismissed",
    "class": "preferences",
    "encrypted": false,
    "tool": "install-prompt",
@@ -598,7 +598,7 @@
    "why": "Install banner dismissed flag; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.expense.remind",
+   "pattern": "eynop.expense.remind",
    "class": "preferences",
    "encrypted": false,
    "tool": "expense-tracker",
@@ -606,7 +606,7 @@
    "why": "Expense reminder on/off and time; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.habits.remind",
+   "pattern": "eynop.habits.remind",
    "class": "preferences",
    "encrypted": false,
    "tool": "habit-tracker",
@@ -614,7 +614,7 @@
    "why": "Habit reminder on/off and time; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.remind.v1",
+   "pattern": "eynop.remind.v1",
    "class": "preferences",
    "encrypted": false,
    "tool": "heyremind",
@@ -622,7 +622,7 @@
    "why": "Reminder schedules (how often, start and stop times, alarm style) and the reminder text; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.alarmgroups.v1",
+   "pattern": "eynop.alarmgroups.v1",
    "class": "preferences",
    "encrypted": false,
    "tool": "heynotify",
@@ -695,7 +695,7 @@
    "why": "Recorder quality and audio settings; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "idb:heytools-alarm-tones",
+   "pattern": "idb:eynop-alarm-tones",
    "class": "personal",
    "encrypted": false,
    "tool": "alarm-clock",
@@ -952,7 +952,7 @@
    "why": "Stopwatch state; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "sharedprefs:heytools_prefs",
+   "pattern": "sharedprefs:eynop_prefs",
    "class": "preferences",
    "encrypted": false,
    "tool": "native",
@@ -960,7 +960,7 @@
    "why": "Auto-update switch; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "sharedprefs:heytools_update",
+   "pattern": "sharedprefs:eynop_update",
    "class": "preferences",
    "encrypted": false,
    "tool": "native",
@@ -968,7 +968,7 @@
    "why": "Update notified version; no personal content, intentionally unencrypted."
   },
   {
-   "pattern": "heytools.pending.notification",
+   "pattern": "eynop.pending.notification",
    "class": "temporary",
    "encrypted": false,
    "tool": "app",
@@ -976,7 +976,7 @@
    "why": "One-shot hand-off of a tapped notification to a tool; removed when read."
   },
   {
-   "pattern": "heytools.screen.pending",
+   "pattern": "eynop.screen.pending",
    "class": "temporary",
    "encrypted": false,
    "tool": "recorder",
@@ -984,7 +984,7 @@
    "why": "One-shot hand-off of a screen-recording request; removed when read."
   },
   {
-   "pattern": "heytools.media.active",
+   "pattern": "eynop.media.active",
    "class": "temporary",
    "encrypted": false,
    "tool": "app",
@@ -1016,7 +1016,7 @@
    "why": "sessionStorage: Spotify PKCE code verifier; cleared when the session ends and after login."
   },
   {
-   "pattern": "cache:heytools-app-v*",
+   "pattern": "cache:eynop-app-v*",
    "class": "public",
    "encrypted": false,
    "tool": "service-worker",

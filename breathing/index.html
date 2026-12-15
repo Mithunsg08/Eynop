@@ -104,7 +104,7 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 <script>
 (async function(){
 let locked=false;const SAVE=(k,v)=>{if(locked)return;HeySecure.setJSON(k,v).catch(e=>{HeySecure.onError(e);if(!SAVE.w){SAVE.w=1;alert('Could not save securely: '+(e&&e.message))}})};const LOCK=()=>{locked=true;setTimeout(()=>alert('Your saved data could not be unlocked, so changes will not be saved to avoid overwriting it. Please restart the app.'),300)};
-const $=id=>document.getElementById(id),K='heytools.breath.v1';
+const $=id=>document.getElementById(id),K='eynop.breath.v1';
 const PAT=[{n:'Box 4-4-4-4',p:[['Breathe in',4],['Hold',4],['Breathe out',4],['Hold',4]]},{n:'Relax 4-7-8',p:[['Breathe in',4],['Hold',7],['Breathe out',8]]},{n:'Calm 5-5',p:[['Breathe in',5],['Breathe out',5]]},{n:'Energise 6-2',p:[['Breathe in',6],['Hold',2],['Breathe out',4]]}];
 let pat=0,mins=3,run=false,raf=0,t0=0,st;try{st=(await HeySecure.getJSON(K,{}))||{}}catch(e){st={};LOCK()}st.n=st.n||0;
 $('pat').innerHTML=PAT.map((x,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===0)+'" type="button">'+x.n+'</button>').join('');

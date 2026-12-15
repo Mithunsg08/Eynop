@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.app.KeyguardManager;
 import android.app.admin.DevicePolicyManager;
@@ -46,14 +46,14 @@ import java.util.Locale;
  * plug and unplug broadcasts to apps that are not running.
  */
 public class ChargeGuardService extends Service implements SensorEventListener {
-  static final String ACTION_ARM = "com.heytools.GUARD_ARM";
-  static final String ACTION_DISARM = "com.heytools.GUARD_DISARM";
-  static final String ACTION_STOP = "com.heytools.GUARD_STOP";
-  static final String ACTION_TEST = "com.heytools.GUARD_TEST";
-  static final String ACTION_CONFIG = "com.heytools.GUARD_CONFIG";
-  static final String ACTION_BOOT = "com.heytools.GUARD_BOOT";
-  static final String PREFS = "heytools_guard";
-  private static final String CH_STATUS = "heytools_guard_status", CH_ALERT = "heytools_guard_alert", CH_LIMIT = "heytools_guard_limit";
+  static final String ACTION_ARM = "com.eynop.GUARD_ARM";
+  static final String ACTION_DISARM = "com.eynop.GUARD_DISARM";
+  static final String ACTION_STOP = "com.eynop.GUARD_STOP";
+  static final String ACTION_TEST = "com.eynop.GUARD_TEST";
+  static final String ACTION_CONFIG = "com.eynop.GUARD_CONFIG";
+  static final String ACTION_BOOT = "com.eynop.GUARD_BOOT";
+  static final String PREFS = "eynop_guard";
+  private static final String CH_STATUS = "eynop_guard_status", CH_ALERT = "eynop_guard_alert", CH_LIMIT = "eynop_guard_limit";
   private static final int NID = 83001, NID_LIMIT = 83002;
 
   /** Read by the plugin so the page can show what the guard is doing. */

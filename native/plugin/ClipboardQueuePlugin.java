@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -27,10 +27,10 @@ import org.json.JSONObject;
  */
 @CapacitorPlugin(name = "ClipQueue")
 public class ClipboardQueuePlugin extends Plugin {
-  static final String PREFS = "heytools_clipq";
+  static final String PREFS = "eynop_clipq";
   static final String KEY_ITEMS = "items";
   static final String KEY_ON = "on";
-  static final String CHANNEL = "heytools_clip";
+  static final String CHANNEL = "eynop_clip";
   static final int NOTE_ID = 4207;
   static final int MAX_ITEMS = 1000;
   static final int MAX_CHARS = 200000;

@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -13,15 +13,15 @@ import android.widget.RemoteViews;
  * Home-screen widget: a clock and date plus one-tap buttons that open a tool.
  * It shows no private data and makes no network requests.
  */
-public class HeyToolsWidget extends AppWidgetProvider {
-  public static final String ACTION_OPEN_TOOL = "com.heytools.OPEN_TOOL";
+public class EynopWidget extends AppWidgetProvider {
+  public static final String ACTION_OPEN_TOOL = "com.eynop.OPEN_TOOL";
   public static final String EXTRA_TOOL = "tool";
 
   private static void bind(Context c, RemoteViews v, int viewId, String tool) {
     Intent i = new Intent(c, MainActivity.class);
     i.setAction(ACTION_OPEN_TOOL);
     i.putExtra(EXTRA_TOOL, tool);
-    i.setData(Uri.parse("heytools://tool/" + tool));           // unique data keeps each PendingIntent separate
+    i.setData(Uri.parse("eynop://tool/" + tool));           // unique data keeps each PendingIntent separate
     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
     int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
     v.setOnClickPendingIntent(viewId, PendingIntent.getActivity(c, tool.hashCode(), i, flags));

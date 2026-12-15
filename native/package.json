@@ -1,5 +1,5 @@
 {
-  "name": "heytools-android",
+  "name": "eynop-android",
   "private": true,
   "version": "1.0.0",
   "description": "Android wrapper for Eynop. Adds access to the videos and music stored on the phone.",

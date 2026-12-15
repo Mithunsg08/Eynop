@@ -6,7 +6,7 @@ const shots = process.argv.includes('--shots') ? process.argv[process.argv.index
 const srv = await startServer(); const b = await chromium.launch(); let failed = 0;
 const ok = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) failed++; };
 const ctx = await b.newContext({ viewport: { width: 393, height: 800 }, serviceWorkers: 'block' });
-await ctx.addInitScript(() => { localStorage.setItem('heytools.onboarded.v1', 'true'); });
+await ctx.addInitScript(() => { localStorage.setItem('eynop.onboarded.v1', 'true'); });
 const q = await ctx.newPage(); const errs = []; q.on('pageerror', e => errs.push(e.message));
 await q.goto(srv.base + 'app/');
 await q.waitForSelector('#hs-pw', { timeout: 4000 }).then(async () => { await q.fill('#hs-pw', 'correct-horse-9'); await q.fill('#hs-pw2', 'correct-horse-9'); await q.click('#hs-go'); }).catch(() => {});

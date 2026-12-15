@@ -51,7 +51,7 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Start local static server
-        run: python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/heytools-http.log 2>&1 &
+        run: python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/eynop-http.log 2>&1 &
       - name: Smoke test homepage and every local tool page
         run: node scripts/smoke-browser.mjs
       - name: Open every tool at phone and desktop width (errors, overflow, offline leaks)

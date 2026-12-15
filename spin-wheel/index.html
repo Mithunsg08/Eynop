@@ -136,7 +136,7 @@ button.x{min-height:44px;min-width:44px}
 <script>
 (async function(){
 let locked=false;const SAVE=(k,v)=>{if(locked)return;HeySecure.setJSON(k,v).catch(e=>{HeySecure.onError(e);if(!SAVE.w){SAVE.w=1;alert('Could not save securely: '+(e&&e.message))}})};const LOCK=()=>{locked=true;setTimeout(()=>alert('Your saved data could not be unlocked, so changes will not be saved to avoid overwriting it. Please restart the app.'),300)};
-const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d'),K='heytools.wheel.v1';
+const $=id=>document.getElementById(id),cv=$('cv'),c=cv.getContext('2d'),K='eynop.wheel.v1';
 const PRE={'Yes / No':'Yes\nNo','Dinner':'Pizza\nBurger\nSushi\nPasta\nSalad\nTacos\nBiryani\nNoodles','Truth or dare':'Truth\nDare','1 to 10':'1\n2\n3\n4\n5\n6\n7\n8\n9\n10','Coin flip':'Heads\nTails'};
 $('pre').innerHTML=Object.keys(PRE).map(k=>'<button class="chip" type="button" data-k="'+k+'">'+k+'</button>').join('');
 const PAL={rainbow:{n:'Rainbow',h:0,sp:360,s:78},ocean:{n:'Ocean',h:175,sp:75,s:72},sunset:{n:'Sunset',h:345,sp:75,s:82},forest:{n:'Forest',h:75,sp:90,s:56},candy:{n:'Candy',h:285,sp:90,s:74},mono:{n:'Mono',h:215,sp:0,s:12}};

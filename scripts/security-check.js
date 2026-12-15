@@ -40,7 +40,7 @@ if (backupSrc.includes("name: 'AES-GCM', length: 256") &&
     backupSrc.includes("iterations: iter") && backupSrc.includes("iterations || 310000") &&
     backupSrc.includes("additionalData: te().encode(AAD)")) pass('Exported backups use password-derived AES-256-GCM with authenticated metadata');
 else fail('Encrypted backup implementation or authenticated encryption parameters are missing');
-if (backupSrc.includes("heytools-encrypted-backup") &&
+if (backupSrc.includes("eynop-encrypted-backup") &&
     appSource.includes("This is an older, unencrypted backup")) pass('Encrypted backups are recognized and legacy plaintext restores require warning confirmation');
 else fail('Encrypted backup restore or legacy plaintext warning is missing');
 if (backupSrc.includes("!SKIP.test(k)") && backupSrc.includes("hs1:|hs2")) pass('Backup restore filters reserved credential and internal keys');
@@ -73,7 +73,7 @@ if (alarmScheduler.includes('createDeviceProtectedStorageContext()') &&
 else fail('Alarm schedule direct-boot storage path changed; reboot behavior requires review');
 
 const tracking = read('heytrack.js');
-if (/heytools\.track\.consent['"]\)\s*!==\s*'yes'/.test(tracking)) pass('Optional event tracking requires explicit consent');
+if (/eynop\.track\.consent['"]\)\s*!==\s*'yes'/.test(tracking)) pass('Optional event tracking requires explicit consent');
 else fail('Tracking consent guard is missing');
 
 if (failures.length) {

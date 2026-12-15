@@ -16,7 +16,7 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 - **Security, described plainly:** https://eynop.com/security/
 - **Contact:** info@eynop.com
 
-> Eynop was called HeyTools until December 2026. Some internal names keep the old spelling on purpose so nothing breaks: the Android package `com.heytools.app` (changing it would stop updates installing over existing copies), storage keys such as `heytools.prefs.v2`, the service worker file `heytools-sw.js`, and the `HeyTools.apk` update file that older installs still look for. The website and app use the new name.
+> Eynop was called Eynop until December 2026. Some internal names keep the old spelling on purpose so nothing breaks: the Android package `com.eynop.app` (changing it would stop updates installing over existing copies), storage keys such as `eynop.prefs.v2`, the service worker file `eynop-sw.js`, and the `Eynop.apk` update file that older installs still look for. The website and app use the new name.
 
 ## What makes it different
 
@@ -92,7 +92,7 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 `eynop-flow.js` is a small shared script that moves a file from one tool to the next without saving it.
 
 - **What you see:** a **Next step** button beside Download on the result screen of Document Scanner, Image Compress, Image Resizer, Universal Converter, Background Removal, Video Loop, Barcode Generate and Geo Camera (right after a photo and in its viewer). It opens a "What do you want to do next?" card listing only the tools that fit that file.
-- **How it works:** the file is copied into this browser's own storage (IndexedDB database `heytools-flow`), the next tool opens, finds it and puts it into its normal file picker, then deletes it. Leftovers are deleted after 6 hours. Nothing is uploaded.
+- **How it works:** the file is copied into this browser's own storage (IndexedDB database `eynop-flow`), the next tool opens, finds it and puts it into its normal file picker, then deletes it. Leftovers are deleted after 6 hours. Nothing is uploaded.
 - **Adding it to a tool:** load `../eynop-flow.js` in `<head>`, then call `EynopFlow.attach(buttonBesideDownload, () => [{ blob, name }])` (or an array of `{ label, get }` when there are several versions). To make a tool *receive* files, load the script and make sure it has a normal `<input type="file">` with the right `accept`; nothing else is needed.
 - **Which tools are offered for which file type:** the `NEXT` list at the top of `eynop-flow.js`.
 - **Checked by:** `scripts/test-flow.mjs`.
@@ -114,7 +114,7 @@ This list says what is and is not proven, so you do not have to guess.
 | --- | --- |
 | `app/` | The app shell: home screen, settings, onboarding, tool registry (`tools.js`), native bridge |
 | `<tool>/index.html` | One self-contained page per tool |
-| `heytools-sw.js` | Service worker: small shell first, then every tool, font and library in the background |
+| `eynop-sw.js` | Service worker: small shell first, then every tool, font and library in the background |
 | `heynotify.js` | Notifications and alarms (Android native plugin, browser fallback) |
 | `heyremind.js` | Shared reminder settings (every 5 minutes, hourly, at a set time, ring like an alarm) |
 | `eynop-flow.js` | Workflows: passes a result from one tool to the next (Compress, Resize, PDF...) |
@@ -137,9 +137,9 @@ node scripts/build-notices.js <dir with node_modules>   # license files (see ven
 python3 -m http.server 8000       # then open http://localhost:8000/app/
 ```
 
-**Add a tool:** create `<id>/index.html`, add a line to `app/tools.js`, add the id to `TOOLS` in `heytools-sw.js`, then run `seo-normalize.js`, `make-og.py` and `validate-repo.js`. Use `../fonts/fonts.css` for fonts and put any library in `vendor/` with an exact version. Never link Google Fonts or a CDN from a tool that is marked *Works offline*.
+**Add a tool:** create `<id>/index.html`, add a line to `app/tools.js`, add the id to `TOOLS` in `eynop-sw.js`, then run `seo-normalize.js`, `make-og.py` and `validate-repo.js`. Use `../fonts/fonts.css` for fonts and put any library in `vendor/` with an exact version. Never link Google Fonts or a CDN from a tool that is marked *Works offline*.
 
-**Release:** bump `VERSION` in `heytools-sw.js` whenever the app shell or a tool changes. Android builds run from GitHub Actions. Keep the signing key safe (see [SECURITY.md](SECURITY.md)).
+**Release:** bump `VERSION` in `eynop-sw.js` whenever the app shell or a tool changes. Android builds run from GitHub Actions. Keep the signing key safe (see [SECURITY.md](SECURITY.md)).
 
 ## Android app notes
 

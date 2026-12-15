@@ -6,7 +6,7 @@
   'use strict';
   if (window.HeyLook) return;
   var THEMES = /*THEMES*/[], FONTS = /*FONTS*/[];
-  var KEY = 'heytools.site.look.v1', APP = 'heytools.prefs.v2', DEF = { theme: 'sand', font: 'lora' };
+  var KEY = 'eynop.site.look.v1', APP = 'eynop.prefs.v2', DEF = { theme: 'sand', font: 'lora' };
   var T = {}, F = {}; THEMES.forEach(function (t) { T[t.id] = t; }); FONTS.forEach(function (f) { F[f.id] = f; });
   var d = document.documentElement, cur = { theme: DEF.theme, font: DEF.font };
   function rd(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }

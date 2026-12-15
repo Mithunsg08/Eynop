@@ -171,7 +171,7 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
 <script>
 (function () {
   'use strict';
-  var KEY = 'heytools.alarms.v1', $ = function (i) { return document.getElementById(i); };
+  var KEY = 'eynop.alarms.v1', $ = function (i) { return document.getElementById(i); };
   var DAYS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'], DAYNAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var formEvery = 0, formCustom = false, formStart = 'time', alarms = [], editing = null, formDays = [], formTone = 'classic', stopPreview = null, stopRing = null, ringing = null;
   try { alarms = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { alarms = []; }
@@ -430,15 +430,15 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
     else if (id === 'stop' && a && !a.days.length) { a.on = false; sync(); render(); }
   }
   function receiveAlarmAction(e) {
-    if (e.origin !== location.origin || !e.data || e.data.type !== 'heytools:notification-action' ||
+    if (e.origin !== location.origin || !e.data || e.data.type !== 'eynop:notification-action' ||
         !e.data.payload || e.data.payload.group !== 'alarm-snooze') return;
     handleAlarmNotificationAction(e.data.payload.action, e.data.payload.notification);
   }
   window.addEventListener('message', receiveAlarmAction);
   try {
-    var pendingAlarmAction = JSON.parse(localStorage.getItem('heytools.pending.notification') || 'null');
+    var pendingAlarmAction = JSON.parse(localStorage.getItem('eynop.pending.notification') || 'null');
     if (pendingAlarmAction && pendingAlarmAction.tool === 'alarm-clock' && Date.now() - pendingAlarmAction.createdAt < 86400000) {
-      localStorage.removeItem('heytools.pending.notification');
+      localStorage.removeItem('eynop.pending.notification');
       handleAlarmNotificationAction(pendingAlarmAction.action, pendingAlarmAction.notification);
     }
   } catch (e) {}

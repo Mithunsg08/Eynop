@@ -72,8 +72,8 @@
     var win = c.start === 'now' ? 'starting now' + (c.end ? ' until ' + clock(c.end) : '') : 'from ' + clock(c.startTime) + ' to ' + clock(c.end || '22:00') + ' each day';
     return how + ' ' + every(c) + ', ' + win + '.';
   }
-  function read() { try { var m = JSON.parse(localStorage.getItem('heytools.remind.v1') || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } }
-  function write(m) { try { localStorage.setItem('heytools.remind.v1', JSON.stringify(m)); } catch (e) {} }
+  function read() { try { var m = JSON.parse(localStorage.getItem('eynop.remind.v1') || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } }
+  function write(m) { try { localStorage.setItem('eynop.remind.v1', JSON.stringify(m)); } catch (e) {} }
   function get(group) { return clean(read()[group]); }
   function items(group, cfg, now) {
     var c = clean(cfg), meta = c.meta || {}, P = plan(c, now), base = +meta.base || 600000, ab = +meta.alarmBase || ALARM_BASE, list = [], kind = meta.kind || '';

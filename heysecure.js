@@ -12,10 +12,10 @@
   'use strict';
   /* Same-origin tool pages inside the app share the app shell's instance, so one unlock covers every tool. */
   try { if (root.top && root.top !== root && root.top.HeySecure && root.top.HeySecure.__core) { root.HeySecure = root.top.HeySecure; return; } } catch (e) {}
-  var PREFIX = 'hs1:', META = 'hs2meta', AAD1 = 'heytools-secure-record-v1:', AAD2 = 'heytools-secure-record-v2:', AADW = 'heytools-key-wrap-v2';
+  var PREFIX = 'hs1:', META = 'hs2meta', AAD1 = 'eynop-secure-record-v1:', AAD2 = 'eynop-secure-record-v2:', AADW = 'eynop-key-wrap-v2';
   var KEY_RE = /^[A-Za-z0-9_.:-]{1,120}$/, MAX = 1024 * 1024, ITER = 600000, MIN_PW = 10;
-  var SECURE_KEYS = ['notes-and-todo:v1', 'heytools.expenses.v1', 'heytools.habits.v1', 'heytools.split.v1', 'heytools.water.v1',
-    'heytools.focus.v1', 'heytools.breath.v1', 'heytools.tally.v1', 'heytools.timers.v1', 'heytools.wheel.v1', 'heytools.markdown.v1',
+  var SECURE_KEYS = ['notes-and-todo:v1', 'eynop.expenses.v1', 'eynop.habits.v1', 'eynop.split.v1', 'eynop.water.v1',
+    'eynop.focus.v1', 'eynop.breath.v1', 'eynop.tally.v1', 'eynop.timers.v1', 'eynop.wheel.v1', 'eynop.markdown.v1',
     'wc-text', 'md-history'];
   var CHUNK = 4 * 1024 * 1024, QUICK = 'hs2quick', DEV = 'hs2dev', DEVCTX = 'hs-dev';
   var te = typeof TextEncoder !== 'undefined' ? new TextEncoder() : null;
@@ -494,7 +494,7 @@
         for (var i = 0; i < n; i++) (function (i) {
           p = p.then(function () { return blob.slice(i * CHUNK, Math.min(blob.size, (i + 1) * CHUNK)).arrayBuffer(); }).then(function (buf) {
             var iv = root.crypto.getRandomValues(new Uint8Array(12));
-            return subtle().encrypt({ name: 'AES-GCM', iv: iv, additionalData: te.encode('heytools-blob-v2:' + ctx + ':' + i + ':' + n) }, dek, buf).then(function (ct) { out.push({ iv: iv, data: ct }); });
+            return subtle().encrypt({ name: 'AES-GCM', iv: iv, additionalData: te.encode('eynop-blob-v2:' + ctx + ':' + i + ':' + n) }, dek, buf).then(function (ct) { out.push({ iv: iv, data: ct }); });
           });
         })(i);
         return p.then(function () { return { v: 2, type: blob.type || '', size: blob.size, chunks: out }; });
@@ -506,7 +506,7 @@
         for (var i = 0; i < n; i++) (function (i) {
           p = p.then(function () {
             var c = env.chunks[i];
-            return subtle().decrypt({ name: 'AES-GCM', iv: c.iv, additionalData: te.encode('heytools-blob-v2:' + ctx + ':' + i + ':' + n) }, dek, c.data).then(function (pt) { parts.push(pt); });
+            return subtle().decrypt({ name: 'AES-GCM', iv: c.iv, additionalData: te.encode('eynop-blob-v2:' + ctx + ':' + i + ':' + n) }, dek, c.data).then(function (pt) { parts.push(pt); });
           });
         })(i);
         return p.then(function () { return new Blob(parts, { type: env.type || '' }); });

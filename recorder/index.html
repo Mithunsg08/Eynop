@@ -738,12 +738,12 @@ async function finishNative(r){
 }
 /* a recording that ended while this page was not open (for example, stopped from the notification) */
 function checkPending(){
-  let p=null;try{p=JSON.parse(localStorage.getItem('heytools.screen.pending')||'null')}catch(e){}
+  let p=null;try{p=JSON.parse(localStorage.getItem('eynop.screen.pending')||'null')}catch(e){}
   if(!p||!p.path)return;
-  try{localStorage.removeItem('heytools.screen.pending')}catch(e){}
+  try{localStorage.removeItem('eynop.screen.pending')}catch(e){}
   nat=true;finishNative(p);
 }
-addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='heytools:screen-finished')checkPending()});
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='eynop:screen-finished')checkPending()});
 if(nativeScreen)checkPending();
 rec.onclick=()=>state==='idle'?start():stop();
 async function togglePause(){

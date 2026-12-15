@@ -2,7 +2,7 @@
 
 `hey-ui.css` (repo root) is a small, optional stylesheet for shared states. It does not restyle a tool: every class is prefixed `hey-` and every token is `--hey-*`, so it cannot clash with a tool's own CSS.
 
-Use it from a tool with `<link rel="stylesheet" href="../hey-ui.css">`. The tool stays a single `index.html`. The file is in the service worker precache (`heytools-sw.js`).
+Use it from a tool with `<link rel="stylesheet" href="../hey-ui.css">`. The tool stays a single `index.html`. The file is in the service worker precache (`eynop-sw.js`).
 
 ## What is in it
 - **Tokens**: colour, radius (`--hey-r-*`), shadow (`--hey-shadow-*`), type scale (`--hey-fs-*`), spacing (`--hey-s-*`). Light and dark follow `prefers-color-scheme`.
@@ -37,7 +37,7 @@ Inside the app every tool opens under ONE slim bar (`.top`: 52px + safe-area ins
 Camera-like tools that need the whole screen are listed in `FULLSCREEN_TOOLS` in `app/app.js` (`geo-camera`, `qr-scanner`, `document-scanner`, `flashlight`). For these the shell sets `body.fs-tool`, hides the bar and shows only a small floating back button. To add one, add its id to that array.
 
 ## Website themes
-Generated pages and `privacy/` offer exactly two themes: pure black with white text and pure white with black text. The system setting is the default; a header toggle saves the choice in `localStorage` key `heytools.site.theme.v1` (registered in `storage-policy.json`, separate from the app's keys). An inline script in `<head>` sets `data-theme` before paint.
+Generated pages and `privacy/` offer exactly two themes: pure black with white text and pure white with black text. The system setting is the default; a header toggle saves the choice in `localStorage` key `eynop.site.theme.v1` (registered in `storage-policy.json`, separate from the app's keys). An inline script in `<head>` sets `data-theme` before paint.
 
 ## In-app uniform layer (`html[data-hey-app]`)
 Inside the app every tool must look the same, whatever its own theme or marketing page looks like. The shell (`markApp` in `app/app.js`) sets `data-hey-app="1"` on the tool frame's `<html>` as soon as the document exists (before first paint, from the same early-injection path as the page-text hiding), pushes the `--hs-*` variables, and forces `data-theme` to the app tone (a MutationObserver re-applies it if the tool sets its own saved theme later). Video Player and Music Player (`OWN_UI`) have their own full UI and are not put through this layer.
@@ -49,7 +49,7 @@ Section 8 of `hey-skin.css` then applies `!important` rules: pure black / white 
 - Not covered: `earth-zipcode` loads Tailwind from a CDN, so its overlay chrome is checked online only.
 
 ## Fonts (Settings → Font)
-Ten self-hosted fonts (all SIL OFL, files in `fonts/`, listed in `fonts/LICENSES.md`): Geist (default), Inter, Plus Jakarta Sans, Outfit, Sora (modern), Nunito, Fredoka (curved), Poppins (round), Lora (serif), JetBrains Mono (code). The choice is stored in `heytools.prefs.v2` (`font`). The shell sets `--app-font` on the app and pushes `--hs-font` and `--app-font` into every open tool frame (and loads `fonts/fonts.css` there), so the font and the theme change live and apply to every tool. Tested by `scripts/test-theme-font.mjs`. Not covered: text drawn on a canvas, and the two players (`OWN_UI`) keep their own display type for artwork.
+Ten self-hosted fonts (all SIL OFL, files in `fonts/`, listed in `fonts/LICENSES.md`): Geist (default), Inter, Plus Jakarta Sans, Outfit, Sora (modern), Nunito, Fredoka (curved), Poppins (round), Lora (serif), JetBrains Mono (code). The choice is stored in `eynop.prefs.v2` (`font`). The shell sets `--app-font` on the app and pushes `--hs-font` and `--app-font` into every open tool frame (and loads `fonts/fonts.css` there), so the font and the theme change live and apply to every tool. Tested by `scripts/test-theme-font.mjs`. Not covered: text drawn on a canvas, and the two players (`OWN_UI`) keep their own display type for artwork.
 
 ## Website content sources
 `scripts/build-site.js` generates the home and features pages. Per-tool "how to use / good to know / limits" come from `features-detail.json` (checked against each tool's page); the "Your data" line is derived from `storage-policy.json`. The storage calculator uses the measured APK size (`APK_BYTES` in the script, from the release asset); the comparison sheets state their check date and sources, and must be re-checked before the date is changed.

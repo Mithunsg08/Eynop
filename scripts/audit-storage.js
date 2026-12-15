@@ -66,9 +66,9 @@ const RULES = [
   { re: new RegExp(`(?<![.\\w])(?:get|put)\\(\\s*${Q}`, 'g'), only: /app[\\/]app\.js$/ },
   // key constants
   { re: new RegExp(`\\b(?:KEY|K|HK|RK|ERK|SK|PKEY|LASTKEY|PREF_KEY)\\s*=\\s*${Q}(\\s*[,;)]|\\s*$)`, 'gm') },
-  { re: new RegExp(`\\bk\\s*=\\s*'(heytools\\.[a-z0-9_.]+)'`, 'g') },
-  // any literal in the heytools.* key namespace
-  { re: /['"](heytools\.[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+)['"]/g, filter: k => !/\.(js|html|json|png|css|svg|com|io|org)$/.test(k) },
+  { re: new RegExp(`\\bk\\s*=\\s*'(eynop\\.[a-z0-9_.]+)'`, 'g') },
+  // any literal in the eynop.* key namespace
+  { re: /['"](eynop\.[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+)['"]/g, filter: k => !/\.(js|html|json|png|css|svg|com|io|org)$/.test(k) },
   // sealed record names
   { re: /seal(?:JSON|Blob)\(\s*'((?:gc|hb):)'/g, prefix: true },
   // IndexedDB and Cache Storage names

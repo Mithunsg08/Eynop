@@ -1,4 +1,4 @@
-/* Eynop registry. To add a tool: add a line to HEY_TOOLS (and the folder to ../heytools-sw.js).
+/* Eynop registry. To add a tool: add a line to HEY_TOOLS (and the folder to ../eynop-sw.js).
    net:  'offline' | 'partial' | 'online'
    perm: 'video' | 'audio' | 'camera' | 'torch' | 'mic' | 'motion' | 'geo'  -> permission screen before the tool opens
    hide: CSS that hides the page text / SEO sections when the tool runs inside the app. */

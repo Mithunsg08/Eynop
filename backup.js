@@ -4,15 +4,15 @@
 (function (root) {
   'use strict';
   var FORMAT = 3;                                   /* newest payload format this build understands */
-  var ENV_APP = 'heytools-encrypted-backup', AAD = 'heytools-backup-v1', AAD_KC = 'heytools-backup-kc-v1';
+  var ENV_APP = 'eynop-encrypted-backup', AAD = 'eynop-backup-v1', AAD_KC = 'eynop-backup-kc-v1';
   var KEY_OK = /^[A-Za-z0-9_.:\-]{1,120}$/, MAX_VALUE = 1500000, MAX_TOTAL = 6000000, MAX_KEYS = 600;
   /* Never written to a backup file or restored from one: login tokens, install ids and notification plumbing. */
-  var SKIP = /^(hs1:|hs2|heytools\.(update|notif|perm|iid|last|pending|track|onboarded)|mp_sp|mp_sp_cid|mp_ver|__probe)/;
+  var SKIP = /^(hs1:|hs2|eynop\.(update|notif|perm|iid|last|pending|track|onboarded)|mp_sp|mp_sp_cid|mp_ver|__probe)/;
   var GROUPS = [
-    { id: 'notes', label: 'Notes, to-dos and text', re: /^(notes-and-todo:|heytools\.markdown|md-|wc-)/ },
-    { id: 'money', label: 'Expenses and split bills', re: /^heytools\.(expenses|split)/ },
-    { id: 'habits', label: 'Habits, water, focus and breathing', re: /^heytools\.(habits|water|focus|breath)/ },
-    { id: 'timers', label: 'Timers, counters and wheel', re: /^heytools\.(timers|tally|wheel|countdown)/ },
+    { id: 'notes', label: 'Notes, to-dos and text', re: /^(notes-and-todo:|eynop\.markdown|md-|wc-)/ },
+    { id: 'money', label: 'Expenses and split bills', re: /^eynop\.(expenses|split)/ },
+    { id: 'habits', label: 'Habits, water, focus and breathing', re: /^eynop\.(habits|water|focus|breath)/ },
+    { id: 'timers', label: 'Timers, counters and wheel', re: /^eynop\.(timers|tally|wheel|countdown)/ },
     { id: 'alarms', label: 'Alarms and reminders', re: /alarm|remind/i },
     { id: 'games', label: 'Games', re: /^(CYBER_RUSH|cyber)/i },
     { id: 'settings', label: 'Settings and everything else', re: /./ }
@@ -43,7 +43,7 @@
   }
   function buildManifest(data, sum, meta) {
     var c = countsOf(data);
-    return { format: FORMAT, app: 'heytools', build: meta.build || 0, created: meta.created, counts: c.counts, items: c.items, sha256: sum };
+    return { format: FORMAT, app: 'eynop', build: meta.build || 0, created: meta.created, counts: c.counts, items: c.items, sha256: sum };
   }
   function filterGroups(data, groups) {
     if (!groups) return data;
@@ -71,7 +71,7 @@
         var created = (opts.now || new Date()).toISOString();
         var manifest = buildManifest(data, sum, { build: opts.build, created: created });
         built.manifest = manifest;
-        var payload = { app: 'heytools', v: FORMAT, saved: created, build: manifest.build, manifest: manifest, data: data };
+        var payload = { app: 'eynop', v: FORMAT, saved: created, build: manifest.build, manifest: manifest, data: data };
         var salt = root.crypto.getRandomValues(new Uint8Array(16)), iv = root.crypto.getRandomValues(new Uint8Array(12)), kiv = root.crypto.getRandomValues(new Uint8Array(12));
         progress(onP, 'encrypt', 0.3);
         return deriveKey(pw, salt, iter).then(function (key) {
@@ -118,7 +118,7 @@
     var j;
     try { j = JSON.parse(text); }
     catch (e) {
-      return Promise.reject(/^\s*\{\s*"app"\s*:\s*"heytools(-encrypted-backup)?"/.test(String(text).slice(0, 80))
+      return Promise.reject(/^\s*\{\s*"app"\s*:\s*"eynop(-encrypted-backup)?"/.test(String(text).slice(0, 80))
         ? err('damaged', 'This backup file is cut short or damaged and cannot be read.') : err('not-backup', 'This is not a Eynop backup file.'));
     }
     if (!j || typeof j !== 'object' || Array.isArray(j)) return Promise.reject(err('not-backup', 'This is not a Eynop backup file.'));
@@ -130,12 +130,12 @@
       step = Promise.resolve().then(function () { return decryptEnvelope(j, password || ''); }).then(function (plain) {
         try { return JSON.parse(new TextDecoder().decode(plain)); } catch (e) { throw err('damaged', 'This backup file is damaged and cannot be read.'); }
       });
-    } else if (j.app === 'heytools') {
+    } else if (j.app === 'eynop') {
       step = Promise.resolve(j);
     } else return Promise.reject(err('not-backup', 'This is not a Eynop backup file.'));
-    var plainFile = j.app === 'heytools';
+    var plainFile = j.app === 'eynop';
     return step.then(function (p) {
-      if (!p || p.app !== 'heytools' || !p.data || typeof p.data !== 'object' || Array.isArray(p.data)) throw err('not-backup', 'This is not a Eynop backup file.');
+      if (!p || p.app !== 'eynop' || !p.data || typeof p.data !== 'object' || Array.isArray(p.data)) throw err('not-backup', 'This is not a Eynop backup file.');
       var fmt = p.manifest && typeof p.manifest.format === 'number' ? p.manifest.format : p.v;
       if (typeof fmt === 'number' && fmt > FORMAT) throw err('newer', 'This backup was made by a newer Eynop (format ' + fmt + '; this version reads up to ' + FORMAT + '). Update the app, then try again. Nothing was changed.');
       var data = {}, all = Object.keys(p.data);

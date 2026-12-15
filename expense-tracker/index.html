@@ -140,7 +140,7 @@ const heyDialog=(title,body,okLabel,cancelLabel,danger)=>new Promise(res=>{const
  d.append(h,p,a);sc.appendChild(d);document.body.appendChild(sc);document.addEventListener('keydown',kd,true);o.focus()});
 const undoToast=(msg,fn)=>{const old=document.querySelector('.undo-toast');if(old)old.remove();const t=document.createElement('div');t.className='undo-toast';t.setAttribute('role','status');const s=document.createElement('span');s.textContent=msg;const b=document.createElement('button');b.type='button';b.textContent='Undo';t.append(s,b);document.body.appendChild(t);
  const tm=setTimeout(()=>t.remove(),6000);b.onclick=()=>{clearTimeout(tm);t.remove();fn()}};
-const $=id=>document.getElementById(id),K='heytools.expenses.v1';
+const $=id=>document.getElementById(id),K='eynop.expenses.v1';
 const CATS=[['🍽️','Food'],['🛒','Groceries'],['🚌','Transport'],['🏠','Home & bills'],['🛍️','Shopping'],['🎬','Fun'],['💊','Health'],['📚','Learning'],['✨','Other']];
 let st,locked=false;try{st=(await HeySecure.getJSON(K,{}))||{}}catch(e){st={};locked=true;setTimeout(()=>heyDialog('Your expenses are locked','Your expenses could not be unlocked, so changes will not be saved to avoid overwriting them. Please restart the app.','OK'),300)}st.items=st.items||[];st.budget=st.budget||'';st.cur=st.cur||'₹';st.alerts=st.alerts||{};
 const save=()=>{if(locked)return;HeySecure.setJSON(K,st).catch(e=>{HeySecure.onError(e);if(!save.warned){save.warned=1;heyDialog('Could not save','Could not save securely: '+(e&&e.message),'OK')}})};
@@ -179,7 +179,7 @@ $('csv').onclick=()=>{const m=$('month').value;exportCsv(st.items.filter(x=>x.d.
 $('csvAll').onclick=()=>exportCsv(st.items,'expenses-all.csv');
 draw();
 /* daily reminder: a system notification in the Android app, so it arrives even when the app is closed */
-const ERK='heytools.expense.remind';let erem={on:false,t:'21:00'};try{erem=Object.assign(erem,JSON.parse(localStorage.getItem(ERK))||{})}catch(e){}
+const ERK='eynop.expense.remind';let erem={on:false,t:'21:00'};try{erem=Object.assign(erem,JSON.parse(localStorage.getItem(ERK))||{})}catch(e){}
 function syncExpRemind(){try{localStorage.setItem(ERK,JSON.stringify(erem))}catch(e){}
  $('ert').value=erem.t;$('erton').textContent=erem.on?'On':'Off';$('erton').setAttribute('aria-pressed',erem.on);
  if(!window.HeyNotify)return;const p=erem.t.split(':');

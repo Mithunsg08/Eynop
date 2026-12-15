@@ -7,7 +7,7 @@ const only = process.argv.slice(2);
 const ids = fs.readdirSync('.', { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(d.name + '/index.html') && !/^(app|node_modules|native|site|features|about|privacy|security|sitemap|earth-zipcode|device-test|licenses|og|fonts|vendor|scripts|dashboard|dist|docs)$/.test(d.name) && !d.name.startsWith('.')).map(d => d.name).filter(n => !only.length || only.includes(n));
 const srv = await startServer(); const b = await chromium.launch(); let failed = 0;
 const ctx = await b.newContext({ viewport: { width: 393, height: 800 }, serviceWorkers: 'block' });
-await ctx.addInitScript(ids => { localStorage.setItem('heytools.onboarded.v1', 'true'); ids.forEach(i => localStorage.setItem('heytools.perm.' + i, '1')); }, ids);
+await ctx.addInitScript(ids => { localStorage.setItem('eynop.onboarded.v1', 'true'); ids.forEach(i => localStorage.setItem('eynop.perm.' + i, '1')); }, ids);
 const p = await ctx.newPage();
 await p.goto(srv.base + 'app/'); await p.waitForSelector('#hs-pw', { timeout: 4000 }).then(async () => { await p.fill('#hs-pw', 'correct-horse-9'); await p.fill('#hs-pw2', 'correct-horse-9'); await p.click('#hs-go'); await p.waitForTimeout(1500); }).catch(() => {});
 const SCAN = () => {

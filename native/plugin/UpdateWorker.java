@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -26,7 +26,7 @@ import org.json.JSONObject;
 public class UpdateWorker extends Worker {
   private static final String RELEASE_API = "https://api.github.com/repos/Mithunsg08/eynop/releases/tags/android-latest";
   private static final String APK_URL = "https://github.com/Mithunsg08/eynop/releases/download/android-latest/Eynop.apk";
-  private static final String CHANNEL = "heytools_updates";
+  private static final String CHANNEL = "eynop_updates";
 
   public UpdateWorker(@NonNull Context context, @NonNull WorkerParameters params) {
     super(context, params);
@@ -35,7 +35,7 @@ public class UpdateWorker extends Worker {
   @NonNull
   @Override
   public Result doWork() {
-    if (!getApplicationContext().getSharedPreferences("heytools_prefs", 0).getBoolean("auto_update", true)) return Result.success();
+    if (!getApplicationContext().getSharedPreferences("eynop_prefs", 0).getBoolean("auto_update", true)) return Result.success();
     try {
       HttpURLConnection c = (HttpURLConnection) new URL(RELEASE_API).openConnection();
       c.setRequestProperty("Accept", "application/vnd.github+json");
@@ -55,7 +55,7 @@ public class UpdateWorker extends Worker {
       Context ctx = getApplicationContext();
       PackageInfo pi = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0);
       long mine = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
-      SharedPreferences sp = ctx.getSharedPreferences("heytools_update", Context.MODE_PRIVATE);
+      SharedPreferences sp = ctx.getSharedPreferences("eynop_update", Context.MODE_PRIVATE);
       if (latest > mine && sp.getInt("notified", 0) < latest) {
         if (show(ctx, latest)) sp.edit().putInt("notified", latest).apply();
       }

@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
@@ -24,7 +24,7 @@ import javax.crypto.spec.GCMParameterSpec;
 @CapacitorPlugin(name = "SecureStorage")
 public final class SecureStoragePlugin extends Plugin {
   private static final String STORE = "AndroidKeyStore";
-  private static final String ALIAS = "com.heytools.app.secure-storage.v1";
+  private static final String ALIAS = "com.eynop.app.secure-storage.v1";
   private static final String TRANSFORMATION = "AES/GCM/NoPadding";
   private static final int NONCE_BYTES = 12;
   private static final int TAG_BITS = 128;
@@ -50,7 +50,7 @@ public final class SecureStoragePlugin extends Plugin {
   }
 
   private static byte[] aad(String recordKey) {
-    return ("heytools-secure-record-v1:" + recordKey).getBytes(StandardCharsets.UTF_8);
+    return ("eynop-secure-record-v1:" + recordKey).getBytes(StandardCharsets.UTF_8);
   }
 
   private static boolean validRecordKey(String key) {

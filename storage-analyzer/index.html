@@ -276,7 +276,7 @@ async function walk(dir,prefix){
 }
 async function scanHandle(){
  var h;
- try{h=await window.showDirectoryPicker({id:'heytools-storage'})}
+ try{h=await window.showDirectoryPicker({id:'eynop-storage'})}
  catch(e){if(e&&e.name==='AbortError')return;err(e&&e.name==='SecurityError'?'This browser blocked the folder picker here. Try "Choose files", or open Eynop in your browser directly.':'Could not open that folder: '+(e&&e.message||e));return}
  beginScan();seen=0;seenSize=0;S.rootName=h.name;S.rootHandle=h;S.canDelete=true;
  try{await walk(h,h.name+'/')}catch(e){S.skipped++}
@@ -346,7 +346,7 @@ async function scanNative(path,label){
 function leaveScan(){if(!S.scanning)return;S.cancel=true;try{NAT.storageScanCancel()}catch(e){}hostWork(false)}
 window.addEventListener('pagehide',leaveScan);
 /* last finished scan is kept on this device so going back does not lose it */
-function lastDb(){return new Promise(function(res,rej){var r=indexedDB.open('heytools-storage-last',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+function lastDb(){return new Promise(function(res,rej){var r=indexedDB.open('eynop-storage-last',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
 var lastRoot='',lastLabel='';
 async function saveLast(root,label){try{if(root){lastRoot=root;lastLabel=label}if(!lastRoot||!S.files.length)return;
  var rows=S.files.map(function(f){return[f.fullPath,f.size,f.mtime]});

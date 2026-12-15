@@ -4,13 +4,15 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
-- HeyFlow is now Eynop Flow everywhere (site, app, docs, code). Files the app saves now go into an Eynop folder instead of HeyTools.
+- Every remaining HeyTools name is now Eynop: the Android package id (`com.eynop.app`), saved-data keys, service worker, widget and release file name (`Eynop.apk`). The signing key is unchanged. This installs as a new app next to any old HeyTools build.
+
+- HeyFlow is now Eynop Flow everywhere (site, app, docs, code). Files the app saves now go into an Eynop folder instead of Eynop.
 - Website: new look (glow hero, animated cards, tool ticker, call-to-action band), sitemap page linked from the footer, app manifest and touch icon on every page, image alt text for social cards.
 
 - Video Player: dialog and Settings/Captions text is readable again in the app (it was dark on dark); on Android "Import all" lists every video on the phone without a folder picker.
 - Music Player: the library button works on phones, typing in Search finds songs already in your library, the panel no longer closes while you type, and phone songs load straight from the app.
 - Geo Camera section titles and Spin Wheel's result text are readable in the app. New contrast and Music Player panel checks run in CI.
-- Renamed HeyTools to **Eynop** (everything you need in one place). The website is now https://eynop.com/ and the repository is Mithunsg08/eynop. Contact: info@eynop.com. The Android package name and stored data keep their old identifiers so updates install over existing copies; the release publishes `Eynop.apk` plus a `HeyTools.apk` copy for apps installed before the rename.
+- Renamed Eynop to **Eynop** (everything you need in one place). The website is now https://eynop.com/ and the repository is Mithunsg08/eynop. Contact: info@eynop.com. The Android package name and stored data keep their old identifiers so updates install over existing copies; the release publishes `Eynop.apk` plus a `Eynop.apk` copy for apps installed before the rename.
 - New homepage: the meaning of the name, a features section, a Eynop Flow section with an example chain and the list of tools that use it, expanded privacy and security sections, install options, and a contact section. Sand and Lora stay the default, with all themes and fonts available from the paint button.
 - Privacy page now uses the same Sand and Lora look and theme and font picker as the rest of the site. New Security page (from SECURITY.md) at /security/.
 - Markdown Editor: the two columns now line up (long lines no longer squeeze the writing box). The formatted side is editable and writes Markdown back; pasting formatted text from a web page, Word or Google Docs becomes Markdown. New buttons: Copy Markdown, Copy rich text (to paste into Docs or email), Paste as Markdown, Open file (.md, .txt or .html). Tables and images now render.

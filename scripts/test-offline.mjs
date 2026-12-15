@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // Offline test for every tool with net:'offline' in app/tools.js.
 //  1. STATIC: every local file an offline tool's page references (script/link/img/source/url()) must be covered by the
-//     service worker precache lists in heytools-sw.js (TOOLS pages, LIBS, ASSETS, SHELL). The tool must be in TOOLS.
+//     service worker precache lists in eynop-sw.js (TOOLS pages, LIBS, ASSETS, SHELL). The tool must be in TOOLS.
 //  2. BROWSER: register the service worker, let it precache, switch the browser context OFFLINE, then open each offline
 //     web tool. It must render (real tool page, not the app-shell fallback), with no page errors, no console errors,
 //     no failed same-origin requests and no requests to external hosts.
 // Usage: NODE_PATH=$(npm root -g):/opt/npm-tools/node_modules node scripts/test-offline.mjs [toolId ...]
-// Env: HEYTOOLS_BASE_URL to test an already running server. Exit code 1 on any failure.
+// Env: EYNOP_BASE_URL to test an already running server. Exit code 1 on any failure.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -24,10 +24,10 @@ const IGNORE_PAGE_ERROR = {};
 const failures = {}; const fail = (id, msg) => (failures[id] = failures[id] || []).push(msg);
 
 // ---------- 1. static precache coverage ----------
-const swSrc = fs.readFileSync(path.join(root, 'heytools-sw.js'), 'utf8');
+const swSrc = fs.readFileSync(path.join(root, 'eynop-sw.js'), 'utf8');
 function swList(name) {
   const m = swSrc.match(new RegExp('const ' + name + ' = \\[([\\s\\S]*?)\\];'));
-  if (!m) throw new Error('could not find ' + name + ' in heytools-sw.js');
+  if (!m) throw new Error('could not find ' + name + ' in eynop-sw.js');
   return vm.runInNewContext('[' + m[1] + ']');
 }
 const SW_TOOLS = swList('TOOLS'), SHELL = swList('SHELL'), LIBS = swList('LIBS'), ASSETS = swList('ASSETS');
@@ -57,7 +57,7 @@ function localRefs(html, pageDir) {
   return refs;
 }
 for (const t of offlineTools) {
-  if (!SW_TOOLS.includes(t.id)) { fail(t.id, 'STATIC: not in TOOLS list of heytools-sw.js (page is never precached)'); continue; }
+  if (!SW_TOOLS.includes(t.id)) { fail(t.id, 'STATIC: not in TOOLS list of eynop-sw.js (page is never precached)'); continue; }
   const dir = path.join(root, t.id);
   if (!fs.existsSync(path.join(dir, 'index.html'))) { if (!t.external) fail(t.id, 'STATIC: no index.html'); continue; }
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
@@ -79,7 +79,7 @@ const results = [];
 try {
   await warm.goto(server.base + 'app/', { waitUntil: 'load', timeout: 30000 });
   await warm.evaluate(async () => {
-    const reg = await navigator.serviceWorker.register('/heytools-sw.js', { scope: '/' }).catch(() => navigator.serviceWorker.getRegistration());
+    const reg = await navigator.serviceWorker.register('/eynop-sw.js', { scope: '/' }).catch(() => navigator.serviceWorker.getRegistration());
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller) await new Promise(r => { navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }); setTimeout(r, 3000); });
     (reg.active || (await navigator.serviceWorker.ready).active).postMessage('precache-tools');

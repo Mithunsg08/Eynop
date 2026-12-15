@@ -13,7 +13,7 @@ refuse to update it. The expected certificate fingerprint (SHA-256) is pinned in
 | Place | Status |
 |---|---|
 | **GitHub Secrets** (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`) | The only home. Encrypted, never shown in logs or to visitors. |
-| GitHub Actions cache (`heytools-signing-v1`) | **Removed on 9 December 2026.** The repository's Caches page showed 0 caches after the purge run. The build no longer reads any cache. |
+| GitHub Actions cache (`eynop-signing-v1`) | **Removed on 9 December 2026.** The repository's Caches page showed 0 caches after the purge run. The build no longer reads any cache. |
 
 The build verifies the key against the pinned fingerprint and refuses to build if it differs or if the secrets are
 missing or invalid. It never falls back to another copy.
@@ -28,7 +28,7 @@ never contained the key; only the cache did. The key cannot be rotated for alrea
 period in which the cache copy was readable cannot be undone; there is no evidence the key was misused.
 
 ## What the owner still needs to do
-1. **Keep an offline backup** of `heytools.p12` and its password (password manager or encrypted drive, stored separately)
+1. **Keep an offline backup** of `eynop.p12` and its password (password manager or encrypted drive, stored separately)
    if you ever find them. GitHub Secrets cannot be read back, so if the secrets are lost and there is no backup, installed
    apps can no longer be updated. *Status (9 Dec 2026): no backup file exists; the owner chose not to export the key, so the
    only copy is in GitHub Secrets.* Protect it instead: two-factor sign-in with saved recovery codes on the owner account,

@@ -17,6 +17,6 @@ else fs.writeFileSync(path.join(root, 'app/version.js'), want);
 /* nothing else may carry its own copy of the number */
 if (/versionName "1\.0"|test "\$ACTUAL_NAME" = "1\.0"|Eynop 1\.0 ·/.test(read('native/scripts/patch-android.js') + read('.github/workflows/android.yml'))) fail('a build file still hard-codes the version; read it from version.json');
 if (!/^## Unreleased/m.test(read('CHANGELOG.md'))) fail('CHANGELOG.md needs a "## Unreleased" section (the release notes are cut from it)');
-if (!/app\/version\.js|\.\/app\/version\.js/.test(read('heytools-sw.js'))) fail('app/version.js is not in the service worker precache');
+if (!/app\/version\.js|\.\/app\/version\.js/.test(read('eynop-sw.js'))) fail('app/version.js is not in the service worker precache');
 console.log(bad ? bad + ' version problem(s)' : 'PASS: version ' + version + ' is consistent (version.json, app/version.js, build, changelog)');
 process.exit(bad ? 1 : 0);

@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -17,8 +17,8 @@ import android.os.PowerManager;
 import androidx.core.app.NotificationCompat;
 
 public class AlarmRingingService extends Service {
-  static final String CHANNEL="heytools_alarm_ringing";
-  static final String ACTION_STOP="com.heytools.ALARM_STOP_RING";
+  static final String CHANNEL="eynop_alarm_ringing";
+  static final String ACTION_STOP="com.eynop.ALARM_STOP_RING";
   private static final int NOTIFICATION_ID=82001;
   private MediaPlayer player;
   private PowerManager.WakeLock wakeLock;
@@ -65,11 +65,11 @@ public class AlarmRingingService extends Service {
     return START_NOT_STICKY;
   }
   private Notification buildNotification(String title,int snooze){
-    Intent open=new Intent(this,AlarmRingActivity.class).setAction("com.heytools.ALARM_RING").setData(android.net.Uri.parse("heytools://alarm/ringing/"+alarmId)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
+    Intent open=new Intent(this,AlarmRingActivity.class).setAction("com.eynop.ALARM_RING").setData(android.net.Uri.parse("eynop://alarm/ringing/"+alarmId)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
     PendingIntent content=PendingIntent.getActivity(this,alarmId,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-    Intent stop=new Intent(this,AlarmActionReceiver.class).setAction("com.heytools.ALARM_STOP").putExtra("alarmId",alarmId);
+    Intent stop=new Intent(this,AlarmActionReceiver.class).setAction("com.eynop.ALARM_STOP").putExtra("alarmId",alarmId);
     PendingIntent stopPi=PendingIntent.getBroadcast(this,alarmId+300000,stop,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-    Intent snoozeI=new Intent(this,AlarmActionReceiver.class).setAction("com.heytools.ALARM_SNOOZE").putExtra("alarmId",alarmId).putExtra("minutes",snooze);
+    Intent snoozeI=new Intent(this,AlarmActionReceiver.class).setAction("com.eynop.ALARM_SNOOZE").putExtra("alarmId",alarmId).putExtra("minutes",snooze);
     PendingIntent snoozePi=PendingIntent.getBroadcast(this,alarmId+400000,snoozeI,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
     int icon=getResources().getIdentifier("ic_stat_hey","drawable",getPackageName());if(icon==0)icon=android.R.drawable.ic_lock_idle_alarm;
     NotificationCompat.Builder b=new NotificationCompat.Builder(this,CHANNEL)

@@ -53,10 +53,10 @@ for (const id of localIds) {
 }
 pass('Inline scripts checked for all local tool pages');
 
-const swSource = read('heytools-sw.js');
+const swSource = read('eynop-sw.js');
 const swBlock = (swSource.match(/const TOOLS = \[([\s\S]*?)\];/) || [])[1];
 if (!swBlock) {
-  fail('Could not locate TOOLS in heytools-sw.js');
+  fail('Could not locate TOOLS in eynop-sw.js');
 } else {
   const cachedIds = [...swBlock.matchAll(/'([^']+)'/g)].map((m) => m[1]);
   const missing = localIds.filter((id) => !cachedIds.includes(id));
@@ -70,7 +70,7 @@ if (!swBlock) {
 
 const jsFiles = [
   'app/app.js', 'app/native.js', 'app/tools.js', 'heynotify.js', 'heyremind.js', 'eynop-flow.js', 'hey-nav.js', 'heysecure.js', 'heytrack.js',
-  'heytools-sw.js', 'tones.js', 'heytones-custom.js', 'track-config.js', 'install-prompt.js',
+  'eynop-sw.js', 'tones.js', 'heytones-custom.js', 'track-config.js', 'install-prompt.js',
   'app/version.js', 'native/scripts/patch-android.js', 'native/scripts/prepare-web.js',
   'scripts/test-notifications.js', 'dashboard/Code.gs'
 ];
@@ -113,8 +113,8 @@ if (fs.existsSync(path.join(root, 'native/tests/AlarmSchedulerTest.java'))) pass
 else fail('Native alarm instrumentation tests are missing');
 
 const trackingSource = read('heytrack.js');
-if (!/heytools\.track\.consent['"]\)\s*!==\s*'yes'/.test(trackingSource)) {
-  fail('heytrack.js must send nothing unless the person opted in (heytools.track.consent === yes)');
+if (!/eynop\.track\.consent['"]\)\s*!==\s*'yes'/.test(trackingSource)) {
+  fail('heytrack.js must send nothing unless the person opted in (eynop.track.consent === yes)');
 } else {
   pass('Analytics is opt-in: nothing is sent without the person\'s consent');
 }
@@ -161,7 +161,7 @@ else pass('Privacy page exists');
 
 /* every self-hosted font and library is precached, so the offline promise holds */
 {
-  const sw = read('heytools-sw.js');
+  const sw = read('eynop-sw.js');
   const listed = new Set([...sw.matchAll(/'\.\/((?:fonts|vendor)\/[^']+)'/g)].map((m) => m[1]));
   const missing = [];
   for (const dir of ['fonts', 'vendor']) for (const f of fs.readdirSync(path.join(root, dir)).filter((n) => /\.(js|woff2|css)$/.test(n))) if (!listed.has(dir + '/' + f)) missing.push(dir + '/' + f);

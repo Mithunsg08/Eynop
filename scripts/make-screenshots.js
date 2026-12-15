@@ -10,7 +10,7 @@ const { execFileSync } = require('node:child_process');
 
 const root = path.resolve(__dirname, '..');
 const outDir = path.join(root, 'screenshots');
-const tmpDir = path.join(require('node:os').tmpdir(), 'heytools-shots');
+const tmpDir = path.join(require('node:os').tmpdir(), 'eynop-shots');
 fs.mkdirSync(outDir, { recursive: true });
 fs.mkdirSync(tmpDir, { recursive: true });
 
@@ -85,7 +85,7 @@ async function toWebp(png, out) {
   let total = 0;
   /* One app session: every tool is shot INSIDE the app (shared theme, font, top bar), the way people see it. */
   const ctx = await browser.newContext({ viewport: { width: 390, height: 700 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, reducedMotion: 'reduce', colorScheme: 'dark', serviceWorkers: 'block', permissions: ['geolocation', 'camera', 'microphone'], geolocation: { latitude: 12.9716, longitude: 77.5946 } });
-  await ctx.addInitScript(() => { try { localStorage.setItem('heytools.onboarded.v1', 'true'); localStorage.setItem('heytools.prefs.v2', JSON.stringify({ theme: 'dark', themeAutoV1: 1, resume: false, layout: 'grid', density: 'comfortable', desc: true })); localStorage.setItem('heytools.track.consent', 'no'); localStorage.setItem('heytools.consent', 'no'); } catch (e) {} });
+  await ctx.addInitScript(() => { try { localStorage.setItem('eynop.onboarded.v1', 'true'); localStorage.setItem('eynop.prefs.v2', JSON.stringify({ theme: 'dark', themeAutoV1: 1, resume: false, layout: 'grid', density: 'comfortable', desc: true })); localStorage.setItem('eynop.track.consent', 'no'); localStorage.setItem('eynop.consent', 'no'); } catch (e) {} });
   await ctx.route('**/*', (route) => { const u = route.request().url(); return u.startsWith(base) || u.startsWith('data:') || u.startsWith('blob:') ? route.continue() : route.abort(); });
   const page = await ctx.newPage();
   const errs = [];

@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

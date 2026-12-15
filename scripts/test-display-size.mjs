@@ -5,7 +5,7 @@ const srv = await startServer(); const b = await chromium.launch(); let failed =
 const ok = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) failed++; };
 const ctx = await b.newContext({ viewport: { width: 393, height: 852 }, serviceWorkers: 'block' });
 const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-await p.addInitScript(() => { localStorage.setItem('heytools.onboarded.v1', 'true'); if (!localStorage.getItem('heytools.prefs.v2')) localStorage.setItem('heytools.prefs.v2', JSON.stringify({ theme: 'light', themeAutoV1: 1, resume: false, density: 'comfortable' })); });
+await p.addInitScript(() => { localStorage.setItem('eynop.onboarded.v1', 'true'); if (!localStorage.getItem('eynop.prefs.v2')) localStorage.setItem('eynop.prefs.v2', JSON.stringify({ theme: 'light', themeAutoV1: 1, resume: false, density: 'comfortable' })); });
 await p.goto(srv.base + 'app/'); await p.waitForTimeout(500);
 await p.waitForSelector('#hs-pw', { timeout: 4000 }).then(async () => { await p.fill('#hs-pw', 'correct-horse-9'); await p.fill('#hs-pw2', 'correct-horse-9'); await p.click('#hs-go'); await p.waitForTimeout(1500); }).catch(() => {});
 const dens = () => p.evaluate(() => document.body.getAttribute('data-density'));
@@ -28,7 +28,7 @@ ok(await p.evaluate(() => document.documentElement.getAttribute('data-scale')) =
 {
   // Settings: the section chips stay put while the sheet scrolls
   const c3 = await b.newContext({ viewport: { width: 393, height: 700 }, serviceWorkers: 'block' });
-  await c3.addInitScript(() => { localStorage.setItem('heytools.onboarded.v1', 'true'); });
+  await c3.addInitScript(() => { localStorage.setItem('eynop.onboarded.v1', 'true'); });
   const q = await c3.newPage();
   await q.goto(srv.base + 'app/');
   await q.waitForSelector('#hs-pw', { timeout: 4000 }).then(async () => { await q.fill('#hs-pw', 'correct-horse-9'); await q.fill('#hs-pw2', 'correct-horse-9'); await q.click('#hs-go'); await q.waitForTimeout(800); }).catch(() => {});
@@ -44,7 +44,7 @@ ok(await p.evaluate(() => document.documentElement.getAttribute('data-scale')) =
 }
 {
   const c2 = await b.newContext({ viewport: { width: 393, height: 852 }, serviceWorkers: 'block' });
-  await c2.addInitScript(() => { localStorage.setItem('heytools.onboarded.v1', 'true'); });
+  await c2.addInitScript(() => { localStorage.setItem('eynop.onboarded.v1', 'true'); });
   const q = await c2.newPage();
   await q.goto(srv.base + 'app/');
   await q.waitForSelector('#hs-pw', { timeout: 4000 }).then(async () => { await q.fill('#hs-pw', 'correct-horse-9'); await q.fill('#hs-pw2', 'correct-horse-9'); await q.click('#hs-go'); await q.waitForTimeout(1500); }).catch(() => {});

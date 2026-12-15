@@ -1,9 +1,9 @@
 /* Eynop first-run welcome. Three short screens, skippable, shown once.
-   The "done" flag is heytools.onboarded.v1 (listed in storage-policy.json, class preferences, unencrypted).
+   The "done" flag is eynop.onboarded.v1 (listed in storage-policy.json, class preferences, unencrypted).
    No permission is requested here: each tool asks only when you use a feature that needs it. */
 (function () {
   'use strict';
-  var KEY = 'heytools.onboarded.v1';
+  var KEY = 'eynop.onboarded.v1';
 
   function done() { try { return JSON.parse(localStorage.getItem(KEY)) === true; } catch (e) { return false; } }
   function mark() { try { localStorage.setItem(KEY, 'true'); } catch (e) { /* private mode: it may show again, nothing breaks */ } }

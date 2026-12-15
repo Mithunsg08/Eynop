@@ -3,8 +3,8 @@ set -euo pipefail
 
 APK="native/android/app/build/outputs/apk/debug/app-debug.apk"
 adb install -r "$APK"
-adb shell appops set com.heytools.app SCHEDULE_EXACT_ALARM allow
-adb shell pm grant com.heytools.app android.permission.POST_NOTIFICATIONS || true
+adb shell appops set com.eynop.app SCHEDULE_EXACT_ALARM allow
+adb shell pm grant com.eynop.app android.permission.POST_NOTIFICATIONS || true
 adb logcat -c
 
 if ! (cd native/android && ./gradlew connectedDebugAndroidTest --no-daemon); then
@@ -15,16 +15,16 @@ if ! (cd native/android && ./gradlew connectedDebugAndroidTest --no-daemon); the
   exit 1
 fi
 
-adb shell appops set com.heytools.app SCHEDULE_EXACT_ALARM allow
-adb shell pm grant com.heytools.app android.permission.POST_NOTIFICATIONS || true
-adb shell am force-stop com.heytools.app
-adb shell monkey -p com.heytools.app 1
+adb shell appops set com.eynop.app SCHEDULE_EXACT_ALARM allow
+adb shell pm grant com.eynop.app android.permission.POST_NOTIFICATIONS || true
+adb shell am force-stop com.eynop.app
+adb shell monkey -p com.eynop.app 1
 sleep 25
-adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -q 'com.heytools.app'
+adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -q 'com.eynop.app'
 adb shell uiautomator dump /sdcard/window.xml >/dev/null
 adb shell cat /sdcard/window.xml | grep -q 'Eynop'
 
-if adb logcat -d -t 5000 | grep -E 'FATAL EXCEPTION.*main|Process: com.heytools.app'; then
+if adb logcat -d -t 5000 | grep -E 'FATAL EXCEPTION.*main|Process: com.eynop.app'; then
   echo "Eynop crashed during Android 16 launch smoke test."
   exit 1
 fi

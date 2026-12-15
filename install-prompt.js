@@ -9,8 +9,8 @@
    - iPhone/iPad (no install API): the button opens the app page, which shows how to add it to the Home Screen. */
 (function () {
   'use strict';
-  if (window.__heytoolsInstall) return;
-  window.__heytoolsInstall = true;
+  if (window.__eynopInstall) return;
+  window.__eynopInstall = true;
 
   /* Inside the app shell (or any frame): never prompt. */
   try { if (window.self !== window.top) return; } catch (e) { return; }
@@ -47,11 +47,11 @@
     document.head.appendChild(link);
   }
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    navigator.serviceWorker.register(BASE + 'heytools-sw.js', { scope: BASE }).catch(function () {});
+    navigator.serviceWorker.register(BASE + 'eynop-sw.js', { scope: BASE }).catch(function () {});
   }
 
   /* Remember a dismissal for 7 days (storage may be blocked, so never rely on it). */
-  var KEY = 'heytools.install.dismissed';
+  var KEY = 'eynop.install.dismissed';
   var WEEK = 7 * 24 * 60 * 60 * 1000;
   function dismissed() {
     try { var t = parseInt(localStorage.getItem(KEY), 10); return t && Date.now() - t < WEEK; } catch (e) { return false; }
@@ -69,7 +69,7 @@
   function show() {
     if (host || !document.body) return;
     host = document.createElement('div');
-    host.id = 'heytools-install';
+    host.id = 'eynop-install';
     host.style.cssText = 'all:initial;position:fixed;z-index:2147483000;right:16px;bottom:16px;';
     var root = host.attachShadow({ mode: 'open' });
     root.innerHTML =

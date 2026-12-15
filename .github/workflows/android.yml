@@ -51,17 +51,17 @@ jobs:
           KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
-          DIR="$RUNNER_TEMP/heytools-signing"
+          DIR="$RUNNER_TEMP/eynop-signing"
           mkdir -p "$DIR"
           fp() { keytool -list -v -keystore "$1" -storetype PKCS12 -alias "$HEY_KEY_ALIAS" -storepass "$2" 2>/dev/null | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ':' | tr '[:upper:]' '[:lower:]'; }
           PASS=""
           if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
             # Normalize whitespace/newlines before decoding a secret pasted from a terminal.
-            if printf '%s' "$KS_B64" | tr -d '[:space:]' | base64 --decode > "$DIR/heytools.p12" 2>/dev/null && [ "$(fp "$DIR/heytools.p12" "$KS_PASS")" = "$EXPECTED_SIGNER_SHA256" ]; then
+            if printf '%s' "$KS_B64" | tr -d '[:space:]' | base64 --decode > "$DIR/eynop.p12" 2>/dev/null && [ "$(fp "$DIR/eynop.p12" "$KS_PASS")" = "$EXPECTED_SIGNER_SHA256" ]; then
               PASS="$KS_PASS"; echo "Using the signing key from GitHub Secrets."
             else
               echo "::error::The ANDROID_KEYSTORE_* secrets are set but are not a valid Eynop key (bad base64, wrong password or wrong certificate). Fix them (see SIGNING.md). Not building with any other key."
-              rm -f "$DIR/heytools.p12"
+              rm -f "$DIR/eynop.p12"
             fi
           fi
           CI_ONLY=false
@@ -70,7 +70,7 @@ jobs:
             # throwaway key made for this run. That APK is never uploaded or published, and pushes to main never take this path.
             PASS="$(openssl rand -hex 16)"
             keytool -genkeypair -alias "$HEY_KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 2 -storetype PKCS12 \
-              -dname "CN=Eynop PR check, O=not a release key" -keystore "$DIR/heytools.p12" -storepass "$PASS" >/dev/null 2>&1
+              -dname "CN=Eynop PR check, O=not a release key" -keystore "$DIR/eynop.p12" -storepass "$PASS" >/dev/null 2>&1
             CI_ONLY=true
             echo "::notice::Pull request build: using a throwaway key. This APK is for the compile check only and is not published."
           fi
@@ -79,15 +79,15 @@ jobs:
             exit 1
           fi
           echo "::add-mask::$PASS"
-          chmod 600 "$DIR/heytools.p12"
-          keytool -list -keystore "$DIR/heytools.p12" -storetype PKCS12 -alias "$HEY_KEY_ALIAS" -storepass "$PASS" >/dev/null
-          FINGERPRINT="$(keytool -list -v -keystore "$DIR/heytools.p12" -storetype PKCS12 -alias "$HEY_KEY_ALIAS" -storepass "$PASS" | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          chmod 600 "$DIR/eynop.p12"
+          keytool -list -keystore "$DIR/eynop.p12" -storetype PKCS12 -alias "$HEY_KEY_ALIAS" -storepass "$PASS" >/dev/null
+          FINGERPRINT="$(keytool -list -v -keystore "$DIR/eynop.p12" -storetype PKCS12 -alias "$HEY_KEY_ALIAS" -storepass "$PASS" | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ':' | tr '[:upper:]' '[:lower:]')"
           if [ "$CI_ONLY" != "true" ] && [ "$FINGERPRINT" != "$EXPECTED_SIGNER_SHA256" ]; then
             echo "::error::Signing certificate mismatch. Refusing to publish an incompatible Android update."
             exit 1
           fi
           echo "HEY_CI_ONLY=$CI_ONLY" >> "$GITHUB_ENV"
-          echo "HEY_KEYSTORE=$DIR/heytools.p12" >> "$GITHUB_ENV"
+          echo "HEY_KEYSTORE=$DIR/eynop.p12" >> "$GITHUB_ENV"
           echo "HEY_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
           echo "Verified Eynop signing certificate: $FINGERPRINT"
 
@@ -121,18 +121,15 @@ jobs:
         id: apk
         run: |
           set -euo pipefail
-          cp native/android/app/build/outputs/apk/release/app-release.apk HeyTools.apk
-          sha256sum HeyTools.apk > HeyTools.apk.sha256
-          # Eynop.apk is the download name; HeyTools.apk stays published so apps installed before the rename can still update.
-          cp HeyTools.apk Eynop.apk
+          cp native/android/app/build/outputs/apk/release/app-release.apk Eynop.apk
           sha256sum Eynop.apk > Eynop.apk.sha256
           BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
-          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs HeyTools.apk | tee apk-signature.txt
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs Eynop.apk | tee apk-signature.txt
           CERT="$(awk -F': ' '/certificate SHA-256 digest:/{print $NF; exit}' apk-signature.txt | tr -d ':' | tr '[:upper:]' '[:lower:]')"
           if [ "$HEY_CI_ONLY" = "true" ]; then echo "Pull request build (throwaway key): certificate pin not applied."; else test "$CERT" = "$EXPECTED_SIGNER_SHA256"; fi
           echo "Available Android package tools:"
           ls -l "$BUILD_TOOLS"/aapt*
-          BADGING="$("$BUILD_TOOLS/aapt2" dump badging HeyTools.apk)"
+          BADGING="$("$BUILD_TOOLS/aapt2" dump badging Eynop.apk)"
           PACKAGE_LINE="$(printf '%s\n' "$BADGING" | grep -m1 '^package:')"
           echo "APK package metadata: $PACKAGE_LINE"
           test -n "$PACKAGE_LINE"
@@ -140,10 +137,10 @@ jobs:
           ACTUAL_CODE="$(printf '%s\n' "$PACKAGE_LINE" | grep -o "versionCode='[^']*'" | head -1 | cut -d"'" -f2)"
           ACTUAL_NAME="$(printf '%s\n' "$PACKAGE_LINE" | grep -o "versionName='[^']*'" | head -1 | cut -d"'" -f2)"
           echo "Verified APK metadata: package=$ACTUAL_PACKAGE versionCode=$ACTUAL_CODE versionName=$ACTUAL_NAME"
-          test "$ACTUAL_PACKAGE" = "com.heytools.app"
+          test "$ACTUAL_PACKAGE" = "com.eynop.app"
           test "$ACTUAL_CODE" = "$GITHUB_RUN_NUMBER"
           test "$ACTUAL_NAME" = "$(node -p "require('./version.json').version")"
-          echo "sha=$(sha256sum HeyTools.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "sha=$(sha256sum Eynop.apk | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           echo "cert=$CERT" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -170,8 +167,6 @@ jobs:
           files: |
             Eynop.apk
             Eynop.apk.sha256
-            HeyTools.apk
-            HeyTools.apk.sha256
 
       - name: Cut release notes from the changelog
         if: github.event_name == 'workflow_dispatch' && inputs.release_tag != '' && env.HEY_CI_ONLY != 'true'
@@ -188,5 +183,3 @@ jobs:
           files: |
             Eynop.apk
             Eynop.apk.sha256
-            HeyTools.apk
-            HeyTools.apk.sha256

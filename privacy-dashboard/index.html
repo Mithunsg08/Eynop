@@ -380,7 +380,7 @@ dialog,.dlg{border:0}
     $('ovYes').addEventListener('click', function () { if (ovYes) ovYes(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('ov').hidden) closeOv(); });
 
-    var KEY = 'heytools.track.consent', box = $('trackBox');
+    var KEY = 'eynop.track.consent', box = $('trackBox');
     function show(on) { box.checked = on; box.setAttribute('aria-checked', on ? 'true' : 'false'); $('trackLbl').textContent = on ? 'On: counts are shared' : 'Off: nothing is sent'; }
     var on = false, canStore = true;
     try { on = localStorage.getItem(KEY) === 'yes'; } catch (e) { canStore = false; }

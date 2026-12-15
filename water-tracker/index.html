@@ -106,7 +106,7 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 <script>
 (async function(){
 let locked=false;const SAVE=(k,v)=>{if(locked)return;HeySecure.setJSON(k,v).catch(e=>{HeySecure.onError(e);if(!SAVE.w){SAVE.w=1;alert('Could not save securely: '+(e&&e.message))}})};const LOCK=()=>{locked=true;setTimeout(()=>alert('Your saved data could not be unlocked, so changes will not be saved to avoid overwriting it. Please restart the app.'),300)};
-const $=id=>document.getElementById(id),K='heytools.water.v1';
+const $=id=>document.getElementById(id),K='eynop.water.v1';
 let st;try{st=(await HeySecure.getJSON(K,{}))||{}}catch(e){st={};LOCK()}
 st.goal=st.goal||2500;st.days=st.days||{};st.ev=st.ev==null?2:st.ev;st.st=st.st||'08:00';st.en=st.en||'21:00';
 const save=()=>SAVE(K,st);
@@ -134,9 +134,9 @@ function handleWaterAction(action,n){
   if(action==='log'){const d=new Date();log().push({ml:250,t:String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')});save();draw();}
   else if(action==='snooze')HeyNotify.schedule([{id:899999,title:'Time for some water 💧',body:'Tap to log a glass in Eynop.',at:Date.now()+3600000,group:'water-snooze',kind:'water'}]);
  }
- function receiveWaterAction(e){if(e.origin!==location.origin||!e.data||e.data.type!=='heytools:notification-action'||!e.data.payload||!['water','water-snooze'].includes(e.data.payload.group))return;handleWaterAction(e.data.payload.action,e.data.payload.notification)}
+ function receiveWaterAction(e){if(e.origin!==location.origin||!e.data||e.data.type!=='eynop:notification-action'||!e.data.payload||!['water','water-snooze'].includes(e.data.payload.group))return;handleWaterAction(e.data.payload.action,e.data.payload.notification)}
  window.addEventListener('message',receiveWaterAction);
- try{const p=JSON.parse(localStorage.getItem('heytools.pending.notification')||'null');if(p&&p.tool==='water-tracker'&&Date.now()-p.createdAt<86400000){localStorage.removeItem('heytools.pending.notification');handleWaterAction(p.action,p.notification)}}catch(e){}
+ try{const p=JSON.parse(localStorage.getItem('eynop.pending.notification')||'null');if(p&&p.tool==='water-tracker'&&Date.now()-p.createdAt<86400000){localStorage.removeItem('eynop.pending.notification');handleWaterAction(p.action,p.notification)}}catch(e){}
  draw();
 })();
 </script>

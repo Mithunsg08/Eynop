@@ -727,7 +727,7 @@ function onEnded(){try{const it=cur();if(it)ls.set('mp_position',JSON.stringify(
  if(S.repeat===2&&active){active.seek(0);active.play()}
  else if(!autoPlay){setPlaying(false);toast('Autoplay is off. Playback stopped.',2200)}
  else next(true)}
-addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='heytools:native-ended')return;if(cur())onEnded()});
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='eynop:native-ended')return;if(cur())onEnded()});
 function next(auto){
  const c=cur();
  if(!auto&&c&&c.isList&&active&&active.step&&active.step(1))return;
@@ -999,7 +999,7 @@ document.addEventListener('keydown',e=>{
 if('mediaSession'in navigator){const ms=navigator.mediaSession;try{ms.setActionHandler('play',toggle);ms.setActionHandler('pause',toggle);ms.setActionHandler('nexttrack',()=>next(false));ms.setActionHandler('previoustrack',prev)}catch(e){}}
 
 window.addEventListener('message',e=>{
-  if(e.origin!==location.origin||!e.data||e.data.type!=='heytools:media-action')return;
+  if(e.origin!==location.origin||!e.data||e.data.type!=='eynop:media-action')return;
   const a=e.data.action;
   if(a==='play'){if(!S.playing)toggle()}
   else if(a==='pause'){if(S.playing)toggle()}
@@ -1022,10 +1022,10 @@ function addFiles(files){
 }
 $('#pickFiles').onclick=()=>$('#fileIn').click();$('#pickDir').onclick=()=>$('#dirIn').click();
 $('#fileIn').onchange=e=>{addFiles(e.target.files);e.target.value=''};$('#dirIn').onchange=e=>{addFiles(e.target.files);e.target.value=''};
-addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='heytools:files'&&e.data.files&&e.data.files.length)addFiles(e.data.files)});
-addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='heytools:native-audio')return;try{const have=new Set(S.q.filter(x=>x.nid).map(x=>x.nid));const fresh=e.data.items.filter(i=>!have.has(i.id)).map(i=>mk({kind:'url',nid:i.id,src:i.url,title:(i.title||'').replace(/\.[^.]+$/,''),artist:i.artist&&i.artist!=='<unknown>'?i.artist:(i.folder||'On this phone'),dur:Math.round((i.duration||0)/1000),added:(i.added||0)*1000||Date.now()}));if(!fresh.length)return;S.q.push(...fresh);sortLib();if(typeof renderQueue==='function')renderQueue();else if(typeof renderQ==='function')renderQ();if(typeof toast==='function')toast(fresh.length+' songs found on your phone')}catch(err){console.warn(err)}});
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='eynop:files'&&e.data.files&&e.data.files.length)addFiles(e.data.files)});
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='eynop:native-audio')return;try{const have=new Set(S.q.filter(x=>x.nid).map(x=>x.nid));const fresh=e.data.items.filter(i=>!have.has(i.id)).map(i=>mk({kind:'url',nid:i.id,src:i.url,title:(i.title||'').replace(/\.[^.]+$/,''),artist:i.artist&&i.artist!=='<unknown>'?i.artist:(i.folder||'On this phone'),dur:Math.round((i.duration||0)/1000),added:(i.added||0)*1000||Date.now()}));if(!fresh.length)return;S.q.push(...fresh);sortLib();if(typeof renderQueue==='function')renderQueue();else if(typeof renderQ==='function')renderQ();if(typeof toast==='function')toast(fresh.length+' songs found on your phone')}catch(err){console.warn(err)}});
 /* Android app: also read the phone's songs directly, so they appear even if the app shell sent them before this page was ready */
-async function pullPhoneSongs(ask){try{const n=window.parent&&window.parent!==window&&window.parent.HeyNative;if(!n||!n.isNative||!n.hasMedia)return;let ok=await n.has('audio');if(!ok&&ask)ok=await n.ensure('audio');if(!ok)return;const items=await n.scan('audio');window.dispatchEvent(new MessageEvent('message',{origin:location.origin,data:{type:'heytools:native-audio',items}}))}catch(e){}}
+async function pullPhoneSongs(ask){try{const n=window.parent&&window.parent!==window&&window.parent.HeyNative;if(!n||!n.isNative||!n.hasMedia)return;let ok=await n.has('audio');if(!ok&&ask)ok=await n.ensure('audio');if(!ok)return;const items=await n.scan('audio');window.dispatchEvent(new MessageEvent('message',{origin:location.origin,data:{type:'eynop:native-audio',items}}))}catch(e){}}
 setTimeout(()=>pullPhoneSongs(false),900);
 let dc=0;const dropEl=$('#drop');
 addEventListener('dragenter',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){dc++;dropEl.classList.add('on')}});

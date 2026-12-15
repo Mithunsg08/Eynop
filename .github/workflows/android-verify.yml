@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [heytools-v2-audit, heytools-premium-notifications]
+    branches: [eynop-v2-audit, eynop-premium-notifications]
 
 permissions:
   contents: read

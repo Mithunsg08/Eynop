@@ -137,7 +137,7 @@ const heyDialog=(title,body,okLabel,cancelLabel,danger)=>new Promise(res=>{const
  d.append(h,p,a);sc.appendChild(d);document.body.appendChild(sc);document.addEventListener('keydown',kd,true);o.focus()});
 const undoToast=(msg,fn)=>{const old=document.querySelector('.undo-toast');if(old)old.remove();const t=document.createElement('div');t.className='undo-toast';t.setAttribute('role','status');const s=document.createElement('span');s.textContent=msg;const b=document.createElement('button');b.type='button';b.textContent='Undo';t.append(s,b);document.body.appendChild(t);
  const tm=setTimeout(()=>t.remove(),6000);b.onclick=()=>{clearTimeout(tm);t.remove();fn()}};
-const $=id=>document.getElementById(id),K='heytools.habits.v1';
+const $=id=>document.getElementById(id),K='eynop.habits.v1';
 let st,locked=false;try{st=(await HeySecure.getJSON(K,{}))||{}}catch(e){st={};locked=true;setTimeout(()=>heyDialog('Your habits are locked','Your habits could not be unlocked, so changes will not be saved to avoid overwriting them. Please restart the app.','OK'),300)}st.h=st.h||[];
 const save=()=>{if(locked)return;HeySecure.setJSON(K,st).catch(e=>{HeySecure.onError(e);if(!save.warned){save.warned=1;heyDialog('Could not save','Could not save securely: '+(e&&e.message),'OK')}})};
 const key=d=>{const t=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return t.toISOString().slice(0,10)};
@@ -176,15 +176,15 @@ $('cPrev').onclick=()=>{cm.setMonth(cm.getMonth()-1);drawCal()};$('cNext').oncli
 const _draw=draw;draw=function(){_draw();if(view==='cal')drawCal()};
 draw();
 /* daily reminder: a system notification in the Android app, so it arrives even when the app is closed */
-const RK='heytools.habits.remind';let rem={on:false,t:'20:00'};try{rem=JSON.parse(localStorage.getItem(RK))||rem}catch(e){}
+const RK='eynop.habits.remind';let rem={on:false,t:'20:00'};try{rem=JSON.parse(localStorage.getItem(RK))||rem}catch(e){}
 HeyRemind.mount($('remind'),{group:'habit',heading:'Habit reminders',title:'Habit check-in',body:'Have you ticked off your habits today?',kind:'habit',base:601000,alarmBase:301000000,
  defaults:{mode:'daily',startTime:'20:00'},migrate:()=>rem.on?{on:true,mode:'daily',startTime:rem.t||'20:00'}:{}});
 function handleHabitAction(action){
   if(action==='later')window.HeyNotify.schedule([{id:900004,title:'Habit check-in',body:'Have you ticked off your habits today?',at:Date.now()+2*60*60*1000,group:'habit-snooze',kind:'habit'}]);
  }
- function receiveHabitAction(e){if(e.origin!==location.origin||!e.data||e.data.type!=='heytools:notification-action'||!e.data.payload||!['habit','habit-snooze'].includes(e.data.payload.group))return;handleHabitAction(e.data.payload.action)}
+ function receiveHabitAction(e){if(e.origin!==location.origin||!e.data||e.data.type!=='eynop:notification-action'||!e.data.payload||!['habit','habit-snooze'].includes(e.data.payload.group))return;handleHabitAction(e.data.payload.action)}
  window.addEventListener('message',receiveHabitAction);
- try{const p=JSON.parse(localStorage.getItem('heytools.pending.notification')||'null');if(p&&p.tool==='habit-tracker'&&Date.now()-p.createdAt<86400000){localStorage.removeItem('heytools.pending.notification');handleHabitAction(p.action)}}catch(e){}
+ try{const p=JSON.parse(localStorage.getItem('eynop.pending.notification')||'null');if(p&&p.tool==='habit-tracker'&&Date.now()-p.createdAt<86400000){localStorage.removeItem('eynop.pending.notification');handleHabitAction(p.action)}}catch(e){}
 })();
 </script>
 

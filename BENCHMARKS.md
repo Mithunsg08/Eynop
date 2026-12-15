@@ -10,7 +10,7 @@ NODE_PATH=$(npm root -g):/opt/npm-tools/node_modules node scripts/benchmark.mjs 
 NODE_PATH=$(npm root -g):/opt/npm-tools/node_modules node scripts/benchmark.mjs calculator # one or more tools
 ```
 
-It serves the repo on localhost (or uses `HEYTOOLS_BASE_URL`), opens each tool page at 390x800 in headless Chromium with the HTTP cache disabled, the service worker blocked and external hosts blocked, and CDP CPU throttling of 4x. Each tool gets one warm-up load and then the median of 3 measured loads. It prints a table (slowest first) and writes `benchmarks/latest.json`.
+It serves the repo on localhost (or uses `EYNOP_BASE_URL`), opens each tool page at 390x800 in headless Chromium with the HTTP cache disabled, the service worker blocked and external hosts blocked, and CDP CPU throttling of 4x. Each tool gets one warm-up load and then the median of 3 measured loads. It prints a table (slowest first) and writes `benchmarks/latest.json`.
 
 | Column | Source |
 | --- | --- |
@@ -18,7 +18,7 @@ It serves the repo on localhost (or uses `HEYTOOLS_BASE_URL`), opens each tool p
 | heap MB | CDP `Performance.getMetrics` `JSHeapUsedSize` about 0.8 s after load (falls back to `performance.memory`) |
 | transfer MB | sum of CDP `Network.loadingFinished.encodedDataLength` (localhost serves uncompressed, so this is an upper bound of what GitHub Pages sends with gzip) |
 
-Environment overrides: `BENCH_CPU_THROTTLE` (4), `BENCH_RUNS` (3), `BENCH_BUDGET_LOAD_MS` (3000), `BENCH_BUDGET_BYTES` (3145728), `HEYTOOLS_BASE_URL`.
+Environment overrides: `BENCH_CPU_THROTTLE` (4), `BENCH_RUNS` (3), `BENCH_BUDGET_LOAD_MS` (3000), `BENCH_BUDGET_BYTES` (3145728), `EYNOP_BASE_URL`.
 
 ## Budgets
 

@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -12,7 +12,7 @@ import org.json.JSONObject;
 import java.util.Calendar;
 
 final class AlarmScheduler {
-  private static final String PREFS = "heytools_native_alarms";
+  private static final String PREFS = "eynop_native_alarms";
   private static final String KEY = "alarms";
   private AlarmScheduler() {}
 
@@ -34,9 +34,9 @@ final class AlarmScheduler {
     for (int i=0;i<a.length();i++) if (a.optJSONObject(i)!=null && a.optJSONObject(i).optInt("id",-1)==id) return i;
     return -1;
   }
-  private static Uri alarmUri(int id) { return Uri.parse("heytools://alarm/" + id); }
+  private static Uri alarmUri(int id) { return Uri.parse("eynop://alarm/" + id); }
   private static PendingIntent operation(Context c, int id) {
-    Intent i = new Intent(c, AlarmReceiver.class).setAction("com.heytools.ALARM_FIRE").setData(alarmUri(id));
+    Intent i = new Intent(c, AlarmReceiver.class).setAction("com.eynop.ALARM_FIRE").setData(alarmUri(id));
     return PendingIntent.getBroadcast(c, id, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
   }
   static void cancelId(Context c, int id) {
@@ -107,7 +107,7 @@ final class AlarmScheduler {
     long at=nextTime(a); if(at<=System.currentTimeMillis()){note(c,"alarm "+id+" not set: no future time (at="+a.optLong("at",0L)+", on="+a.optBoolean("on",false)+")");return;}
     AlarmManager am=(AlarmManager)c.getSystemService(Context.ALARM_SERVICE);
     if(am==null)return;
-    Intent open=new Intent(c,MainActivity.class).setAction("com.heytools.ALARM_OPEN").setData(alarmUri(id));
+    Intent open=new Intent(c,MainActivity.class).setAction("com.eynop.ALARM_OPEN").setData(alarmUri(id));
     PendingIntent show=PendingIntent.getActivity(c,id,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
     am.setAlarmClock(new AlarmManager.AlarmClockInfo(at,show),operation(c,id));
     note(c,"set alarm "+id+" for "+new java.text.SimpleDateFormat("HH:mm:ss",java.util.Locale.US).format(new java.util.Date(at)));
@@ -116,7 +116,7 @@ final class AlarmScheduler {
   /** Short event log shown in Settings, so a missed alarm can be traced. */
   static void note(Context c,String msg) {
     try {
-      android.content.SharedPreferences sp=c.getSharedPreferences("heytools_alarm_log",0);
+      android.content.SharedPreferences sp=c.getSharedPreferences("eynop_alarm_log",0);
       String[] old=sp.getString("log","").split("\n");
       StringBuilder sb=new StringBuilder();
       int from=Math.max(0,old.length-7);
@@ -125,7 +125,7 @@ final class AlarmScheduler {
       sp.edit().putString("log",sb.toString()).apply();
     } catch(Exception ignored) {}
   }
-  static String noteLog(Context c){ try{return c.getSharedPreferences("heytools_alarm_log",0).getString("log","");}catch(Exception e){return "";} }
+  static String noteLog(Context c){ try{return c.getSharedPreferences("eynop_alarm_log",0).getString("log","");}catch(Exception e){return "";} }
   static JSONObject fired(Context c,int id) {
     JSONArray all=read(c);int ix=indexOf(all,id);if(ix<0)return null;
     JSONObject a=all.optJSONObject(ix);if(a==null)return null;

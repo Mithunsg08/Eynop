@@ -4,7 +4,7 @@
 (function () {
   function iid() {
     try {
-      var k = 'heytools.iid', v = localStorage.getItem(k);
+      var k = 'eynop.iid', v = localStorage.getItem(k);
       if (!v) { v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now(); localStorage.setItem(k, v); }
       return v;
     } catch (e) { return 'na'; }
@@ -23,7 +23,7 @@
   }
   function event(name, extra) {
     var url = window.HEY_TRACK_URL; if (!url) return;
-    try { if (localStorage.getItem('heytools.track.consent') !== 'yes') return; } catch (e) { return; }   // nothing is sent unless the person turned it on
+    try { if (localStorage.getItem('eynop.track.consent') !== 'yes') return; } catch (e) { return; }   // nothing is sent unless the person turned it on
     try {
       var body = JSON.stringify({ e: name, d: device(), app: isNativeApp() ? 1 : 0, iid: iid(), w: (extra && extra.where) || '', p: location.pathname.slice(0, 80), t: Date.now() });
       if (navigator.sendBeacon && navigator.sendBeacon(url, body)) return;

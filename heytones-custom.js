@@ -1,16 +1,16 @@
 /* Your own alarm tones (heytones-custom.js). Load AFTER tones.js.
-   A tone you add is kept on this device (IndexedDB "heytools-alarm-tones"), plays through HeyTones.play(id) like a built-in one,
+   A tone you add is kept on this device (IndexedDB "eynop-alarm-tones"), plays through HeyTones.play(id) like a built-in one,
    and in the Android app a copy is saved in the app's private files so the alarm rings with it even when the app is closed.
    Nothing is uploaded. Tone ids look like "custom_1a2b3c4d". */
 (function () {
   'use strict';
   var T = window.HeyTones; if (!T || T.custom) return;
-  var DB = 'heytools-alarm-tones', ST = 'tones', MAX_BYTES = 8 * 1024 * 1024, MAX_TONES = 20;
+  var DB = 'eynop-alarm-tones', ST = 'tones', MAX_BYTES = 8 * 1024 * 1024, MAX_TONES = 20;
   var tones = {}, db = null, active = null;
   function openDb() {
     return new Promise(function (res) {
       try {
-        var r = indexedDB.open('heytools-alarm-tones', 1);
+        var r = indexedDB.open('eynop-alarm-tones', 1);
         r.onupgradeneeded = function () { r.result.createObjectStore(ST, { keyPath: 'id' }); };
         r.onsuccess = function () { res(r.result); };
         r.onerror = function () { res(null); };

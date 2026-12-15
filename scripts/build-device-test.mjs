@@ -34,7 +34,7 @@ ${rows.map(([area, test], i) => `<section class="row" data-i="${i}"><h2>${esc(ar
 </main>
 <div class="bar"><button id="copy" type="button">Copy report</button><a class="b" id="issue" href="#" target="_blank" rel="noopener">Open as GitHub issue</a><button class="g" id="clear" type="button">Start over</button></div>
 <script>
-(function(){var KEY='heytools.devicetest.v1',rows=[].slice.call(document.querySelectorAll('.row')),st={};
+(function(){var KEY='eynop.devicetest.v1',rows=[].slice.call(document.querySelectorAll('.row')),st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 var info=function(){var ua=navigator.userAgent,a=/Android ([\\d.]+)/.exec(ua),m=/;\\s*([^;)]+)\\s+Build/.exec(ua);return ['Date: '+new Date().toISOString().slice(0,10),'Android: '+(a?a[1]:'not Android'),'Device: '+(m?m[1]:'unknown (the browser hides it)'),'Screen: '+screen.width+'x'+screen.height+' @'+(window.devicePixelRatio||1)+'x','In the app: '+(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform()?'yes':'no (browser)'),'Page: '+location.origin].join('\\n')};
 document.getElementById('dev').textContent=info();

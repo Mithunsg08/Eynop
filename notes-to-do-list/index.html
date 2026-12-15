@@ -939,15 +939,15 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
     }
   }
   function receiveTodoAction(e) {
-    if (e.origin !== location.origin || !e.data || e.data.type !== 'heytools:notification-action' ||
+    if (e.origin !== location.origin || !e.data || e.data.type !== 'eynop:notification-action' ||
         !e.data.payload || !['todo','todo-snooze'].includes(e.data.payload.group)) return;
     handleTodoNotificationAction(e.data.payload.action, e.data.payload.notification);
   }
   window.addEventListener('message', receiveTodoAction);
   try {
-    var pending = JSON.parse(localStorage.getItem('heytools.pending.notification') || 'null');
+    var pending = JSON.parse(localStorage.getItem('eynop.pending.notification') || 'null');
     if (pending && pending.tool === 'notes-to-do-list' && Date.now() - pending.createdAt < 86400000) {
-      localStorage.removeItem('heytools.pending.notification');
+      localStorage.removeItem('eynop.pending.notification');
       handleTodoNotificationAction(pending.action, pending.notification);
     }
   } catch (e) {}

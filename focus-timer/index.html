@@ -138,7 +138,7 @@ const heyDialog=(title,body,okLabel,cancelLabel,danger)=>new Promise(res=>{const
  const o=document.createElement('button');o.type='button';o.className='hey-btn '+(danger?'hey-btn--danger':'hey-btn--primary');o.textContent=okLabel;o.onclick=()=>end(true);a.appendChild(o);
  d.append(h,p,a);sc.appendChild(d);document.body.appendChild(sc);document.addEventListener('keydown',kd,true);o.focus()});
 let locked=false;const SAVE=(k,v)=>{if(locked)return;HeySecure.setJSON(k,v).catch(e=>{HeySecure.onError(e);if(!SAVE.w){SAVE.w=1;heyDialog('Could not save','Could not save securely: '+(e&&e.message),'OK')}})};const LOCK=()=>{locked=true;setTimeout(()=>heyDialog('Saved data is locked','Your saved data could not be unlocked, so changes will not be saved to avoid overwriting it. Please restart the app.','OK'),300)};
-const $=id=>document.getElementById(id),K='heytools.focus.v1';
+const $=id=>document.getElementById(id),K='eynop.focus.v1';
 let log=[],cfg={work:25,short:5,long:15},mode='work',left=25*60,end=0,tm=0,done=0,day=new Date().toDateString();
 try{const s=(await HeySecure.getJSON(K,{}))||{};if(s.cfg)cfg=s.cfg;if(s.day===day)done=s.done||0;if(Array.isArray(s.log))log=s.log.filter(x=>x&&isFinite(x.t)&&isFinite(x.m))}catch(e){LOCK()}
 const save=()=>SAVE(K,{cfg,done,day,log});
@@ -173,9 +173,9 @@ function handleFocusAction(action,n){
    const nextMode=n&&/Break is over/i.test(n.title||'')?'work':'short';setMode(nextMode);end=Date.now()+left*1000;tm=setInterval(tick,250);$('go').textContent='Pause';ping(true);save();
   }
  }
- function receiveFocusAction(e){if(e.origin!==location.origin||!e.data||e.data.type!=='heytools:notification-action'||!e.data.payload||e.data.payload.group!=='focus')return;handleFocusAction(e.data.payload.action,e.data.payload.notification)}
+ function receiveFocusAction(e){if(e.origin!==location.origin||!e.data||e.data.type!=='eynop:notification-action'||!e.data.payload||e.data.payload.group!=='focus')return;handleFocusAction(e.data.payload.action,e.data.payload.notification)}
  window.addEventListener('message',receiveFocusAction);
- try{const p=JSON.parse(localStorage.getItem('heytools.pending.notification')||'null');if(p&&p.tool==='focus-timer'&&Date.now()-p.createdAt<86400000){localStorage.removeItem('heytools.pending.notification');handleFocusAction(p.action,p.notification)}}catch(e){}
+ try{const p=JSON.parse(localStorage.getItem('eynop.pending.notification')||'null');if(p&&p.tool==='focus-timer'&&Date.now()-p.createdAt<86400000){localStorage.removeItem('eynop.pending.notification');handleFocusAction(p.action,p.notification)}}catch(e){}
 })();
 </script>
 

@@ -38,7 +38,7 @@ const hrefs = await p.$$eval('#hey-nav a', a => a.map(x => new URL(x.href).pathn
 ok(hrefs[0] === '/' && hrefs.some(h => h === '/app/') , 'bar links go to home and the app: ' + hrefs.join(' '));
 // not inside the app shell
 const c2 = await b.newContext({ viewport: { width: 393, height: 800 }, serviceWorkers: 'block' });
-await c2.addInitScript(() => { localStorage.setItem('heytools.onboarded.v1', 'true'); });
+await c2.addInitScript(() => { localStorage.setItem('eynop.onboarded.v1', 'true'); });
 const q = await c2.newPage();
 await q.goto(srv.base + 'app/'); await q.waitForSelector('#hs-pw', { timeout: 4000 }).then(async () => { await q.fill('#hs-pw', 'correct-horse-9'); await q.fill('#hs-pw2', 'correct-horse-9'); await q.click('#hs-go'); }).catch(() => {});
 await q.waitForTimeout(800); await q.goto(srv.base + 'app/#/markdown-editor'); await q.waitForTimeout(2500);

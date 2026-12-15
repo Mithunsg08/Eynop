@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -24,7 +24,7 @@ import java.io.OutputStream;
  * Notifications: Saving... (progress) -> Saved, tap to open -> or Could not save, with a Try again button.
  */
 final class SaveJobs {
-  static final String CHANNEL = "heytools_downloads";
+  static final String CHANNEL = "eynop_downloads";
   private SaveJobs() {}
 
   static File dir(Context c) { File d = new File(c.getCacheDir(), "saves"); d.mkdirs(); return d; }
@@ -154,6 +154,6 @@ final class SaveJobs {
         try { publish(c, id, m[0], m[1]); }
         catch (Exception e) { failed(c, id, m[0], e.getMessage()); }
       }
-    }, "heytools-save").start();
+    }, "eynop-save").start();
   }
 }

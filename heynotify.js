@@ -3,7 +3,7 @@
    Other reminders use Capacitor Local Notifications. Browser timers are best-effort while the page remains open. */
 (function () {
   'use strict';
-  var CHANNEL_DEFAULT = 'heytools_reminders';
+  var CHANNEL_DEFAULT = 'eynop_reminders';
   function cap() {
     var w=window, tries=[function(){return w.top&&w.top!==w&&w.top.Capacitor;},function(){return w.parent&&w.parent!==w&&w.parent.Capacitor;},function(){return w.Capacitor;}];
     for(var i=0;i<tries.length;i++){try{var c=tries[i]();if(c&&c.isNativePlatform&&c.isNativePlatform())return c;}catch(e){}}
@@ -81,7 +81,7 @@
   /* ---------- user notification settings (shared by the app and every tool) ----------
      all: master switch, alarm / remind / timers / updates: per type, quiet: hold gentle reminders overnight.
      Alarms and timers are never delayed by quiet hours, because the person set them for an exact time. */
-  var PREF_KEY='heytools.notif.prefs.v1';
+  var PREF_KEY='eynop.notif.prefs.v1';
   var DEFAULTS={all:true,alarm:true,remind:true,timers:true,updates:true,quiet:false,qFrom:'22:00',qTo:'07:00'};
   function prefs(){
     var p={};try{p=JSON.parse(localStorage.getItem(PREF_KEY)||'{}')||{};}catch(e){}
@@ -236,9 +236,9 @@
       at:it.at?+new Date(it.at):0,time:t,days:days,snooze:it.snooze||10,on:true};
   }
   /* Native alarms are one list owned by Android. Each tool keeps its own slice in a shared mirror so one tool never wipes another's alarms. */
-  var MIRROR_KEY='heytools.alarmgroups.v1',mirrorMem={};
-  function mirrorRead(){try{var m=JSON.parse(localStorage.getItem('heytools.alarmgroups.v1')||'{}');if(m&&typeof m==='object')return m;}catch(e){}return mirrorMem;}
-  function mirrorWrite(m){mirrorMem=m;try{localStorage.setItem('heytools.alarmgroups.v1',JSON.stringify(m));}catch(e){}}
+  var MIRROR_KEY='eynop.alarmgroups.v1',mirrorMem={};
+  function mirrorRead(){try{var m=JSON.parse(localStorage.getItem('eynop.alarmgroups.v1')||'{}');if(m&&typeof m==='object')return m;}catch(e){}return mirrorMem;}
+  function mirrorWrite(m){mirrorMem=m;try{localStorage.setItem('eynop.alarmgroups.v1',JSON.stringify(m));}catch(e){}}
   function nativeAlarmSync(group,mapped){
     var m=mirrorRead(),now=Date.now(),all=[];
     m[group]=mapped;

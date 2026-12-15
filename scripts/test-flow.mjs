@@ -24,7 +24,7 @@ ok(/scan-page-1\.jpg/.test(loaded) && /KB/.test(loaded), 'and lists it ready to 
 ok(errs.length === 0, 'no page errors ' + errs.join('|'));
 // the same hand-off inside the app shell
 const c2 = await b.newContext({ viewport: { width: 393, height: 850 }, acceptDownloads: true, serviceWorkers: 'block' });
-await c2.addInitScript(() => { localStorage.setItem('heytools.onboarded.v1', 'true'); });
+await c2.addInitScript(() => { localStorage.setItem('eynop.onboarded.v1', 'true'); });
 const q = await c2.newPage();
 await q.goto(srv.base + 'app/'); await q.waitForSelector('#hs-pw', { timeout: 4000 }).then(async () => { await q.fill('#hs-pw', 'correct-horse-9'); await q.fill('#hs-pw2', 'correct-horse-9'); await q.click('#hs-go'); await q.waitForTimeout(1200); }).catch(() => {});
 await q.goto(srv.base + 'app/#/image-resizer'); await q.waitForTimeout(2500);

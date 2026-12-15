@@ -20,7 +20,7 @@ Eynop uses the safeguards listed below and checks them automatically on every ch
 
 ## How Eynop is built to protect people
 
-- **No accounts or advertising SDKs.** One optional first-party download counter exists, off until the person opts in (`heytools.track.consent`); see the privacy page for exactly what it sends.
+- **No accounts or advertising SDKs.** One optional first-party download counter exists, off until the person opts in (`eynop.track.consent`); see the privacy page for exactly what it sends.
 - **Private data is encrypted on the device.** Password mode, or no-password mode (device-only key); optional fingerprint/face unlock that can only be turned on with the password. Details: `SECURITY_STORAGE_MIGRATION.md`.
 - **No code is fetched from the internet by offline tools.** Fonts and libraries live in `fonts/` and `vendor/` at exact versions. `scripts/validate-repo.js` fails the build if a tool loads Google Fonts, an unpinned library, or (for tools marked offline) any outside script.
 - **Android hardening** (`native/scripts/patch-android.js`): backup and cleartext traffic off, boot receiver not exported, WebView debugging off, no legacy shared-storage access, no accessibility service.

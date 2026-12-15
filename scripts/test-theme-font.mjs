@@ -6,7 +6,7 @@ const srv = await startServer(); const b = await chromium.launch(); let failed =
 const ok = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) failed++; };
 const ctx = await b.newContext({ viewport: { width: 393, height: 852 }, serviceWorkers: 'block' });
 const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-await p.addInitScript(() => { localStorage.setItem('heytools.onboarded.v1', 'true'); if (!localStorage.getItem('heytools.prefs.v2')) localStorage.setItem('heytools.prefs.v2', JSON.stringify({ theme: 'light', themeAutoV1: 1, layout: 'grid', density: 'comfortable', desc: true, resume: false })); });
+await p.addInitScript(() => { localStorage.setItem('eynop.onboarded.v1', 'true'); if (!localStorage.getItem('eynop.prefs.v2')) localStorage.setItem('eynop.prefs.v2', JSON.stringify({ theme: 'light', themeAutoV1: 1, layout: 'grid', density: 'comfortable', desc: true, resume: false })); });
 const TOOLS = ['calculator', 'unit-converter', 'word-counter', 'dice-roller', 'json-formatter'];
 const frameInfo = () => p.evaluate(() => { const f = document.querySelector('iframe'); const d = f && f.contentDocument; if (!d || !d.body) return null; const c = getComputedStyle(d.body); return { bg: c.backgroundColor, font: c.fontFamily }; });
 await p.goto(srv.base + 'app/'); await p.waitForTimeout(500);

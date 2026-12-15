@@ -34,7 +34,7 @@ One idea: every tool is a **single, self-contained web page** that runs on the d
 | Bridge | `app/native.js` | The only place that names a plugin. `scripts/check-bridge.mjs` fails CI if a call has no `@PluginMethod`, or a plugin is not registered or copied. |
 | Native | `native/plugin/` | Small, single-purpose plugins. Paths and permissions are validated on the Java side (for example `StorageAccessPlugin` only reads shared storage). |
 | Storage | `heysecure.js`, `storage-policy.json` | Every key is classified; private records are encrypted (AES-256-GCM) inside the app. `scripts/audit-storage.js` fails on an unclassified key. |
-| Offline | `heytools-sw.js` | One precache list; bump `VERSION` when a precached file changes. `scripts/test-offline.mjs` proves tools load with no network. |
+| Offline | `eynop-sw.js` | One precache list; bump `VERSION` when a precached file changes. `scripts/test-offline.mjs` proves tools load with no network. |
 | Site | `scripts/build-site.js` | Generated from `app/tools.js`, `features-data.json`, `features-detail.json`, `storage-policy.json`. CI fails if the committed pages are stale. |
 
 ## Data flow examples

@@ -5,7 +5,7 @@
 //  - non-empty document.title, exactly one <h1>
 //  - tools with net:'offline' make NO requests to non-localhost hosts (offenders listed)
 // Usage: NODE_PATH=$(npm root -g):/opt/npm-tools/node_modules node scripts/test-all-tools.mjs [toolId ...]
-// Env: HEYTOOLS_BASE_URL to test an already running server. Exit code 1 on any failure.
+// Env: EYNOP_BASE_URL to test an already running server. Exit code 1 on any failure.
 import { chromium, webTools, startServer, externalHost } from './_test-lib.mjs';
 
 // ---- ALLOWLIST (edit here, always with a reason) -------------------------------------------

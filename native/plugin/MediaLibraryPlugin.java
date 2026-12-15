@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.content.ContentValues;
 import android.content.Context;
@@ -167,7 +167,7 @@ public class MediaLibraryPlugin extends Plugin {
 
   /** Event logs and what Android says about notifications, read through the plugin the player already uses. */
   @PluginMethod public void clearLogs(PluginCall call) {
-    try { getContext().getSharedPreferences("heytools_play_log", 0).edit().remove("log").apply(); } catch (Exception ignored) {}
+    try { getContext().getSharedPreferences("eynop_play_log", 0).edit().remove("log").apply(); } catch (Exception ignored) {}
     call.resolve();
   }
   @PluginMethod public void getLogs(PluginCall call) {
@@ -210,7 +210,7 @@ public class MediaLibraryPlugin extends Plugin {
       String source=call.getString("source", "");
       PlaybackService.note(getContext(),"app asked Android to play "+(source.length()>40?source.substring(0,40):source));
       if (!(source.startsWith("https://") || source.startsWith("http://") || source.startsWith("file://") || source.startsWith("content://"))) { call.reject("Only direct audio URLs and Android media URIs support native background playback."); return; }
-      Intent i=new Intent(getContext(),PlaybackService.class).setAction("com.heytools.PLAY_URL");
+      Intent i=new Intent(getContext(),PlaybackService.class).setAction("com.eynop.PLAY_URL");
       i.putExtra("source",source); i.putExtra("title",call.getString("title","Eynop")); i.putExtra("artist",call.getString("artist","Now playing"));
       i.putExtra("position", Math.max(0, call.getInt("position", 0)));
       if(PlaybackService.isRunning||Build.VERSION.SDK_INT<26)getContext().startService(i);else getContext().startForegroundService(i);
@@ -234,9 +234,9 @@ public class MediaLibraryPlugin extends Plugin {
       String action=call.getString("action","pause");
       if("seek".equals(action)){ PlaybackService.seekAudioMs(call.getInt("position",0)); call.resolve(); return; }
       Intent i=new Intent(getContext(),PlaybackService.class);
-      if("stop".equals(action))i.setAction("com.heytools.STOP_URL");
-      else if("play".equals(action))i.setAction("com.heytools.RESUME_URL");
-      else i.setAction("com.heytools.PAUSE_URL");
+      if("stop".equals(action))i.setAction("com.eynop.STOP_URL");
+      else if("play".equals(action))i.setAction("com.eynop.RESUME_URL");
+      else i.setAction("com.eynop.PAUSE_URL");
       getContext().startService(i);
       call.resolve();
     } catch(Exception e) { call.reject("Could not control native audio: "+e.getMessage(),e); }
@@ -370,6 +370,6 @@ public class MediaLibraryPlugin extends Plugin {
           call.reject("Could not finish saving: " + e.getMessage());
         }
       }
-    }, "heytools-save").start();
+    }, "eynop-save").start();
   }
 }

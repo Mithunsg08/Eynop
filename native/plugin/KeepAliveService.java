@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -16,9 +16,9 @@ import androidx.core.app.NotificationCompat;
  * so Android does not stop it as soon as you switch to another app. Shows a quiet ongoing notification.
  */
 public class KeepAliveService extends Service {
-  static final String CHANNEL = "heytools_work";
+  static final String CHANNEL = "eynop_work";
   static final int NOTE_ID = 7301;
-  static final String ACTION_STOP = "com.heytools.WORK_STOP";
+  static final String ACTION_STOP = "com.eynop.WORK_STOP";
   private PowerManager.WakeLock wake;
 
   @Override public IBinder onBind(Intent intent) { return null; }

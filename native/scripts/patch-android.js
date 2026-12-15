@@ -1,9 +1,9 @@
 /* Run after "npx cap add android": adds the media plugin, permissions and the app icon. */
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const root = path.resolve(__dirname, '../android');
-const pkgDir = path.join(root, 'app/src/main/java/com/heytools/app');
+const pkgDir = path.join(root, 'app/src/main/java/com/eynop/app');
 fs.mkdirSync(pkgDir, { recursive: true });
-for (const f of ['MediaLibraryPlugin.java', 'SaveJobs.java', 'SaveRetryReceiver.java', 'StorageAccessPlugin.java', 'ClipboardQueuePlugin.java', 'ClipCaptureActivity.java', 'SecureStoragePlugin.java', 'ChargeGuardService.java', 'ChargeGuardPlugin.java', 'ChargeGuardBootReceiver.java', 'AppLockPlugin.java', 'GuardAdminReceiver.java', 'HeyToolsWidget.java', 'PlaybackService.java', 'MainActivity.java', 'UpdateWorker.java', 'HeyAlarmPlugin.java', 'AlarmScheduler.java', 'AlarmReceiver.java', 'AlarmActionReceiver.java', 'AlarmBootReceiver.java', 'AlarmRingingService.java', 'AlarmRingActivity.java', 'ScreenRecordPlugin.java', 'ScreenRecordService.java', 'KeepAliveService.java', 'ClipWatchService.java'])
+for (const f of ['MediaLibraryPlugin.java', 'SaveJobs.java', 'SaveRetryReceiver.java', 'StorageAccessPlugin.java', 'ClipboardQueuePlugin.java', 'ClipCaptureActivity.java', 'SecureStoragePlugin.java', 'ChargeGuardService.java', 'ChargeGuardPlugin.java', 'ChargeGuardBootReceiver.java', 'AppLockPlugin.java', 'GuardAdminReceiver.java', 'EynopWidget.java', 'PlaybackService.java', 'MainActivity.java', 'UpdateWorker.java', 'HeyAlarmPlugin.java', 'AlarmScheduler.java', 'AlarmReceiver.java', 'AlarmActionReceiver.java', 'AlarmBootReceiver.java', 'AlarmRingingService.java', 'AlarmRingActivity.java', 'ScreenRecordPlugin.java', 'ScreenRecordService.java', 'KeepAliveService.java', 'ClipWatchService.java'])
   fs.copyFileSync(path.resolve(__dirname, '../plugin', f), path.join(pkgDir, f));
 
 const mp = path.join(root, 'app/src/main/AndroidManifest.xml');
@@ -65,7 +65,7 @@ if (!m.includes('ClipWatchService')) m = m.replace('</application>', '    <servi
 if (!m.includes('ScreenRecordService')) m = m.replace('</application>', '    <service android:name=".ScreenRecordService" android:exported="false" android:foregroundServiceType="mediaProjection" />\n    </application>');
 if (!m.includes('PlaybackService')) m = m.replace('</application>', '    <service android:name=".PlaybackService" android:exported="false" android:foregroundServiceType="mediaPlayback" />\n    </application>');
 /* Keyboard: resize the WebView so focused inputs stay visible above the on-screen keyboard. */
-m = m.replace(/(<activity\b[^>]*android:name="(?:\.|com\.heytools\.app\.)?MainActivity"[^>]*?)(\s*>)/, (all, head, tail) => head.includes('windowSoftInputMode') ? all : head + ' android:windowSoftInputMode="adjustResize"' + tail);
+m = m.replace(/(<activity\b[^>]*android:name="(?:\.|com\.eynop\.app\.)?MainActivity"[^>]*?)(\s*>)/, (all, head, tail) => head.includes('windowSoftInputMode') ? all : head + ' android:windowSoftInputMode="adjustResize"' + tail);
 /* Home-screen widget: layout, size info and background */
 (function () {
   const r = path.join(root, 'app/src/main/res');
@@ -86,7 +86,7 @@ m = m.replace(/(<activity\b[^>]*android:name="(?:\.|com\.heytools\.app\.)?MainAc
 })();
 const alarmComponents = [
   '<activity android:name=".ClipCaptureActivity" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:launchMode="singleInstance" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />',
-  '<receiver android:name=".HeyToolsWidget" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/hey_widget_info" /></receiver>',
+  '<receiver android:name=".EynopWidget" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/hey_widget_info" /></receiver>',
   '<receiver android:name=".GuardAdminReceiver" android:exported="true" android:permission="android.permission.BIND_DEVICE_ADMIN"><meta-data android:name="android.app.device_admin" android:resource="@xml/guard_admin" /><intent-filter><action android:name="android.app.action.DEVICE_ADMIN_ENABLED" /></intent-filter></receiver>',
   '<service android:name=".ChargeGuardService" android:exported="false" android:directBootAware="true" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Watches the charger and sounds an alarm if it is unplugged" /></service>',
   '<receiver android:name=".ChargeGuardBootReceiver" android:enabled="true" android:exported="false" android:directBootAware="true"><intent-filter><action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" /><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter></receiver>',
@@ -104,7 +104,7 @@ for (const component of alarmComponents) {
   }
 }
 const testSource = path.resolve(__dirname, '../tests/AlarmSchedulerTest.java');
-const testTargetDir = path.join(root, 'app/src/androidTest/java/com/heytools/app');
+const testTargetDir = path.join(root, 'app/src/androidTest/java/com/eynop/app');
 fs.mkdirSync(testTargetDir, { recursive: true });
 fs.copyFileSync(testSource, path.join(testTargetDir, 'AlarmSchedulerTest.java'));
 const playbackTestSource = path.resolve(__dirname, '../tests/PlaybackServiceTest.java');
@@ -183,7 +183,7 @@ fs.writeFileSync(mp, m);
   if (process.env.HEY_KEYSTORE && !g.includes('signingConfigs')) {
     g = g.replace('    buildTypes {', [
       '    signingConfigs {',
-      '        heytools {',
+      '        eynop {',
       '            storeFile file(System.getenv("HEY_KEYSTORE"))',
       '            storePassword System.getenv("HEY_KEYSTORE_PASSWORD")',
       '            keyAlias System.getenv("HEY_KEY_ALIAS")',
@@ -192,10 +192,10 @@ fs.writeFileSync(mp, m);
       '    }',
       '    buildTypes {',
       '        debug {',
-      '            signingConfig signingConfigs.heytools',
+      '            signingConfig signingConfigs.eynop',
       '        }'
     ].join('\n'));
-    g = g.replace(/release \{\n(\s+)minifyEnabled false/, 'release {\n$1signingConfig signingConfigs.heytools\n$1minifyEnabled false');
+    g = g.replace(/release \{\n(\s+)minifyEnabled false/, 'release {\n$1signingConfig signingConfigs.eynop\n$1minifyEnabled false');
   }
   if (!g.includes('androidx.media:media')) g = g.replace('dependencies {', "dependencies {\n    implementation 'androidx.media:media:1.7.0'");
   if (!g.includes('androidx.work:work-runtime')) g = g.replace("implementation project(':capacitor-android')", "implementation project(':capacitor-android')\n    implementation 'androidx.work:work-runtime:2.9.0'");

@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   if (window.EynopFlow) return;
-  var DB = 'heytools-flow', ST = 'handoff', TTL = 6 * 3600 * 1000, MAXB = 250 * 1024 * 1024;
+  var DB = 'eynop-flow', ST = 'handoff', TTL = 6 * 3600 * 1000, MAXB = 250 * 1024 * 1024;
 
   /* which tools can take which kind of file, in the order they are offered */
   var NEXT = [

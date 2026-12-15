@@ -192,7 +192,7 @@ dialog#mdlg .row{display:flex;gap:8px;flex-wrap:wrap}
 <script>
 (async function () {
   'use strict';
-  var KEY = 'heytools.clipboard.v1', MAX = window.__HEY_CLIP_MAX || 1000, SENS_MS = 300000;
+  var KEY = 'eynop.clipboard.v1', MAX = window.__HEY_CLIP_MAX || 1000, SENS_MS = 300000;
   var TTL = { '1h': 36e5, '24h': 864e5, '7d': 6048e5, '30d': 2592e6 };
   var storageOk = true, lockedErr = false, saved = null;
   try { saved = await HeySecure.getJSON(KEY, null); } catch (e) { lockedErr = true; storageOk = false; }

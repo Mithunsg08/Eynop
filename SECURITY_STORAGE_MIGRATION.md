@@ -31,7 +31,7 @@ The current source identifies separate stores/databases:
 These contain binary media or structured metadata and cannot be considered protected by an encrypted localStorage implementation. The actual record schemas and blob sizes must be handled in their owning tools.
 
 ### Android native storage
-- `AlarmScheduler.java` stores alarm schedules in `heytools_native_alarms` using a **device-protected storage context**. Android can read this before the first unlock after reboot, which is part of the current alarm-resilience design.
+- `AlarmScheduler.java` stores alarm schedules in `eynop_native_alarms` using a **device-protected storage context**. Android can read this before the first unlock after reboot, which is part of the current alarm-resilience design.
 - Alarm event logs, playback logs, update preferences and update-notification state also use SharedPreferences.
 - Native alarm schedules must not be moved behind a credential-protected Keystore key unless direct-boot behavior is explicitly preserved. A safe design should keep only the minimum boot-required scheduling metadata available to the boot receiver and protect any additional sensitive fields separately.
 

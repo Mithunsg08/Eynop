@@ -99,7 +99,7 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 </div>
 <script>
 (function(){
-const $=id=>document.getElementById(id),K='heytools.typing.v1';
+const $=id=>document.getElementById(id),K='eynop.typing.v1';
 const P=['The quick brown fox jumps over the lazy dog while the morning sun climbs slowly above the quiet hills.','A good habit is built one small step at a time, and each day you practise makes the next day a little easier.','Clear writing comes from clear thinking, so take a breath, choose simple words and say exactly what you mean.','Rain tapped on the window as she poured a warm cup of tea and opened the book she had been saving all week.','Technology works best when it stays out of the way and lets people focus on the things that really matter to them.','Travelling teaches you to pack light, ask for help, and enjoy the unexpected turns that make every journey a story.','Patience is not the ability to wait but the ability to keep a good attitude while you work towards your goal.','Fresh bread, a crowded market and the sound of friendly voices made the small town feel like home on Sunday.'];
 let dur=60,text='',pos=0,errs=0,typed=0,t0=0,tick=0,over=false,best={};
 try{best=JSON.parse(localStorage.getItem(K))||{}}catch(e){}

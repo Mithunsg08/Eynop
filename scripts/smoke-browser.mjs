@@ -17,7 +17,7 @@ const source = html.slice(start, end);
 const ids = [...source.matchAll(/\bid:\s*'([^']+)'/g)].map(x => x[1]);
 const external = new Set([...source.matchAll(/\{[^{}]*\bid:\s*'([^']+)'[^{}]*\bexternal:/gs)].map(x => x[1]));
 const local = ids.filter(id => !external.has(id));
-const base = process.env.HEYTOOLS_BASE_URL || 'http://127.0.0.1:8000/';
+const base = process.env.EYNOP_BASE_URL || 'http://127.0.0.1:8000/';
 
 (async () => {
   const browser = await chromium.launch({ headless: true });

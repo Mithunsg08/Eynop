@@ -18,7 +18,7 @@ The same list runs in CI (`.github/workflows/quality.yml`). A change is ready wh
 
 ## Rules of thumb
 1. Run `node scripts/build-site.js` after changing `app/tools.js`, `features-data.json`, `features-detail.json` or the FAQ. Do not run `seo-normalize.js` or `add-hey-a11y.mjs` blindly: they rewrite about 40 tool pages.
-2. Bump `VERSION` in `heytools-sw.js` when a precached file changes.
+2. Bump `VERSION` in `eynop-sw.js` when a precached file changes.
 3. Never create, export or commit a signing key. See `SIGNING.md`.
 4. Native features cannot be proven by these tests: add the case to `DEVICE_TESTING.md` and say plainly in the pull request what was not tested on a phone.
 

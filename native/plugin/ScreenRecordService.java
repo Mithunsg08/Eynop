@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.app.Activity;
 import android.app.Notification;
@@ -29,10 +29,10 @@ import java.io.File;
  * Android requires a foreground service of type "mediaProjection" for this, so a notification with a Stop button is shown while recording.
  */
 public class ScreenRecordService extends Service {
-  static final String CHANNEL = "heytools_screen";
+  static final String CHANNEL = "eynop_screen";
   static final int NOTE_ID = 7201;
-  static final String ACTION_START = "com.heytools.SCREEN_START";
-  static final String ACTION_STOP = "com.heytools.SCREEN_STOP";
+  static final String ACTION_START = "com.eynop.SCREEN_START";
+  static final String ACTION_STOP = "com.eynop.SCREEN_STOP";
 
   /** Called when a recording ends without the web page asking (for example from the notification's Stop button). */
   interface Listener { void onFinished(String path, long durationMs); }
@@ -122,7 +122,7 @@ public class ScreenRecordService extends Service {
     recorder.setVideoFrameRate(30);
     recorder.setVideoEncodingBitRate(Math.max(1500000, Math.min(8000000, w * h * 4)));
     recorder.prepare();
-    display = projection.createVirtualDisplay("HeyToolsScreen", w, h, m.densityDpi,
+    display = projection.createVirtualDisplay("EynopScreen", w, h, m.densityDpi,
       DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, recorder.getSurface(), null, null);
     recorder.start();
     startedAt = SystemClock.elapsedRealtime();

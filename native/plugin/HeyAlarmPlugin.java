@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -180,7 +180,7 @@ public class HeyAlarmPlugin extends Plugin {
   @PluginMethod
   public void setAutoUpdate(PluginCall call) {
     boolean on = call.getBoolean("enabled", true);
-    getContext().getSharedPreferences("heytools_prefs", 0).edit().putBoolean("auto_update", on).apply();
+    getContext().getSharedPreferences("eynop_prefs", 0).edit().putBoolean("auto_update", on).apply();
     call.resolve();
   }
 

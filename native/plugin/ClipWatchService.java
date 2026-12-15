@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -22,8 +22,8 @@ import androidx.core.app.NotificationCompat;
  * until the next copy. The service's own notice is silent and minimal; Android requires one while it runs.
  */
 public class ClipWatchService extends Service {
-  static final String ALERT_CHANNEL = "heytools_clip_alert";
-  static final String QUIET_CHANNEL = "heytools_clip_watch";
+  static final String ALERT_CHANNEL = "eynop_clip_alert";
+  static final String QUIET_CHANNEL = "eynop_clip_watch";
   static final int QUIET_ID = 4208, ALERT_ID = 4209;
   private ClipboardManager cm;
   private ClipboardManager.OnPrimaryClipChangedListener listener;

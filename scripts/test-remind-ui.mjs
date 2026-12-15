@@ -4,7 +4,7 @@ import { chromium, startServer } from './_test-lib.mjs';
 const srv = await startServer(); const b = await chromium.launch(); let failed = 0;
 const ok = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) failed++; };
 const ctx = await b.newContext({ viewport: { width: 393, height: 852 }, serviceWorkers: 'block' });
-await ctx.addInitScript(() => { try { localStorage.setItem('heytools.onboarded.v1', 'true'); } catch (e) {} });
+await ctx.addInitScript(() => { try { localStorage.setItem('eynop.onboarded.v1', 'true'); } catch (e) {} });
 for (const [tool, group] of [['habit-tracker', 'habit'], ['water-tracker', 'water'], ['breathing', 'breathe'], ['notes-to-do-list', 'notes']]) {
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(srv.base + tool + '/'); await p.waitForTimeout(900);
@@ -24,7 +24,7 @@ for (const [tool, group] of [['habit-tracker', 'habit'], ['water-tracker', 'wate
     ok(/1 h 03 min/.test(await host.locator('.hr-msg').textContent()), tool + ': a custom 1 h 03 min interval is described');
     await alarm.click({ force: true }); await p.waitForTimeout(200);
     ok(/Rings like an alarm/.test(await host.locator('.hr-msg').textContent()), tool + ': turning alarm style on is reflected');
-    const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('heytools.remind.v1')));
+    const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('eynop.remind.v1')));
     ok(saved[group] && saved[group].alarm === true && saved[group].mode === 'custom' && saved[group].cM === 3, tool + ': the choice is saved');
     await p.reload(); await p.waitForTimeout(900);
     ok((await p.locator('#remind .hr-alarm .hr-sw').getAttribute('aria-checked')) === 'true', tool + ': the choice survives a reload');

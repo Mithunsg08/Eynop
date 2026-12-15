@@ -17,9 +17,9 @@ export const webTools = () => loadRegistry().filter(t => !t.external && !t.appOn
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.wasm': 'application/wasm', '.onnx': 'application/octet-stream', '.txt': 'text/plain', '.xml': 'application/xml', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.ico': 'image/x-icon' };
 
-/** Serve the repo root on 127.0.0.1 (random port). Honors HEYTOOLS_BASE_URL by skipping the server. */
+/** Serve the repo root on 127.0.0.1 (random port). Honors EYNOP_BASE_URL by skipping the server. */
 export function startServer() {
-  if (process.env.HEYTOOLS_BASE_URL) return Promise.resolve({ base: process.env.HEYTOOLS_BASE_URL, close: () => {} });
+  if (process.env.EYNOP_BASE_URL) return Promise.resolve({ base: process.env.EYNOP_BASE_URL, close: () => {} });
   const server = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     let file = path.join(root, p);

@@ -45,15 +45,15 @@
   function get(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
 
-  var PREFS = Object.assign({ theme: 'sand', font: 'lora', layout: 'grid', density: 'spacious', scale: 'default', desc: true, text: false, resume: true }, get('heytools.prefs.v2', {}));
+  var PREFS = Object.assign({ theme: 'sand', font: 'lora', layout: 'grid', density: 'spacious', scale: 'default', desc: true, text: false, resume: true }, get('eynop.prefs.v2', {}));
   /* people who never chose a tile size were on 'comfortable', which felt tight: they move to the roomier 'spacious' once; anyone can switch back in Settings */
   if (!PREFS.densityV2) { if (PREFS.density === 'comfortable') PREFS.density = 'spacious'; PREFS.densityV2 = true; }
   var SCALES = { 'default': 1, large: 1.12, larger: 1.25 };
   /* new default look: Sand with Lora. People who were still on the old defaults (system theme, Geist) move over once; anyone can change it in Settings */
-  if (!PREFS.designSandV1) { if (PREFS.theme === 'auto') PREFS.theme = 'sand'; if (PREFS.font === 'geist') PREFS.font = 'lora'; PREFS.designSandV1 = 1; PREFS.themeAutoV1 = 1; put('heytools.prefs.v2', PREFS); }
+  if (!PREFS.designSandV1) { if (PREFS.theme === 'auto') PREFS.theme = 'sand'; if (PREFS.font === 'geist') PREFS.font = 'lora'; PREFS.designSandV1 = 1; PREFS.themeAutoV1 = 1; put('eynop.prefs.v2', PREFS); }
   if (PREFS.theme !== 'auto' && !themeById[PREFS.theme]) PREFS.theme = 'auto';
-  var LAYOUT = get('heytools.layout.v1', { order: [], hidden: [] });
-  var RECENT = get('heytools.recent.v1', []);
+  var LAYOUT = get('eynop.layout.v1', { order: [], hidden: [] });
+  var RECENT = get('eynop.recent.v1', []);
   function normalizeLayout() {
     var seen = {}, order = [];
     (LAYOUT.order || []).forEach(function (id) { if (byId[id] && !seen[id]) { seen[id] = 1; order.push(id); } });
@@ -66,7 +66,7 @@
   /* once: Anti-Theft Guard is no longer pinned by default (it was before) */
   if (!LAYOUT.guardUnpinned) {
     LAYOUT.pinned = (LAYOUT.pinned || []).filter(function (id) { return id !== 'charge-guard'; });
-    LAYOUT.guardUnpinned = 1; put('heytools.layout.v1', LAYOUT);
+    LAYOUT.guardUnpinned = 1; put('eynop.layout.v1', LAYOUT);
   }
   RECENT = RECENT.filter(function (r) { return r && byId[r.id]; }).slice(0, 12);
   /* first-run answers: put the matching tools first and pin the top few */
@@ -75,11 +75,11 @@
     LAYOUT.order = ids.concat(LAYOUT.order.filter(function (id) { return ids.indexOf(id) < 0; }));
     LAYOUT.hidden = (LAYOUT.hidden || []).filter(function (id) { return ids.indexOf(id) < 0; });
     LAYOUT.pinned = ids.slice(0, 6);
-    put('heytools.layout.v1', LAYOUT);
+    put('eynop.layout.v1', LAYOUT);
     if (typeof render === 'function') render();
   }
-  function saveLayout() { put('heytools.layout.v1', LAYOUT); }
-  function savePrefs() { put('heytools.prefs.v2', PREFS); }
+  function saveLayout() { put('eynop.layout.v1', LAYOUT); }
+  function savePrefs() { put('eynop.prefs.v2', PREFS); }
   function isHidden(id) { return LAYOUT.hidden.indexOf(id) !== -1; }
 
   /* ---------- state ---------- */
@@ -190,7 +190,7 @@
   function recordRecent(id) {
     RECENT = RECENT.filter(function (r) { return r.id !== id; });
     RECENT.unshift({ id: id, t: Date.now() });
-    RECENT = RECENT.slice(0, 12); put('heytools.recent.v1', RECENT);
+    RECENT = RECENT.slice(0, 12); put('eynop.recent.v1', RECENT);
   }
   function ago(ts) {
     var m = Math.round((Date.now() - ts) / 60000);
@@ -198,7 +198,7 @@
     var h = Math.round(m / 60); if (h < 24) return h + ' h ago';
     var d = Math.round(h / 24); return d === 1 ? 'Yesterday' : d + ' days ago';
   }
-  function clearRecent() { RECENT = []; put('heytools.recent.v1', RECENT); render(); toast('History cleared'); }
+  function clearRecent() { RECENT = []; put('eynop.recent.v1', RECENT); render(); toast('History cleared'); }
   function renderRecent() {
     var box = $('recent'), row = $('recentRow');
     row.textContent = '';
@@ -242,7 +242,7 @@
     if (NATIVE.isNative) { TOOLS.forEach(function (t) { saved[t.id] = true; }); paintSaved(); return; }
     if (!('caches' in window)) return;
     caches.keys().then(function (keys) {
-      var names = keys.filter(function (k) { return k.indexOf('heytools-app-') === 0; }).sort();
+      var names = keys.filter(function (k) { return k.indexOf('eynop-app-') === 0; }).sort();
       if (!names.length) return;
       return caches.open(names.pop()).then(function (c) {
         return Promise.all(TOOLS.filter(function (t) { return !t.external; }).map(function (t) {
@@ -355,7 +355,7 @@
   function setEditing(on) {
     editing = on;
     if (on) { q.value = ''; netFilter = 'all'; cat = 'all'; $('filterPanel').hidden = true; $('filterBtn').setAttribute('aria-expanded', 'false'); if (current) location.hash = '#/'; }
-    $('editBar').hidden = !on; $('firstNoteBox').hidden = on || !!get('heytools.note.closed.v1', false); document.querySelector('.searchbox').hidden = on;
+    $('editBar').hidden = !on; $('firstNoteBox').hidden = on || !!get('eynop.note.closed.v1', false); document.querySelector('.searchbox').hidden = on;
     render();
   }
   function persistOrderFromDom() {
@@ -455,7 +455,7 @@
   $('sheetCustomize').addEventListener('click', function () { closeSheet(); showHome(); setEditing(true); });
 
   /* ---------- permission gate ---------- */
-  var PKEY = 'heytools.perm.';
+  var PKEY = 'eynop.perm.';
   function permDone(id) { try { return localStorage.getItem(PKEY + id) === '1'; } catch (e) { return false; } }
   function setPermDone(id) { try { localStorage.setItem(PKEY + id, '1'); } catch (e) { /* ignore */ } }
   var pendingFiles = null;
@@ -609,17 +609,17 @@
   var plogBuf = null, plogTimer = 0;
   function plog(msg) {
     try {
-      if (!plogBuf) plogBuf = JSON.parse(localStorage.getItem('heytools.playlog') || '[]');
+      if (!plogBuf) plogBuf = JSON.parse(localStorage.getItem('eynop.playlog') || '[]');
       var t = new Date();
       plogBuf.push(('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2) + ':' + ('0' + t.getSeconds()).slice(-2) + ' ' + String(msg).slice(0, 170));
       if (plogBuf.length > 60) plogBuf = plogBuf.slice(-60);
-      if (!plogTimer) plogTimer = setTimeout(function () { plogTimer = 0; try { localStorage.setItem('heytools.playlog', JSON.stringify(plogBuf)); } catch (e) { /* ignore */ } }, 1500);
+      if (!plogTimer) plogTimer = setTimeout(function () { plogTimer = 0; try { localStorage.setItem('eynop.playlog', JSON.stringify(plogBuf)); } catch (e) { /* ignore */ } }, 1500);
     } catch (e) { /* ignore */ }
   }
 
   /* ---------- error log: the last 30 errors, kept on this device only, so a bug report can say what broke ---------- */
   var errBuf = null, errTimer = 0;
-  function errLoad() { if (!errBuf) { try { errBuf = JSON.parse(localStorage.getItem('heytools.errlog') || '[]'); } catch (e) { errBuf = []; } } return errBuf; }
+  function errLoad() { if (!errBuf) { try { errBuf = JSON.parse(localStorage.getItem('eynop.errlog') || '[]'); } catch (e) { errBuf = []; } } return errBuf; }
   function errAdd(where, e) {
     try {
       var buf = errLoad(), msg = String((e && (e.message || e.reason && (e.reason.message || e.reason))) || e || 'error').replace(/^Uncaught (\w+: )?/, '').replace(/\s+/g, ' ').slice(0, 140);
@@ -627,7 +627,7 @@
       var last = buf[buf.length - 1], line = new Date().toISOString().slice(0, 19).replace('T', ' ') + ' [' + where + '] ' + msg + src;
       if (last && last.slice(20) === line.slice(20)) return;      /* the same error repeating is one line */
       buf.push(line); if (buf.length > 30) errBuf = buf.slice(-30);
-      if (!errTimer) errTimer = setTimeout(function () { errTimer = 0; try { localStorage.setItem('heytools.errlog', JSON.stringify(errBuf || buf)); } catch (x) { /* ignore */ } }, 800);
+      if (!errTimer) errTimer = setTimeout(function () { errTimer = 0; try { localStorage.setItem('eynop.errlog', JSON.stringify(errBuf || buf)); } catch (x) { /* ignore */ } }, 800);
     } catch (x) { /* the logger must never throw */ }
   }
   window.addEventListener('error', function (e) { errAdd('app', e); });
@@ -729,7 +729,7 @@
     }).catch(function () { /* ignore */ });
   }
   function forwardMedia(action) {
-    window.dispatchEvent(new CustomEvent('heytools:media-action', { detail: { action: action } }));
+    window.dispatchEvent(new CustomEvent('eynop:media-action', { detail: { action: action } }));
     if (document.hidden) setTimeout(startHandoff, 1800);        // the next song is a new file: hand that one over too
   }
   document.addEventListener('visibilitychange', function () {
@@ -773,7 +773,7 @@
     syncWork();
     var live = playingFrames();
     currentMediaControlId = live.length ? live[0] : null;
-    if (currentMediaControlId) put('heytools.media.active', currentMediaControlId);
+    if (currentMediaControlId) put('eynop.media.active', currentMediaControlId);
     Object.keys(frames).forEach(function (k) { if (k !== current && byId[k] && byId[k].media && live.indexOf(k) === -1) dropFrame(k); });   // paused and out of sight: free the memory
     var other = live.filter(function (k) { return k !== current; });
     var bar = $('nowp');
@@ -811,16 +811,16 @@
     var payload = { tool: target, group: group, action: action, notification: n, createdAt: Date.now() };
     var f = frames[target];
     if (f && f.contentWindow && f.dataset.ready === '1') {
-      f.contentWindow.postMessage({ type: 'heytools:notification-action', payload: payload }, location.origin);
+      f.contentWindow.postMessage({ type: 'eynop:notification-action', payload: payload }, location.origin);
       if (current !== target) location.hash = '#/' + target;
     } else {
-      put('heytools.pending.notification', payload);
+      put('eynop.pending.notification', payload);
       location.hash = '#/' + target;
     }
   });
-  window.addEventListener('heytools:media-action', function (e) {
+  window.addEventListener('eynop:media-action', function (e) {
     if (!e.detail) return;
-    var target = currentMediaControlId || get('heytools.media.active', 'music-player');
+    var target = currentMediaControlId || get('eynop.media.active', 'music-player');
     var f = frames[target];
     if (!f || !f.contentWindow || f.dataset.ready !== '1') {
       pendingMediaAction = { target: target, action: e.detail.action };
@@ -828,14 +828,14 @@
       return;
     }
     f.__ctlAt = Date.now();
-    f.contentWindow.postMessage({ type: 'heytools:media-action', action: e.detail.action }, location.origin);
+    f.contentWindow.postMessage({ type: 'eynop:media-action', action: e.detail.action }, location.origin);
   });
   /* a screen recording that ends while Recorder is not on screen (for example, stopped from the notification) is handed to Recorder */
   if (NATIVE.isNative && NATIVE.onScreenFinished) {
     NATIVE.onScreenFinished(function (r) {
-      put('heytools.screen.pending', r);
+      put('eynop.screen.pending', r);
       var f = frames.recorder;
-      if (f && f.contentWindow) { try { f.contentWindow.postMessage({ type: 'heytools:screen-finished' }, location.origin); } catch (e) { /* ignore */ } }
+      if (f && f.contentWindow) { try { f.contentWindow.postMessage({ type: 'eynop:screen-finished' }, location.origin); } catch (e) { /* ignore */ } }
       toast('Screen recording finished. Open Recorder to find it.');
     });
   }
@@ -843,20 +843,20 @@
   /* Android finished a song it was playing: tell the player so it moves on, and keep going if the app is still in the background */
   if (NATIVE.onNativeAudioEnded) NATIVE.onNativeAudioEnded(function () {
     plog('Android finished the song');
-    var target = (handoff && handoff.id) || currentMediaControlId || get('heytools.media.active', 'music-player');
+    var target = (handoff && handoff.id) || currentMediaControlId || get('eynop.media.active', 'music-player');
     handoff = null;
     var f = frames[target];
-    try { if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'heytools:native-ended' }, location.origin); } catch (e) { /* ignore */ }
+    try { if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'eynop:native-ended' }, location.origin); } catch (e) { /* ignore */ }
     setTimeout(function () { if (appHidden) startHandoff(true); }, 1800);
   });
   window.__heyPause = function () { appHidden = true; hiddenAt = Date.now(); var before = handoff; startHandoff(true); return (handoff && handoff !== before) ? 'handed ' + handoff.id + ' to Android' : (handoff ? 'already with Android' : 'nothing handed over'); };
   window.__heyResume = function () { appHidden = false; var had = !!handoff; endHandoff(); return had ? 'took playback back' : 'no handoff to take back'; };
-  window.__HEYTOOLS_READY = true;
+  window.__EYNOP_READY = true;
   setInterval(syncPlayback, 1500);
   $('nowpToggle').addEventListener('click', function () {
     var id = $('nowp').getAttribute('data-id'), f = id && frames[id]; if (!f || !f.contentWindow) return;
     f.__ctlAt = Date.now();
-    try { f.contentWindow.postMessage({ type: 'heytools:media-action', action: 'toggle' }, location.origin); } catch (e) { /* ignore */ }
+    try { f.contentWindow.postMessage({ type: 'eynop:media-action', action: 'toggle' }, location.origin); } catch (e) { /* ignore */ }
     setTimeout(syncPlayback, 350);
   });
   $('nowpOpen').addEventListener('click', function () { var id = $('nowp').getAttribute('data-id'); if (id) location.hash = '#/' + id; });
@@ -979,7 +979,7 @@
     NATIVE.has(kind).then(function (ok) {
       if (!ok) return;
       return NATIVE.scan(kind).then(function (items) {
-        var w = f.contentWindow, msg = { type: 'heytools:native-' + kind, items: items };
+        var w = f.contentWindow, msg = { type: 'eynop:native-' + kind, items: items };
         var send = function () { try { if (frames[t.id] === f) w.postMessage(msg, location.origin); } catch (e) { /* ignore */ } };
         send(); setTimeout(send, 1500); setTimeout(send, 4000);     // players finish loading their own library at different speeds; repeats are ignored
       });
@@ -1008,18 +1008,18 @@
     try { interceptLinks(f.contentDocument); wakeOnCorner(f.contentDocument); } catch (err) { /* ignore */ }
     if (NATIVE.hasSave) injectSaveBridge(f);
     if (pendingMediaAction && t.id === pendingMediaAction.target) {
-      try { f.contentWindow.postMessage({ type: 'heytools:media-action', action: pendingMediaAction.action }, location.origin); pendingMediaAction = null; } catch (e) {}
+      try { f.contentWindow.postMessage({ type: 'eynop:media-action', action: pendingMediaAction.action }, location.origin); pendingMediaAction = null; } catch (e) {}
     }
-    var pendingAction = get('heytools.pending.notification', null);
+    var pendingAction = get('eynop.pending.notification', null);
     if (pendingAction && pendingAction.tool === t.id && Date.now() - pendingAction.createdAt < 86400000) {
       try {
-        localStorage.removeItem('heytools.pending.notification');
-        f.contentWindow.postMessage({ type: 'heytools:notification-action', payload: pendingAction }, location.origin);
+        localStorage.removeItem('eynop.pending.notification');
+        f.contentWindow.postMessage({ type: 'eynop:notification-action', payload: pendingAction }, location.origin);
       } catch (e) {}
     }
     if (current === t.id && $('gate').hidden) loading.classList.add('done');
     if (pendingFiles && pendingFiles.length && t.id === 'music-player') {
-      try { f.contentWindow.postMessage({ type: 'heytools:files', files: pendingFiles }, location.origin); } catch (err) { /* ignore */ }
+      try { f.contentWindow.postMessage({ type: 'eynop:files', files: pendingFiles }, location.origin); } catch (err) { /* ignore */ }
       pendingFiles = null;
     }
     pushNativeMedia(t, f);
@@ -1032,7 +1032,7 @@
     'function b64(blob){return new Promise(function(r){var fr=new FileReader();fr.onload=function(){r(String(fr.result).split(",")[1]||"")};fr.readAsDataURL(blob)})}' +
     'function send(a){var href=a.href,name=a.getAttribute("download")||"file",id=String(Date.now())+Math.random();' +
     'fetch(href).then(function(r){return r.blob()}).then(function(blob){if(window.__heyFlowCapture)try{window.__heyFlowCapture(blob,name)}catch(e){}var n=Math.max(1,Math.ceil(blob.size/CH)),i=0;' +
-    '(function next(){b64(blob.slice(i*CH,(i+1)*CH)).then(function(d){parent.postMessage({type:"heytools:save",id:id,name:name,mime:blob.type||"",seq:i,last:i===n-1,data:d},location.origin);i++;if(i<n)setTimeout(next,0)})})()}).catch(function(){})}' +
+    '(function next(){b64(blob.slice(i*CH,(i+1)*CH)).then(function(d){parent.postMessage({type:"eynop:save",id:id,name:name,mime:blob.type||"",seq:i,last:i===n-1,data:d},location.origin);i++;if(i<n)setTimeout(next,0)})})()}).catch(function(){})}' +
     'function isFile(a){return a&&a.hasAttribute&&a.hasAttribute("download")&&/^(blob:|data:)/.test(a.href)}' +
     'document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[download]");if(isFile(a)){e.preventDefault();e.stopPropagation();send(a)}},true);' +
     'var oc=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(isFile(this)){send(this);return}return oc.apply(this,arguments)};' +
@@ -1051,7 +1051,7 @@
     // Embedded third-party players and unrelated windows must never reach the native file-writing bridge.
     if (e.origin !== location.origin || !isToolFrameSource(e.source)) return;
     var d = e.data;
-    if (!d || d.type !== 'heytools:save' || !NATIVE.hasSave) return;
+    if (!d || d.type !== 'eynop:save' || !NATIVE.hasSave) return;
     if (typeof d.id !== 'string' || !/^[A-Za-z0-9._-]{1,80}$/.test(d.id) ||
         !Number.isSafeInteger(d.seq) || d.seq < 0 || d.seq > 500 ||
         typeof d.name !== 'string' || d.name.length > 180 || /[\x00-\x1f]/.test(d.name) ||
@@ -1212,8 +1212,8 @@
   if (isIOS && !standalone && !NATIVE.isNative) document.querySelectorAll('.ios-hint').forEach(function (n) { n.hidden = false; });
   if (NATIVE.isNative) $('firstNote').innerHTML = '<strong>Everything is built into this app.</strong> Tools marked <em>Works offline</em> run without a connection. Tools marked <em>Needs internet</em> or <em>Partly offline</em> use the network for some features.';
   /* the tip can be closed for good */
-  if (get('heytools.note.closed.v1', false)) $('firstNoteBox').hidden = true;
-  $('noteClose').addEventListener('click', function () { put('heytools.note.closed.v1', true); $('firstNoteBox').hidden = true; });
+  if (get('eynop.note.closed.v1', false)) $('firstNoteBox').hidden = true;
+  $('noteClose').addEventListener('click', function () { put('eynop.note.closed.v1', true); $('firstNoteBox').hidden = true; });
   function net() {
     var txt = navigator.onLine ? 'Private by design. Tools run on your device.' : 'You are offline. Tools marked Works offline still run.';
     document.querySelectorAll('.net-state').forEach(function (n) { n.textContent = txt; });
@@ -1221,7 +1221,7 @@
   window.addEventListener('online', net); window.addEventListener('offline', net); net();
   if (!NATIVE.isNative && 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('../heytools-sw.js', { scope: '../' }).catch(function () {});
+      navigator.serviceWorker.register('../eynop-sw.js', { scope: '../' }).catch(function () {});
       /* once the app is up, save every tool for offline use in the background (not on Data Saver) */
       navigator.serviceWorker.ready.then(function (reg) {
         var saver = navigator.connection && navigator.connection.saveData;
@@ -1326,7 +1326,7 @@
         HB.create({ data: data, password: pw, groups: groups, build: BUILD.run || 0, onProgress: function (st, f) { stage.textContent = STAGES[st] || 'Working'; bar.value = Math.round(f * 100); } }).then(function (r) {
           pw = ''; pw2 = ''; s.busy(false);
           var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
-          var name = 'heytools-encrypted-backup-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.htbackup', mime = 'application/vnd.heytools.encrypted-backup+json';
+          var name = 'eynop-encrypted-backup-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.htbackup', mime = 'application/vnd.eynop.encrypted-backup+json';
           box.innerHTML = '<span class="set-l" role="status">Backup verified: ' + r.verifiedItems + (r.verifiedItems === 1 ? ' item' : ' items') + '</span>' +
             '<p class="set-s">We opened the finished file again with your password and checked every item. Save it somewhere safe, and keep the password with it.</p>' +
             '<div class="row-btns"><button class="btn primary" id="bkSave" type="button">Save to my phone</button><button class="btn" id="bkShare" type="button" hidden>Share</button><button class="btn" id="bkDone" type="button">Done</button></div>' + BK_FORGOT;
@@ -1349,7 +1349,7 @@
 
   function startRestore(text) {
     var s = bkSheet('Restore from backup'), box = s.body, encrypted = false;
-    try { encrypted = JSON.parse(text).app === 'heytools-encrypted-backup'; } catch (e) { /* open() explains it */ }
+    try { encrypted = JSON.parse(text).app === 'eynop-encrypted-backup'; } catch (e) { /* open() explains it */ }
     function fail(m) {
       box.innerHTML = '<span class="set-l">Nothing was changed</span><p class="set-s" role="alert"></p><div class="row-btns"><button class="btn" id="bkNo" type="button">Close</button></div>';
       box.querySelector('[role=alert]').textContent = m; box.querySelector('#bkNo').addEventListener('click', s.close);
@@ -1415,7 +1415,7 @@
   });
 
   /* ---------- remember where you stopped ---------- */
-  var LASTKEY = 'heytools.last.v1';
+  var LASTKEY = 'eynop.last.v1';
   function rememberLast(id) { put(LASTKEY, { id: id, t: Date.now() }); }
   function resumeLast() {
     if (PREFS.resume === false || (location.hash || '').replace(/^#\/?/, '')) return;
@@ -1443,8 +1443,8 @@
     $('updateBar').hidden = false;
     $('updateGo').onclick = function () { if (window.HeyTrack) HeyTrack.event('update_click'); NATIVE.openUrl(APK_URL); };
     $('updateLater').onclick = function () { $('updateBar').hidden = true; };
-    if (get('heytools.update.seen', '') !== id) {                   // tell the person once per new version
-      put('heytools.update.seen', id);
+    if (get('eynop.update.seen', '') !== id) {                   // tell the person once per new version
+      put('eynop.update.seen', id);
       if (window.HeyNotify && HeyNotify.isNative) HeyNotify.requestPermission().then(function () {
         HeyNotify.schedule([{ id: 99001, title: 'Eynop update ready', body: 'Open Eynop to download the new version.', at: Date.now() + 1500 }]);
       });
@@ -1452,7 +1452,7 @@
   }
   function checkUpdate(manual) {
     if (!NATIVE.isNative) return;
-    put('heytools.update.checked', Date.now());
+    put('eynop.update.checked', Date.now());
     fetch(REL_API, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) { return r.json(); }).then(function (rel) {
       var asset = (rel.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
       if (!asset) { if (manual) toast('No update found'); return; }
@@ -1462,7 +1462,7 @@
     }).catch(function () { if (manual) toast('Could not check. Are you online?'); });
   }
   $('checkUpdate').addEventListener('click', function () { checkUpdate(true); });
-  function maybeCheckUpdate() { if (NATIVE.isNative && PREFS.autoUpdate !== false && Date.now() - get('heytools.update.checked', 0) > 3600 * 1000) checkUpdate(false); }
+  function maybeCheckUpdate() { if (NATIVE.isNative && PREFS.autoUpdate !== false && Date.now() - get('eynop.update.checked', 0) > 3600 * 1000) checkUpdate(false); }
   NATIVE.onResume && NATIVE.onResume(function () { maybeCheckUpdate(); syncPlayback(); });
 
 
@@ -1494,7 +1494,7 @@
   }
   function paintMusicLog() {
     var box = $('musicLog'); if (!box) return;
-    var web = plogBuf || []; if (!plogBuf) { try { web = JSON.parse(localStorage.getItem('heytools.playlog') || '[]'); } catch (e) { /* ignore */ } }
+    var web = plogBuf || []; if (!plogBuf) { try { web = JSON.parse(localStorage.getItem('eynop.playlog') || '[]'); } catch (e) { /* ignore */ } }
     var show = function (native) {
       box.textContent = 'APP (web player):\n' + (web.slice(-30).join('\n') || '(nothing yet)') + '\n\nANDROID (background player):\n' + (native || '(nothing yet)');
     };
@@ -1532,7 +1532,7 @@
   function paintPrivacy() {
     var tracking = !!window.HEY_TRACK_URL;
     $('optTrack').closest('.mini-row').hidden = !tracking;
-    $('optTrack').checked = localStorage.getItem('heytools.track.consent') === 'yes';
+    $('optTrack').checked = localStorage.getItem('eynop.track.consent') === 'yes';
     $('autoUpdRow').hidden = !NATIVE.isNative; $('optAutoUpd').checked = PREFS.autoUpdate !== false;
     $('privLink').setAttribute('href', NATIVE.isNative ? '../privacy/index.html' : '../privacy/');
     $('licLink').setAttribute('href', NATIVE.isNative ? '../licenses/index.html' : '../licenses/');
@@ -1587,14 +1587,14 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); else done(false);
     });
   });
-  $('diagClear').addEventListener('click', function () { errBuf = []; try { localStorage.removeItem('heytools.errlog'); } catch (e) { /* ignore */ } $('diagBox').hidden = true; $('diagMsg').textContent = 'Error log cleared.'; });
+  $('diagClear').addEventListener('click', function () { errBuf = []; try { localStorage.removeItem('eynop.errlog'); } catch (e) { /* ignore */ } $('diagBox').hidden = true; $('diagMsg').textContent = 'Error log cleared.'; });
   $('relBattBtn').addEventListener('click', function () { HN.openBatterySettings(); });
   if ($('musicLogCopy')) $('musicLogCopy').addEventListener('click', function () {
     var t = $('musicLog').textContent; var done = function () { toast('Music log copied'); };
     try { navigator.clipboard.writeText(t).then(done, done); } catch (e) { done(); }
   });
   if ($('musicLogClear')) $('musicLogClear').addEventListener('click', function () {
-    plogBuf = []; try { localStorage.removeItem('heytools.playlog'); } catch (e) { /* ignore */ }
+    plogBuf = []; try { localStorage.removeItem('eynop.playlog'); } catch (e) { /* ignore */ }
     if (NATIVE.clearLogs) NATIVE.clearLogs().then(paintMusicLog, paintMusicLog); else paintMusicLog();
   });
   if ($('relAutoBtn')) $('relAutoBtn').addEventListener('click', function () { if (HN.openAutostartSettings) HN.openAutostartSettings(); });
@@ -1608,7 +1608,7 @@
   if (NATIVE.onResume) NATIVE.onResume(function () { if (sheetOpen()) paintReliability(); });
   window.addEventListener('focus', function () { if (sheetOpen()) paintReliability(); });
   setInterval(function () { if (!document.hidden && sheetOpen()) paintReliability(); }, 2000);
-  $('optTrack').addEventListener('change', function (e) { try { localStorage.setItem('heytools.track.consent', e.target.checked ? 'yes' : 'no'); } catch (err) { /* ignore */ } });
+  $('optTrack').addEventListener('change', function (e) { try { localStorage.setItem('eynop.track.consent', e.target.checked ? 'yes' : 'no'); } catch (err) { /* ignore */ } });
   $('optAutoUpd').addEventListener('change', function (e) { PREFS.autoUpdate = e.target.checked; savePrefs(); syncUpdateFlag(); });
   syncUpdateFlag();
 
@@ -1640,8 +1640,8 @@
   applyPrefs(); syncFilterButtons(); checkSaved(); resumeLast(); route();
   loadBuild().then(function () { setVerInfo(); maybeCheckUpdate(); });
   /* ask once for permission to show notifications (alarms, reminders and update alerts need it) */
-  if (NATIVE.isNative && window.HeyNotify && !get('heytools.notif.asked', false) && get('heytools.onboarded.v1', false) && HeyNotify.prefs().all) {
-    setTimeout(function () { put('heytools.notif.asked', true); HeyNotify.requestPermission(); }, 4000);
+  if (NATIVE.isNative && window.HeyNotify && !get('eynop.notif.asked', false) && get('eynop.onboarded.v1', false) && HeyNotify.prefs().all) {
+    setTimeout(function () { put('eynop.notif.asked', true); HeyNotify.requestPermission(); }, 4000);
   }
   /* reminders that were set to ring a few times a day are renewed on every launch, so they keep going */
   if (window.HeyRemind && window.HeyNotify) { try { HeyRemind.rearmAll(); } catch (e) {} }
@@ -1689,7 +1689,7 @@
     var row = $('lockRow'), box = $('optLock');
     if (!AL || !AL.authenticate) return;
     if (row) row.hidden = false;
-    var KEY = 'heytools.applock', GRACE = 15000, authing = false, locked = false, hiddenAt = 0, el = null;
+    var KEY = 'eynop.applock', GRACE = 15000, authing = false, locked = false, hiddenAt = 0, el = null;
     function enabled() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
     function setEnabled(v) { try { localStorage.setItem(KEY, v ? '1' : '0'); } catch (e) { /* ignore */ } }
     if (box) box.checked = enabled();

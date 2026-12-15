@@ -4,7 +4,7 @@
 // Prints a table, writes benchmarks/latest.json. Tools over budget are FLAGGED; the script never fails CI for that
 // (exit 1 only if the harness itself breaks, e.g. a tool page cannot be opened at all).
 // Usage: NODE_PATH=$(npm root -g):/opt/npm-tools/node_modules node scripts/benchmark.mjs [toolId ...]
-// Env: HEYTOOLS_BASE_URL (running server), BENCH_CPU_THROTTLE (default 4), BENCH_RUNS (default 3, median), BENCH_BUDGET_LOAD_MS (3000), BENCH_BUDGET_BYTES (3145728).
+// Env: EYNOP_BASE_URL (running server), BENCH_CPU_THROTTLE (default 4), BENCH_RUNS (default 3, median), BENCH_BUDGET_LOAD_MS (3000), BENCH_BUDGET_BYTES (3145728).
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium, root, webTools, startServer, externalHost } from './_test-lib.mjs';

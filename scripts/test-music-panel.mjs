@@ -4,7 +4,7 @@ import { chromium, startServer } from './_test-lib.mjs';
 const srv = await startServer(); const b = await chromium.launch(); let failed = 0;
 const ok = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) failed++; };
 const ctx = await b.newContext({ viewport: { width: 393, height: 800 }, serviceWorkers: 'block' });
-await ctx.addInitScript(() => { localStorage.setItem('heytools.onboarded.v1', 'true'); localStorage.setItem('heytools.perm.music-player', '1'); });
+await ctx.addInitScript(() => { localStorage.setItem('eynop.onboarded.v1', 'true'); localStorage.setItem('eynop.perm.music-player', '1'); });
 const p = await ctx.newPage();
 await p.goto(srv.base + 'app/'); await p.waitForSelector('#hs-pw', { timeout: 4000 }).then(async () => { await p.fill('#hs-pw', 'correct-horse-9'); await p.fill('#hs-pw2', 'correct-horse-9'); await p.click('#hs-go'); await p.waitForTimeout(1500); }).catch(() => {});
 await p.goto(srv.base + 'app/#/music-player'); await p.waitForTimeout(2500);

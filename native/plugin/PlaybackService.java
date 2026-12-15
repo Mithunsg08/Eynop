@@ -1,4 +1,4 @@
-package com.heytools.app;
+package com.eynop.app;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -21,7 +21,7 @@ import android.support.v4.media.session.PlaybackStateCompat;
 
 /** Persistent media controls for the active Eynop player. */
 public class PlaybackService extends Service {
-  public static final String CHANNEL = "heytools_playback";
+  public static final String CHANNEL = "eynop_playback";
   private static final int NOTIFICATION_ID = 7001;
   public static volatile boolean isRunning = false;
   public static volatile boolean audioIsPlaying = false;
@@ -30,7 +30,7 @@ public class PlaybackService extends Service {
   /** Short event log of the Android player, shown in Settings so a stop can be traced to its cause. */
   public static void note(android.content.Context c, String msg) {
     try {
-      android.content.SharedPreferences sp = c.getSharedPreferences("heytools_play_log", 0);
+      android.content.SharedPreferences sp = c.getSharedPreferences("eynop_play_log", 0);
       String[] old = sp.getString("log", "").split("\n");
       StringBuilder sb = new StringBuilder();
       for (int i = Math.max(0, old.length - 39); i < old.length; i++) if (!old[i].isEmpty()) sb.append(old[i]).append('\n');
@@ -38,7 +38,7 @@ public class PlaybackService extends Service {
       sp.edit().putString("log", sb.toString()).apply();
     } catch (Exception ignored) {}
   }
-  public static String noteLog(android.content.Context c) { try { return c.getSharedPreferences("heytools_play_log", 0).getString("log", ""); } catch (Exception e) { return ""; } }
+  public static String noteLog(android.content.Context c) { try { return c.getSharedPreferences("eynop_play_log", 0).getString("log", ""); } catch (Exception e) { return ""; } }
   private boolean resumeAfterFocus = false;
   private android.media.AudioFocusRequest focusReq;
   private final android.media.AudioManager.OnAudioFocusChangeListener focusListener = change -> {
@@ -95,7 +95,7 @@ public class PlaybackService extends Service {
     super.onCreate(); isRunning = true; inst = this;
     note(this, "player service created");
     ensureChannel();
-    mediaSession = new MediaSessionCompat(this, "HeyToolsPlayback");
+    mediaSession = new MediaSessionCompat(this, "EynopPlayback");
     mediaSession.setFlags(MediaSessionCompat.FLAG_HANDLES_MEDIA_BUTTONS | MediaSessionCompat.FLAG_HANDLES_TRANSPORT_CONTROLS);
     mediaSession.setCallback(new MediaSessionCompat.Callback() {
       @Override public void onPlay() { resumeAudio(); }
@@ -222,7 +222,7 @@ public class PlaybackService extends Service {
 
   @Override public int onStartCommand(Intent intent, int flags, int startId) {
 
-    if (intent != null && "com.heytools.PLAY_URL".equals(intent.getAction())) {
+    if (intent != null && "com.eynop.PLAY_URL".equals(intent.getAction())) {
       String t=intent.getStringExtra("title"), a=intent.getStringExtra("artist");
       if(t!=null&&!t.trim().isEmpty())title=t; if(a!=null)artist=a;
       note(this,"asked to play "+String.valueOf(intent.getStringExtra("source")).replaceAll(".*/",""));
@@ -230,12 +230,12 @@ public class PlaybackService extends Service {
       startAudio(intent.getStringExtra("source"), intent.getIntExtra("position", 0));
       lastSignature=title+"|"+artist+"|true"; return START_STICKY;
     }
-    if (intent != null && "com.heytools.SVC_TOGGLE".equals(intent.getAction())) { if (audioIsPlaying) pauseAudio(); else resumeAudio(); return START_STICKY; }
-    if (intent != null && "com.heytools.SVC_NEXT".equals(intent.getAction())) { skip("next", "NEXT", 7103); return START_STICKY; }
-    if (intent != null && "com.heytools.SVC_PREVIOUS".equals(intent.getAction())) { skip("previous", "PREVIOUS", 7101); return START_STICKY; }
-    if (intent != null && "com.heytools.PAUSE_URL".equals(intent.getAction())) { pauseAudio(); return START_STICKY; }
-    if (intent != null && "com.heytools.RESUME_URL".equals(intent.getAction())) { resumeAudio(); return START_STICKY; }
-    if (intent != null && "com.heytools.STOP_URL".equals(intent.getAction())) { controlAudio("stop"); stopSelf(); return START_NOT_STICKY; }
+    if (intent != null && "com.eynop.SVC_TOGGLE".equals(intent.getAction())) { if (audioIsPlaying) pauseAudio(); else resumeAudio(); return START_STICKY; }
+    if (intent != null && "com.eynop.SVC_NEXT".equals(intent.getAction())) { skip("next", "NEXT", 7103); return START_STICKY; }
+    if (intent != null && "com.eynop.SVC_PREVIOUS".equals(intent.getAction())) { skip("previous", "PREVIOUS", 7101); return START_STICKY; }
+    if (intent != null && "com.eynop.PAUSE_URL".equals(intent.getAction())) { pauseAudio(); return START_STICKY; }
+    if (intent != null && "com.eynop.RESUME_URL".equals(intent.getAction())) { resumeAudio(); return START_STICKY; }
+    if (intent != null && "com.eynop.STOP_URL".equals(intent.getAction())) { controlAudio("stop"); stopSelf(); return START_NOT_STICKY; }
     if (intent != null) {
       String t=intent.getStringExtra("title"), a=intent.getStringExtra("artist");
       if(t!=null&&!t.trim().isEmpty())title=t;
@@ -261,7 +261,7 @@ public class PlaybackService extends Service {
   }
 
   private PendingIntent action(String name,int request){
-    Intent i=new Intent(this,MainActivity.class).setAction("com.heytools.MEDIA_"+name)
+    Intent i=new Intent(this,MainActivity.class).setAction("com.eynop.MEDIA_"+name)
       .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP|Intent.FLAG_ACTIVITY_CLEAR_TOP);
     int flags=PendingIntent.FLAG_UPDATE_CURRENT|(Build.VERSION.SDK_INT>=23?PendingIntent.FLAG_IMMUTABLE:0);
     return PendingIntent.getActivity(this,request,i,flags);
@@ -277,10 +277,10 @@ public class PlaybackService extends Service {
       .setContentIntent(action("OPEN",7100))
       .setStyle(new MediaStyle().setMediaSession(mediaSession == null ? null : mediaSession.getSessionToken())
         .setShowActionsInCompactView(0,1,2))
-      .addAction(android.R.drawable.ic_media_previous,"Previous",audioPlayer!=null?svc("com.heytools.SVC_PREVIOUS",7111):action("PREVIOUS",7101))
+      .addAction(android.R.drawable.ic_media_previous,"Previous",audioPlayer!=null?svc("com.eynop.SVC_PREVIOUS",7111):action("PREVIOUS",7101))
       .addAction(playing?android.R.drawable.ic_media_pause:android.R.drawable.ic_media_play,
-        playing?"Pause":"Play",audioPlayer!=null?svc("com.heytools.SVC_TOGGLE",7112):action("TOGGLE",7102))
-      .addAction(android.R.drawable.ic_media_next,"Next",audioPlayer!=null?svc("com.heytools.SVC_NEXT",7113):action("NEXT",7103))
+        playing?"Pause":"Play",audioPlayer!=null?svc("com.eynop.SVC_TOGGLE",7112):action("TOGGLE",7102))
+      .addAction(android.R.drawable.ic_media_next,"Next",audioPlayer!=null?svc("com.eynop.SVC_NEXT",7113):action("NEXT",7103))
       .build();
   }
   @Override public void onTaskRemoved(Intent rootIntent){ note(this,"app swiped away from recents"); super.onTaskRemoved(rootIntent); }

@@ -5,7 +5,7 @@ import { chromium, startServer } from './_test-lib.mjs';
 const srv = await startServer(); const b = await chromium.launch(); let failed = 0;
 const ok = (c, m) => { console.log((c ? '  PASS ' : '  FAIL ') + m); if (!c) failed++; };
 const ctx = await b.newContext({ viewport: { width: 393, height: 800 }, serviceWorkers: 'block', permissions: ['camera', 'geolocation'] });
-await ctx.addInitScript(() => { localStorage.setItem('heytools.onboarded.v1', 'true'); });
+await ctx.addInitScript(() => { localStorage.setItem('eynop.onboarded.v1', 'true'); });
 const p = await ctx.newPage();
 const back = () => p.evaluate(() => { const f = document.getElementById('flBack'), t = document.getElementById('backBtn'); const b = f && f.offsetParent !== null ? f : t; b.classList.remove('faded'); b.click(); }); const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.goto(srv.base + 'app/'); 
