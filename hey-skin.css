@@ -48,6 +48,9 @@ html:not([data-hey-skin="off"]){
   --surface:var(--hs-surface)!important;--panel:var(--hs-surface)!important;--card:var(--hs-surface)!important;--card2:var(--hs-surface2)!important;--sf:var(--hs-surface)!important;--s:var(--hs-surface)!important;
   --panel2:var(--hs-surface2)!important;--s2:var(--hs-surface2)!important;--soft:var(--hs-surface2)!important;
   --ink:var(--hs-ink)!important;--text:var(--hs-ink)!important;--tx:var(--hs-ink)!important;--t:var(--hs-ink)!important;
+  --inv:var(--hs-bg)!important;
+  --hey-bg:var(--hs-bg)!important;--hey-surface:var(--hs-surface)!important;--hey-surface-2:var(--hs-surface2)!important;--hey-ink:var(--hs-ink)!important;--hey-muted:var(--hs-muted)!important;--hey-line:var(--hs-line)!important;--hey-accent:var(--hs-accent)!important;--hey-accent-ink:var(--hs-accent-ink)!important;--hey-danger:var(--hs-danger)!important;--hey-ok:var(--hs-ok)!important;
+  --okbg:color-mix(in srgb,var(--hs-ok) 14%,var(--hs-surface))!important;--warnbg:color-mix(in srgb,var(--hs-warn) 16%,var(--hs-surface))!important;--warn-bg:color-mix(in srgb,var(--hs-warn) 16%,var(--hs-surface))!important;--badbg:color-mix(in srgb,var(--hs-danger) 12%,var(--hs-surface))!important;--unkbg:var(--hs-surface2)!important;
   --muted:var(--hs-muted)!important;--mute:var(--hs-muted)!important;--mut:var(--hs-muted)!important;--mu:var(--hs-muted)!important;--m:var(--hs-muted)!important;
   --line:var(--hs-line)!important;--border:var(--hs-line)!important;--bd:var(--hs-line)!important;--card-b:var(--hs-line)!important;--l:var(--hs-line)!important;
   --accent:var(--hs-accent)!important;--ac:var(--hs-accent)!important;--acc:var(--hs-accent)!important;--btn:var(--hs-accent)!important;
@@ -305,7 +308,7 @@ html[data-hey-app] :is(p,li,label,span,div,small){font-style:normal}
 html[data-hey-app] :is(.card,.panel,.pane,.stat,.box,.next,.tool,.progress):not(.hs-keep,[data-hs-keep]){background-color:var(--hs-surface)!important;border:1px solid var(--hs-line)!important;border-radius:var(--hs-r-lg)!important}
 html[data-hey-app] :is(.card,.panel) :is(.card,.panel,.pane,.stat){background-color:var(--hs-surface2)!important}
 /* buttons */
-html[data-hey-app] :is(button,a.btn,.btn,input[type="button"],input[type="submit"],[role="button"]):not(.hs-keep,[data-hs-keep],.key,.k,.tab,.chip,[role="tab"],.icon-btn,.ib,.ibtn,.pw,.seg *,.fab,[class*="fab"],.skin,.swatch,.dot,.day,.cell,.die,.sw,[role="switch"],[class*="orb"],.tabs>*,[role="tablist"]>*,.mini,.x,.close,.stp){
+html[data-hey-app] :is(button,a.btn,.btn,input[type="button"],input[type="submit"],[role="button"]):not(.hs-keep,[data-hs-keep],.key,.k,.tab,.chip,[role="tab"],.icon-btn,.ib,.ibtn,.pw,.seg *,.fab,[class*="fab"],.skin,.swatch,.dot,.day,.cell,.die,.sw,.sw>*,.swatches>*,[style*="background:#"],[style*="background-color"],[role="switch"],[class*="orb"],.tabs>*,[role="tablist"]>*,.mini,.x,.close,.stp){
   font-family:var(--hs-font)!important;font-size:15px;font-weight:600;min-height:44px;border-radius:var(--hs-r)!important;background-image:none!important;box-shadow:none!important;
   background-color:var(--hs-surface)!important;color:var(--hs-ink)!important;border:1px solid var(--hs-line)!important}
 html[data-hey-app] :is(button,a,input[type="button"],input[type="submit"],[role="button"]):is(.primary,.pri,.btn-primary,.go,.cta,.sig,.add,.start,[id="start"],[type="submit"],.rec,.record,[id="rec"],[id="recBtn"],[id="go"],[id="run"],.btn:not(.ghost,.secondary,.alt,.danger,.g,.sec)):not(.hs-keep,[data-hs-keep],.chip,.tab,.key,.k,.pill,[role="tab"]){background-color:var(--hs-accent)!important;color:var(--hs-accent-ink)!important;border-color:transparent!important;box-shadow:none!important}

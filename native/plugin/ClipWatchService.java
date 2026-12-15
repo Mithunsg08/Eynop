@@ -9,21 +9,19 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
-import android.media.AudioAttributes;
-import android.media.RingtoneManager;
-import android.net.Uri;
 import android.os.Build;
 import android.os.IBinder;
 import androidx.core.app.NotificationCompat;
 
 /**
- * Runs while the Clipboard quick-save is on. Android tells a running app THAT something was copied (it hides WHAT),
- * so each new copy pops one alert with a tone: tap it and the text is saved. Once saved (or tapped away) the alert is gone
- * until the next copy. The service's own notice is silent and minimal; Android requires one while it runs.
+ * Runs while the Clipboard quick-save is on. Android hides WHAT was copied from background apps, so the person taps this
+ * one notification after copying: a see-through screen reads the clipboard and saves it straight into Eynop Clipboard.
+ * The notification stays until the person turns quick-save off. If it is swiped away or the service is stopped by the phone,
+ * it is put back (delete intent, sticky restart, restart after boot or update, and whenever the app is opened).
  */
 public class ClipWatchService extends Service {
   static final String ALERT_CHANNEL = "eynop_clip_alert";
-  static final String QUIET_CHANNEL = "eynop_clip_watch";
+  static final String QUIET_CHANNEL = "eynop_clip_watch2";
   static final int QUIET_ID = 4208, ALERT_ID = 4209;
   private ClipboardManager cm;
   private ClipboardManager.OnPrimaryClipChangedListener listener;
@@ -32,21 +30,7 @@ public class ClipWatchService extends Service {
   @Override public IBinder onBind(Intent i) { return null; }
 
   @Override public int onStartCommand(Intent intent, int flags, int startId) {
-    NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-    if (Build.VERSION.SDK_INT >= 26 && nm != null) {
-      NotificationChannel q = new NotificationChannel(QUIET_CHANNEL, "Clipboard quick save (running)", NotificationManager.IMPORTANCE_MIN);
-      q.setShowBadge(false);
-      nm.createNotificationChannel(q);
-      NotificationChannel a = new NotificationChannel(ALERT_CHANNEL, "New copy: save it", NotificationManager.IMPORTANCE_DEFAULT);
-      Uri tone = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
-      a.setSound(tone, new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build());
-      a.setShowBadge(false);
-      nm.createNotificationChannel(a);
-    }
-    int icon = icon(this);
-    Notification n = new NotificationCompat.Builder(this, QUIET_CHANNEL)
-      .setSmallIcon(icon).setContentTitle("Clipboard quick-save is on").setOngoing(true).setShowWhen(false)
-      .setPriority(NotificationCompat.PRIORITY_MIN).setVisibility(NotificationCompat.VISIBILITY_SECRET).build();
+    Notification n = build(this, "Tap here after you copy something to save it");
     try {
       if (Build.VERSION.SDK_INT >= 34) startForeground(QUIET_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
       else startForeground(QUIET_ID, n);
@@ -61,12 +45,24 @@ public class ClipWatchService extends Service {
     return START_STICKY;
   }
 
+  /** The phone swiped Eynop away from recents: ask to be started again so the notification stays. */
+  @Override public void onTaskRemoved(Intent rootIntent) {
+    try {
+      if (!ClipboardQueuePlugin.isOn(this)) return;
+      Intent i = new Intent(this, ClipRestartReceiver.class).setAction(ClipRestartReceiver.ACTION_RESTART);
+      PendingIntent pi = PendingIntent.getBroadcast(this, 1, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+      android.app.AlarmManager am = (android.app.AlarmManager) getSystemService(ALARM_SERVICE);
+      if (am != null) am.set(android.app.AlarmManager.RTC, System.currentTimeMillis() + 1500, pi);
+    } catch (Exception ignored) {}
+    super.onTaskRemoved(rootIntent);
+  }
+
   private void onCopied() {
     if (ClipboardQueuePlugin.appVisible) return;           // the Clipboard tool already captures while the app is open
     long now = System.currentTimeMillis();
     if (now - lastAlert < 1500) return;                    // some apps set the clip twice
     lastAlert = now;
-    showAlert(this);
+    refresh(this, "You copied something. Tap here to save it");
   }
 
   static int icon(Context c) {
@@ -74,24 +70,40 @@ public class ClipWatchService extends Service {
     return i == 0 ? android.R.drawable.ic_menu_edit : i;
   }
 
-  static void showAlert(Context c) {
+  static void ensureChannel(Context c) {
     NotificationManager nm = (NotificationManager) c.getSystemService(NOTIFICATION_SERVICE);
-    if (nm == null) return;
+    if (Build.VERSION.SDK_INT >= 26 && nm != null) {
+      NotificationChannel q = new NotificationChannel(QUIET_CHANNEL, "Clipboard quick save", NotificationManager.IMPORTANCE_LOW);
+      q.setDescription("Stays while quick-save is on. Tap it after you copy something to save it.");
+      q.setShowBadge(false);
+      nm.createNotificationChannel(q);
+    }
+  }
+
+  /** The one notification: always there while quick-save is on; tapping it saves the clipboard right away. */
+  static Notification build(Context c, String text) {
+    ensureChannel(c);
     Intent i = new Intent(c, ClipCaptureActivity.class);
     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION | Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
     PendingIntent pi = PendingIntent.getActivity(c, ALERT_ID, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-    Notification n = new NotificationCompat.Builder(c, ALERT_CHANNEL)
-      .setSmallIcon(icon(c)).setContentTitle("You copied something").setContentText("Tap to save it to Eynop Clipboard")
-      .setContentIntent(pi).setAutoCancel(true).setTimeoutAfter(90000).setShowWhen(true)
-      .setPriority(NotificationCompat.PRIORITY_DEFAULT).setCategory(NotificationCompat.CATEGORY_MESSAGE)
-      .setVisibility(NotificationCompat.VISIBILITY_SECRET).build();
-    nm.notify(ALERT_ID, n);
+    Intent d = new Intent(c, ClipRestartReceiver.class).setAction(ClipRestartReceiver.ACTION_REPOST);
+    PendingIntent del = PendingIntent.getBroadcast(c, 2, d, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+    return new NotificationCompat.Builder(c, QUIET_CHANNEL)
+      .setSmallIcon(icon(c)).setContentTitle("Eynop Clipboard quick-save").setContentText(text)
+      .setContentIntent(pi).setDeleteIntent(del).setOngoing(true).setAutoCancel(false).setOnlyAlertOnce(true).setShowWhen(false)
+      .setPriority(NotificationCompat.PRIORITY_LOW).setCategory(NotificationCompat.CATEGORY_SERVICE)
+      .setVisibility(NotificationCompat.VISIBILITY_PRIVATE).build();
   }
 
-  static void clearAlert(Context c) {
-    NotificationManager nm = (NotificationManager) c.getSystemService(NOTIFICATION_SERVICE);
-    if (nm != null) nm.cancel(ALERT_ID);
+  /** Changes the words on the notification without starting anything (also puts it back if it was swiped away). */
+  static void refresh(Context c, String text) {
+    try {
+      NotificationManager nm = (NotificationManager) c.getSystemService(NOTIFICATION_SERVICE);
+      if (nm != null) nm.notify(QUIET_ID, build(c, text));
+    } catch (Exception ignored) {}
   }
+
+  static void clearAlert(Context c) { refresh(c, "Tap here after you copy something to save it"); }
 
   @Override public void onDestroy() {
     try { if (cm != null && listener != null) cm.removePrimaryClipChangedListener(listener); } catch (Exception ignored) {}

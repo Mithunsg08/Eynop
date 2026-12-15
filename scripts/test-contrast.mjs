@@ -6,7 +6,7 @@ import { chromium, startServer } from './_test-lib.mjs';
 const only = process.argv.slice(2);
 const ids = fs.readdirSync('.', { withFileTypes: true }).filter(d => d.isDirectory() && fs.existsSync(d.name + '/index.html') && !/^(app|node_modules|native|site|features|about|privacy|security|sitemap|earth-zipcode|device-test|licenses|og|fonts|vendor|scripts|dashboard|dist|docs)$/.test(d.name) && !d.name.startsWith('.')).map(d => d.name).filter(n => !only.length || only.includes(n));
 const srv = await startServer(); const b = await chromium.launch(); let failed = 0;
-const ctx = await b.newContext({ viewport: { width: 393, height: 800 }, serviceWorkers: 'block' });
+const ctx = await b.newContext({ viewport: { width: 393, height: 800 }, serviceWorkers: 'block', colorScheme: process.env.SCHEME || 'light' });
 await ctx.addInitScript(ids => { localStorage.setItem('eynop.onboarded.v1', 'true'); ids.forEach(i => localStorage.setItem('eynop.perm.' + i, '1')); }, ids);
 const p = await ctx.newPage();
 await p.goto(srv.base + 'app/'); await p.waitForSelector('#hs-pw', { timeout: 4000 }).then(async () => { await p.fill('#hs-pw', 'correct-horse-9'); await p.fill('#hs-pw2', 'correct-horse-9'); await p.click('#hs-go'); await p.waitForTimeout(1500); }).catch(() => {});
@@ -38,9 +38,21 @@ const SCAN = () => {
     const L1 = lum(f), L2 = lum(bg); const ratio = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05);
     if (ratio < 2.5) { const b = sv.closest('button,a,[role=button]'); if (b.disabled || b.id === 'tap') return; const key = 'svg' + (b.id || b.className) + (b.getAttribute('aria-label') || ''); if (seen.has(key)) return; seen.add(key); out.push({ t: 'icon ' + (b.getAttribute('aria-label') || b.title || ''), ratio: +ratio.toFixed(2), fg: raw, bg: `rgb(${bg.r | 0},${bg.g | 0},${bg.b | 0})`, sel: b.tagName.toLowerCase() + (b.id ? '#' + b.id : '') }); }
   });
+  // colour swatches and other empty round/square buttons must differ from what is behind them
+  document.querySelectorAll('button,[role=button]').forEach(b => {
+    if (b.textContent.trim() || b.querySelector('svg,img,canvas,i,span')) return;
+    const r = b.getBoundingClientRect(); if (r.width < 18 || r.height < 18 || r.width > 90) return;
+    const cs = getComputedStyle(b); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity < .3) return;
+    if (cs.backgroundImage !== 'none') return;
+    const bg = parse(cs.backgroundColor); const par = bgOf(b.parentElement); if (!bg || !par) return;
+    const f = over(bg, par); const L1 = lum(f), L2 = lum(par); const ratio = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05);
+    const bc = parse(cs.borderTopColor), hasBorder = parseFloat(cs.borderTopWidth) >= 1 && bc && bc.a > .2;
+    if (ratio < 1.15 && !hasBorder) { const key = 'sw' + (b.id || b.className) + (b.getAttribute('aria-label') || ''); if (seen.has(key)) return; seen.add(key); out.push({ t: 'blank button ' + (b.getAttribute('aria-label') || b.title || ''), ratio: +ratio.toFixed(2), fg: cs.backgroundColor, bg: `rgb(${par.r | 0},${par.g | 0},${par.b | 0})`, sel: b.tagName.toLowerCase() + (b.id ? '#' + b.id : '') + (b.className && typeof b.className === 'string' ? '.' + b.className.trim().split(/\s+/)[0] : '') }); }
+  });
   return out;
 };
 const FORCE = () => { // show common hidden overlays so their text is scanned too
+  document.querySelectorAll('.toast,#toast,[class*=toast]').forEach(e => { if (!e.textContent.trim()) e.textContent = 'Sample message'; e.style.opacity = '1'; });
   document.querySelectorAll('.ask,.modal,.dialog,.overlay,[role=dialog],.sheet,.pop,.toast,.scrim').forEach(e => { if (e.closest('#hey-nav')) return; e.classList.add('show', 'open', 'on'); });
 };
 for (const id of ids) {

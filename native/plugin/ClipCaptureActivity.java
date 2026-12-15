@@ -29,11 +29,11 @@ public class ClipCaptureActivity extends Activity {
       } else {
         int n = ClipboardQueuePlugin.add(this, t.toString());
         msg = n < 0 ? "Already saved" : "Saved to Eynop Clipboard";
+        ClipWatchService.refresh(this, (n < 0 ? "Already saved" : "Saved") + ". Copy something else, then tap here");
       }
     } catch (Exception e) {
       msg = "Could not read the clipboard";
     }
-    ClipWatchService.clearAlert(this);
     Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
     finish();
     overridePendingTransition(0, 0);

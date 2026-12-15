@@ -36,7 +36,20 @@ public class ClipboardQueuePlugin extends Plugin {
   static final int MAX_CHARS = 200000;
   static volatile boolean appVisible = false;
 
-  @Override protected void handleOnResume() { appVisible = true; ClipWatchService.clearAlert(getContext()); }
+  @Override protected void handleOnResume() {
+    appVisible = true;
+    Context c = getContext();
+    if (isOn(c)) startWatch(c);                            // the phone may have stopped it while the app was away: put it back
+  }
+
+  static boolean isOn(Context c) { return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_ON, false); }
+
+  static void startWatch(Context c) {
+    try {
+      Intent svc = new Intent(c, ClipWatchService.class);
+      if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(svc); else c.startService(svc);
+    } catch (Exception ignored) {}
+  }
   @Override protected void handleOnPause() { appVisible = false; }
 
 
@@ -133,10 +146,9 @@ public class ClipboardQueuePlugin extends Plugin {
     Context c = getContext();
     c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_ON, on).apply();
     hideNotification(c);                                   // the old always-visible button is gone
-    Intent svc = new Intent(c, ClipWatchService.class);
     try {
-      if (on) { if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(svc); else c.startService(svc); }
-      else { c.stopService(svc); ClipWatchService.clearAlert(c); }
+      if (on) startWatch(c);
+      else { c.stopService(new Intent(c, ClipWatchService.class)); ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(ClipWatchService.QUIET_ID); }
     } catch (Exception ignored) {}
     call.resolve();
   }
