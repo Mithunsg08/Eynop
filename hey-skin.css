@@ -284,6 +284,7 @@ html[data-hey-app] :is(button,a.btn,.btn,.cta,.pill,.badge,.logo,.tab,.chip,.car
 html[data-hey-app] :is(.card,.panel,.pane,.stat,.tool,.hero,.next,.masthead,.progress,.drop,.logo,.badge,.step,.ico){box-shadow:none!important}
 /* gradient text becomes plain ink */
 html[data-hey-app] :is(.grad,.gtext,.gradient-text,.big,.pct,.win,.result .big,h1 em,h1 span,h1 b,.h1like em){background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important}
+html[data-hey-app] .win{color:var(--hs-ink)!important}
 /* per-tool theme switches are not offered in the app */
 html[data-hey-app] :is(#theme,#themeBtn,#themeBtn2,#themeToggle,#btnTheme,#bth,#themeSw,#themeSwitch,.theme-toggle,.themeBtn,.theme-btn,[data-act="theme"],[data-action="theme"],[data-theme-toggle],button[aria-label*="theme" i],a[aria-label*="theme" i],button[title*="theme" i],[id*="theme" i]:is(button,a)){display:none!important}
 /* titles repeated by the shell bar: first page heading, tagline */

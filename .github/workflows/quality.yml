@@ -83,6 +83,8 @@ jobs:
           node scripts/test-back-button.mjs
           node scripts/test-flow.mjs
           node scripts/test-markdown-twoway.mjs
+          node scripts/test-music-panel.mjs
+          node scripts/test-contrast.mjs
           node scripts/test-emulsion-phone.mjs
           node scripts/test-device-page.mjs
           node scripts/test-reflow.mjs --tools

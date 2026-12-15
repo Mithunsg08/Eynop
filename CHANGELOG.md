@@ -3,6 +3,10 @@
 Format: newest first. Each release lists what changed for users. Build number = GitHub Actions run number shown in Settings.
 
 ## Unreleased
+
+- Video Player: dialog and Settings/Captions text is readable again in the app (it was dark on dark); on Android "Import all" lists every video on the phone without a folder picker.
+- Music Player: the library button works on phones, typing in Search finds songs already in your library, the panel no longer closes while you type, and phone songs load straight from the app.
+- Geo Camera section titles and Spin Wheel's result text are readable in the app. New contrast and Music Player panel checks run in CI.
 - Renamed HeyTools to **Eynop** (everything you need in one place). The website is now https://eynop.com/ and the repository is Mithunsg08/eynop. Contact: info@eynop.com. The Android package name and stored data keep their old identifiers so updates install over existing copies; the release publishes `Eynop.apk` plus a `HeyTools.apk` copy for apps installed before the rename.
 - New homepage: the meaning of the name, a features section, a HeyFlow section with an example chain and the list of tools that use it, expanded privacy and security sections, install options, and a contact section. Sand and Lora stay the default, with all themes and fonts available from the paint button.
 - Privacy page now uses the same Sand and Lora look and theme and font picker as the rest of the site. New Security page (from SECURITY.md) at /security/.

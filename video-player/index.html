@@ -151,6 +151,7 @@ footer{text-align:center;color:var(--m);font-size:.78rem;padding:34px 16px 60px;
 .ask>div{width:min(430px,92vw);padding:30px 26px;border-radius:30px;background:rgba(28,28,30,.94);color:#fff;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;transform:translateY(30px) scale(.94);transition:.5s var(--e);box-shadow:0 40px 100px #000}
 .ask.show>div{transform:none}.ask h3{font-size:1.35rem;letter-spacing:-.03em}.ask p{color:#a1a1a6;line-height:1.6;font-size:.92rem}.ask .big{animation:none;font-size:1.05rem;padding:15px 30px}
 .ask .ico{font-size:2.6rem;animation:br 3s infinite}
+html body .ask>div h3{color:#fff!important}html body .ask>div p,html body .ask>div b{color:#e5e5ea!important}html body .ask>div .gh{color:#fff!important}html body .ask>div .big{color:#000!important}
 .drop{position:fixed;inset:12px;z-index:150;border:2px dashed var(--t);border-radius:30px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);display:none;place-items:center;font-size:1.6rem;font-weight:700;pointer-events:none}
 body.drag .drop{display:grid}
 @media(max-width:720px){.vol,.d{display:none}.grid{grid-template-columns:1fr}.pill span{display:none}}
@@ -299,6 +300,15 @@ html:not([data-hey-skin="off"]) body .panel>.tabs{position:sticky;top:var(--hh);
   .panel>.tabs{padding:8px 16px;gap:4px;overflow:hidden}
 }
 body.kb .mini{visibility:hidden!important;opacity:0!important;pointer-events:none}
+
+/* Settings and Captions panels are dark glass: keep their text light even when the app skin themes the page light */
+html .pop{background:rgba(22,22,24,.97)!important;color:#fff!important;-webkit-text-fill-color:initial}
+html .pop :is(h1,h2,h3,h4,.ph,label,b,strong,summary,span,div,p){color:#f5f5f7!important}
+html .pop :is(label em,.hint,em){color:#c7c7cc!important}
+html .pop .ch button,html .pop .btn{color:#fff!important;background:rgba(255,255,255,.12)!important}
+html .pop .ch button.on,html .pop .ch .on{background:#fff!important;color:#000!important}
+html .pop .inp,html .pop select{color:#fff!important;background:rgba(255,255,255,.1)!important}
+html .pop .cb{color:#fff!important}
 </style>
 <script src="../install-prompt.js" defer></script>
 <meta property="og:site_name" content="Eynop">
@@ -732,10 +742,23 @@ const MEDIA=/\.(mp4|m4v|mkv|webm|mov|avi|ogv|mp3|m4a|wav|flac|ogg|opus|aac|ts|3g
 let lib=[],shownL=200;
 const canDir=!!window.showDirectoryPicker;
 const coarse=matchMedia('(pointer:coarse)').matches;
-$('#impHint').textContent=canDir
+$('#impHint').textContent=HNV()?'Press “Import all” and every video on this phone appears here, newest first. Nothing is uploaded.':canDir
   ?'Press “Import all” and allow access to one folder (for example Movies or Videos). Every video inside it and its sub-folders is listed automatically, and your browser remembers the folder for next time.'
   :'Websites can’t scan a whole phone or computer. “Import all” opens your device’s own video picker — tick “Select all” (or long-press a video, then select more) and every chosen video appears here at once.';
+/* Android app: read every video on the phone through the app itself (no folder picker needed) */
+function HNV(){try{const n=window.parent&&window.parent!==window&&window.parent.HeyNative;return n&&n.isNative&&n.hasMedia?n:null}catch{return null}}
+function ingestNative(items){const have=new Set(lib.map(x=>x.hk));const fresh=(items||[]).filter(i=>!have.has('n:'+i.id)).map(i=>({src:'local',kind:'file',hk:'n:'+i.id,title:i.title,path:(i.folder?i.folder+'/':'')+i.title,url:i.url,size:i.size,folder:i.folder||''}));if(!fresh.length)return 0;lib=lib.concat(fresh);renderLib();heroReady(lib.length);return fresh.length}
+async function nativeImport(ask){const n=HNV();if(!n)return false;
+  try{let ok=await n.has('video');if(!ok&&ask)ok=await n.ensure('video');
+    if(!ok){if(ask)toast('Allow “Videos” access in Android settings to list every video on this phone.',6000);return true}
+    if(ask)toast('Reading videos on this phone…',60000);
+    const items=await n.scan('video');const k=ingestNative(items);
+    if(ask){toast(items.length?('Found '+items.length.toLocaleString()+' videos on this phone'):'No videos found on this phone',4000);tab('lo');setTimeout(()=>{try{$('.panel').scrollIntoView({behavior:'smooth'})}catch{}},250)}
+    return true}
+  catch(e){if(ask)toast('Couldn’t read the phone’s videos. Try “Choose files”.',5000);return true}}
+setTimeout(()=>nativeImport(false),600);
 function importAll(){
+  if(HNV()){nativeImport(true);return}
   // must run synchronously inside the click so the browser keeps the user gesture
   if(canDir){$('#ask').classList.add('show');return}
   (coarse?$('#vIn'):$('#dIn')).click();
