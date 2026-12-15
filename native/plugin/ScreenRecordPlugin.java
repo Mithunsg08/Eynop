@@ -127,7 +127,7 @@ public class ScreenRecordPlugin extends Plugin {
     call.resolve(o);
   }
 
-  /** Copies a finished recording into the phone's Movies/HeyTools folder (Android 10 and newer). */
+  /** Copies a finished recording into the phone's Movies/Eynop folder (Android 10 and newer). */
   @PluginMethod
   public void exportToGallery(PluginCall call) {
     File f = ownFile(call.getString("path"));
@@ -147,7 +147,7 @@ public class ScreenRecordPlugin extends Plugin {
       ContentValues v = new ContentValues();
       v.put(MediaStore.Video.Media.DISPLAY_NAME, name);
       v.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
-      v.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/HeyTools");
+      v.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/Eynop");
       v.put(MediaStore.Video.Media.IS_PENDING, 1);
       Uri uri = cr.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, v);
       if (uri == null) throw new IllegalStateException("Could not create the file");
@@ -161,7 +161,7 @@ public class ScreenRecordPlugin extends Plugin {
       done.put(MediaStore.Video.Media.IS_PENDING, 0);
       cr.update(uri, done, null, null);
       JSObject o = new JSObject();
-      o.put("where", "Movies/HeyTools");
+      o.put("where", "Movies/Eynop");
       call.resolve(o);
     } catch (Exception e) {
       call.reject("Could not save to your phone: " + e.getMessage());

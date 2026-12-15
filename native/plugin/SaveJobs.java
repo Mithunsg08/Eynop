@@ -104,13 +104,13 @@ final class SaveJobs {
     else if (mime.startsWith("video/")) { dir = Environment.DIRECTORY_MOVIES; collection = MediaStore.Video.Media.EXTERNAL_CONTENT_URI; }
     else if (mime.startsWith("audio/")) { dir = Environment.DIRECTORY_MUSIC; collection = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI; }
     else dir = Environment.DIRECTORY_DOWNLOADS;
-    String where = dir + "/HeyTools/" + name;
+    String where = dir + "/Eynop/" + name;
     if (Build.VERSION.SDK_INT >= 29) {
       if (collection == null) collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI;
       ContentValues v = new ContentValues();
       v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
       v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
-      v.put(MediaStore.MediaColumns.RELATIVE_PATH, dir + "/HeyTools");
+      v.put(MediaStore.MediaColumns.RELATIVE_PATH, dir + "/Eynop");
       v.put(MediaStore.MediaColumns.IS_PENDING, 1);
       Uri uri = c.getContentResolver().insert(collection, v);
       if (uri == null) throw new Exception("The phone would not create the file");

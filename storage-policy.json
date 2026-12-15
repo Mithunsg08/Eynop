@@ -103,7 +103,7 @@
    "pattern": "idb:heytools-flow",
    "class": "personal",
    "encrypted": false,
-   "tool": "heyflow",
+   "tool": "eynop-flow",
    "kind": "indexeddb",
    "why": "A file passed from one tool to the next (for example scan, then compress) so it does not have to be chosen again. Removed as soon as the next tool takes it, and after 6 hours at the latest.",
    "exception": "Short-lived hand-off copy of a file the person just saved themselves, kept only in this browser's own storage and deleted on use or after 6 hours; nothing is uploaded."

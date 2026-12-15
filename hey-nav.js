@@ -40,7 +40,7 @@
     document.head.appendChild(css);
     var n = document.createElement('nav'); n.id = 'hey-nav'; n.setAttribute('aria-label', 'Eynop site');
     var L = [['hn-home', '', '<span aria-hidden="true">&#8962;</span><span><b>Eynop</b></span>', 'Eynop home'],
-      ['', '#tools', 'All tools', ''], ['', 'features/', 'Features', ''], ['', '#heyflow', 'HeyFlow', ''], ['', 'privacy/', 'Privacy', ''], ['', 'security/', 'Security', ''], ['', 'about/', 'About', ''],
+      ['', '#tools', 'All tools', ''], ['', 'features/', 'Features', ''], ['', '#flow', 'Eynop Flow', ''], ['', 'privacy/', 'Privacy', ''], ['', 'security/', 'Security', ''], ['', 'about/', 'About', ''],
       ['hn-app', 'app/', 'Open web app', 'Open the Eynop web app']];
     L.forEach(function (x) {
       var a = document.createElement('a'); a.className = x[0];

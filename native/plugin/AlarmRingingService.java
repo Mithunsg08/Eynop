@@ -42,7 +42,7 @@ public class AlarmRingingService extends Service {
   @Override public void onCreate(){
     super.onCreate();
     PowerManager pm=(PowerManager)getSystemService(POWER_SERVICE);
-    if(pm!=null){wakeLock=pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"HeyTools:Alarm");wakeLock.acquire(10*60*1000L);}
+    if(pm!=null){wakeLock=pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"Eynop:Alarm");wakeLock.acquire(10*60*1000L);}
     NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
     if(Build.VERSION.SDK_INT>=26&&nm!=null){
       NotificationChannel ch=new NotificationChannel(CHANNEL,"Alarms",NotificationManager.IMPORTANCE_HIGH);

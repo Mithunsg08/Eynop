@@ -309,7 +309,7 @@ public class ChargeGuardService extends Service implements SensorEventListener {
 
   private void startOutputs() {
     PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
-    if (pm != null && (wake == null || !wake.isHeld())) { wake = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "HeyTools:Guard"); wake.acquire(); }
+    if (pm != null && (wake == null || !wake.isHeld())) { wake = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Eynop:Guard"); wake.acquire(); }
     forceVolume();
     h.removeCallbacks(volumeLock); h.postDelayed(volumeLock, 400);
     startSiren(sp(this).getString("sound", "wail"));
@@ -437,7 +437,7 @@ public class ChargeGuardService extends Service implements SensorEventListener {
       if (on) {
         Sensor acc = sensors.getDefaultSensor(Sensor.TYPE_ACCELEROMETER); if (acc == null) return;
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
-        if (pm != null && (wake == null || !wake.isHeld())) { wake = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "HeyTools:Guard"); wake.acquire(); }
+        if (pm != null && (wake == null || !wake.isHeld())) { wake = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Eynop:Guard"); wake.acquire(); }
         sensors.registerListener(this, acc, SensorManager.SENSOR_DELAY_GAME); motionOn = true;
       } else {
         sensors.unregisterListener(this); motionOn = false;

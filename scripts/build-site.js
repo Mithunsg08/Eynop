@@ -127,16 +127,67 @@ footer{padding:36px 0 56px;background:var(--panel);color:var(--muted);font-size:
 .pv .tag{display:inline-block;padding:1px 9px;border-radius:99px;border:1px solid var(--line);font-size:.78rem;color:var(--muted)}.pv code{background:var(--panel2);padding:1px 6px;border-radius:6px;font-size:.88em}.pv li{margin:.35em 0}.prose.wide{max-width:860px}
 @media(max-width:760px){.calc{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ===== v2 look: glow, motion, depth ===== */
+body{position:relative}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
+.hero::before{width:min(620px,80vw);aspect-ratio:1;left:-8%;top:-18%;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 38%,transparent),transparent 68%);animation:drift 14s ease-in-out infinite alternate}
+.hero::after{width:min(560px,70vw);aspect-ratio:1;right:-10%;top:8%;background:radial-gradient(circle,color-mix(in srgb,#E8590C 30%,transparent),transparent 68%);animation:drift 17s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate3d(40px,30px,0) scale(1.12)}}
+.hero-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(var(--hair) 1px,transparent 1px),linear-gradient(90deg,var(--hair) 1px,transparent 1px);background-size:44px 44px;opacity:.5;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 50% 30%,#000 10%,transparent 70%)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:99px;border:1px solid var(--hair);background:color-mix(in srgb,var(--panel) 80%,transparent);backdrop-filter:blur(10px);box-shadow:0 6px 20px -12px rgba(0,0,0,.4)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok,#2e8b57);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok,#2e8b57) 25%,transparent);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px transparent}}
+h1 em{padding-bottom:.1em;background:linear-gradient(100deg,var(--blue),#E8590C 70%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--blue)}
+.btn{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:none}
+.btn.pri{background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 70%,#E8590C));box-shadow:0 12px 28px -12px color-mix(in srgb,var(--blue) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.pri:hover{background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 60%,#E8590C));box-shadow:0 18px 34px -12px color-mix(in srgb,var(--blue) 90%,transparent)}
+.shots .phone{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.shots .phone:nth-child(1){transform:rotate(-4deg) translateY(14px)}.shots .phone:nth-child(2){transform:rotate(3deg)}
+.shots:hover .phone{transform:none}
+.shots .phone{box-shadow:0 50px 90px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08) inset}
+.marq{overflow:hidden;border-block:1px solid var(--hair);background:color-mix(in srgb,var(--panel) 70%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);margin-top:clamp(28px,5vw,48px)}
+.marq-t{display:flex;gap:12px;width:max-content;padding:16px 0;animation:marq 60s linear infinite}.marq:hover .marq-t{animation-play-state:paused}
+.marq-t span{padding:8px 18px;border-radius:99px;border:1px solid var(--hair);background:var(--bg);font-weight:500;font-size:.92rem;white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+.stats{border:0;gap:14px}.stat{border:1px solid var(--hair)!important;border-radius:var(--r);background:var(--panel);transition:transform .25s,box-shadow .25s}.stat:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(0,0,0,.5)}
+.stat b{background:linear-gradient(120deg,var(--ink),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.card{position:relative;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--blue) 14%,transparent),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--blue) 45%,var(--hair));box-shadow:0 24px 44px -26px rgba(0,0,0,.5)}.card:hover::before{opacity:1}
+.ico{background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 18%,var(--panel2)),var(--panel2));box-shadow:inset 0 0 0 1px var(--hair)}
+.sh h2{padding-bottom:.12em;background:linear-gradient(120deg,var(--ink) 40%,color-mix(in srgb,var(--blue) 80%,var(--ink)));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sh::before{content:"";display:block;width:44px;height:4px;border-radius:4px;margin:0 auto 18px;background:linear-gradient(90deg,var(--blue),#E8590C)}
+.alt{background:linear-gradient(180deg,var(--panel),color-mix(in srgb,var(--panel) 60%,var(--bg)))}
+.tool{box-shadow:0 1px 0 var(--hair)}.tool:hover{border-color:color-mix(in srgb,var(--blue) 50%,var(--hair))}
+.chain{position:relative}
+.name-w{background:linear-gradient(120deg,var(--ink),var(--blue) 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.name-w small{-webkit-text-fill-color:var(--muted)}
+header.top{box-shadow:0 1px 0 var(--hair),0 10px 30px -24px rgba(0,0,0,.4)}
+.logo{display:inline-flex;align-items:center;gap:9px;font-size:1.3rem}.logo svg{width:30px;height:30px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}.logo:hover svg{transform:rotate(-12deg) scale(1.08)}
+.cta-band{padding:clamp(40px,7vw,80px) 0}.cta-in{position:relative;overflow:hidden;border-radius:calc(var(--r) + 10px);padding:clamp(34px,6vw,70px) clamp(22px,5vw,60px);text-align:center;color:var(--blue-ink);background:linear-gradient(135deg,var(--blue),color-mix(in srgb,var(--blue) 55%,#E8590C))}
+.cta-in::after{content:"";position:absolute;inset:-40% -10% auto auto;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%)}
+.cta-in h2{color:inherit;-webkit-text-fill-color:currentColor;font-size:clamp(1.8rem,4.5vw,3rem);letter-spacing:-.03em;position:relative}.cta-in p{color:inherit;opacity:.9;max-width:52ch;margin:14px auto 26px;position:relative}
+.cta-in .btn{position:relative;background:#fff;color:#1a1208;border-color:transparent;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}.cta-in .btn.ghost{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.55);box-shadow:none}
+.cta-in .btns{justify-content:center}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}
+nav.m a.btn{white-space:nowrap}
+@media(max-width:560px){.logo{font-size:1.15rem}.logo svg{width:26px;height:26px}.shots .phone:nth-child(n){transform:none}.hero::before,.hero::after{filter:blur(50px)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.marq-t{animation:none}.hero::before,.hero::after{animation:none}}
+
 `;
 const MARK = '<svg class="mk" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14213D"/><rect x="6" y="6" width="10" height="10" rx="3" fill="#FFC93C"/><rect x="16" y="16" width="10" height="10" rx="3" fill="#2B4EFF"/></svg>';
-const NAV = (cur, up) => `<header class="top"><div class="wrap bar"><a class="logo" href="${up}" aria-label="Eynop home">${MARK}Eynop</a><nav class="m" aria-label="Main"><a class="hide-s" href="${up}#tools"${cur === 'tools' ? ' aria-current="page"' : ''}>Tools</a><a href="${up}features/"${cur === 'features' ? ' aria-current="page"' : ''}>Features</a><a class="hide-s" href="${up}#heyflow">HeyFlow</a><a class="hide-s" href="${up}privacy/">Privacy</a><a class="hide-s" href="${up}security/">Security</a><a class="hide-s" href="${up}about/"${cur === 'about' ? ' aria-current="page"' : ''}>About</a><a class="btn pri" href="${up}#get-app">Get the app</a>${LOOK_BTN}</nav></div></header>`;
-const FOOT = (up) => `<footer><div class="wrap"><div class="fl"><a href="${up}">Home</a><a href="${up}features/">Features</a><a href="${up}about/">About</a><a href="${up}privacy/">Privacy</a><a href="${up}security/">Security</a><a href="${up}licenses/">Licenses</a><a href="https://github.com/Mithunsg08/eynop" rel="noopener">GitHub</a><a href="mailto:info@eynop.com">info@eynop.com</a></div>© <span id="yr">2026</span> Eynop: everything you need in one place. No accounts, no ads. Built to run on your device. Safeguards are listed honestly on the <a href="${up}privacy/">privacy page</a>; they are not a security certification.</div></footer><script>document.getElementById('yr').textContent=new Date().getFullYear()</script>`;
+const NAV = (cur, up) => `<header class="top"><div class="wrap bar"><a class="logo" href="${up}" aria-label="Eynop home">${MARK}Eynop</a><nav class="m" aria-label="Main"><a class="hide-s" href="${up}#tools"${cur === 'tools' ? ' aria-current="page"' : ''}>Tools</a><a href="${up}features/"${cur === 'features' ? ' aria-current="page"' : ''}>Features</a><a class="hide-s" href="${up}#flow">Eynop Flow</a><a class="hide-s" href="${up}privacy/">Privacy</a><a class="hide-s" href="${up}security/">Security</a><a class="hide-s" href="${up}about/"${cur === 'about' ? ' aria-current="page"' : ''}>About</a><a class="btn pri" href="${up}#get-app">Get the app</a>${LOOK_BTN}</nav></div></header>`;
+const FOOT = (up) => `<footer><div class="wrap"><div class="fl"><a href="${up}">Home</a><a href="${up}features/">Features</a><a href="${up}about/">About</a><a href="${up}privacy/">Privacy</a><a href="${up}security/">Security</a><a href="${up}sitemap/">Sitemap</a><a href="${up}licenses/">Licenses</a><a href="https://github.com/Mithunsg08/eynop" rel="noopener">GitHub</a><a href="mailto:info@eynop.com">info@eynop.com</a></div>© <span id="yr">2026</span> Eynop: everything you need in one place. No accounts, no ads. Built to run on your device. Safeguards are listed honestly on the <a href="${up}privacy/">privacy page</a>; they are not a security certification.</div></footer><script>document.getElementById('yr').textContent=new Date().getFullYear();(function(){try{var d=document,els=d.querySelectorAll('.card,.tool,.stat,.sh,.chain>*,.facts');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});els.forEach(function(e,i){e.classList.add('rv');e.style.transitionDelay=Math.min(i%4,3)*70+'ms';io.observe(e)});d.addEventListener('pointermove',function(ev){var c=ev.target.closest&&ev.target.closest('.card');if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty('--mx',(ev.clientX-r.left)+'px');c.style.setProperty('--my',(ev.clientY-r.top)+'px')},{passive:true})}catch(e){}})()</script>`;
 const HEAD = ({ title, desc, url, up, ld, og = 'og/eynop.jpg' }) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}"><link rel="alternate" hreflang="en" href="${url}"><link rel="sitemap" type="application/xml" href="${BASE}/sitemap.xml"><meta name="author" content="Eynop"><meta name="application-name" content="Eynop"><meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="${SAND.bg}"><meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="${SAND.bg}"><link rel="manifest" href="${up}app/manifest.webmanifest"><link rel="apple-touch-icon" href="${up}app/icons/apple-touch-icon.png"><meta property="og:image:alt" content="Eynop: everything you need in one place"><meta name="twitter:image:alt" content="Eynop: everything you need in one place"><meta name="format-detection" content="telephone=no"><meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Eynop"><meta property="og:locale" content="en">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${BASE}/${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -182,16 +233,17 @@ function home() {
   const hero = ['video-player', 'music-player', 'geo-camera'].map((id) => local.find((t) => t.id === id)).filter(Boolean);
   const grid = local.map((t) => `<a class="tool" href="${t.id}/" data-id="${t.id}" data-cat="${t.cat}" data-q="${esc((t.name + ' ' + t.desc).toLowerCase())}"><div class="im">${shot(t, '')}</div><div class="tx"><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${badge(t)}</div></a>`).join('');
   const chips = `<button class="chip" aria-pressed="true" data-f="all">All ${N}</button>` + CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<button class="chip" aria-pressed="false" data-f="${c.id}">${esc(c.label)}</button>`).join('');
-  return HEAD({ title: `Eynop: everything you need in one place`, desc: `Eynop puts ${N} free, private tools in one app: players, recorder, scanner, notes, alarms and converters. HeyFlow passes files between tools. No account, no ads.`, url: BASE + '/', up: '', ld }) + NAV('', '') + `
+  return HEAD({ title: `Eynop: everything you need in one place`, desc: `Eynop puts ${N} free, private tools in one app: players, recorder, scanner, notes, alarms and converters. Eynop Flow passes files between tools. No account, no ads.`, url: BASE + '/', up: '', ld }) + NAV('', '') + `
 <main id="main">
-<div class="hero"><div class="wrap hero-g"><div>
+<div class="hero"><div class="hero-grid" aria-hidden="true"></div><div class="wrap hero-g"><div>
   <p class="pill">Free · No account · No ads</p>
   <h1>Everything you need,<br><em>in one place.</em></h1>
-  <p class="lead">Eynop is ${N} small, fast tools in one app: play your videos and music, record, scan, take notes, set alarms, convert files and calculate. With HeyFlow, the result of one tool moves straight into the next. Your data stays on your device.</p>
-  <div class="btns"><a class="btn pri" href="#get-app">Download for Android</a><a class="btn ghost" href="app/">Open the web app</a><a class="btn ghost" href="#heyflow">See HeyFlow</a></div>
+  <p class="lead">Eynop is ${N} small, fast tools in one app: play your videos and music, record, scan, take notes, set alarms, convert files and calculate. With Eynop Flow, the result of one tool moves straight into the next. Your data stays on your device.</p>
+  <div class="btns"><a class="btn pri" href="#get-app">Download for Android</a><a class="btn ghost" href="app/">Open the web app</a><a class="btn ghost" href="#flow">See Eynop Flow</a></div>
   <p class="fine">Some tools (streaming, weather, speed test, downloads) use the internet when you use them. <a href="privacy/">See exactly what is sent.</a></p>
 </div><div class="shots" aria-hidden="true">${hero.slice(0, 2).map((t) => `<div class="phone">${shot(t, '').replace('loading="lazy"', 'fetchpriority="high"')}</div>`).join('')}</div></div></div>
 
+<div class="marq" aria-hidden="true"><div class="marq-t">${[...local, ...local].map((t) => `<span>${esc(t.name)}</span>`).join('')}</div></div>
 <div class="wrap"><div class="stats"><div class="stat"><b>${N}</b><span>tools you can open today</span></div><div class="stat"><b>0</b><span>accounts, ads or trackers by default</span></div><div class="stat"><b>${local.filter((t) => t.net === 'offline').length}</b><span>tools that work fully offline</span></div><div class="stat"><b>AES-256</b><span>encryption for private data in the app</span></div></div></div>
 
 <section id="name" class="alt"><div class="wrap"><div class="name-g"><div class="name-w">Eynop<small>everything you need in one place</small></div><div><p class="name-m">One name, one app, one place for the small jobs.</p><p>Most phones are full of single-purpose apps that each want an account, show ads or upload what you give them. Eynop replaces that pile with one small app: players, recorder, scanner, notes, alarms, converters and calculators, in one design that you can change to suit you.</p><p>The name is the promise: everything you need, in one place.</p></div></div></div></section>
@@ -199,7 +251,7 @@ function home() {
 <section id="features-home"><div class="wrap"><div class="sh"><h2>What you get</h2><p>${N} tools, one app, and a few things that make them feel like one product.</p></div>
 <div class="cols">
 <div class="card"><span class="ico">🧰</span><h3>${N} tools, one install</h3><p>Video and music players, a recorder, notes and to-dos, alarms, a document scanner, image tools, calculators, trackers and games. <a href="features/">See every feature</a>.</p></div>
-<div class="card"><span class="ico">🔁</span><h3>HeyFlow</h3><p>Compatible tools pass your file straight to the next one, so you scan, compress and convert without picking the file again. <a href="#heyflow">How it works</a>.</p></div>
+<div class="card"><span class="ico">🔁</span><h3>Eynop Flow</h3><p>Compatible tools pass your file straight to the next one, so you scan, compress and convert without picking the file again. <a href="#flow">How it works</a>.</p></div>
 <div class="card"><span class="ico">🔒</span><h3>Private by design</h3><p>No account, no ads, no Eynop server that receives your content. Private data in the Android app is encrypted on the device. <a href="#privacy">Privacy</a>.</p></div>
 <div class="card"><span class="ico">🛡️</span><h3>Built to be secure</h3><p>AES-256-GCM encryption, optional password and fingerprint, encrypted backups, signed updates and automated checks. <a href="#security">Security</a>.</p></div>
 <div class="card"><span class="ico">📴</span><h3>Works without signal</h3><p>${local.filter((t) => t.net === 'offline').length} tools work fully offline, and most others work offline for the parts that do not need the internet.</p></div>
@@ -209,15 +261,15 @@ function home() {
 <div class="card"><span class="ico">🪶</span><h3>Small and fast</h3><p>The Android download is ${APK_MB} MB for all ${N} tools, about ${(APK_MB / N).toFixed(2)} MB per tool. Each tool opens instantly.</p></div>
 </div></div></section>
 
-<section id="heyflow" class="alt"><div class="wrap"><div class="sh"><h2>HeyFlow: pass your file from tool to tool</h2><p>HeyFlow allows compatible tools to pass files directly between each other. Scan a page, compress it, change the format, make a PDF. No saving in between, no choosing the file again, no uploading.</p></div>
-<ol class="chain" aria-label="Example HeyFlow chain"><li class="st"><span>📄</span>Scan</li><li class="ar" aria-hidden="true">→</li><li class="st"><span>🗜️</span>Compress</li><li class="ar" aria-hidden="true">→</li><li class="st"><span>🖼️</span>Change format</li><li class="ar" aria-hidden="true">→</li><li class="st"><span>📑</span>Make a PDF</li><li class="ar" aria-hidden="true">→</li><li class="st go"><span>⬇️</span>Save once</li></ol>
+<section id="flow" class="alt"><div class="wrap"><div class="sh"><h2>Eynop Flow: pass your file from tool to tool</h2><p>Eynop Flow allows compatible tools to pass files directly between each other. Scan a page, compress it, change the format, make a PDF. No saving in between, no choosing the file again, no uploading.</p></div>
+<ol class="chain" aria-label="Example Eynop Flow chain"><li class="st"><span>📄</span>Scan</li><li class="ar" aria-hidden="true">→</li><li class="st"><span>🗜️</span>Compress</li><li class="ar" aria-hidden="true">→</li><li class="st"><span>🖼️</span>Change format</li><li class="ar" aria-hidden="true">→</li><li class="st"><span>📑</span>Make a PDF</li><li class="ar" aria-hidden="true">→</li><li class="st go"><span>⬇️</span>Save once</li></ol>
 <div class="cols four">
 <div class="card"><span class="ico">1️⃣</span><h3>Make something</h3><p>Scan a document, take a Geo Camera photo, resize a picture, remove a background or record a video.</p></div>
 <div class="card"><span class="ico">➡️</span><h3>Tap “Next step”</h3><p>Before you save, a large card asks <b>What do you want to do next?</b> and shows only the tools that fit that file. Not interested? Tap Not now and download as usual.</p></div>
 <div class="card"><span class="ico">🔁</span><h3>It opens already loaded</h3><p>The next tool starts with your file in place, and the chain can go on as long as you like. Save only when you are happy.</p></div>
 <div class="card"><span class="ico">🔒</span><h3>Nothing leaves your device</h3><p>The hand-over is a short-lived copy in this browser’s own storage. It is deleted when the next tool picks it up, and it expires after a few hours.</p></div>
 </div>
-<ul class="fl-tools" aria-label="Tools that use HeyFlow"><li>Document Scanner <small>send and receive</small></li><li>Geo Camera <small>send</small></li><li>Image Compressor <small>send and receive</small></li><li>Image Resizer <small>send and receive</small></li><li>Image to PDF <small>send and receive</small></li><li>Background Removal <small>send and receive</small></li><li>Barcode Generate <small>send</small></li><li>Video Loop <small>send and receive</small></li><li>QR Scanner <small>receive</small></li><li>Recorder <small>receive</small></li><li>Emulsion <small>receive</small></li></ul>
+<ul class="fl-tools" aria-label="Tools that use Eynop Flow"><li>Document Scanner <small>send and receive</small></li><li>Geo Camera <small>send</small></li><li>Image Compressor <small>send and receive</small></li><li>Image Resizer <small>send and receive</small></li><li>Image to PDF <small>send and receive</small></li><li>Background Removal <small>send and receive</small></li><li>Barcode Generate <small>send</small></li><li>Video Loop <small>send and receive</small></li><li>QR Scanner <small>receive</small></li><li>Recorder <small>receive</small></li><li>Emulsion <small>receive</small></li></ul>
 </div></section>
 
 <section id="storage" class="alt"><div class="wrap"><div class="sh"><h2>Storage calculator: many apps or one?</h2><p>Enter how many single-purpose apps you would otherwise install and roughly how big each one is. The Eynop figure is measured; yours is your estimate.</p></div>
@@ -323,6 +375,8 @@ ${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<h3 style="m
 </div></div></section>
 
 <section id="faq"><div class="wrap faq" style="margin:auto"><div class="sh"><h2>Questions</h2></div>${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>
+
+<section class="cta-band"><div class="wrap"><div class="cta-in"><h2>Everything you need, in one place.</h2><p>Get all ${N} tools in one free Android app, or open them in your browser right now. No account, no ads.</p><div class="btns"><a class="btn" href="#get-app">Download for Android</a><a class="btn ghost" href="app/">Open the web app</a></div></div></div></section>
 
 <section id="contact" class="alt"><div class="wrap"><div class="contact"><h2>Say hello</h2><p>Questions, ideas for a tool, or a problem to report? Write to us. A real person reads it.</p><a class="mail" href="mailto:info@eynop.com">info@eynop.com</a><p class="fine">Please do not send passwords, recovery data or private files by email. Eynop cannot recover a forgotten password.</p></div></div></section>
 </main>` + FOOT('') + `

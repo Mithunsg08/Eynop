@@ -4,11 +4,14 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
+- HeyFlow is now Eynop Flow everywhere (site, app, docs, code). Files the app saves now go into an Eynop folder instead of HeyTools.
+- Website: new look (glow hero, animated cards, tool ticker, call-to-action band), sitemap page linked from the footer, app manifest and touch icon on every page, image alt text for social cards.
+
 - Video Player: dialog and Settings/Captions text is readable again in the app (it was dark on dark); on Android "Import all" lists every video on the phone without a folder picker.
 - Music Player: the library button works on phones, typing in Search finds songs already in your library, the panel no longer closes while you type, and phone songs load straight from the app.
 - Geo Camera section titles and Spin Wheel's result text are readable in the app. New contrast and Music Player panel checks run in CI.
 - Renamed HeyTools to **Eynop** (everything you need in one place). The website is now https://eynop.com/ and the repository is Mithunsg08/eynop. Contact: info@eynop.com. The Android package name and stored data keep their old identifiers so updates install over existing copies; the release publishes `Eynop.apk` plus a `HeyTools.apk` copy for apps installed before the rename.
-- New homepage: the meaning of the name, a features section, a HeyFlow section with an example chain and the list of tools that use it, expanded privacy and security sections, install options, and a contact section. Sand and Lora stay the default, with all themes and fonts available from the paint button.
+- New homepage: the meaning of the name, a features section, a Eynop Flow section with an example chain and the list of tools that use it, expanded privacy and security sections, install options, and a contact section. Sand and Lora stay the default, with all themes and fonts available from the paint button.
 - Privacy page now uses the same Sand and Lora look and theme and font picker as the rest of the site. New Security page (from SECURITY.md) at /security/.
 - Markdown Editor: the two columns now line up (long lines no longer squeeze the writing box). The formatted side is editable and writes Markdown back; pasting formatted text from a web page, Word or Google Docs becomes Markdown. New buttons: Copy Markdown, Copy rich text (to paste into Docs or email), Paste as Markdown, Open file (.md, .txt or .html). Tables and images now render.
 - Website: every tool page has a slim bar at the top with Home, All tools, Features, Privacy, About and Open web app. It is not shown inside the Android app, the app shell or an installed web app.
@@ -21,7 +24,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 - Check-in reminder labels and help text are darker and larger.
 - Recorder has a new icon (a record button) because it records voice, video and the screen.
 - Website homepage and README now explain Workflows.
-- Workflows (HeyFlow): a "Next step ›" button sits next to Download on the result screen of Document Scanner, Image Compress, Image Resizer, Universal Converter, Background Removal, Video Loop, Barcode Generate and Geo Camera (right after a photo and in its viewer), so you can choose the next tool before saving anything. It offers the tools that fit it (Compress, Resize or change format, Convert or make a PDF, Scan as a document, Remove background, Read a QR or barcode, Loop the video). The next tool opens with the file already loaded, so nothing is chosen or uploaded again, and the chain can continue. Works in the app and on the website; hand-offs stay on the device and are deleted once used.
+- Workflows (Eynop Flow): a "Next step ›" button sits next to Download on the result screen of Document Scanner, Image Compress, Image Resizer, Universal Converter, Background Removal, Video Loop, Barcode Generate and Geo Camera (right after a photo and in its viewer), so you can choose the next tool before saving anything. It offers the tools that fit it (Compress, Resize or change format, Convert or make a PDF, Scan as a document, Remove background, Read a QR or barcode, Loop the video). The next tool opens with the file already loaded, so nothing is chosen or uploaded again, and the chain can continue. Works in the app and on the website; hand-offs stay on the device and are deleted once used.
 - Document Scanner: keeps the photo exactly as taken by default (Original, whole frame), with brightness and contrast sliders, Reset edits, "Merge all into one image", and PDF pages sized to the photo instead of an A4 page with white bars.
 - Downloads: saving a file now shows a notification (Saving, then Saved with a tap-to-open, or Could not save with a Try again button that works even after leaving the tool).
 - Back button: Back first closes whatever is open inside a tool (a sheet, preview, dialog or earlier step) and only then leaves the tool.

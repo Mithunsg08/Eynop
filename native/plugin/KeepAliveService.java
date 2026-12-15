@@ -59,7 +59,7 @@ public class KeepAliveService extends Service {
       if (wake == null) {
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
         if (pm == null) return;
-        wake = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "HeyTools:work");
+        wake = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Eynop:work");
         wake.setReferenceCounted(false);
       }
       if (!wake.isHeld()) wake.acquire(30 * 60 * 1000L);   // a job never keeps the phone awake for more than 30 minutes

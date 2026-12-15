@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-hey-nav="off" data-hey-tool="geo-camera" data-hey-skin="off" lang="en">
 <head>
-<script src="../heyflow.js"></script>
+<script src="../eynop-flow.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Geo Camera</title>
@@ -820,7 +820,7 @@
     const b = $('qr'), img = b.querySelector('img'); if (qrUrl) URL.revokeObjectURL(qrUrl);
     qrUrl = URL.createObjectURL(rec.thumb || rec.blob); img.src = qrUrl; b.hidden = false; b.onclick = async () => { b.hidden = true; $('qrNext').hidden = true; await pendingSave; await loadList(); updatePrev(); if (list.length) openViewer(0); };
     const n = $('qrNext'); n.hidden = false;
-    n.onclick = () => { clearTimeout(qrT); if (window.HeyFlow && rec.blob) { HeyFlow.choose([{ blob: rec.blob, name: rec.name }]); } };
+    n.onclick = () => { clearTimeout(qrT); if (window.EynopFlow && rec.blob) { EynopFlow.choose([{ blob: rec.blob, name: rec.name }]); } };
     clearTimeout(qrT); qrT = setTimeout(() => { b.hidden = true; n.hidden = true; }, 7000); toast('Photo saved');
   }
   async function thumbOf(src) { const w = 256, h = Math.round(256 * src.height / src.width), t = mk(w, h); t.getContext('2d').drawImage(src, 0, 0, w, h); return toBlob(t, 'image/jpeg', .72); }
@@ -959,7 +959,7 @@
     el.addEventListener('pointercancel', () => { x0 = null; });
     addEventListener('keydown', e => { if (!openSh || openSh.id !== 'shView') return; if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'ArrowRight') go(1); });
   })();
-  if (window.HeyFlow) HeyFlow.attach($('vSave').parentNode, async () => { const r = list[vIdx]; if (!r) return []; if (!r.blob && r.getBlob) r.blob = await r.getBlob(); return r.blob ? [{ blob: r.blob, name: r.name }] : []; }, { label: 'Edit, compress, convert ›', cls: 'gc-bt pri hs-keep', style: 'display:flex;width:calc(100% - 24px);margin:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);justify-content:center' });
+  if (window.EynopFlow) EynopFlow.attach($('vSave').parentNode, async () => { const r = list[vIdx]; if (!r) return []; if (!r.blob && r.getBlob) r.blob = await r.getBlob(); return r.blob ? [{ blob: r.blob, name: r.name }] : []; }, { label: 'Edit, compress, convert ›', cls: 'gc-bt pri hs-keep', style: 'display:flex;width:calc(100% - 24px);margin:8px 12px calc(env(safe-area-inset-bottom,0px) + 8px);justify-content:center' });
   $('vSave').onclick = () => { const r = list[vIdx]; if (r) { downloadRec(r); toast('Saved to your device'); } };
   $('vShare').onclick = () => { const r = list[vIdx]; if (r) shareRec(r); };
   function resetDel() { delArm = 0; }

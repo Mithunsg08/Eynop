@@ -142,7 +142,7 @@ public class PlaybackService extends Service {
         if (wake == null) {
           android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
           if (pm == null) return;
-          wake = pm.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "HeyTools:playback");
+          wake = pm.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "Eynop:playback");
           wake.setReferenceCounted(false);
         }
         if (!wake.isHeld()) wake.acquire(6 * 60 * 60 * 1000L);

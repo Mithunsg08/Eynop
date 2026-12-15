@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// HeyFlow: scan -> Next step bar -> Compress loads the same file automatically -> chain continues. Also inside the app shell.
+// Eynop Flow: scan -> Next step bar -> Compress loads the same file automatically -> chain continues. Also inside the app shell.
 // Usage: NODE_PATH=$(npm root -g):/opt/npm-tools/node_modules node scripts/test-flow.mjs
 import { chromium, startServer } from './_test-lib.mjs';
 const srv = await startServer(); const b = await chromium.launch(); let failed = 0;

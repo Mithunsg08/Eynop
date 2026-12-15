@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html data-hey-tool="document-scanner" lang="en">
 <head>
-<script src="../heyflow.js"></script>
+<script src="../eynop-flow.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Document Scanner – Photo to PDF, Free, Offline &amp; Private</title>
@@ -619,7 +619,7 @@ $('bMerge').onclick=async function(){
     dl(await toBlob(c,'image/jpeg',.92),'scan-merged.jpg')}catch(e){err('err3','These pages are too large to merge into one image. Try fewer pages.')}
   unbusy();
 };
-if(window.HeyFlow)HeyFlow.attach($('bMerge'),[
+if(window.EynopFlow)EynopFlow.attach($('bMerge'),[
   {label:'As pictures (JPG)',get:async function(){var out=[];for(var i=0;i<pages.length;i++){out.push({blob:await toBlob(render(pages[i]),'image/jpeg',.92),name:'scan-page-'+(i+1)+'.jpg'})}return out}},
   {label:'As a PDF',get:function(){return new Promise(function(res,rej){var t=setTimeout(function(){window.__wantPdf=null;rej()},30000);window.__wantPdf=function(b){clearTimeout(t);res([{blob:b,name:'scan.pdf'}])};$('bPdf').click()})}}]);
 $('bPng').onclick=function(){exportImgs('image/png','png')};

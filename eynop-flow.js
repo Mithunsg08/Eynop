@@ -1,10 +1,10 @@
-/* HeyFlow: carry a file from one Eynop tool to the next without saving and choosing it again.
+/* Eynop Flow: carry a file from one Eynop tool to the next without saving and choosing it again.
    After a tool saves an image, PDF, video or audio file, a "Next step" bar offers the tools that make sense for it
    (compress, resize or change format, make a PDF, remove background...). The file travels through this device's own
    browser storage, so nothing is uploaded. The receiving tool loads it into its normal file picker automatically. */
 (function () {
   'use strict';
-  if (window.HeyFlow) return;
+  if (window.EynopFlow) return;
   var DB = 'heytools-flow', ST = 'handoff', TTL = 6 * 3600 * 1000, MAXB = 250 * 1024 * 1024;
 
   /* which tools can take which kind of file, in the order they are offered */
@@ -74,8 +74,8 @@
   /* ---------- the "Next step" bar ---------- */
   var barEl = null, barTimer = 0, attached = false;
   function css() {
-    if (document.getElementById('heyflow-css')) return;
-    var s = document.createElement('style'); s.id = 'heyflow-css';
+    if (document.getElementById('eynopflow-css')) return;
+    var s = document.createElement('style'); s.id = 'eynopflow-css';
     /* always a light "sand" card with dark text, so it is easy to read on top of any tool, dark or light */
     s.textContent = '.hf-back{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,16,10,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}' +
       '.hf-bar{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;background:#FFFDF9 !important;color:#2A2113 !important;border:1px solid #E7DEC9;border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.45);padding:24px 18px 16px;font:500 16px/1.4 Lora,Georgia,serif;text-align:center}' +
@@ -245,5 +245,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', receive); else receive();
 
-  window.HeyFlow = { choose: function (files) { bar(files, true); }, attach: attach, offer: function (blob, name) { captured(blob, name); }, send: send, kindOf: kindOf, tools: NEXT };
+  window.EynopFlow = { choose: function (files) { bar(files, true); }, attach: attach, offer: function (blob, name) { captured(blob, name); }, send: send, kindOf: kindOf, tools: NEXT };
 })();
