@@ -95,6 +95,9 @@
     stopPlayback: function () { if (P && P.stopPlayback) P.stopPlayback().catch(function () {}); },
     /* Share a file through the Android share sheet. blob -> cache file -> Share. Older builds lack the plugins, so check hasShare. */
     hasShare: native && !!SH && !!FS,
+    /* Share plain text (a list, a bill, an invite) through any app. */
+    hasShareText: native && !!SH,
+    shareText: function (title, text, url) { var o = { title: title || 'Eynop', text: text || '', dialogTitle: title || 'Share' }; if (url) o.url = url; return SH.share(o); },
     shareBlob: function (blob, name, title) {
       return new Promise(function (resolve, reject) {
         var r = new FileReader();

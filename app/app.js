@@ -1608,6 +1608,15 @@
   if (NATIVE.onResume) NATIVE.onResume(function () { if (sheetOpen()) paintReliability(); });
   window.addEventListener('focus', function () { if (sheetOpen()) paintReliability(); });
   setInterval(function () { if (!document.hidden && sheetOpen()) paintReliability(); }, 2000);
+  $('inviteBtn').addEventListener('click', function () {
+    var title = 'Try Eynop', text = 'I use Eynop: about 48 free tools in one app (notes, alarms, scanner, players and more), no ads or accounts. Get it here: ', link = 'https://eynop.com/';
+    var done = function (m) { $('inviteMsg').textContent = m; };
+    var copy = function () { try { navigator.clipboard.writeText(text + link).then(function () { done('Sharing is not available here, so the invite was copied.'); }, function () { done('Could not share. Send this link: ' + link); }); } catch (e) { done('Could not share. Send this link: ' + link); } };
+    var N = window.HeyNative;
+    if (N && N.hasShareText) N.shareText(title, text, link).then(function () { done(''); }, function (e) { if (!/cancel|dismiss/i.test(String((e && e.message) || e))) copy(); });
+    else if (navigator.share) navigator.share({ title: title, text: text, url: link }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+    else copy();
+  });
   $('optTrack').addEventListener('change', function (e) { try { localStorage.setItem('eynop.track.consent', e.target.checked ? 'yes' : 'no'); } catch (err) { /* ignore */ } });
   $('optAutoUpd').addEventListener('change', function (e) { PREFS.autoUpdate = e.target.checked; savePrefs(); syncUpdateFlag(); });
   syncUpdateFlag();

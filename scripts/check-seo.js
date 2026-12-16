@@ -5,7 +5,7 @@
 const fs = require('node:fs'), path = require('node:path');
 const root = path.resolve(__dirname, '..'), BASE = 'https://eynop.com';
 const errs = []; const fail = (m) => errs.push(m);
-const pages = ['index.html', 'features/index.html', 'about/index.html', 'privacy/index.html', 'security/index.html', 'tools/index.html', 'faq/index.html', 'sitemap/index.html'];
+const pages = ['index.html', 'features/index.html', 'about/index.html', 'privacy/index.html', 'security/index.html', 'tools/index.html', 'faq/index.html', 'sitemap/index.html', 'eynop-flow/index.html', 'eynop-alarm-reminders/index.html'];
 const w = {}; new Function('window', fs.readFileSync(path.join(root, 'app/tools.js'), 'utf8'))(w);
 const local = w.HEY_TOOLS.filter((t) => !t.external && !t.appOnly);
 local.forEach((t) => pages.push(`tools/${t.id}/index.html`));

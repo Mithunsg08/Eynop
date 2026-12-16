@@ -103,6 +103,7 @@ li.hey-empty{display:grid;justify-items:center;border:0}
 <link rel="stylesheet" href="../hey-a11y.css">
 <script src="../hey-a11y.js" defer></script>
 <script src="../hey-nav.js" defer></script>
+<script src="../hey-share.js" defer></script>
 </head>
 <body>
 <div class="wrap" role="main">
@@ -118,7 +119,7 @@ li.hey-empty{display:grid;justify-items:center;border:0}
 <div class="row"><button id="add" class="sig" type="button">Add expense</button></div><p class="msg" id="msg" role="status" aria-live="polite"></p></div>
 <div class="card"><h2>By category</h2><div id="cats"></div></div>
 <div class="card"><h2>Top 5 expenses <span class="sub" id="topm"></span></h2><ol class="list" id="top" style="padding-left:0;list-style:none"></ol></div>
-<div class="card"><h2>Expenses</h2><ul class="list" id="list"></ul><div class="row"><button id="csv" class="alt" type="button">Export month CSV</button><button id="csvAll" class="alt" type="button">Export all CSV</button><button id="clr" class="alt" type="button">Clear this month</button></div></div>
+<div class="card"><h2>Expenses</h2><ul class="list" id="list"></ul><div class="row"><button id="shr" class="alt" type="button">Share month</button><button id="csv" class="alt" type="button">Export month CSV</button><button id="csvAll" class="alt" type="button">Export all CSV</button><button id="clr" class="alt" type="button">Clear this month</button></div></div>
 <section class="seo" aria-label="About this tool">
 <h2>A simple private expense tracker</h2><p>Add each purchase in a few taps, group spending by category and compare it with a monthly budget. Everything is stored on your device, so it works offline and nothing is uploaded.</p>
 </section>
@@ -175,6 +176,7 @@ function exportCsv(rows,name){if(!rows.length){$('msg').textContent='Nothing to 
  rows=rows.slice().sort((a,b)=>a.d.localeCompare(b.d)||a.id-b.id);
  const csv='﻿Date,Category,Note,Amount\r\n'+rows.map(x=>[cell(x.d),cell(x.c),cell(x.n),x.a].join(',')).join('\r\n')+'\r\n'+',,Total,'+rows.reduce((n,x)=>n+x.a,0)+'\r\n';
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('msg').textContent='Exported '+rows.length+' expenses.'}
+$('shr').onclick=()=>{const m=$('month').value,rows=st.items.filter(x=>x.d.startsWith(m)).sort((a,b)=>a.d.localeCompare(b.d)),tot=rows.reduce((n,x)=>n+x.a,0);heyShare('Expenses '+m,'Expenses for '+m+'\n'+(rows.map(x=>x.d+'  '+(x.n||x.c)+': '+money(x.a)).join('\n')||'No expenses')+'\nTotal: '+money(tot)+'\n\nTracked with Eynop: https://eynop.com/expense-tracker/').then(x=>{if(x==='copied')$('msg').textContent='Sharing is not available here, so it was copied.'})};
 $('csv').onclick=()=>{const m=$('month').value;exportCsv(st.items.filter(x=>x.d.startsWith(m)),'expenses-'+m+'.csv')};
 $('csvAll').onclick=()=>exportCsv(st.items,'expenses-all.csv');
 draw();

@@ -15,6 +15,8 @@
 - [Home](https://eynop.com/): overview, Eynop Flow, storage calculator, comparisons
 - [All tools](https://eynop.com/tools/): searchable list of every tool
 - [Features](https://eynop.com/features/): screenshots and details
+- [Eynop Flow](https://eynop.com/eynop-flow/): pass a file between tools
+- [Eynop Alarm Reminders](https://eynop.com/eynop-alarm-reminders/): one reminder system across tools
 - [FAQ](https://eynop.com/faq/): price, privacy, offline, permissions
 - [Privacy](https://eynop.com/privacy/): what is stored and what is sent
 - [Security](https://eynop.com/security/): safeguards and their limits

@@ -197,7 +197,7 @@ body.compact .watch{max-width:860px}
 .qin{border-radius:20px;background:var(--s);box-shadow:0 0 0 .5px var(--l);display:flex;flex-direction:column;overflow:hidden;min-height:0;height:100%}
 .qh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:16px 18px 10px;font-size:1rem}
 .qh span{color:var(--m);font-size:.8rem;font-variant-numeric:tabular-nums}
-.ql{list-style:none;padding:0 10px 12px;overflow:auto;display:flex;flex-direction:column;gap:4px;flex:1;min-height:0;overscroll-behavior:contain}
+.ql{list-style:none;padding:0 10px 12px;overflow:auto;display:flex;flex-direction:column;gap:4px;flex:1;min-height:0;overscroll-behavior:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .qi{display:flex;align-items:center;gap:10px;padding:8px;min-height:56px;border-radius:14px;cursor:pointer;position:relative;transition:background .25s,transform .25s var(--e)}
 .qi:hover{background:var(--bg)}
 .qi.cur{background:var(--bg);box-shadow:inset 3px 0 0 var(--t)}
@@ -309,6 +309,17 @@ html .pop .ch button,html .pop .btn{color:#fff!important;background:rgba(255,255
 html .pop .ch button.on,html .pop .ch .on{background:#fff!important;color:#000!important}
 html .pop .inp,html .pop select{color:#fff!important;background:rgba(255,255,255,.1)!important}
 html .pop .cb{color:#fff!important}
+
+/* v106: no focus box over the whole video on tap, bigger stage, tidier controls, smaller skip indicators */
+.pl:focus,.pl:focus-visible{outline:none!important}
+.pl{-webkit-user-select:none;user-select:none}
+.watch{max-width:1760px}body.compact .watch{max-width:860px}
+.pl{max-height:calc(100vh - var(--hh) - 70px)}
+@media(min-width:1100px){body:not(.compact) .watch{grid-template-columns:minmax(0,1fr) clamp(280px,21vw,340px)}.pl{max-height:calc(100vh - var(--hh) - 70px)}}
+.fx{width:64px;height:64px;margin-top:-32px;font-size:.85rem}
+.ctl .row{gap:4px}
+.ctl .cb{display:inline-grid;place-items:center;line-height:1;padding:0}
+#bP{margin-right:8px}
 </style>
 <script src="../install-prompt.js" defer></script>
 <meta property="og:site_name" content="Eynop">
@@ -343,7 +354,7 @@ html .pop .cb{color:#fff!important}
     <div class="halo"></div>
     <div class="pl" id="pl" tabindex="0">
       <video id="v" playsinline></video>
-      <iframe id="fr" title="Embedded video" allow="autoplay;fullscreen;picture-in-picture;encrypted-media" allowfullscreen></iframe>
+      <iframe id="fr" referrerpolicy="strict-origin-when-cross-origin" title="Embedded video" allow="autoplay;fullscreen;picture-in-picture;encrypted-media" allowfullscreen></iframe>
       <div class="hero" id="hero">
         <h2>Play everything<br>on your device.</h2>
         <p>Local files. Live TV. Even without internet.</p>
@@ -353,7 +364,7 @@ html .pop .cb{color:#fff!important}
       </div>
       <div class="spin"></div>
       <div class="fx l" id="fxL">−10s</div><div class="fx r" id="fxR">+10s</div>
-      <div class="err" id="err"><b>Can’t play this</b><span class="hint" id="errM"></span><button class="btn" id="errX">Dismiss</button></div>
+      <div class="err" id="err"><b>Can’t play this</b><span class="hint" id="errM"></span><button class="btn hide" id="errO">Open in another app</button><button class="btn" id="errX">Dismiss</button></div>
       <div class="ctl" id="ctl">
         <input type="range" class="seek" id="seek" min="0" max="1000" value="0" aria-label="Seek">
         <div class="row">
@@ -572,6 +583,7 @@ $('#hClr').onclick=()=>{hist=[];store.set('vp4h',[]);renderHist();toast('History
 
 /* ---------- playback ---------- */
 const load=on=>pl.classList.toggle('ld',on);
+let curF=null,retry=0;
 const fail=m=>{load(false);$('#errM').textContent=m;$('#err').classList.add('show')};
 $('#errX').onclick=()=>$('#err').classList.remove('show');
 function teardown(){document.body.dataset.mediaReady='false';if(hls){try{hls.destroy()}catch{}hls=null}if(objU){URL.revokeObjectURL(objU);objU=null}fr.src='about:blank';pl.classList.remove('emb');$('#err').classList.remove('show');try{v.pause();v.removeAttribute('src');$$('track',v).forEach(t=>t.remove());v.load()}catch{}}
@@ -631,8 +643,8 @@ async function open(it,rv){
   try{
     if(it.handle){
       try{if(it.handle.queryPermission&&await it.handle.queryPermission({mode:'read'})!=='granted')await it.handle.requestPermission({mode:'read'})}catch{}
-      const f=await it.handle.getFile();src=objU=URL.createObjectURL(f);prep(src,f)
-    }else if(it.file){src=objU=URL.createObjectURL(it.file);prep(src,it.file)}
+      const f=await it.handle.getFile();src=objU=URL.createObjectURL(f);prep(src,f);curF=f;retry=0;curF=f
+    }else if(it.file){src=objU=URL.createObjectURL(it.file);prep(src,it.file);curF=it.file;retry=0}
     if(it.kind==='hls'){
       if(!navigator.onLine)return fail('Live TV needs internet to stream. Your library, history and channel list still work offline.');
       if(location.protocol==='https:'&&/^http:/i.test(src))src='https:'+src.slice(5);   // avoid mixed-content block
@@ -671,7 +683,12 @@ const skip=s=>{if(!isFinite(v.duration))return;v.currentTime=Math.max(0,Math.min
 v.onplay=v.onpause=()=>{$('#bP').textContent=v.paused?'▶':'⏸';nowUI();pl.classList.toggle('play',!v.paused);try{if(v.paused&&cur&&cur.src==='local'&&isFinite(v.currentTime))store.set('vp4t'+cur.hk,v.currentTime);const n=window.parent&&window.parent.HeyNative;if(n&&n.isNative){if(v.paused)n.updatePlayback(cur?.title||'Eynop','Video Player',false);else n.startPlayback(cur?.title||'Eynop','Video Player',true)}}catch(e){}};
 addEventListener('pagehide',()=>{try{if(cur&&cur.src==='local'&&isFinite(v.currentTime))store.set('vp4t'+cur.hk,v.currentTime)}catch(e){}});
 v.onwaiting=()=>load(true);v.oncanplay=v.onplaying=()=>load(false);
-v.onerror=()=>{if(cur&&cur.kind!=='hls')fail('This format isn’t supported by your browser. MP4 (H.264), WebM and MP3 work everywhere.')};
+v.onerror=()=>{if(!cur||cur.kind==='hls')return;
+  /* Many .mkv/.avi/.mov/.ts files play fine once the browser is told a different container type, so try that before giving up. */
+  if(curF&&retry<3){const t=['video/mp4','video/webm','video/x-matroska'][retry++];try{if(objU)URL.revokeObjectURL(objU);objU=URL.createObjectURL(curF.slice(0,curF.size,t));v.src=objU;v.play().catch(()=>{});return}catch{}}
+  fail('This phone can’t decode this video format ('+((curF&&curF.name&&curF.name.split('.').pop())||'unknown')+'). MP4 (H.264), WebM, MKV, MOV and 3GP usually work; some AVI, WMV and FLV files need another app.'+(curF&&window.HeyNative&&HeyNative.shareBlob?' Tap “Open in another app” to play it elsewhere.':''));
+  const b=$('#errO');if(b)b.classList.toggle('hide',!(curF&&window.HeyNative&&HeyNative.shareBlob))};
+$('#errO')&&($('#errO').onclick=()=>{try{HeyNative.shareBlob(curF,curF.name,'Open video')}catch{}});
 v.onloadedmetadata=()=>{if(S.res&&cur&&cur.src==='local'&&isFinite(v.duration)){const p=store.get('vp4t'+cur.hk,0);if(p>5&&p<v.duration-8){v.currentTime=p;toast('Resumed at '+fmt(p))}}};
 let lastSv=0;
 v.ontimeupdate=()=>{const d=v.duration;$('#tm').textContent=isFinite(d)?fmt(v.currentTime)+' / '+fmt(d):'● LIVE';if(isFinite(d)&&d>0){const p=v.currentTime/d*100;$('#seek').value=p*10;$('#seek').style.setProperty('--p',p+'%');if(cur&&cur.src==='local'&&Date.now()-lastSv>3000){lastSv=Date.now();store.set('vp4t'+cur.hk,v.currentTime)}}};
@@ -892,7 +909,8 @@ function parseLink(raw){let u=raw.trim();if(!/^[a-z]+:\/\//i.test(u))u='https://
   if(h.endsWith('youtube.com')){if(q.get('v'))return E(`https://www.youtube.com/embed/${q.get('v')}?autoplay=1`);if(m=p.match(/^\/(shorts|live|embed)\/([\w-]+)/))return E(`https://www.youtube.com/embed/${m[2]}?autoplay=1`)}
   if(h==='twitch.tv'&&(m=p.match(/^\/(\w+)/)))return E(`https://player.twitch.tv/?channel=${m[1]}&parent=${par}&autoplay=true`);
   if(h==='vimeo.com'&&(m=p.match(/\/(\d{5,})/)))return E(`https://player.vimeo.com/video/${m[1]}?autoplay=1`);
-  if(h.endsWith('dailymotion.com')&&(m=p.match(/\/video\/(\w+)/)))return E(`https://www.dailymotion.com/embed/video/${m[1]}?autoplay=1`);
+  if(h==='dai.ly'&&(m=p.match(/^\/([a-z0-9]+)/i)))return E(`https://geo.dailymotion.com/player.html?video=${m[1]}&autoplay=1`);
+  if(h.endsWith('dailymotion.com')&&(m=p.match(/\/(?:video|embed\/video)\/([a-z0-9]+)/i)||(q.get('video')&&[0,q.get('video')])))return E(`https://geo.dailymotion.com/player.html?video=${m[1]}&autoplay=1`);
   if(h==='archive.org'&&(m=p.match(/^\/details\/([^/]+)/)))return E(`https://archive.org/embed/${m[1]}`);
   return{src:'stream',kind:/\.m3u8(\?|$)/i.test(p)?'hls':'video',url:x.href,title:decodeURIComponent(p.split('/').pop()||h),hk:'s:'+x.href,meta:h}}
 

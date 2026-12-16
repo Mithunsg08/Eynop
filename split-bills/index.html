@@ -80,6 +80,7 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 <link rel="stylesheet" href="../hey-a11y.css">
 <script src="../hey-a11y.js" defer></script>
 <script src="../hey-nav.js" defer></script>
+<script src="../hey-share.js" defer></script>
 </head>
 <body>
 <div class="wrap" role="main">
@@ -90,7 +91,7 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 <div class="card"><h2>Add an expense</h2><div class="grid2"><div><label for="ed">What for</label><input id="ed" maxlength="40" placeholder="Dinner, taxi, tickets…"></div><div><label for="ea">Amount</label><input id="ea" type="number" min="0" step="any" inputmode="decimal"></div></div>
 <label for="ep">Paid by</label><select id="ep"></select><label>Shared between</label><div class="who" id="who"></div><div class="row"><button id="add" type="button">Add expense</button></div><p class="msg" id="msg" role="status" aria-live="polite"></p></div>
 <div class="card"><h2>Expenses</h2><ul class="list" id="ex"></ul></div>
-<div class="card"><h2>Balances</h2><div id="bal"></div><h2 style="margin-top:18px">Settle up</h2><div id="pay"></div><div class="row"><button id="cp" class="g" type="button">Copy summary</button><button id="rs" class="d" type="button">Start over</button></div></div>
+<div class="card"><h2>Balances</h2><div id="bal"></div><h2 style="margin-top:18px">Settle up</h2><div id="pay"></div><div class="row"><button id="cp" class="g" type="button">Copy summary</button><button id="sh" type="button">Share</button><button id="rs" class="d" type="button">Start over</button></div></div>
 <section class="seo" aria-label="About this tool">
 <h2>Bill splitter for groups</h2><p>Add the people in your group, enter each expense with who paid and who shared it, and get the balance for everyone plus the smallest set of payments that settles all debts. Perfect for trips, flatmates and dinners.</p>
 </section>
@@ -129,6 +130,7 @@ $('add').onclick=()=>{const a=parseFloat($('ea').value),sh=[...document.querySel
  st.e.push({id:Date.now(),d:$('ed').value.trim(),a,p:$('ep').value,s:sh});save();$('ea').value='';$('ed').value='';$('msg').textContent='Added.';draw()};
 $('ex').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;st.e=st.e.filter(x=>x.id!=b.dataset.x);save();draw()};
 $('cp').onclick=()=>{const r=calc(),t='Bill split\n'+st.e.map(x=>'- '+(x.d||'Expense')+': '+m(x.a)+' paid by '+x.p).join('\n')+'\n\nSettle up\n'+(r.pays.map(p=>p[0]+' pays '+p[1]+' '+m(p[2])).join('\n')||'Nothing to settle');navigator.clipboard.writeText(t).then(()=>$('msg').textContent='Summary copied.',()=>$('msg').textContent='Copy failed.')};
+$('sh').onclick=()=>{const r=calc(),t='Bill split\n'+st.e.map(x=>'- '+(x.d||'Expense')+': '+m(x.a)+' paid by '+x.p).join('\n')+'\n\nSettle up\n'+(r.pays.map(p=>p[0]+' pays '+p[1]+' '+m(p[2])).join('\n')||'Nothing to settle')+'\n\nSplit with Eynop: https://eynop.com/split-bills/';heyShare('Bill split',t).then(x=>{if(x==='copied')$('msg').textContent='Sharing is not available here, so the summary was copied.'})};
 $('rs').onclick=()=>{if(confirm('Delete everyone and every expense?')){st.p=[];st.e=[];save();draw()}};
 draw();
 })();

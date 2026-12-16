@@ -69,7 +69,7 @@ if (!swBlock) {
 }
 
 const jsFiles = [
-  'app/app.js', 'app/native.js', 'app/tools.js', 'heynotify.js', 'heyremind.js', 'eynop-flow.js', 'hey-nav.js', 'heysecure.js', 'heytrack.js',
+  'app/app.js', 'app/native.js', 'app/tools.js', 'heynotify.js', 'heyremind.js', 'eynop-flow.js', 'hey-nav.js', 'hey-share.js', 'heysecure.js', 'heytrack.js',
   'eynop-sw.js', 'tones.js', 'heytones-custom.js', 'track-config.js', 'install-prompt.js',
   'app/version.js', 'native/scripts/patch-android.js', 'native/scripts/prepare-web.js',
   'scripts/test-notifications.js', 'dashboard/Code.gs'
@@ -208,7 +208,7 @@ else pass('Privacy page exists');
   const exts = m ? m[1].split('|') : [];
   const used = new Set();
   for (const d of fs.readdirSync(root)) {
-    if (['tools', 'faq', 'sitemap', 'features', 'about', 'privacy', 'security', 'licenses'].includes(d)) continue;   // website-only pages, not bundled
+    if (['tools', 'faq', 'eynop-flow', 'eynop-alarm-reminders', 'sitemap', 'features', 'about', 'privacy', 'security', 'licenses'].includes(d)) continue;   // website-only pages, not bundled
     const f = path.join(root, d, 'index.html');
     if (!fs.existsSync(f)) continue;
     for (const x of fs.readFileSync(f, 'utf8').matchAll(/(?:href|src)=["']\.\.\/([A-Za-z0-9_.-]+\.[a-z0-9]+)["']/g)) used.add(x[1]);

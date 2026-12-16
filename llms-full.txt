@@ -1018,7 +1018,7 @@ Limits:
 - If your phone cannot switch the torch from a web page, the screen is used as the light instead.
 - The light turns off when you leave the app or switch tabs.
 
-Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+Data: Settings and history are saved on this device only and are not sent to Eynop.
 
 ## Timers
 
@@ -1464,7 +1464,7 @@ It cannot be recovered, by design: nobody, including us, can open the encrypted 
 No. It uses safeguards such as a Content Security Policy, blocked cleartext traffic, disabled Android backup, Android Keystore encryption, encrypted backups, dependency audits and source checks, all verified automatically. That is not a certification or an independent audit, and SECURITY.md lists the limits.
 
 **What is Anti-Theft Guard?**
-An Android-app-only tool. It watches for the charger being unplugged or the phone being snatched, locks the screen and sounds a loud alarm until you unlock. It cannot stop a hardware force-restart.
+An Android-app-only tool. It alerts you with a loud alarm if it senses the charger being unplugged or the phone being snatched. It is an alert only: Eynop does not promise to protect your phone, and it cannot stop a restart or power-off.
 
 **Does it work offline?**
 Yes, most of the 48 tools do. Each tool shows whether it works offline, partly online or needs internet.

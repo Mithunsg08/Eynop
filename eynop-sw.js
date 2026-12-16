@@ -6,7 +6,7 @@
    - Fonts and libraries are shipped with the app. Nothing is fetched from Google or a CDN.
    - Everything else (speed tests, streams, APIs, range requests) goes straight to the network.
    Bump VERSION whenever the app shell or any tool implementation changes. */
-const VERSION = 'eynop-app-v105';
+const VERSION = 'eynop-app-v106';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const TOOLS = [
@@ -33,6 +33,7 @@ const SHELL = [
   './hey-a11y.css',
   './hey-a11y.js',
   './hey-nav.js',
+  './hey-share.js',
   './hey-search.js',
   './app/tools.js',
   './app/native.js',

@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../hey-a11y.css">
 <script src="../hey-a11y.js" defer></script>
 <script src="../hey-nav.js" defer></script>
+<script src="../hey-share.js" defer></script>
 </head><body>
 <title>Notes and To Do</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -576,7 +577,7 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
       </div>
       <ul id="todo-list" class="todos"></ul>
       <p id="todo-none" class="none" hidden></p>
-      <div class="list-foot"><button type="button" id="clear-done" class="link-btn" hidden>Clear completed</button></div>
+      <div class="list-foot"><button type="button" id="share-todos" class="link-btn">Share list</button><button type="button" id="clear-done" class="link-btn" hidden>Clear completed</button></div>
       <div id="todo-empty" class="empty">
         <svg class="illus" viewBox="0 0 160 120" aria-hidden="true">
           <circle class="i-a" cx="52" cy="62" r="28"></circle>
@@ -645,6 +646,7 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
     <div class="sheet-bar">
       <button type="button" class="icon-btn hs-keep" id="pin-btn" aria-pressed="false" aria-label="Pin note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"></path></svg></button>
       <button type="button" class="icon-btn hs-keep" id="expand-note" aria-label="Expand editor to full screen"></button>
+      <button type="button" class="icon-btn hs-keep" id="share-note" aria-label="Share note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg></button>
       <button type="button" class="icon-btn danger hs-keep" id="del-note" aria-label="Delete note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"></path></svg></button>
       <span class="sheet-meta" id="sheet-meta"></span>
       <button type="button" class="btn" id="done-btn">Done</button>
@@ -1701,4 +1703,12 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
 
 
 
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function say(r){if(r==='copied'){try{alert('Sharing is not available here, so it was copied.')}catch(e){}}}
+  var sn=$('share-note');if(sn)sn.onclick=function(){var t=($('note-title').value||'').trim(),b=$('note-body').value||'';heyShare(t||'Note',(t?t+'\n\n':'')+b+'\n\nWritten in Eynop: https://eynop.com/notes-to-do-list/').then(say)};
+  var st=$('share-todos');if(st)st.onclick=function(){var lines=[].slice.call(document.querySelectorAll('#todo-list li.todo')).map(function(li){var e=li.querySelector('.t-text');return (li.classList.contains('is-done')?'[x] ':'[ ] ')+(e?e.textContent.trim():'')});heyShare('To-do list',(lines.join('\n')||'No tasks yet')+'\n\nMade with Eynop: https://eynop.com/notes-to-do-list/').then(say)};
+})();
+</script>
 </body></html>

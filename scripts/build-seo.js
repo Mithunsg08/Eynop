@@ -154,7 +154,7 @@ function faqPage() {
 function sitemapPage() {
   const url = BASE + '/sitemap/';
   const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', url, name: 'Eynop sitemap', dateModified: MODIFIED, isPartOf: { '@id': BASE + '/#site' } }, ldBreadcrumb([['Eynop', BASE + '/'], ['Sitemap', url]])] };
-  const main = [['Home', ''], ['All tools', 'tools/'], ['Features with screenshots', 'features/'], ['FAQ', 'faq/'], ['About', 'about/'], ['Privacy', 'privacy/'], ['Security', 'security/'], ['Open the web app', 'app/'], ['Licenses', 'licenses/']];
+  const main = [['Home', ''], ['All tools', 'tools/'], ['Features with screenshots', 'features/'], ['FAQ', 'faq/'], ['Eynop Flow', 'eynop-flow/'], ['Eynop Alarm Reminders', 'eynop-alarm-reminders/'], ['About', 'about/'], ['Privacy', 'privacy/'], ['Security', 'security/'], ['Open the web app', 'app/'], ['Licenses', 'licenses/']];
   const body = `<main id="main"><div class="wrap"><div class="ph"><p class="crumb"><a href="../">Eynop</a> › Sitemap</p><h1>Sitemap</h1><p class="lead">Every page on eynop.com. Machine-readable versions: <a href="../sitemap.xml">sitemap.xml</a>, <a href="../llms.txt">llms.txt</a>.</p></div>
 <section class="pg"><h2>Main pages</h2><ul>${main.map(([n, h]) => `<li><a href="../${h}">${n}</a></li>`).join('')}</ul></section>
 ${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<section class="pg"><h2>${esc(c.label)}</h2><ul>${local.filter((t) => t.cat === c.id).map((t) => `<li><a href="../tools/${t.id}/">${esc(t.name)}</a>: ${esc(stripDot(t.desc))}. <a href="../${t.id}/">Open</a></li>`).join('')}</ul></section>`).join('')}
@@ -167,7 +167,7 @@ function llms() {
   const L = [`# Eynop`, '', `> Eynop (everything you need in one place) is a free app and website with ${N} small, private tools: video and music players, recorder, geo camera, document scanner, notes, alarms, calculators, converters, trackers and games. No account, no ads, data stays on the device. Android app (${APK_MB} MB) plus a web app that works on iPhone and computers.`, '',
     '## Key facts', '', `- Price: free. No account, no sign-up, no advertising.`, `- Privacy: processing happens on the device; Eynop has no server that receives user content. Private data in the Android app is encrypted (AES-256-GCM).`,
     `- Offline: ${local.filter((t) => t.net === 'offline').length} of ${N} tools work fully offline; others (streaming, weather, speed test, downloads) use the internet for those parts.`, `- Eynop Flow: compatible tools pass a file straight to the next tool on the device.`, `- Contact: info@eynop.com. Source is public to read (all rights reserved): https://github.com/Mithunsg08/eynop`, '', '## Main pages', '',
-    `- [Home](${BASE}/): overview, Eynop Flow, storage calculator, comparisons`, `- [All tools](${BASE}/tools/): searchable list of every tool`, `- [Features](${BASE}/features/): screenshots and details`, `- [FAQ](${BASE}/faq/): price, privacy, offline, permissions`, `- [Privacy](${BASE}/privacy/): what is stored and what is sent`, `- [Security](${BASE}/security/): safeguards and their limits`, `- [About](${BASE}/about/)`, '', '## Tools', ''];
+    `- [Home](${BASE}/): overview, Eynop Flow, storage calculator, comparisons`, `- [All tools](${BASE}/tools/): searchable list of every tool`, `- [Features](${BASE}/features/): screenshots and details`, `- [Eynop Flow](${BASE}/eynop-flow/): pass a file between tools`, `- [Eynop Alarm Reminders](${BASE}/eynop-alarm-reminders/): one reminder system across tools`, `- [FAQ](${BASE}/faq/): price, privacy, offline, permissions`, `- [Privacy](${BASE}/privacy/): what is stored and what is sent`, `- [Security](${BASE}/security/): safeguards and their limits`, `- [About](${BASE}/about/)`, '', '## Tools', ''];
   for (const c of CATS) { const ts = local.filter((t) => t.cat === c.id); if (!ts.length) continue; L.push(`### ${c.label}`, ''); ts.forEach((t) => L.push(`- [${t.name}](${BASE}/tools/${t.id}/): ${stripDot(t.desc)}. ${NET[t.net][0]}.`)); L.push(''); }
   L.push('## Optional', '', `- [Sitemap](${BASE}/sitemap.xml)`, `- [Full text for AI assistants](${BASE}/llms-full.txt)`, '');
   return L.join('\n');
@@ -189,11 +189,55 @@ const AI = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User
 const robots = () => ['# Eynop welcomes search engines and AI assistants to read its public pages.', 'User-agent: *', 'Allow: /', 'Disallow: /dashboard/', 'Disallow: /test-results/', '', ...AI.flatMap((b) => [`User-agent: ${b}`, 'Allow: /', 'Disallow: /dashboard/', '']), `Sitemap: ${BASE}/sitemap.xml`, `# AI summary of the site: ${BASE}/llms.txt`, ''].join('\n');
 function sitemapXml() {
   const exists = (r) => fs.existsSync(path.join(root, r, 'index.html'));
-  const u = [['', 1.0, MODIFIED], ['tools/', 0.9, MODIFIED], ['features/', 0.8, MODIFIED], ['faq/', 0.7, MODIFIED], ['about/', 0.5], ['privacy/', 0.6], ['security/', 0.6], ['app/', 0.7], ['sitemap/', 0.3], ['licenses/', 0.2]];
+  const u = [['', 1.0, MODIFIED], ['tools/', 0.9, MODIFIED], ['features/', 0.8, MODIFIED], ['faq/', 0.7, MODIFIED], ['eynop-flow/', 0.7, MODIFIED], ['eynop-alarm-reminders/', 0.7, MODIFIED], ['about/', 0.5], ['privacy/', 0.6], ['security/', 0.6], ['app/', 0.7], ['sitemap/', 0.3], ['licenses/', 0.2]];
   local.forEach((t) => u.push([`tools/${t.id}/`, 0.8, MODIFIED]));
   local.forEach((t) => { if (exists(t.id)) u.push([`${t.id}/`, 0.6]); });
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + u.map(([p, pr, d]) => `  <url><loc>${BASE}/${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}<changefreq>${p.startsWith('tools') || p === '' ? 'weekly' : 'monthly'}</changefreq><priority>${pr.toFixed(1)}</priority></url>`).join('\n') + '\n</urlset>\n';
 }
+
+
+/* ---------- feature pages: Eynop Flow, Eynop Alarm Reminders ---------- */
+function featurePage(o) {
+  const url = BASE + '/' + o.slug + '/';
+  const faq = o.faq;
+  const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'WebPage', '@id': url, url, name: o.title, description: o.desc, dateModified: MODIFIED, isPartOf: { '@id': BASE + '/#site' } }, ldBreadcrumb([['Eynop', BASE + '/'], [o.name, url]]), ldFaq(faq)] };
+  const body = `<main id="main"><div class="wrap"><div class="ph"><p class="crumb"><a href="../">Eynop</a> › ${esc(o.name)}</p><h1>${o.h1}</h1><p class="lead">${o.lead}</p></div>
+${o.sections}
+<section class="pg"><h2>Questions</h2>${faqBlock(faq)}</section>
+<div class="cta"><h2>${esc(o.cta)}</h2><p>Free, no account, no ads.</p><a class="btn pri" href="../#get-app" style="background:#FFC93C;color:#14213D">Get the Android app</a><a class="btn" href="../app/">Open the web app</a></div><div style="height:40px"></div></div></main>`;
+  return page({ title: o.title, desc: o.desc, url, ld }, body, '../');
+}
+const toolLink = (id) => { const t = local.find((x) => x.id === id); return t ? `<a href="../tools/${id}/">${esc(t.name)}</a>` : esc(id); };
+const flowPage = () => featurePage({
+  slug: 'eynop-flow', name: 'Eynop Flow', title: 'Eynop Flow: pass a file from one tool to the next, no re-picking',
+  desc: 'Eynop Flow hands an image, PDF, video or audio file straight from one Eynop tool to the next on your own device. Nothing is uploaded.',
+  h1: 'Eynop Flow. <em>Pass it on.</em>', lead: 'After a tool saves a file, Flow offers the next sensible tool. The file moves through your device’s own storage and opens ready to use: no saving, no hunting through folders, no upload.', cta: 'Try a flow today',
+  sections: `<section class="pg"><h2>How it works</h2><ol><li><b>Finish in one tool.</b> For example, scan a page or save a photo.</li><li><b>Pick “Next step”.</b> Flow shows only tools that can take that kind of file.</li><li><b>Keep going.</b> The next tool opens with the file already loaded. Save once at the end.</li></ol></section>
+<section class="pg"><h2>What it can hand on</h2><ul><li>Images: ${toolLink('image-compress')}, ${toolLink('image-resizer')}, ${toolLink('document-scanner')}, ${toolLink('background-removal')}, ${toolLink('qr-scanner')}</li><li>Images, PDFs, video and audio: ${toolLink('image-to-pdf-converter')}</li><li>Video: ${toolLink('video-loop')}</li></ul></section>
+<section class="pg"><h2>Private by design</h2><p>The file travels through this device’s browser storage and is kept for at most six hours. Nothing is sent to any server. Very large files (over 250 MB) are not handed on.</p></section>`,
+  faq: [['Is my file uploaded?', 'No. Flow keeps the file in your device’s own storage for a short time, and the next tool reads it from there.'], ['Which files work?', 'Images, PDFs, video and audio, depending on what the next tool accepts. Flow only offers tools that can take the file you have.'], ['Does it work offline?', 'Yes. Flow runs entirely on your device.']]
+});
+const REM = ['alarm-clock', 'habit-tracker', 'water-tracker', 'breathing', 'notes-to-do-list', 'expense-tracker'];
+const REMHOW = { 'alarm-clock': 'Alarms that ring like a real alarm with Snooze and Stop, with your own tone.', 'habit-tracker': 'Remind me to do a habit: once, every few minutes or hours, or every day, with a start and stop time.', 'water-tracker': 'Repeating sips-of-water reminders between the hours you choose.', breathing: 'Gentle reminders to take a breathing break.', 'notes-to-do-list': 'A reminder per task: on the day, 1 or 2 days before, and optionally ring like an alarm.', 'expense-tracker': 'A daily nudge at a time you pick to log your spending, plus budget alerts.' };
+const alarmPage = () => featurePage({
+  slug: 'eynop-alarm-reminders', name: 'Eynop Alarm Reminders', title: 'Eynop Alarm Reminders: one reminder system across your tools',
+  desc: 'Eynop Alarm Reminders gives habits, water, breathing, to-dos and expenses the same reminders, and can ring like a real alarm. Free, private, on your device.',
+  h1: 'Eynop Alarm Reminders. <em>One system, every tool.</em>', lead: 'Set a reminder inside the tool you are using. It can be a quiet notification, or ring like an alarm with Snooze and Stop. The same control works everywhere, so you learn it once.', cta: 'Set your first reminder',
+  sections: `<section class="pg"><h2>Reminders in these Eynop tools</h2><div class="faqs">${REM.map((id) => `<details open><summary>${toolLink(id)}</summary><div class="a"><p>${esc(REMHOW[id])}</p></div></details>`).join('')}</div></section>
+<section class="pg"><h2>What you can set</h2><ul><li>Once, every 5, 10, 20 or 30 minutes, every hour, every 2 hours, every day, or a custom hours and minutes interval</li><li>Start now or at a set time, with an optional stop time</li><li>“Ring like an alarm”: off by default; when on, it rings with Snooze and Stop, even from the lock screen on Android</li><li>Reminders from different tools never replace each other</li></ul></section>
+<section class="pg"><h2>How it compares</h2><p style="color:var(--muted)">We compare ideas, not brand names, because other apps change their plans often. Check any app you use today for its current terms.</p>
+<div style="overflow-x:auto"><table class="cmp"><thead><tr><th>What to look for</th><th>Eynop Alarm Reminders</th><th>A typical stand-alone habit or reminder app</th></tr></thead><tbody>
+<tr><th scope="row">Price</th><td>Free</td><td>Often free with limits, or a paid plan for reminders and extras</td></tr>
+<tr><th scope="row">Account</th><td>None</td><td>Often asks you to sign up</td></tr>
+<tr><th scope="row">Where data lives</th><td>On your device</td><td>Varies: often a cloud account</td></tr>
+<tr><th scope="row">Reminders inside the tool</th><td>Habits, water, breathing, to-dos and expenses share one control</td><td>Usually one kind of reminder in one app; you install several apps</td></tr>
+<tr><th scope="row">Rings like an alarm</th><td>Yes, optional, with Snooze and Stop</td><td>Often a notification only</td></tr>
+<tr><th scope="row">Works offline</th><td>Yes</td><td>Varies</td></tr>
+</tbody></table></div><p class="fine" style="color:var(--muted);font-size:.86rem">Honest limits: on the website a closed page cannot send reminders. Phone alerts need the Android app, and some phones need battery-saver exceptions so Android does not stop them.</p></section>`,
+  faq: [['Do reminders work when the app is closed?', 'In the Android app, yes: reminders are scheduled with Android. On the website, a closed page cannot send reminders.'], ['Can a reminder ring like an alarm?', 'Yes. Turn on “Ring like an alarm” in the tool or on a task. It is off by default.'], ['Are my reminders sent to a server?', 'No. They are stored on your device.'], ['Why did my phone miss a reminder?', 'Some phones stop background apps to save battery. Allow Eynop to run in the background and allow exact alarms in Android settings.']]
+});
+write('eynop-flow/index.html', flowPage());
+write('eynop-alarm-reminders/index.html', alarmPage());
 
 local.forEach((t) => write(`tools/${t.id}/index.html`, toolPage(t)));
 write('tools/index.html', hub());

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anti-Theft Guard | Eynop</title>
-<meta name="description" content="Anti-Theft Guard is part of the Eynop Android app. It locks the screen and sounds a loud alarm if your phone is snatched or unplugged.">
+<meta name="description" content="Anti-Theft Guard is part of the Eynop Android app. It alerts you with a loud alarm if it senses your phone being snatched or unplugged. It is an alert only and does not promise to protect your phone.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0d1a">
 <style>
@@ -52,7 +52,8 @@ a.dl{display:inline-block;margin-top:14px;padding:13px 20px;border-radius:14px;c
 
 <div id="app" hidden>
   <h1>Anti-Theft Guard</h1>
-  <p class="sub">Switch it on and put the phone down. If someone grabs it or pulls the charger, the screen locks and a loud alarm rings until you unlock the phone.</p>
+  <p class="sub">Switch it on and put the phone down. If Eynop senses a theft or snatch, or the charger being pulled, it alerts you with a loud alarm until you unlock the phone.</p>
+  <p class="sub" style="font-size:.86rem"><b>Please note:</b> Eynop does not promise to protect your phone or stop a thief. It can only alert you when it senses theft or a snatch, and sensing is not perfect. It cannot stop a restart or power-off.</p>
 
   <div id="adminWarn" class="warn" hidden>To lock the screen when the alarm starts, Android needs your permission once. It is used for locking only.<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="adminBtn" type="button">Allow screen lock</button><button class="btn" id="appInfoBtn" type="button">Open App info</button></div><small style="display:block;margin-top:10px;color:#ffe2a8">If Android says "App was denied access": tap <b>Open App info</b>, then the <b>⋮</b> menu at the top right, choose <b>Allow restricted settings</b>, confirm with your PIN or fingerprint, then tap Allow screen lock again.</small></div>
 
@@ -78,8 +79,8 @@ a.dl{display:inline-block;margin-top:14px;padding:13px 20px;border-radius:14px;c
   </section>
 
   <section class="card">
-    <h2>Anti-snatch</h2>
-    <div class="row"><div><b>Alarm if the phone is grabbed</b><small>Rings when the phone has been still, then is yanked and carried off. Works whether or not it is charging. Ordinary walking will not set it off.</small></div><label class="sw"><input type="checkbox" id="cSnatch"><i></i></label></div>
+    <h2>Snatch alert</h2>
+    <div class="row"><div><b>Alert if a snatch is sensed</b><small>Rings when the phone has been still, then is yanked and carried off. Works whether or not it is charging. Ordinary walking will not set it off.</small></div><label class="sw"><input type="checkbox" id="cSnatch"><i></i></label></div>
     <div class="col" id="snBox"><b style="font-weight:600">Snatch sensitivity</b><div class="opt" id="oSn"><button data-v="1">Low</button><button data-v="2">Medium</button><button data-v="3">High</button></div></div>
     <div class="row"><div><b>Lock the screen at once</b><small>When any alarm starts, the screen locks so the thief must unlock to stop it.</small></div><label class="sw"><input type="checkbox" id="cLock"><i></i></label></div>
     <div id="adminOk" style="color:var(--ok);font-size:.88rem;margin-top:6px" hidden>✓ Screen lock permission is on. <button class="btn" id="adminOff" type="button" style="padding:5px 10px;margin-left:6px">Remove</button></div>
@@ -155,7 +156,7 @@ function render(s){
   var hero=$('hero'); hero.className='card hero s-'+st;
   $('ico').textContent=d[0]; $('stTitle').textContent=d[1];
   var why=d[2];
-  if(st==='waiting'&&s.settings&&s.settings.snatch){d=['🛡️','Snatch protection is on','Plug in the charger to guard against unplugging too.','Turn off guard','stop'];$('ico').textContent=d[0];$('stTitle').textContent=d[1];why=d[2];}
+  if(st==='waiting'&&s.settings&&s.settings.snatch){d=['🛡️','Snatch alert is on','Plug in the charger to be alerted about unplugging too.','Turn off guard','stop'];$('ico').textContent=d[0];$('stTitle').textContent=d[1];why=d[2];}
   if(st==='arming')why='Step away. Live in '+s.armIn+' s.';
   if(st==='alarm')why=(s.reason||'Alarm')+'. Unlock the phone to stop it.';
   $('stWhy').textContent=why;

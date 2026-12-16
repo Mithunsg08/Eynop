@@ -288,6 +288,14 @@
    "exception": "Same as eynop_native_alarms: direct-boot alarm schedule, intentionally unencrypted."
   },
   {
+   "pattern": "sharedprefs:eynop_flashlight",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "flashlight",
+   "kind": "sharedprefs",
+   "why": "One on/off setting: whether the power-button shortcut for the flashlight is switched on."
+  },
+  {
    "pattern": "sharedprefs:eynop_clipq",
    "class": "personal",
    "encrypted": false,
