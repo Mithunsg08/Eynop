@@ -66,7 +66,7 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 .pw[aria-pressed=true]{background:#FFD60A;color:#1D1D1F;box-shadow:0 0 0 6px color-mix(in srgb,#FFD60A 30%,transparent),0 0 60px 8px color-mix(in srgb,#FFD60A 55%,transparent)}
 #scr{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;padding:24px;color:#000;font-weight:650}
 #scr span{background:rgba(255,255,255,.75);padding:8px 16px;border-radius:99px;font-size:.9rem}
-.sw{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);padding:0}.sw[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
+.sw{background-clip:padding-box;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);padding:0}.sw[aria-pressed=true]{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <script src="../install-prompt.js" defer></script>
 <meta property="og:site_name" content="Eynop">
@@ -92,11 +92,12 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 <p class="msg" id="msg" role="status" aria-live="polite">Tap the button to turn it on.</p>
 <div class="chips" id="modes" style="justify-content:center"><button class="chip" data-m="torch" aria-pressed="true" type="button">Torch</button><button class="chip" data-m="screen" aria-pressed="false" type="button">Screen light</button><button class="chip" data-m="sos" aria-pressed="false" type="button">SOS</button><button class="chip" data-m="strobe" aria-pressed="false" type="button">Strobe</button></div>
 <div id="spdBox" class="hide"><label for="spd">Speed</label><input id="spd" type="range" min="1" max="10" value="5"></div>
+<div id="shortBox" class="hide" style="margin-top:14px"><label style="display:flex;gap:10px;align-items:center;justify-content:center"><input id="short" type="checkbox"> Power-button shortcut (4 presses on, 2 presses off)</label><p class="msg" style="font-size:.82rem">Keeps a small notification running. Best effort: Android gives apps no direct power-button event, so Eynop counts quick screen on/off changes. It may not work on every phone.</p></div>
 <div id="colBox" class="hide"><label>Screen colour</label><div class="chips" id="cols" style="justify-content:center"></div></div>
 </div>
-<div id="scr" role="button" tabindex="0" aria-label="Tap to turn the light off"><span>Tap anywhere to turn off</span></div>
+<div id="scr" class="hs-keep" role="button" tabindex="0" aria-label="Tap to turn the light off"><span>Tap anywhere to turn off</span></div>
 <section class="seo" aria-label="About this tool">
-<h2>Free flashlight for your phone</h2><p>Use the camera torch for a bright beam, switch to a full-screen light when the torch is unavailable, send an SOS signal or flash a strobe. Nothing is recorded: the camera is only used to switch the torch on.</p>
+<h2>Free flashlight for your phone</h2><p>Use the camera torch for a bright beam, switch to a full-screen light when the torch is unavailable, send an SOS signal or flash a strobe. Nothing is recorded: the camera is only used to switch the torch on. In the Android app the light stays on when you switch apps or lock the phone, and you can turn it off from the notification.</p>
 </section>
 <footer role="none">Part of <a href="../">Eynop</a>. Everything runs on your device.</footer>
 <nav class="hey-related" aria-label="More free tools from Eynop" style="max-width:960px;margin:28px auto 0;padding:18px 16px 28px;font:14px/1.7 system-ui,sans-serif;text-align:center"><p style="margin:0 0 6px"><strong>More free tools from Eynop</strong></p><p style="margin:0"><a href="../calculator/">Calculator Suite</a> · <a href="../scientific-calculator/">Scientific Calculator</a> · <a href="../unit-converter/">Unit Converter</a> · <a href="../word-counter/">Word Counter</a> · <a href="../password-generator/">Password Generator</a> · <a href="../qr-scanner/">QR &amp; Barcode Scanner</a></p><p style="margin:8px 0 0"><a href="../">All tools</a> · <a href="../privacy/">Privacy</a></p></nav>
@@ -108,7 +109,8 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 const $=id=>document.getElementById(id);
 let mode='torch',on=false,track=null,stream=null,timer=0,wake=null,torchOK=false,color='#FFFFFF';
 const COLS=[['White','#FFFFFF'],['Warm','#FFD9A0'],['Red','#FF3B30'],['Green','#34C759'],['Blue','#4DA3FF']];
-$('cols').innerHTML=COLS.map((c,i)=>'<button class="sw" type="button" aria-pressed="'+(i===0)+'" aria-label="'+c[0]+'" data-c="'+c[1]+'" style="background:'+c[1]+'"></button>').join('');
+$('cols').innerHTML=COLS.map((c,i)=>'<button class="sw hs-keep" type="button" aria-pressed="'+(i===0)+'" aria-label="'+c[0]+'" data-c="'+c[1]+'" style="background:'+c[1]+'"></button>').join('');
+const HN=()=>{try{const n=window.parent&&window.parent.HeyNative;return n&&n.hasFlash?n:null}catch(e){return null}};
 const say=t=>$('msg').textContent=t;
 function paint(){document.querySelectorAll('#modes .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
  $('spdBox').classList.toggle('hide',!(mode==='strobe'));$('colBox').classList.toggle('hide',mode!=='screen');
@@ -119,11 +121,13 @@ async function getTorch(){
   const cap=track.getCapabilities?track.getCapabilities():{};torchOK=!!cap.torch}catch(e){torchOK=false}
  return torchOK}
 async function torch(v){if(track&&torchOK){try{await track.applyConstraints({advanced:[{torch:!!v}]})}catch(e){}}}
-function screen(v){$('scr').style.display=v?'flex':'none';$('scr').style.background=color}
+function screen(v){$('scr').style.display=v?'flex':'none';$('scr').style.setProperty('background-color',color,'important')}
 async function light(v,useTorch){if(useTorch)await torch(v);else screen(v)}
 function release(){clearInterval(timer);timer=0;if(track){try{track.stop()}catch(e){}}track=null;stream=null;torchOK=false;screen(false);if(wake){try{wake.release()}catch(e){}wake=null}}
 async function start(){
  on=true;paint();
+ const nat=HN();
+ if(nat&&mode!=='screen'){try{await nat.flashOn(mode,Math.round(1000/(+$('spd').value*2)));say(mode==='torch'?'Torch on. It stays on if you switch apps or lock the phone; use the notification to turn it off.':mode==='sos'?'SOS signal running in the background.':'Strobe running in the background.');return}catch(e){}}
  try{if(navigator.wakeLock)wake=await navigator.wakeLock.request('screen')}catch(e){}
  let useTorch=false;
  if(mode!=='screen'){useTorch=await getTorch();if(!useTorch)say('This phone cannot switch the torch from a web page, so the screen is used as the light.')}
@@ -132,14 +136,19 @@ async function start(){
  if(mode==='sos'){const u=useTorch?180:200,seq=[1,1,1,3,3,3,1,1,1],pat=[];seq.forEach((n,i)=>{pat.push([true,n*u]);pat.push([false,(i%3===2?3:1)*u])});pat.push([false,7*u]);let i=0;
   const step=()=>{if(!on)return;const p=pat[i%pat.length];light(p[0],useTorch);i++;timer=setTimeout(step,p[1])};say('SOS signal running.');step()}
 }
-async function stop(){on=false;clearTimeout(timer);if(track&&torchOK)await torch(false);release();paint();say('Off.')}
+async function stop(){on=false;const nat=HN();if(nat&&mode!=='screen'){try{await nat.flashOff()}catch(e){}}clearTimeout(timer);if(track&&torchOK)await torch(false);release();paint();say('Off.')}
 $('pw').onclick=()=>on?stop():start();
 $('scr').onclick=stop;$('scr').onkeydown=e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();stop()}};
 $('modes').onclick=async e=>{const b=e.target.closest('[data-m]');if(!b)return;const was=on;if(on)await stop();mode=b.dataset.m;paint();if(was)start()};
-$('cols').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;color=b.dataset.c;document.querySelectorAll('#cols .sw').forEach(x=>x.setAttribute('aria-pressed',x===b));if(on&&mode==='screen')$('scr').style.background=color};
+$('cols').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;color=b.dataset.c;document.querySelectorAll('#cols .sw').forEach(x=>x.setAttribute('aria-pressed',x===b));if(on&&mode!=='torch')$('scr').style.setProperty('background-color',color,'important')};
 $('spd').oninput=()=>{if(on&&mode==='strobe'){const was=mode;stop().then(()=>{mode=was;start()})}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&on)stop()});
-addEventListener('pagehide',release);paint();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&on&&!(HN()&&mode!=='screen'))stop()});
+addEventListener('pagehide',()=>{if(!(HN()&&on&&mode!=='screen'))release()});
+const nat0=HN();
+if(nat0){$('shortBox').classList.remove('hide');
+ nat0.flashStatus().then(r=>{$('short').checked=!!(r&&r.shortcut);if(r&&r.lit){on=true;mode=r.mode||'torch';say('Flashlight is on (running in the background).')}paint()}).catch(()=>{});
+ $('short').onchange=()=>nat0.flashShortcut($('short').checked).then(()=>say($('short').checked?'Power-button shortcut on: press the power button 4 times quickly to switch on, 2 times to switch off. Best effort; not every phone allows it.':'Power-button shortcut off.')).catch(()=>{})}
+paint();
 })();
 </script>
 

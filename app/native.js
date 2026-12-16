@@ -2,8 +2,9 @@
 (function () {
   var C = window.Capacitor;
   var native = !!(C && C.isNativePlatform && C.isNativePlatform());
-  var P = null, A = null, SR = null, AL = null, SH = null, FS = null, SA = null, CB = null, CQ = null;
+  var FL = null, P = null, A = null, SR = null, AL = null, SH = null, FS = null, SA = null, CB = null, CQ = null;
   if (native) {
+    try { FL = C.registerPlugin ? C.registerPlugin('Flashlight') : C.Plugins.Flashlight; } catch (e) { FL = null; }
     try { P = C.registerPlugin ? C.registerPlugin('MediaLibrary') : C.Plugins.MediaLibrary; } catch (e) { P = null; }
     try { A = C.registerPlugin ? C.registerPlugin('App') : C.Plugins.App; } catch (e) { A = null; }
     try { AL = C.registerPlugin ? C.registerPlugin('HeyAlarm') : C.Plugins.HeyAlarm; } catch (e) { AL = null; }
@@ -20,6 +21,12 @@
   window.HeyNative = {
     isNative: native,
     hasMedia: native && !!P,
+    /* Background flashlight (foreground service with a notification Off button). Older builds lack it, so check hasFlash. */
+    hasFlash: native && !!FL && !!FL.setShortcut,
+    flashOn: function (mode, strobeMs) { return FL.on({ mode: mode, strobeMs: strobeMs || 250 }); },
+    flashOff: function () { return FL.off(); },
+    flashStatus: function () { return FL.status(); },
+    flashShortcut: function (enabled) { return FL.setShortcut({ enabled: !!enabled }); },
     /* keeps the app running (with a notification) while a long job such as compressing or removing a background is busy */
     startWork: function (title, text) { try { return AL && AL.startWork ? AL.startWork({ title: title, text: text }).catch(function () {}) : null; } catch (e) { return null; } },
     stopWork: function () { try { return AL && AL.stopWork ? AL.stopWork().catch(function () {}) : null; } catch (e) { return null; } },
