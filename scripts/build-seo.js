@@ -23,7 +23,7 @@ const EXTRA = `
 .ph-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,270px);gap:clamp(24px,6vw,72px);align-items:center}
 @media(max-width:820px){.ph-g{grid-template-columns:1fr}.ph-g .phone{margin:0 auto}}
 .ph h1{font-size:clamp(2.2rem,6vw,4rem)}.ph .lead{max-width:52ch}
-.ph .phone{width:100%;max-width:250px;flex:none;justify-self:center;animation:fl 6s ease-in-out infinite;transform-origin:50% 100%}
+.ph .phone{width:100%;max-width:250px;flex:none;justify-self:center}
 @keyframes fl{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-10px) rotate(1.2deg)}}
 .qa{margin:26px 0 0;padding:20px 22px;border-radius:var(--r);border:1px solid var(--hair);background:var(--panel);border-left:5px solid var(--blue)}
 .qa b.k{display:block;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}.qa p{margin:0}

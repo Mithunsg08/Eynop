@@ -123,6 +123,55 @@
     });
   }
 
-  function init() { reveals(); counters(); hero(); flow(); reel(); start(); }
+
+  /* ---- motion for every page that is not the home scroll show ---- */
+  function inner() {
+    if (d.getElementById('stage')) return;
+    var b = d.body; b.classList.add('inner');
+    var main = d.getElementById('main'); if (!main) return;
+    if (!reduced) {
+      var au = d.createElement('div'); au.className = 'aurora'; au.setAttribute('aria-hidden', 'true'); au.innerHTML = '<i></i><i></i><i></i>'; main.insertBefore(au, main.firstChild);
+      var h1 = main.querySelector('h1');
+      if (h1) {
+        var k = 0; (function walk(n) {
+          [].slice.call(n.childNodes).forEach(function (c) {
+            if (c.nodeType === 3) {
+              var parts = c.textContent.split(/(\s+)/), f = d.createDocumentFragment();
+              parts.forEach(function (w) { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(d.createTextNode(' ')); return; } var sp = d.createElement('span'); sp.className = 'wd'; sp.style.setProperty('--w', k++); sp.textContent = w; f.appendChild(sp); });
+              n.replaceChild(f, c);
+            } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+          });
+        })(h1);
+      }
+      var pb = d.createElement('div'); pb.className = 'pbar'; pb.setAttribute('aria-hidden', 'true'); b.appendChild(pb);
+      var hd = d.querySelector('header.top');
+      subs.push(function () {
+        var h = d.documentElement, m = h.scrollHeight - h.clientHeight, y = h.scrollTop || b.scrollTop;
+        pb.style.transform = 'scaleX(' + (m > 0 ? y / m : 0) + ')'; if (hd) hd.classList.toggle('scrolled', y > 8);
+        if (au) au.style.transform = 'translate3d(0,' + (-y * 0.25) + 'px,0)';
+      });
+      // phones drift against the scroll, and tilt toward the pointer on mice
+      var phones = [].slice.call(main.querySelectorAll('.ph .phone,.feat .phone')), px = 0, py = 0;
+      if (matchMedia('(hover:hover)').matches) d.addEventListener('pointermove', function (e) { px = e.clientX / innerWidth - 0.5; py = e.clientY / innerHeight - 0.5; }, { passive: true });
+      subs.push(function () {
+        phones.forEach(function (ph) {
+          var r = ph.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+          var c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+          ph.style.transform = 'translate3d(0,' + (c * -22) + 'px,0) rotateY(' + (px * 9) + 'deg) rotateX(' + (py * -7) + 'deg)';
+        });
+      });
+    }
+    // every block fades up as it arrives, staggered within its row
+    var sel = 'main .pg,main .card,main .tool,main .feat,main .qa,main .cta,main .kf>div,main .faqs details,main .faq details,main .prose>h2,main .prose>h3,main .prose>p,main .prose>ul,main .prose>ol,main .table-wrap,main .sheet,main .calc,main .facts,main .contact,main article,main .rel a';
+    var els = [].slice.call(d.querySelectorAll(sel)).filter(function (e) { return !e.hasAttribute('data-reveal') && !e.closest('[data-reveal]') && !e.closest('.ph'); });
+    els = els.filter(function (e) { return !els.some(function (o) { return o !== e && o.contains(e) && !/^(ARTICLE|SECTION)$/.test(e.tagName) && (o.classList.contains('pg') || o.classList.contains('feat')) && false; }); });
+    els.forEach(function (e) { e.classList.add('rvx'); var i = 0, p = e.previousElementSibling; while (p && i < 5) { if (p.classList.contains('rvx')) i++; p = p.previousElementSibling; } e.style.setProperty('--i', i); });
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+    setTimeout(function () { els.forEach(function (e) { e.classList.add('is-in'); }); }, 6000);
+  }
+
+  function init() { reveals(); counters(); hero(); flow(); reel(); inner(); start(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
 })();
