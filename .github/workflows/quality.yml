@@ -33,7 +33,10 @@ jobs:
       - name: Generated website pages are up to date
         run: |
           node scripts/build-site.js
-          git diff --exit-code -- index.html features/index.html about/index.html || (echo 'Run: node scripts/build-site.js and commit the result' && exit 1)
+          node scripts/build-seo.js
+          git diff --exit-code -- index.html features/ about/ tools/ faq/ sitemap/ sitemap.xml robots.txt llms.txt llms-full.txt || (echo 'Run: node scripts/build-site.js && node scripts/build-seo.js and commit the result' && exit 1)
+      - name: SEO and AI-search checks (titles, schema, links, sitemap, llms.txt)
+        run: node scripts/check-seo.js
       - name: Test notification scheduling and action routing
         run: |
           node scripts/test-notifications.js

@@ -1,0 +1,94 @@
+# Eynop
+
+> Eynop (everything you need in one place) is a free app and website with 48 small, private tools: video and music players, recorder, geo camera, document scanner, notes, alarms, calculators, converters, trackers and games. No account, no ads, data stays on the device. Android app (21.9 MB) plus a web app that works on iPhone and computers.
+
+## Key facts
+
+- Price: free. No account, no sign-up, no advertising.
+- Privacy: processing happens on the device; Eynop has no server that receives user content. Private data in the Android app is encrypted (AES-256-GCM).
+- Offline: 41 of 48 tools work fully offline; others (streaming, weather, speed test, downloads) use the internet for those parts.
+- Eynop Flow: compatible tools pass a file straight to the next tool on the device.
+- Contact: info@eynop.com. Source is public to read (all rights reserved): https://github.com/Mithunsg08/eynop
+
+## Main pages
+
+- [Home](https://eynop.com/): overview, Eynop Flow, storage calculator, comparisons
+- [All tools](https://eynop.com/tools/): searchable list of every tool
+- [Features](https://eynop.com/features/): screenshots and details
+- [FAQ](https://eynop.com/faq/): price, privacy, offline, permissions
+- [Privacy](https://eynop.com/privacy/): what is stored and what is sent
+- [Security](https://eynop.com/security/): safeguards and their limits
+- [About](https://eynop.com/about/)
+
+## Tools
+
+### Media
+
+- [Video Player](https://eynop.com/tools/video-player/): Plays every video on your phone, live TV and streaming links. Partly online.
+- [Music Player](https://eynop.com/tools/music-player/): 3D player for all the music on your phone, plus streaming. Partly online.
+- [Recorder](https://eynop.com/tools/recorder/): Record voice, video or your screen. Saved on your device. Works offline.
+- [Geo Camera](https://eynop.com/tools/geo-camera/): Photos stamped with place, time, weather and a map. Partly online.
+- [Emulsion](https://eynop.com/tools/emulsion/): Image and video editor with layers and a timeline. Works offline.
+- [Video Loop](https://eynop.com/tools/video-loop/): Turn short clips into seamless long loops. Works offline.
+- [Media Downloads](https://eynop.com/tools/media-downloads/): Download public media from a link. Needs internet.
+
+### Image & PDF
+
+- [Image Compressor](https://eynop.com/tools/image-compress/): Shrink images to a size you choose. Works offline.
+- [Image to PDF](https://eynop.com/tools/image-to-pdf-converter/): Combine images into one PDF. Partly online.
+- [Background Removal](https://eynop.com/tools/background-removal/): Remove photo backgrounds without uploading. Works offline.
+- [Barcode & QR Maker](https://eynop.com/tools/barcode-generate/): Make barcodes and QR codes as PNG or SVG. Works offline.
+- [Document Scanner](https://eynop.com/tools/document-scanner/): Scan pages with your camera, straighten them and save a PDF. Works offline.
+- [Image Resizer](https://eynop.com/tools/image-resizer/): Resize, rotate, flip and convert images. Works offline.
+
+### Daily life
+
+- [Expense Tracker](https://eynop.com/tools/expense-tracker/): Log spending, see it by category, track a monthly budget. Works offline.
+- [Habit Tracker](https://eynop.com/tools/habit-tracker/): One-tap daily check-ins with streaks. Works offline.
+- [Focus Timer](https://eynop.com/tools/focus-timer/): Pomodoro work and break sessions with a chime. Works offline.
+- [Alarm Clock](https://eynop.com/tools/alarm-clock/): 14 alarm tones or your own sound, repeat days and snooze. Rings even when the app is closed. Works offline.
+- [Notes & To Do](https://eynop.com/tools/notes-to-do-list/): Pinned notes and daily tasks with reminders. Works offline.
+- [World Clock & Stopwatch](https://eynop.com/tools/world-clock/): Times in 400+ zones and a lap stopwatch. Works offline.
+- [Timers](https://eynop.com/tools/countdown-timers/): Several countdown timers with alerts. Works offline.
+- [Water Tracker](https://eynop.com/tools/water-tracker/): Log water, reach your goal, get reminders. Works offline.
+- [Sleep Calculator](https://eynop.com/tools/sleep-calculator/): Best bedtime and wake-up time by sleep cycles. Works offline.
+- [Breathe](https://eynop.com/tools/breathing/): Guided box, 4-7-8 and calm breathing. Works offline.
+- [Tally Counter](https://eynop.com/tools/tally-counter/): Big tap counter with targets like 33, 99, 108. Works offline.
+- [Split Bills](https://eynop.com/tools/split-bills/): Share group expenses and see who pays whom. Works offline.
+
+### Utilities
+
+- [Calculator Suite](https://eynop.com/tools/calculator/): EMI, GST, tip, fuel, BMI, age and more. Works offline.
+- [Scientific Calculator](https://eynop.com/tools/scientific-calculator/): Trigonometry, logs and complex numbers. Works offline.
+- [Unit Converter](https://eynop.com/tools/unit-converter/): Length, weight, temperature, volume, data and more. Works offline.
+- [Word Counter](https://eynop.com/tools/word-counter/): Words, characters, reading time as you type. Works offline.
+- [Password Generator](https://eynop.com/tools/password-generator/): Strong passwords, passphrases and PINs. Works offline.
+- [QR & Barcode Scanner](https://eynop.com/tools/qr-scanner/): Scan codes with your camera. Nothing is uploaded. Works offline.
+- [Clipboard Manager](https://eynop.com/tools/clipboard-manager/): A private clipboard history. Keep your last 1000 copies, merge several into one, or paste only what you choose. Works offline.
+- [Storage Analyzer](https://eynop.com/tools/storage-analyzer/): Find big, old and duplicate files in a folder you pick, or scan the whole phone with optional full access. Works offline.
+- [Privacy Dashboard](https://eynop.com/tools/privacy-dashboard/): See permissions, where each tool sends data, and what is stored. Works offline.
+- [Compass](https://eynop.com/tools/compass/): Heading, cardinal points and bearing to a place. Works offline.
+- [Spirit Level](https://eynop.com/tools/spirit-level/): Bubble level and angle meter. Works offline.
+- [Internet Speed](https://eynop.com/tools/internet-speed/): Download, upload, ping and jitter. Needs internet.
+- [Earth's Zipcode](https://eynop.com/tools/earth-zipcode/): 3D postal and PIN code finder. Needs internet.
+- [Flashlight](https://eynop.com/tools/flashlight/): Camera torch, screen light, SOS and strobe. Works offline.
+- [Date Calculator](https://eynop.com/tools/date-calculator/): Days between dates, add time, exact age. Works offline.
+
+### Developer & Design
+
+- [JSON Formatter](https://eynop.com/tools/json-formatter/): Format, validate and minify JSON. Works offline.
+- [Color Picker](https://eynop.com/tools/color-picker/): HEX, RGB, HSL, palettes and contrast. Works offline.
+- [Encode & Hash](https://eynop.com/tools/encoder-hash/): Base64, URL encoding, SHA hashes, UUIDs. Works offline.
+- [Markdown Editor](https://eynop.com/tools/markdown-editor/): Write Markdown with live preview. Works offline.
+
+### Games
+
+- [Spin Wheel](https://eynop.com/tools/spin-wheel/): A fair wheel to pick a winner. Works offline.
+- [Typing Test](https://eynop.com/tools/typing-test/): Check your typing speed and accuracy. Works offline.
+- [Cyber Rush](https://eynop.com/tools/cyber-rush/): 3D cyberpunk endless runner. Works offline.
+- [Dice Roller](https://eynop.com/tools/dice-roller/): Realistic 3D dice with five game modes. Works offline.
+
+## Optional
+
+- [Sitemap](https://eynop.com/sitemap.xml)
+- [Full text for AI assistants](https://eynop.com/llms-full.txt)

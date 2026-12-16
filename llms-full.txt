@@ -1,0 +1,1485 @@
+# Eynop: full reference
+
+Updated 2026-12-16. Eynop is a free app and website with 48 private tools. No account, no ads. Site: https://eynop.com/
+
+## Video Player
+
+URL: https://eynop.com/tools/video-player/
+Category: Media. Partly online. Videos on your phone work offline. Live TV and streaming need internet.
+
+Plays every video on your phone, live TV and streaming links.
+
+Features:
+- Plays videos from your device: import files or whole folders, remembers where you stopped
+- Live TV from 100+ countries with an offline channel list
+- Search YouTube, Twitch, Dailymotion and more, or paste a link
+- Queue, mini bar, picture-in-picture, screenshots, subtitles, sleep timer, gestures and keyboard shortcuts
+- Lock-screen and headset controls: play/pause, ±10 s seek, previous/next
+
+How to use:
+1. Tap Import all and allow folder access, or tap Choose files.
+2. Pick a video in the Library to play it.
+3. For TV, open Live TV and search by name, country or category. For the web, use Stream & Search or paste a link.
+4. Use CC to add captions and the settings button for speed and picture.
+
+Good to know:
+- Played videos get a check mark and resume where you stopped. History can be switched off.
+- Captions can be loaded from a local SRT or VTT file, or searched online by movie name and saved on your device.
+- Settings has speed from 0.5x to 3x, a sleep timer, screenshots and picture-in-picture. Double-tap the sides to skip 10 seconds.
+
+Limits:
+- Live TV and streaming need internet. Some channels are offline or block browsers.
+- Local formats depend on your browser. MP4 (H.264/AAC), WebM and MOV usually work, MKV may not.
+
+Data: Settings and history are saved on this device only and are not sent to Eynop.
+
+## Music Player
+
+URL: https://eynop.com/tools/music-player/
+Category: Media. Partly online. Music on your phone works offline. Streaming needs internet.
+
+3D player for all the music on your phone, plus streaming.
+
+Features:
+- 3D spinning vinyl with a live visualizer and full-screen mode
+- Plays local audio files, with a queue and history
+- Connect Spotify, or paste YouTube, SoundCloud, Apple Music and Deezer links
+- Sound and playback settings, themes, and a demo track
+
+How to use:
+1. Tap Add music, then Choose files or Folder. Or tap Try the demo.
+2. Pick a song from the Library. Press play.
+3. Paste a Spotify, YouTube, SoundCloud, Apple Music, Deezer or audio link into the box and tap Play.
+4. Use Queue to reorder and Shuffle queue to mix.
+
+Good to know:
+- Look & feel offers themes, a Dance buddy and effects such as Stars, Floating notes and 3D rings.
+- Playback has speed from 0.75x to 2x, an A to B section loop and a sleep timer of 15 to 60 minutes.
+- Keys: Space play, arrows seek, N next, P previous, S shuffle, F full screen.
+
+Limits:
+- Streaming sources need internet. Full Spotify songs need a Premium account.
+- The equaliser and bass boost work on your own files and the demo only, not on streams.
+
+Data: Settings and history are saved on this device only and are not sent to Eynop.
+
+## Recorder
+
+URL: https://eynop.com/tools/recorder/
+Category: Media. Works offline.
+
+Record voice, video or your screen. Saved on your device.
+
+Features:
+- Record voice, video or your screen, with pause and markers
+- Fullscreen recording view and live level display
+- Recordings are saved on your device and encrypted in the app
+- Works in the browser with no upload
+
+How to use:
+1. Pick Voice, Video or Screen.
+2. Allow microphone or camera access if asked.
+3. Tap the big record button. Tap it again to stop.
+4. Play, rename, share or download the recording from Your recordings.
+
+Good to know:
+- Pause and resume keep one continuous file. The flag adds markers you can jump to later.
+- Settings has video quality (480p, 720p, 1080p), audio quality and a start countdown of 3, 5 or 10 seconds.
+- Keys: Space record or stop, P pause, M marker, F fullscreen.
+
+Limits:
+- Screen recording works on desktop browsers only.
+- Recordings are kept in this browser. Clearing site data deletes them, so download what you want to keep.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Geo Camera
+
+URL: https://eynop.com/tools/geo-camera/
+Category: Media. Partly online. The camera works offline. Address, weather and map need internet.
+
+Photos stamped with place, time, weather and a map.
+
+Features:
+- Photos stamped with place, date and time, weather and coordinates
+- Choose card colours, details, language and output
+- Timer, grid and front/back camera
+- Address and weather need internet; the camera itself works offline
+
+How to use:
+1. Allow camera and location when asked.
+2. Choose Photo or Video, then pick a shape such as Full, 3:4, 1:1 or 9:16.
+3. Tap the shutter button.
+4. Open Preview to Share, Save or Delete.
+
+Good to know:
+- Stamp fields lets you switch the map, flag, address, coordinates, time, weather and compass on or off. Presets are Default, Essentials, Survey and Private.
+- Privacy lets you show your location Exact, Rounded or Hidden on the photo.
+- Reports lists your shots, and Export CSV saves the list. You can also add a Note on the photo.
+
+Limits:
+- Address and weather need internet. Without it the camera still works.
+- Location must be allowed, or the stamp has no place or coordinates.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Emulsion
+
+URL: https://eynop.com/tools/emulsion/
+Category: Media. Works offline.
+
+Image and video editor with layers and a timeline.
+
+Features:
+- Layer-based image editor with text, shapes, stickers, gradients and a freehand brush
+- Starter templates, colour looks and photo adjustments
+- Video timeline with rendering
+- Drag and drop your own photos; everything runs on your device
+
+How to use:
+1. Choose Image or Video at the top.
+2. Start from Templates, or add Text, Shapes, Stickers or your own Photos.
+3. Select an item to change its colour, size or position, and use Layers to reorder.
+4. Choose a format such as PNG, JPG or WebP and tap Export.
+
+Good to know:
+- Draw makes freehand strokes, and each stroke becomes its own layer.
+- Photo adjustments include brightness, contrast, saturation, hue, blur and pixelate, plus one-click looks.
+- Project JSON saves your design so you can open it again. Undo and Redo are always at the top.
+
+Limits:
+- Video export records the timeline in real time at 30 fps. A 20 second edit takes 20 seconds, and the tab must stay visible.
+- Applying a template replaces your current design. Undo brings it back.
+
+Data: Settings and history are saved on this device only and are not sent to Eynop.
+
+## Video Loop
+
+URL: https://eynop.com/tools/video-loop/
+Category: Media. Works offline.
+
+Turn short clips into seamless long loops.
+
+Features:
+- Turn a short clip into a seamless long loop
+- Drop in a clip and let it weave the loop
+- Runs entirely in your browser
+
+How to use:
+1. Choose or drop an MP4 or MOV clip.
+2. Set how many hours it should play.
+3. Tap Create loop.
+4. Tap Download Video when it is ready.
+
+Good to know:
+- It copies the existing frames instead of re-encoding, so the clip quality is unchanged.
+- It shows the final length, number of loops and approximate file size first.
+- The hours box takes part hours, such as 0.5, and has plus and minus buttons.
+
+Limits:
+- Length can be from 0.1 to 24 hours.
+- Only regular MP4 or MOV files work. Streaming-style (fragmented) MP4 files are refused.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Media Downloads
+
+URL: https://eynop.com/tools/media-downloads/
+Category: Media. Needs internet.
+
+Download public media from a link.
+
+Features:
+- Download public media from a link
+- Batch queue with live progress
+- Image converter and smart file naming
+- Light and dark themes; requests go straight from your device to the source site
+
+How to use:
+1. Paste one or more direct file links, one per line, or tap Paste.
+2. Choose how images should be saved and how many run in Parallel.
+3. Tap Download, or press Ctrl + Enter.
+4. Watch the Queue and save each file.
+
+Good to know:
+- You can drop a text file full of links onto the page.
+- Images as can convert to PNG, JPG or WebP while downloading.
+- Retry failed and Clear finished tidy the queue. Recent links remembers earlier ones.
+
+Limits:
+- It needs direct file links. Pages such as YouTube, Instagram or TikTok do not work.
+- If a host blocks browser downloads, the item fails. Use Open link to save it with your browser instead.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Image Compressor
+
+URL: https://eynop.com/tools/image-compress/
+Category: Image & PDF. Works offline.
+
+Shrink images to a size you choose.
+
+Features:
+- Shrink images or videos to a target size you type
+- Batch compress with a ZIP download
+- Before/after slider with sizes and percentage saved
+
+How to use:
+1. Choose Images or Videos, then drop or choose your files.
+2. Type the target size in KB, or tap a preset such as 100 KB.
+3. Pick JPG or WebP as the output format and tap Compress.
+4. Download each file, or tap Download all as ZIP.
+
+Good to know:
+- Presets run from 20 KB up to 1 MB, for forms and upload limits.
+- It lowers quality first and shrinks the dimensions only if it has to.
+- A before and after slider shows the new size and the percentage saved.
+
+Limits:
+- The smallest target is 0.5 KB.
+- Video is re-encoded in your browser and takes about as long as the video plays. Keep the tab open.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Image to PDF
+
+URL: https://eynop.com/tools/image-to-pdf-converter/
+Category: Image & PDF. Partly online. Images to PDF and ZIP work offline. Word, Excel, PowerPoint and video conversions download a helper the first time.
+
+Combine images into one PDF.
+
+Features:
+- Images to PDF, plus image, PDF, document, Excel/CSV, video and audio converters
+- Offline for images, PDF and ZIP
+- Word, Excel, PowerPoint and video conversions download a helper once
+- Your files stay on your device
+
+How to use:
+1. Drop a file or tap to browse.
+2. Pick the format in Convert to.
+3. Watch the progress bar.
+4. The result downloads by itself. Tap Download again if you need it.
+
+Good to know:
+- It shows only formats that are valid for the file you added.
+- It also converts between image formats, and extracts audio from video.
+- PDF to Word and Excel pull out the text and rows.
+
+Limits:
+- Word, Excel, PowerPoint and video conversions download a helper the first time, so they need internet once.
+- Scanned PDFs without text need OCR, which is not included.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Background Removal
+
+URL: https://eynop.com/tools/background-removal/
+Category: Image & PDF. Works offline.
+
+Remove photo backgrounds without uploading.
+
+Features:
+- Remove a photo background with an on-device AI model (U-2-Net)
+- Smart AI mode or a solid-background mode for plain backdrops
+- Pick a transparent or coloured background, then download a PNG
+- The model ships with the app, so it works offline and pictures are never uploaded
+
+How to use:
+1. Drop in a photo, choose an image or paste one.
+2. Wait a few seconds while the cutout is made.
+3. Choose Smart (AI) or Solid background and adjust edges if needed.
+4. Pick a Background, then tap Download PNG.
+
+Good to know:
+- You can add up to 8 images and tap Download all (ZIP).
+- Edge size trims a halo and Edge softness blends the cutout. Reset edges undoes both.
+- Solid background mode suits plain backdrops.
+
+Limits:
+- It accepts JPG, PNG and WebP.
+- Results can miss fine detail such as hair against a busy background.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Barcode & QR Maker
+
+URL: https://eynop.com/tools/barcode-generate/
+Category: Image & PDF. Works offline.
+
+Make barcodes and QR codes as PNG or SVG.
+
+Features:
+- Make QR codes and many barcode formats
+- Download as PNG or SVG
+- Enter your data, pick a type, done
+- Nothing leaves your device
+
+How to use:
+1. Choose QR Code or Barcode.
+2. Pick the content type or the barcode format, then type your data.
+3. Check the preview. It tells you if the value does not fit the format.
+4. Tap Download PNG or Download SVG.
+
+Good to know:
+- QR codes can hold a link, text, Wi-Fi details, an email or a phone number.
+- Error correction runs from Low (7%) to High (30%).
+- Copy image and Print are also available, and you can choose colours and download size.
+
+Limits:
+- Each barcode format only accepts certain characters, for example EAN-13 needs 12 or 13 digits.
+- Low contrast colours may not scan. Use a dark code on a light background.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Expense Tracker
+
+URL: https://eynop.com/tools/expense-tracker/
+Category: Daily life. Works offline.
+
+Log spending, see it by category, track a monthly budget.
+
+Features:
+- Log spending with categories
+- See totals by category and track a monthly budget
+- Optional daily reminder
+- Encrypted on your device in the app
+- Month report with category bars and top 5 expenses; CSV export for a month or all time
+
+How to use:
+1. Enter the Amount, pick a Category and add a Note if you want.
+2. Check the Date, then tap Add expense.
+3. Use the Month box to look at another month.
+4. Check By category, Top 5 expenses and the list below.
+
+Good to know:
+- Set a Monthly budget to see how much of it you have used.
+- Export month CSV or Export all CSV saves your spending as a spreadsheet file.
+- In the app, you get a notice at 80% of your budget and when it is reached.
+
+Limits:
+- You pick one currency symbol. Amounts are not converted.
+- There is no sync or backup. Your data is only on this device, so export a CSV to keep a copy.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Habit Tracker
+
+URL: https://eynop.com/tools/habit-tracker/
+Category: Daily life. Works offline.
+
+One-tap daily check-ins with streaks.
+
+Features:
+- One-tap daily check-ins with streaks
+- Add your own habits
+- Optional daily reminder
+- Encrypted on your device in the app
+- Monthly calendar view with current streak, best streak and last-30-day percentage
+
+How to use:
+1. Type a habit name and tap Add.
+2. Tap the circle next to a habit each day to check in.
+3. Tap it again to undo a check-in.
+4. Open the Calendar tab to see a month for one habit.
+
+Good to know:
+- Each habit shows a 7-day strip and a flame with its current streak.
+- Calendar shows current streak, best streak and the last 30 days as a percentage.
+- Turn on the daily reminder and pick the time.
+
+Limits:
+- Deleting a habit removes its history for good.
+- You can only check in for today. Past days cannot be edited, and there are no notes.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Focus Timer
+
+URL: https://eynop.com/tools/focus-timer/
+Category: Daily life. Works offline.
+
+Pomodoro work and break sessions with a chime.
+
+Features:
+- Pomodoro focus timer with lengths you choose
+- Break and focus cycles
+- Notifications when a session ends
+- Session data encrypted in the app
+- Today, 7-day and total focus stats with recent session history
+
+How to use:
+1. Pick Focus, Short break or Long break.
+2. Tap Start. Tap Pause or Reset if you need to.
+3. When time is up, the next session is ready for you to start.
+4. Check your totals under Your focus.
+
+Good to know:
+- Change the minutes for Focus, Short break and Long break. The defaults are 25, 5 and 15.
+- Skip jumps to the next session. A long break comes after every 4 focus sessions.
+- Stats show Today, Last 7 days and total sessions, plus recent sessions.
+
+Limits:
+- Sessions do not start by themselves. You tap Start each time.
+- Alerts when the app is closed need notification permission.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Alarm Clock
+
+URL: https://eynop.com/tools/alarm-clock/
+Category: Daily life. Works offline.
+
+14 alarm tones or your own sound, repeat days and snooze. Rings even when the app is closed.
+
+Features:
+- Alarms with 14 built-in tones, or add your own sound from your phone (MP3, M4A, WAV or OGG)
+- Rings on time in the app, even with the screen off, using your own tone too
+- Repeat days and labels
+- Alarms and your tones stay on your device
+
+How to use:
+1. Tap New alarm.
+2. Set the Time. Add an optional date, a Label and repeat days.
+3. Pick a Tone and a Snooze time, then tap Save.
+4. When it rings, tap Snooze or Stop.
+
+Good to know:
+- Tap the play button beside a tone to hear it before you choose it.
+- Add your own tone lets you pick an MP3, M4A, WAV or OGG sound from your phone, up to 8 MB.
+- Snooze can be 5, 10 or 15 minutes, or Off.
+
+Limits:
+- In a browser, alarms ring only while this page is open. The Android app rings even when closed.
+- Notifications must be allowed for alarms to ring.
+
+Data: Settings and history are saved on this device only and are not sent to Eynop.
+
+## Notes & To Do
+
+URL: https://eynop.com/tools/notes-to-do-list/
+Category: Daily life. Works offline.
+
+Pinned notes and daily tasks with reminders.
+
+Features:
+- Notes and a to-do list in one place
+- Fast to write, easy to find
+- Encrypted on your device in the app
+- Works offline
+
+How to use:
+1. Tap Write a note, add a title and text, then tap Done.
+2. Pick a Colour, a Folder and Labels for the note.
+3. Open the To Do tab, type a task and set Due, Priority and Repeat.
+4. Tick a task when it is done.
+
+Good to know:
+- Pin a note to keep it at the top. Search finds text in notes, folders and labels.
+- Repeating tasks move to their next date when you tick them.
+- Remind me can be On the day, 1 day before or 2 days before.
+
+Limits:
+- Notes and tasks stay on this device and do not sync to other devices.
+- On the website, a closed page cannot send reminders. Phone alerts need the app or an open page.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## World Clock & Stopwatch
+
+URL: https://eynop.com/tools/world-clock/
+Category: Daily life. Works offline.
+
+Times in 400+ zones and a lap stopwatch.
+
+Features:
+- World clock with your own list of cities
+- Stopwatch with laps
+- US time zones at a glance
+- Works offline
+
+How to use:
+1. Search for a city or country and add it to Your cities.
+2. Read the live times. US time zones are listed below.
+3. Drag the time travel slider to see the same moment in every city.
+4. Open the Stopwatch tab and tap Start. Tap Lap to record a split.
+
+Good to know:
+- Back to now resets the slider after you plan a meeting.
+- The 12h and Seconds switches change how times show.
+- Lap data shows best, worst and average. Copy and CSV take your laps out.
+
+Limits:
+- The city list is built in, and the search shows only the first 14 matches.
+- It shows time only. There is no weather or alarms.
+
+Data: Settings and history are saved on this device only and are not sent to Eynop.
+
+## Calculator Suite
+
+URL: https://eynop.com/tools/calculator/
+Category: Utilities. Works offline.
+
+EMI, GST, tip, fuel, BMI, age and more.
+
+Features:
+- Scientific, tip and bill split, fuel and trip cost
+- Percentage, discount, EMI loan, GST/VAT, BMI and age calculators
+- Currency choice for money tools
+- Runs offline
+
+How to use:
+1. Pick a calculator from the list, such as Tip, Fuel cost, EMI or GST / VAT.
+2. Enter your numbers or tap a quick button for the percentage.
+3. Read the result, which updates as you type.
+4. Choose a currency at the top for the money tools.
+
+Good to know:
+- In the main calculator, type 200+10% to add ten percent.
+- The Discount calculator takes a second discount and tax.
+- GST / VAT can add or remove tax and shows the CGST and SGST halves.
+
+Limits:
+- Currency choice only changes the symbol. There is no conversion between currencies.
+- BMI is a guide only and is not medical advice.
+
+Data: Settings and history are saved on this device only and are not sent to Eynop.
+
+## Scientific Calculator
+
+URL: https://eynop.com/tools/scientific-calculator/
+Category: Utilities. Works offline.
+
+Trigonometry, logs and complex numbers.
+
+Features:
+- Complex numbers, trigonometry, logarithms and factorials
+- Calculation history
+- Function reference built in
+- Runs offline
+
+How to use:
+1. Tap the keys or type on your keyboard.
+2. Press = or Enter to get the answer.
+3. Press 2nd for inverse functions, and DEG to switch between degrees, radians and gradians.
+4. Open History to reuse an earlier line.
+
+Good to know:
+- The square root of a negative number gives a complex answer, for example sqrt(-9) gives 3i.
+- Ans repeats the last answer, and the memory keys store a value.
+- It includes nCr, nPr, factorials, hyperbolic functions and EXP for scientific notation.
+
+Limits:
+- History lists only this visit and clears when you refresh the page.
+- Complex results use the imaginary unit i, not a graph or plot.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Unit Converter
+
+URL: https://eynop.com/tools/unit-converter/
+Category: Utilities. Works offline.
+
+Length, weight, temperature, volume, data and more.
+
+Features:
+- Convert between a wide range of units
+- All units on one screen
+- Instant results as you type
+- Runs offline
+
+How to use:
+1. Pick a category such as Length or Weight.
+2. Type a number in Value.
+3. Choose the From and To units.
+4. Read the result, or tap Swap to reverse the units.
+
+Good to know:
+- All units shows your value in every unit of the category.
+- Results update as you type.
+- Categories are Length, Weight, Volume, Area, Speed, Time, Data and Temperature.
+
+Limits:
+- Currency is not included. Rates need internet.
+- The unit lists are fixed. You cannot add your own units.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Word Counter
+
+URL: https://eynop.com/tools/word-counter/
+Category: Utilities. Works offline.
+
+Words, characters, reading time as you type.
+
+Features:
+- Words, characters, sentences, paragraphs and reading time
+- Keyword density
+- Character limit tracker for social posts
+- Text is never uploaded
+
+How to use:
+1. Type or paste text into the box, or tap Open file.
+2. Read the counts for words, characters, sentences and paragraphs.
+3. Pick a Character limit preset to see how many characters are left.
+4. Check Keyword density for the words you use most.
+
+Good to know:
+- Open file reads .txt and .md files. Download saves your text.
+- Case buttons change to UPPERCASE, lowercase, Title Case or Sentence case. Other buttons sort lines or remove duplicates.
+- Presets cover X post (280), Instagram caption, Meta description, Page title and SMS, or set a Custom limit.
+
+Limits:
+- Reading time uses 238 words a minute and speaking time 150. These are fixed averages.
+- Open file does not read Word or PDF files.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Password Generator
+
+URL: https://eynop.com/tools/password-generator/
+Category: Utilities. Works offline.
+
+Strong passwords, passphrases and PINs.
+
+Features:
+- Random passwords, passphrases and PINs
+- Choose length and character types
+- Uses your device's secure random numbers
+- Nothing is sent anywhere
+
+How to use:
+1. Pick Random, Passphrase or PIN.
+2. Set the length and the character types you want.
+3. Tap Generate new.
+4. Tap Copy password.
+
+Good to know:
+- Avoid look-alikes skips characters such as I, l, 1, O and 0.
+- Exclude characters lets you remove any characters a site does not accept.
+- You can make 1, 5, 10 or 20 at once. With more than one, Download .txt saves the list.
+
+Limits:
+- Random is 4 to 128 characters, passphrases 3 to 10 words and PINs 4 to 12 digits.
+- It does not save passwords. Copy or download them before you leave.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## QR & Barcode Scanner
+
+URL: https://eynop.com/tools/qr-scanner/
+Category: Utilities. Works offline.
+
+Scan codes with your camera. Nothing is uploaded.
+
+Features:
+- Scan QR codes and barcodes with the camera
+- Last 50 scans saved encrypted; copy, share, delete or clear
+- Link safety flags (look-alike characters, IP addresses, non-https, link shorteners); links open only when you tap
+
+How to use:
+1. Tap Start camera and allow camera access.
+2. Point it at a QR code or barcode.
+3. Read the result and any link warnings.
+4. Tap Copy, Share or Open link.
+
+Good to know:
+- Scan from image reads a code from a picture on your device.
+- Warnings appear for http links, look-alike (xn--) hosts, IP addresses and link shorteners.
+- Scan history keeps the last 50 scans. View, copy or clear them.
+
+Limits:
+- It needs a browser with a built-in barcode detector, such as Chrome on Android or recent desktop Chrome or Edge.
+- Links never open on their own. Only web links get an Open link button.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Document Scanner
+
+URL: https://eynop.com/tools/document-scanner/
+Category: Image & PDF. Works offline.
+
+Scan pages with your camera, straighten them and save a PDF.
+
+Features:
+- Detects page corners automatically; drag or nudge them to adjust, then a perspective warp straightens the page
+- Four filters: Original, Enhanced, Grayscale, Black & white, plus Rotate 90°
+- Multi-page list: add from camera or gallery, reorder, edit, delete
+- Exports one A4 PDF (margin choice) or PNG/JPEG, all offline. Text recognition (OCR) is not included
+
+How to use:
+1. Tap Take photo or Choose from gallery.
+2. Drag the four corner dots onto the page edges, or tap Auto-detect.
+3. Pick a filter and tap Rotate 90° if needed, then tap Done.
+4. Add more pages if you want, then choose a Margin and tap Download.
+
+Good to know:
+- Filters are Original, Enhanced, Grayscale and Black & white.
+- You can reorder, edit and delete pages before exporting.
+- Download as PDF, PNG or JPEG. Several pages as images come in one ZIP.
+
+Limits:
+- It does not read text. There is no OCR, so the PDF is not searchable.
+- Large photos are scaled down, and pages are saved at about 1600 pixels on the long side.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Clipboard Manager
+
+URL: https://eynop.com/tools/clipboard-manager/
+Category: Utilities. Works offline.
+
+A private clipboard history. Keep your last 1000 copies, merge several into one, or paste only what you choose.
+
+Features:
+- First time, you choose: Allow all access (everything you copy is saved automatically) or Only paste manually
+- Keeps your last 1000 copies, newest first. Search, pin, copy back or delete any of them
+- Select several copies and merge them into one, in the order you tap, with a blank line between each. The merged copy is pinned so you can reuse it later
+- In the Android app, an optional notification button saves what you just copied even while the app is closed. Honest limit: Android only lets an app read the clipboard while it is on screen, so without that button copies are picked up when you open the tool
+
+How to use:
+1. Choose Allow all access or Only paste manually the first time.
+2. Copy some text, then open the tool and tap Paste & save if needed.
+3. Use Search history to find an item, or pin, copy or delete it.
+4. Tap Select, pick several items and tap Merge.
+
+Good to know:
+- Add text yourself lets you save a note without copying it first.
+- Merging joins items in the order you tap them. You can delete the originals after merging.
+- Settings can delete items after 1 hour, 24 hours, 7 days or 30 days.
+
+Limits:
+- It cannot read the clipboard in the background. Android and browsers only allow it while the tool is on screen.
+- In the Android app, the notification button Save what you just copied catches one copy at a time; without it, only the latest copy is seen when you return.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Storage Analyzer
+
+URL: https://eynop.com/tools/storage-analyzer/
+Category: Utilities. Works offline.
+
+Find big, old and duplicate files in a folder you pick, or scan the whole phone with optional full access.
+
+Features:
+- Pick a folder (browsers) or, in the Android app, turn on optional All files access and scan the whole phone or a common folder like Downloads or DCIM
+- Breakdown by type, the 50 largest files and an old-files view for 6, 12 or 24 months
+- Duplicates found by size and SHA-256, with the space you could save
+- Nothing is uploaded. Deleting always asks for confirmation; where deleting is not possible you can export a CSV list
+
+How to use:
+1. Tap Choose a folder or Choose files.
+2. Wait for the scan. Only names, sizes and dates are read.
+3. Open Overview, Largest, Old files or Duplicates.
+4. Select files you want to remove and confirm.
+
+Good to know:
+- Old files can be filtered by age, such as 6, 12 or 24 months.
+- Duplicates are matched by size and a SHA-256 check, and show how much space you could save.
+- Where deleting is not possible, you can export a CSV list instead.
+
+Limits:
+- On the website it reads only the folder or files you pick. In the Android app you can optionally allow All files access to scan the whole phone.
+- Deleting works only where the browser or the Android app allows it; otherwise export a CSV list.
+
+Data: Settings and history are saved on this device only and are not sent to Eynop.
+
+## Privacy Dashboard
+
+URL: https://eynop.com/tools/privacy-dashboard/
+Category: Utilities. Works offline.
+
+See permissions, where each tool sends data, and what is stored.
+
+Features:
+- Permission status for camera, microphone, location, notifications and more, with what each is used for
+- Which tools stay on your device and which use the internet, with host names
+- Stored-data summary: encrypted vs plain keys and your protection mode, never the values
+- Delete all Eynop data on this device, and the optional analytics switch (off by default)
+
+How to use:
+1. Open the page to see the permission status for camera, microphone and more.
+2. Check Where your data goes, and filter by Stays on device or Uses internet.
+3. Look at Your stored data to see which keys are encrypted or plain.
+4. Use Controls if you want to delete data or change the sharing switch.
+
+Good to know:
+- Each tool lists the host names it contacts, and only when you use that feature.
+- The stored-data view shows names and counts, never your values.
+- Share anonymous download counts is off by default.
+
+Limits:
+- Delete all data cannot be undone. Photos already in your Gallery and scheduled Android alarms are not removed.
+- A status of Unknown means the browser does not share it. It does not mean on or off.
+
+Data: Settings and history are saved on this device only and are not sent to Eynop.
+
+## Compass
+
+URL: https://eynop.com/tools/compass/
+Category: Utilities. Works offline.
+
+Heading, cardinal points and bearing to a place.
+
+Features:
+- Live heading with a ship's compass theme
+- Bearing and distance
+- Uses your phone's motion sensors
+- Works offline
+
+How to use:
+1. Tap Hoist the Compass and allow motion sensors.
+2. Hold your phone flat and read the heading and compass point.
+3. Enter treasure latitude and longitude, then tap Set Course.
+4. Turn until the red X sits under the red pointer.
+
+Good to know:
+- Find my position fills in your location, and Lock current heading sets a course from where you face.
+- Enter your local declination to show true north instead of magnetic north.
+- Bearing and distance are shown in kilometres and nautical miles.
+
+Limits:
+- On a computer there is no sensor, so you steer by dragging the dial or using the slider.
+- Find my position needs location permission.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Spirit Level
+
+URL: https://eynop.com/tools/spirit-level/
+Category: Utilities. Works offline.
+
+Bubble level and angle meter.
+
+Features:
+- Bubble level using your phone's motion sensors
+- Live tilt reading
+- Works offline
+
+How to use:
+1. Tap Start and allow motion sensors if asked.
+2. Choose Flat surface or Upright / edge.
+3. Place the phone on the surface and watch the bubble.
+4. Tap Set zero here on a surface you know is flat to calibrate.
+
+Good to know:
+- The angle shows the tilt in degrees to one decimal.
+- The bubble changes colour when the tilt is under 0.6 degrees.
+- The display range is 45 degrees each way.
+
+Limits:
+- It needs a phone with a motion sensor. Computers show a no sensor message.
+- It is only as accurate as your phone's sensor, so calibrate before you rely on it.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Internet Speed
+
+URL: https://eynop.com/tools/internet-speed/
+Category: Utilities. Needs internet.
+
+Download, upload, ping and jitter.
+
+Features:
+- Multi-stream download and real upload test
+- Ping, jitter, packet loss and bufferbloat grade
+- Use-case scoring (streaming, calls, gaming)
+- History, export and share; light and dark themes
+
+How to use:
+1. Pick a Duration and, if you like, the Streams and Unit.
+2. Tap Start Test.
+3. Wait through the latency, download and upload steps.
+4. Read the results and the what can your connection handle scores.
+
+Good to know:
+- Results include ping, jitter, packet loss and loaded latency, not only speed.
+- Copy result, Save as image and Share let you send the result.
+- Test history can be exported with Export CSV.
+
+Limits:
+- It needs internet. Tests run against speed.cloudflare.com and use real data.
+- Longer tests and more streams use more data. The page shows data used this session.
+
+Data: Settings and history are saved on this device only and are not sent to Eynop.
+
+## Earth's Zipcode
+
+URL: https://eynop.com/tools/earth-zipcode/
+Category: Utilities. Needs internet.
+
+3D postal and PIN code finder.
+
+Features:
+- 3D globe for finding postal and PIN codes
+- Search a place or ZIP code (OpenStreetMap search, needs internet)
+- Location only if you ask for it
+
+How to use:
+1. Turn the 3D globe and tap a place on it.
+2. Or open Search and type a place or code.
+3. Read the postal code, region, country and coordinates.
+4. Tap Copy Zip Code.
+
+Good to know:
+- My Location jumps to where you are, if you allow location access.
+- Some places have no standard postal code and show N/A.
+- The coordinates of the tapped point are shown under the code.
+
+Limits:
+- It needs internet. Lookups use OpenStreetMap services.
+- Location is used only when you tap My Location.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## JSON Formatter
+
+URL: https://eynop.com/tools/json-formatter/
+Category: Developer & Design. Works offline.
+
+Format, validate and minify JSON.
+
+Features:
+- Format, validate and minify JSON
+- Clear error messages
+- Copy or download the result
+- Runs offline
+
+How to use:
+1. Paste your JSON into the box.
+2. Pick 2 spaces, 4 spaces or Tab for the indent.
+3. Tap Format to tidy it, or Minify to put it on one line.
+4. Tap Copy or Download to take the result.
+
+Good to know:
+- If the JSON is broken, the message names the line and column of the error.
+- Sort keys puts every key in alphabetical order, including keys inside nested objects.
+- Download saves the text as a file named data.json.
+
+Limits:
+- It works only on valid JSON. It does not repair broken JSON for you.
+- Comments and trailing commas are not valid JSON, so they show as errors.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Color Picker
+
+URL: https://eynop.com/tools/color-picker/
+Category: Developer & Design. Works offline.
+
+HEX, RGB, HSL, palettes and contrast.
+
+Features:
+- Pick colours and build palettes
+- Contrast checker
+- Copy as HEX, RGB or HSL
+- Runs offline
+
+How to use:
+1. Tap the colour swatch to pick a colour, or type a HEX code.
+2. Read the HEX, RGB and HSL values.
+3. Tap Copy next to the code you need.
+4. Tap a palette swatch to switch to that colour.
+
+Good to know:
+- The palette shows the complement, two analogous colours and two triad colours of your pick.
+- The contrast box rates your colour on white and on black as AAA, AA, AA large only or Fail.
+- Eyedropper lets you pick any colour on your screen.
+
+Limits:
+- Eyedropper only works in browsers that support it. Otherwise the button is greyed out.
+- Contrast is checked against white and black only, not against any colour you choose.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Flashlight
+
+URL: https://eynop.com/tools/flashlight/
+Category: Utilities. Works offline.
+
+Camera torch, screen light, SOS and strobe.
+
+Features:
+- Turn your phone's flashlight on from the browser or app
+- Simple big button
+- Uses the camera torch
+
+How to use:
+1. Choose a mode: Torch, Screen light, SOS or Strobe.
+2. Tap the big power button to turn it on.
+3. For Strobe, set the Speed. For Screen light, pick a screen colour.
+4. Tap the button again, or tap the screen, to turn it off.
+
+Good to know:
+- Screen light offers White, Warm, Red, Green and Blue.
+- SOS flashes the Morse pattern for SOS and repeats it until you stop.
+- The screen stays awake while the light is on, if your phone allows it.
+
+Limits:
+- If your phone cannot switch the torch from a web page, the screen is used as the light instead.
+- The light turns off when you leave the app or switch tabs.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Timers
+
+URL: https://eynop.com/tools/countdown-timers/
+Category: Daily life. Works offline.
+
+Several countdown timers with alerts.
+
+Features:
+- Several named countdown timers at once
+- Rings when time is up
+- Timers encrypted on your device in the app
+
+How to use:
+1. Type a name if you like, then set Hours, Minutes and Seconds, or tap a preset.
+2. Tap Start timer.
+3. Add more timers the same way. They run at the same time.
+4. Use Pause, Reset or the delete button on each timer.
+
+Good to know:
+- Presets cover 1, 5, 10, 15 and 30 minutes and 1 hour.
+- Running timers keep their time if you close the page.
+- When a timer ends you hear a chime and your phone vibrates, if it can.
+
+Limits:
+- Alerts when the page is closed need the Eynop app or browser notification permission.
+- A time of zero is not accepted. Timers have no snooze.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Water Tracker
+
+URL: https://eynop.com/tools/water-tracker/
+Category: Daily life. Works offline.
+
+Log water, reach your goal, get reminders.
+
+Features:
+- Log water with one tap
+- Last 7 days chart and a daily goal
+- Optional reminders
+- Encrypted on your device in the app
+
+How to use:
+1. Tap a size to log a drink: Small cup, Glass, Can or Bottle.
+2. Watch the ring fill toward your daily goal.
+3. Set your Daily goal in Settings.
+4. Choose how often to be reminded, and the From and Until times.
+
+Good to know:
+- Undo last removes the most recent drink you logged.
+- The Last 7 days chart shows each day's total against your goal.
+- The goal can be set from 500 to 8000 ml.
+
+Limits:
+- Amounts are in ml only.
+- Reminders need the Eynop app or a browser that allows notifications.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Sleep Calculator
+
+URL: https://eynop.com/tools/sleep-calculator/
+Category: Daily life. Works offline.
+
+Best bedtime and wake-up time by sleep cycles.
+
+Features:
+- Sleep cycle calculator for bedtime and wake-up time
+- Suggests times that fit 90-minute cycles
+- Runs offline
+
+How to use:
+1. Choose I want to wake up at, or I am going to bed at.
+2. Set the time, or tap Use the time now when you are going to bed.
+3. Read the suggested times with their number of cycles.
+4. Tap Set an alarm to open the Alarm Clock.
+
+Good to know:
+- Each suggestion shows the cycles and the hours of sleep.
+- Times with 5 or 6 cycles are marked Recommended.
+- Bedtime mode adds about 15 minutes to fall asleep.
+
+Limits:
+- It assumes fixed 90-minute cycles and 15 minutes to fall asleep. Your own sleep may differ.
+- It gives estimates only and is not medical advice.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Breathe
+
+URL: https://eynop.com/tools/breathing/
+Category: Daily life. Works offline.
+
+Guided box, 4-7-8 and calm breathing.
+
+Features:
+- Guided breathing exercise with an animated circle
+- Choose a pattern
+- Session data kept on your device
+
+How to use:
+1. Pick a pattern: Box 4-4-4-4, Relax 4-7-8, Calm 5-5 or Energise 6-2.
+2. Pick a length: 1, 3 or 5 minutes.
+3. Tap Start.
+4. Follow the circle: breathe in as it grows, out as it shrinks.
+
+Good to know:
+- The circle shows the current step and the seconds left in it.
+- Gentle vibration on each change can be switched off.
+- Stop ends a session at any time.
+
+Limits:
+- Pattern and length cannot be changed while a session runs.
+- Only the count of completed sessions is kept. Stopped sessions are not counted.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Tally Counter
+
+URL: https://eynop.com/tools/tally-counter/
+Category: Daily life. Works offline.
+
+Big tap counter with targets like 33, 99, 108.
+
+Features:
+- Tap to count, with several counters
+- Add more counters and reset them
+- Encrypted on your device in the app
+
+How to use:
+1. Tap the big button to add one.
+2. Tap the minus button to take one off.
+3. Pick a Target of 33, 99, 100 or 108 if you want one.
+4. Add more counters with a name and the Add button.
+
+Good to know:
+- You feel a longer buzz when you reach the target, and again at each multiple.
+- Keep the screen on stops the screen from sleeping while you count.
+- On a keyboard, Space or Enter adds one.
+
+Limits:
+- Targets are limited to None, 33, 99, 100 and 108.
+- You must keep at least one counter.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Split Bills
+
+URL: https://eynop.com/tools/split-bills/
+Category: Daily life. Works offline.
+
+Share group expenses and see who pays whom.
+
+Features:
+- Add people and expenses
+- See balances and who pays whom to settle up
+- Encrypted on your device in the app
+
+How to use:
+1. Add the people in your group.
+2. Add an expense: what for, amount, who paid and who shared it.
+3. Add more expenses as they happen.
+4. Read the Balances and the Settle up list.
+
+Good to know:
+- Settle up shows a short list of who pays whom.
+- Copy summary copies the result so you can paste it into a chat.
+- You can change the currency symbol.
+
+Limits:
+- Every expense is split equally between the people you tick.
+- You need at least two people. There is no unequal split by amount.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Date Calculator
+
+URL: https://eynop.com/tools/date-calculator/
+Category: Utilities. Works offline.
+
+Days between dates, add time, exact age.
+
+Features:
+- Days between two dates
+- Add or subtract time from a date
+- Age calculator and date facts
+
+How to use:
+1. Pick a tab: Between dates, Add / subtract, Age or Date facts.
+2. Enter the dates or the amount.
+3. The result updates as you type.
+
+Good to know:
+- Between dates also shows weeks, business days and hours.
+- Age shows days lived and days to your next birthday.
+- Date facts gives the weekday, day of the year, ISO week number and quarter.
+
+Limits:
+- Business days count Monday to Friday only. Public holidays are not removed.
+- If the dates are in the wrong order, they are swapped for you.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Encode & Hash
+
+URL: https://eynop.com/tools/encoder-hash/
+Category: Developer & Design. Works offline.
+
+Base64, URL encoding, SHA hashes, UUIDs.
+
+Features:
+- Base64 and URL encode/decode
+- Hashes
+- UUIDs and random tokens
+- All in your browser
+
+How to use:
+1. Pick a tab: Base64, URL, Hash or UUID & tokens.
+2. Type or paste your text.
+3. Tap Encode or Decode. Hashes appear as you type.
+4. Tap Copy next to the result.
+
+Good to know:
+- The Hash tab shows SHA-1, SHA-256, SHA-384 and SHA-512 at the same time.
+- Make UUIDs can create from 1 to 50 at once, and Copy all copies them together.
+- Make token builds a random token of 8 to 128 letters and numbers.
+
+Limits:
+- It does not make MD5 hashes.
+- Hashes are one-way. They cannot be turned back into the text.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Markdown Editor
+
+URL: https://eynop.com/tools/markdown-editor/
+Category: Developer & Design. Works offline.
+
+Write Markdown with live preview.
+
+Features:
+- Markdown with live preview
+- History of your drafts
+- Drafts encrypted on your device in the app
+
+How to use:
+1. Type your Markdown in the Write tab.
+2. Tap Preview to see the formatted result. On wide screens both show side by side.
+3. Use the toolbar buttons for bold, italic, headings, lists, quote, code and links.
+4. Tap Copy HTML, Download .md or Download .html.
+
+Good to know:
+- Your document is saved on this device as you type.
+- Download .html gives a ready web page. Copy HTML copies only the body markup.
+- The counter under the editor shows words and characters.
+
+Limits:
+- Tables and images are not supported in the preview.
+- Links work only for http, https and mailto addresses.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Image Resizer
+
+URL: https://eynop.com/tools/image-resizer/
+Category: Image & PDF. Works offline.
+
+Resize, rotate, flip and convert images.
+
+Features:
+- Resize images to a size you choose
+- Pick an output format
+- Processed on your device
+
+How to use:
+1. Tap to choose an image, or drop one on the box.
+2. Type a Width or Height, or tap a size such as 50% or HD.
+3. Use Rotate left, Rotate right or Flip if needed.
+4. Pick JPG, PNG or WebP and tap Download.
+
+Good to know:
+- Keep the proportions changes the height for you when you change the width.
+- The preview line shows the original and new size, and the new file size.
+- Quality sets how strong the compression is for JPG and WebP. It is hidden for PNG.
+
+Limits:
+- Width and height are capped at 12000 px.
+- It resizes one image at a time. Use Image Compressor for batches.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Spin Wheel
+
+URL: https://eynop.com/tools/spin-wheel/
+Category: Games. Works offline.
+
+A fair wheel to pick a winner.
+
+Features:
+- Spin a wheel of your own options
+- Keeps a list of recent results
+- Options encrypted on your device in the app
+
+How to use:
+1. Type your options in the box, one per line, or tap a preset.
+2. Tap Spin.
+3. Read the winner under the wheel.
+4. Tap Remove winner to take it off the wheel and spin again.
+
+Good to know:
+- Presets include Yes / No, Dinner, Truth or dare, 1 to 10 and Coin flip.
+- Choose Wheel colours from Rainbow, Ocean, Sunset, Forest, Candy or Mono.
+- Save names a wheel so you can bring it back later. History lists recent results.
+
+Limits:
+- A wheel holds up to 30 options and needs at least 2.
+- Long option names are cut short on the wheel.
+
+Data: Saved on this device only, never sent to Eynop. Encrypted in the Android app; on the website it sits in your browser’s local storage, unencrypted.
+
+## Typing Test
+
+URL: https://eynop.com/tools/typing-test/
+Category: Games. Works offline.
+
+Check your typing speed and accuracy.
+
+Features:
+- Typing speed and accuracy test
+- Result summary
+- Runs offline
+
+How to use:
+1. Pick 30 s, 60 s or 2 min.
+2. Tap the text and start typing. The timer starts on your first key.
+3. Keep typing until time is up or the text ends.
+4. Read your WPM, accuracy and mistakes, then tap New test.
+
+Good to know:
+- Live WPM and accuracy show while you type.
+- Your best score for each length is remembered on this device.
+- Each new test mixes the built-in passages in a different order.
+
+Limits:
+- You cannot paste your own text. It uses built-in passages only.
+- Mistakes are counted but not corrected, so the cursor moves on.
+
+Data: Settings and history are saved on this device only and are not sent to Eynop.
+
+## Cyber Rush
+
+URL: https://eynop.com/tools/cyber-rush/
+Category: Games. Works offline.
+
+3D cyberpunk endless runner.
+
+Features:
+- Free 3D cyberpunk endless runner
+- Meteors, jets, drones, walls and laser gates to dodge
+- Earn credits and upgrade ships and paint in the 4D hangar
+- Contracts and levels
+
+How to use:
+1. Tap START RUN.
+2. Switch lanes with A and D or the arrow keys. On touch, swipe left or right.
+3. Jump with W or Up, slide with S or Down. Hold Space or Shift to boost.
+4. Crash or finish the level, then spend credits in the 4D GARAGE.
+
+Good to know:
+- Close calls, coins and perfect jumps and slides build a combo multiplier up to x8.
+- Boost runs faster and earns more credits, but it uses boost energy.
+- Contracts give bigger credit payouts, and progress carries across runs.
+
+Limits:
+- It needs a browser with WebGL. Without it, the game shows a not available message.
+- If you crash or abandon a run, you keep only half of that run's credits.
+
+Data: Settings and history are saved on this device only and are not sent to Eynop.
+
+## Dice Roller
+
+URL: https://eynop.com/tools/dice-roller/
+Category: Games. Works offline.
+
+Realistic 3D dice with five game modes.
+
+Features:
+- 3D dice with five game modes
+- Classic, tabletop D4 to D20, five dice, higher or lower, lucky seven
+- Runs offline
+
+How to use:
+1. Pick a game: Classic, Tabletop D4-D20, Five Dice, Higher or Lower or Lucky Seven.
+2. Set the number of dice, or the dice type and modifier.
+3. Tap Roll Dice, tap a die or press Space.
+4. Read the total or your score.
+
+Good to know:
+- Tabletop supports D4, D6, D8, D10, D12 and D20 with a modifier.
+- In Five Dice, tap a die to hold it and reroll the rest, up to 3 rolls a turn over 5 turns.
+- Your best scores and streaks are shown for each game. Sound can be switched off.
+
+Limits:
+- Classic rolls 1 to 6 dice only.
+- Five Dice is a simple Yahtzee-style game, not the full rules.
+
+Data: Eynop keeps nothing for this tool beyond what is on screen. There is no saved history.
+
+## Frequently asked questions
+
+**What is Eynop?**
+Eynop (everything you need in one place) is a free app and website with 48 small tools, such as video and music players, a recorder, geo camera, document scanner, notes, alarms, calculators and converters. It needs no account, shows no ads and keeps your data on your device.
+
+**How many tools does Eynop have?**
+48 tools today, listed on the tools page, plus Anti-Theft Guard in the Android app. Each tool has its own page with screenshots, how-to steps and limits.
+
+**Does Eynop work on iPhone and computers?**
+Yes, in the browser: open the web app and use Add to Home Screen (iPhone) or your browser’s install button (computer). The downloadable Android app adds extras such as alarms, notifications, encrypted storage and Anti-Theft Guard.
+
+**What is Eynop Flow?**
+Eynop Flow lets compatible tools pass your file straight to the next one, for example scan a page, compress it, change its format and make a PDF, without saving or choosing the file again. The hand-over stays on your device.
+
+**How can I contact Eynop?**
+Email info@eynop.com. Source code is public to read on GitHub (Mithunsg08/eynop).
+
+**Is Eynop really free? Do I need an account?**
+Yes, it is free, and there is no account, no sign-up and no advertising. You can open any tool straight away.
+
+**Where is my data stored?**
+On your device. Notes, trackers, expenses, recordings and photos are never sent to a Eynop server, because there is no such server. In the Android app, private tool data is encrypted on the device.
+
+**Which tools use the internet?**
+Mainly Music Player and Video Player (streaming, live TV, search), Geo Camera (weather, address, map), Earth’s Zipcode, Internet Speed and Media Downloads. Everything else works offline. The privacy page lists every service and what it receives.
+
+**Can I lock my private data with a password or my fingerprint?**
+In the Android app you choose: a password (with optional fingerprint or face unlock, which needs the password to turn on), or no password, where the data is still encrypted with a key kept on the device and opens automatically.
+
+**What happens if I forget my password?**
+It cannot be recovered, by design: nobody, including us, can open the encrypted data. You can erase it and start fresh, or restore an encrypted backup with that backup’s own password.
+
+**Is Eynop security-certified?**
+No. It uses safeguards such as a Content Security Policy, blocked cleartext traffic, disabled Android backup, Android Keystore encryption, encrypted backups, dependency audits and source checks, all verified automatically. That is not a certification or an independent audit, and SECURITY.md lists the limits.
+
+**What is Anti-Theft Guard?**
+An Android-app-only tool. It watches for the charger being unplugged or the phone being snatched, locks the screen and sounds a loud alarm until you unlock. It cannot stop a hardware force-restart.
+
+**Does it work offline?**
+Yes, most of the 48 tools do. Each tool shows whether it works offline, partly online or needs internet.
+
+**What permissions does the Android app ask for, and why?**
+Only what a tool needs, when you use it: camera and microphone for recording and scanning, location for Geo Camera and Compass, notifications and exact alarms for reminders, and media access for the player. The Storage Analyzer can use Android’s All files access, which stays off until you switch it on in Android settings. The privacy page lists every permission.
+
+**Can the Clipboard Manager save everything I copy in the background?**
+Not in the background. Android 10 and later, and browsers, only let an app read the clipboard while it is open on screen. If you choose Allow all access, Eynop saves your last 1000 copies whenever the tool is open or you return to it. If you copy several things in a row elsewhere, only the latest one is picked up. Choose Only paste manually if you prefer to decide each time.
+
+**Is Eynop accessible with a screen reader?**
+We have worked to make it usable: keyboard access, labelled controls, focus handling in dialogs, spoken results in the calculator and text descriptions for the wheel and games, checked automatically on every change. It has not yet been tested on real TalkBack or VoiceOver devices and it is not a conformance certificate, so please tell us about any barrier you find.
+
+**Is Eynop open source?**
+The source is public to read, but it is not open source: all rights are reserved and copying or redistributing it needs written permission. Bundled libraries keep their own open-source licenses, listed on the licenses page.
+
+**How do I install it?**
+On Android, download the APK from the Get the app section. On iPhone, iPad and computers, open the web app and use Add to Home Screen or your browser’s install button.
