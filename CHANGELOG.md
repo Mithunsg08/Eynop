@@ -4,6 +4,14 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
+### Flashlight, Video Player, sharing, invites, feature pages
+- Flashlight: screen-light colours now apply. In the Android app the torch, strobe and SOS run in a background service, so they stay on when you switch apps or lock the phone, with a "Turn off" button in the notification. Optional power-button shortcut (4 presses on, 2 off) counts screen on/off changes; best effort.
+- Video Player: bigger stage, no box over the whole video on tap, tidier controls, Up next no longer traps page scrolling, Dailymotion links use the current player, unsupported containers are retried and offer "Open in another app".
+- Share buttons in Split Bills, Expense Tracker and Notes & To Do. Invite friends and family in app settings.
+- Anti-Theft Guard wording: it alerts you if it senses theft or a snatch and does not promise protection.
+- New pages: Eynop Flow and Eynop Alarm Reminders.
+
+
 - Website motion on every page: a soft moving colour glow behind each page header, headlines that rise in word by word, blocks that fade up as you scroll, a scroll-progress line, phones that drift and tilt toward the pointer, lifting cards, a shine on primary buttons, animated FAQ answers and link underlines, tools that pop in when you filter, and smooth page-to-page fades in supporting browsers. All of it is off with reduced motion, and content is visible without JavaScript.
 - Website redesigned in an Apple style: black and light sections, SF type on Apple devices (Geist elsewhere), a translucent top bar, pill buttons and 28px cards. The homepage now has three scroll scenes: a phone that rises into the headline and walks through the tools, an Eynop Flow path that draws itself, and a sideways reel. Built from the Scrolltide AI Studio scroll patterns (one animation loop, Lenis smooth scrolling, reveals that never leave a blank page). Respects reduced motion. Every other page (tools, FAQ, features, about, privacy, security) uses the same design. The theme/font picker was removed from the website pages (the app keeps its own).
 - Website screenshots were retaken so they show Eynop, without the old name or the site bar.
