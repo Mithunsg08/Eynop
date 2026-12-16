@@ -198,7 +198,7 @@
                         <span class="hidden md:inline">Panel</span>
                     </button>
 
-                    <button id="gps-btn" title="Detect My Location" class="p-2 sm:p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800/60 hover:bg-slate-300 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700/50 transition-all flex items-center gap-1.5 text-xs font-semibold">
+                    <button id="gps-btn" title="Detect / refresh my location" aria-label="Detect or refresh my location" class="p-2 sm:p-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-800/60 hover:bg-slate-300 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700/50 transition-all flex items-center gap-1.5 text-xs font-semibold">
                         <i data-lucide="locate-fixed" class="w-4 h-4 text-emerald-500 dark:text-emerald-400"></i>
                         <span class="hidden md:inline">My Location</span>
                     </button>
@@ -273,6 +273,14 @@
                     <div class="flex justify-between items-center gap-3">
                         <span class="text-slate-500 dark:text-slate-400 shrink-0">Coordinates:</span>
                         <span id="loc-coords" class="font-mono-code text-xs text-slate-600 dark:text-slate-300">0.0000°, 0.0000°</span>
+                    </div>
+                    <div class="flex justify-between items-center gap-3" id="acc-row" style="display:none">
+                        <span class="text-slate-500 dark:text-slate-400 shrink-0">GPS accuracy:</span>
+                        <span id="loc-acc" class="font-medium text-right text-slate-700 dark:text-slate-200"></span>
+                    </div>
+                    <div class="flex justify-between items-center gap-3" id="src-row" style="display:none">
+                        <span class="text-slate-500 dark:text-slate-400 shrink-0">PIN checked by:</span>
+                        <span id="loc-src" class="font-medium text-right text-slate-700 dark:text-slate-200"></span>
                     </div>
                 </div>
 
@@ -566,14 +574,39 @@
             'BZ': 'Belize (No Postal System)'
         };
 
-        async function fetchLocationData(lat, lon) {
+        // Several independent sources vote for the postcode; the most agreed valid one wins.
+        const normPost = (v, cc) => {
+            v = String(v || '').split(';')[0].trim(); if (!v) return '';
+            if (cc === 'IN') { v = v.replace(/\s+/g, ''); return /^[1-9]\d{5}$/.test(v) ? v : ''; }
+            return v.toUpperCase();
+        };
+        const getJSON = async (url, ms = 9000) => {
+            const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+            try { const r = await fetch(url, { signal: ac.signal }); if (!r.ok) throw new Error('http ' + r.status); return await r.json(); }
+            finally { clearTimeout(t); }
+        };
+        async function postcodeVotes(lat, lon, cc, hint) {
+            const votes = new Map(), names = new Map();
+            const add = (v, w, who) => { v = normPost(v, cc); if (!v) return; votes.set(v, (votes.get(v) || 0) + w); (names.get(v) || names.set(v, new Set()).get(v)).add(who); };
+            if (hint) add(hint, 4, 'your search');
+            const jobs = [
+                getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1&accept-language=en`).then(d => add(d.address && d.address.postcode, 3, 'OpenStreetMap (street)')),
+                getJSON(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=16&addressdetails=1&accept-language=en`).then(d => add(d.address && d.address.postcode, 1, 'OpenStreetMap (area)')),
+                getJSON(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`).then(d => add(d.postcode, 2, 'BigDataCloud')),
+                getJSON(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lon}&lang=en`).then(d => add(d.features && d.features[0] && d.features[0].properties.postcode, 2, 'Photon')),
+            ];
+            await Promise.allSettled(jobs);
+            let best = '', bw = 0; for (const [v, w] of votes) if (w > bw) { best = v; bw = w; }
+            return { zip: best, sources: best ? [...names.get(best)] : [], total: votes.size };
+        }
+
+        async function fetchLocationData(lat, lon, opts = {}) {
             showLoadingState();
             flyTo(lat, lon);
 
             try {
                 const response = await fetch(
-                    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1&accept-language=en`,
-                    { headers: { 'User-Agent': 'EarthsZipcodeEngine/2.0' } }
+                    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1&accept-language=en`
                 );
 
                 if (!response.ok) throw new Error("Network Response Error");
@@ -581,16 +614,10 @@
 
                 let address = data.address || {};
                 let countryCode = (address.country_code || '').toUpperCase();
-                let postalCode = address.postcode || address.postal_code || '';
-
-                if (!postalCode && !NON_POSTAL_COUNTRIES[countryCode]) {
-                    const microScan = await fetch(
-                        `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${lat},${lon}&addressdetails=1&limit=1&accept-language=en`
-                    );
-                    const microData = await microScan.json();
-                    if (microData && microData[0] && microData[0].address && microData[0].address.postcode) {
-                        postalCode = microData[0].address.postcode;
-                    }
+                let postalCode = '', pinSources = [];
+                if (!NON_POSTAL_COUNTRIES[countryCode]) {
+                    const pv = await postcodeVotes(lat, lon, countryCode, opts.postcode);
+                    postalCode = pv.zip; pinSources = pv.sources;
                 }
 
                 let placeName = sanitizeEnglish(address.road || address.suburb || address.neighbourhood || address.city || address.town || address.village || 'Geographic Point');
@@ -598,7 +625,7 @@
                 let countryName = sanitizeEnglish(address.country || 'International Territory');
 
                 let finalZip = postalCode;
-                let systemNote = "Official verified postal record retrieved.";
+                let systemNote = pinSources.length > 1 ? "Postal code confirmed by " + pinSources.length + " sources." : "Postal code from " + (pinSources[0] || 'map data') + ". Zoom in on the exact spot to double-check it.";
 
                 if (!finalZip) {
                     if (NON_POSTAL_COUNTRIES[countryCode]) {
@@ -621,7 +648,9 @@
                     countryCode: countryCode || 'INT',
                     lat: lat.toFixed(4),
                     lon: lon.toFixed(4),
-                    note: systemNote
+                    note: systemNote,
+                    acc: opts.acc,
+                    src: pinSources.join(', ')
                 });
 
             } catch (err) {
@@ -655,6 +684,9 @@
             document.getElementById('country-code-badge').innerText = info.countryCode;
             document.getElementById('loc-coords').innerText = `${info.lat}°, ${info.lon}°`;
             document.getElementById('system-note').innerText = info.note;
+            const ar = document.getElementById('acc-row'), sr = document.getElementById('src-row');
+            if (info.acc != null) { ar.style.display = ''; const m = Math.round(info.acc); document.getElementById('loc-acc').innerText = '±' + m + ' m · ' + (m <= 20 ? 'good' : m <= 100 ? 'fair' : 'weak, try Refresh outdoors'); } else ar.style.display = 'none';
+            if (info.src) { sr.style.display = ''; document.getElementById('loc-src').innerText = info.src; } else sr.style.display = 'none';
         }
 
         // Draggable Card Logic
@@ -719,7 +751,7 @@
 
             debounceTimer = setTimeout(async () => {
                 try {
-                    const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=5&accept-language=en`);
+                    const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${encodeURIComponent(query)}&limit=5&accept-language=en`);
                     const results = await res.json();
 
                     if (results.length === 0) {
@@ -729,7 +761,7 @@
 
                     suggestionsBox.innerHTML = results.map(item => `
                         <div class="p-3 hover:bg-slate-200 dark:hover:bg-slate-800/80 cursor-pointer border-b border-slate-200 dark:border-slate-800/50 text-xs transition-colors flex items-center gap-2"
-                             onclick="selectSearchResult(${item.lat}, ${item.lon})">
+                             onclick="selectSearchResult(${item.lat}, ${item.lon}, '${((item.address && item.address.postcode) || '').replace(/[^A-Za-z0-9 -]/g, '')}')">
                             <i data-lucide="map-pin" class="w-4 h-4 text-emerald-500 dark:text-emerald-400 shrink-0"></i>
                             <span class="truncate text-slate-800 dark:text-slate-200">${item.display_name}</span>
                         </div>
@@ -749,25 +781,26 @@
             }
         });
 
-        window.selectSearchResult = function(lat, lon) {
+        window.selectSearchResult = function(lat, lon, postcode) {
             suggestionsBox.classList.add('hidden');
             searchInput.value = '';
-            fetchLocationData(parseFloat(lat), parseFloat(lon));
+            fetchLocationData(parseFloat(lat), parseFloat(lon), { postcode: postcode || '' });
         };
 
         document.getElementById('search-btn').addEventListener('click', () => {
             const q = searchInput.value.trim();
             if (q) {
                 suggestionsBox.classList.add('hidden');
-                fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q)}&limit=1&accept-language=en`)
+                fetch(`https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&q=${encodeURIComponent(q)}&limit=1&accept-language=en`)
                     .then(r => r.json())
                     .then(data => {
                         if (data && data[0]) {
-                            selectSearchResult(data[0].lat, data[0].lon);
+                            selectSearchResult(data[0].lat, data[0].lon, (data[0].address && data[0].address.postcode) || (/^[A-Za-z0-9 -]{4,10}$/.test(q) && /\d/.test(q) ? q : ''));
                         } else {
                             showToast("Location not found");
                         }
-                    });
+                    })
+                    .catch(() => showToast("Search failed. Check your internet and try again."));
             }
         });
 
@@ -780,21 +813,24 @@
             }
         });
 
-        // GPS Detect Location
+        // GPS Detect / Refresh Location: asks for a fresh, high-accuracy fix and keeps the best one for a few seconds
+        let gpsBusy = false;
         document.getElementById('gps-btn').addEventListener('click', () => {
-            if (navigator.geolocation) {
-                showToast("Detecting device coordinates...");
-                navigator.geolocation.getCurrentPosition(
-                    (pos) => {
-                        fetchLocationData(pos.coords.latitude, pos.coords.longitude);
-                    },
-                    () => {
-                        showToast("Location permission denied.");
-                    }
-                );
-            } else {
-                showToast("Geolocation is not supported by your browser.");
-            }
+            if (!navigator.geolocation) { showToast("Geolocation is not supported by your browser."); return; }
+            if (gpsBusy) return; gpsBusy = true;
+            showToast("Getting a fresh GPS fix…");
+            let best = null, wid = null, done = false;
+            const finish = () => {
+                if (done) return; done = true; gpsBusy = false; if (wid != null) navigator.geolocation.clearWatch(wid);
+                if (!best) { showToast("Could not get your location. Go outside or turn on GPS, then tap again."); return; }
+                fetchLocationData(best.latitude, best.longitude, { acc: best.accuracy });
+            };
+            const err = (e) => { if (e.code === 1) { done = true; gpsBusy = false; if (wid != null) navigator.geolocation.clearWatch(wid); showToast("Location permission denied. Allow it in your phone settings."); } else if (!best) finish(); };
+            wid = navigator.geolocation.watchPosition((pos) => {
+                if (!best || pos.coords.accuracy < best.accuracy) best = pos.coords;
+                if (best.accuracy <= 15) finish();           // good enough: stop early
+            }, err, { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
+            setTimeout(finish, 9000);                       // otherwise use the best fix after 9 s
         });
 
         // SEO Modal Toggle

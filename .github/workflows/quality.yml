@@ -84,6 +84,7 @@ jobs:
           node scripts/test-flow.mjs
           node scripts/test-markdown-twoway.mjs
           node scripts/test-music-panel.mjs
+          node scripts/test-location.mjs
           node scripts/test-contrast.mjs
           SCHEME=dark node scripts/test-contrast.mjs
           node scripts/test-tools-functional.mjs

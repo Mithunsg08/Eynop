@@ -228,6 +228,7 @@
     </div>
     <div class="gc-info">
       <button class="gc-chip hs-keep ok" id="gpsChip" type="button"><i></i><span id="gpsTxt">Locating…</span></button>
+      <button class="gc-chip hs-keep" id="gpsRefresh" type="button" aria-label="Refresh location"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span id="gpsRefTxt">Refresh</span></button>
       <span class="gc-rec" id="recBadge" role="timer" aria-live="off"><i></i><span id="recTime">00:00</span></span>
       <span class="gc-chip hs-keep" id="timerChip" hidden>Timer 3s</span>
     </div>
@@ -514,7 +515,7 @@
     if (watchId != null && navigator.geolocation) navigator.geolocation.clearWatch(watchId);
     watchId = null; geoState = 'pending'; gpsUI(); redrawStamp();
     if (!navigator.geolocation) { geoState = 'unsupported'; gpsUI(); redrawStamp(); return; }
-    watchId = navigator.geolocation.watchPosition(onPos, onGeoErr, {enableHighAccuracy:true, maximumAge:5000, timeout:20000});
+    watchId = navigator.geolocation.watchPosition(onPos, onGeoErr, {enableHighAccuracy:true, maximumAge:0, timeout:25000});
   }
   function onPos(pos) {
     const c = pos.coords, first = !geo; geoState = 'granted';
@@ -539,10 +540,41 @@
     t.textContent = txt; chip.className = 'gc-chip hs-keep ' + cls;
     chip.setAttribute('aria-label', txt);
   }
+  const accLabel = a => a <= 15 ? 'good' : a <= 50 ? 'fair' : 'weak';
+  let refreshing = false;
+  async function refreshLocation() {
+    if (refreshing) return;
+    if (!navigator.geolocation) { toast('Location is not supported on this device'); return; }
+    refreshing = true; const b = $('gpsRefresh'), bt = $('gpsRefTxt'); b.disabled = true; bt.textContent = 'Locating…';
+    if (watchId != null) { try { navigator.geolocation.clearWatch(watchId); } catch (x) {} watchId = null; }
+    gcache.clear(); placePt = null; pendingPlace = false; geoState = 'pending'; gpsUI();
+    // take the best of several fresh fixes (up to ~9 s, stop early once within 15 m), then fetch the address again
+    const best = await new Promise(res => {
+      let bestPos = null, lastErr = null, done = false, id = null;
+      const fin = () => { if (done) return; done = true; try { navigator.geolocation.clearWatch(id); } catch (x) {} res({pos:bestPos, err:lastErr}); };
+      id = navigator.geolocation.watchPosition(p => { if (!bestPos || p.coords.accuracy < bestPos.coords.accuracy) bestPos = p; if (p.coords.accuracy <= 15) fin(); },
+        e => { lastErr = e; if (e.code === 1) fin(); }, {enableHighAccuracy:true, maximumAge:0, timeout:20000});
+      setTimeout(fin, 9000);
+    });
+    if (best.pos) {
+      const c = best.pos.coords; if (!geo) geo = {lat:c.latitude, lon:c.longitude, acc:c.accuracy, alt:c.altitude, cc:'', temp:null, wx:'', tz:null, en:{title:'Locating…', addr:'Fetching address…'}, nat:null, locale:'en-GB'};
+      else Object.assign(geo, {lat:c.latitude, lon:c.longitude, acc:c.accuracy, alt:c.altitude});
+      geoState = 'granted'; lastWeather = null; gpsUI(); redrawStamp();
+      toast('Location updated · accuracy ±' + Math.round(c.accuracy) + ' m (' + accLabel(c.accuracy) + ')' + (c.accuracy > 50 ? ' – go outside or near a window for a better fix' : ''));
+      await refreshPlace(true);
+    } else {
+      const code = best.err && best.err.code; geoState = code === 1 ? 'denied' : code === 3 ? 'timeout' : 'unavailable'; gpsUI(); redrawStamp();
+      toast(code === 1 ? 'Location is off – allow it in phone settings, then tap Refresh' : 'No GPS fix yet – move to open sky and tap Refresh');
+    }
+    if (geoState !== 'denied') startGeo();   // keep tracking live after the refresh
+    refreshing = false; b.disabled = false; bt.textContent = 'Refresh';
+  }
+  $('gpsRefresh').onclick = refreshLocation;
   $('gpsChip').onclick = () => {
     if (geoState === 'denied') toast('Allow location for this page in your browser or phone settings');
-    if (geoState !== 'granted') startGeo();
+    refreshLocation();
   };
+  window.__gcGeo = () => geo;   // read-only peek used by the automated tests
   const uniq = a => a.filter((v, i) => v && v !== a[i - 1]);
   async function nominatim(lang, pt) {
     const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=${lang}&lat=${pt.lat}&lon=${pt.lon}`);
@@ -552,7 +584,7 @@
     const road = a.house_number && a.road ? a.house_number + ' ' + a.road : (a.road || a.amenity || a.building || '');
     return {cc:(a.country_code || '').toLowerCase(),
             title:uniq([place, a.state, a.country]).join(', ') || d.name || '—',
-            addr:uniq([road, a.neighbourhood || a.suburb || a.hamlet, a.city || a.town || a.village || a.county, a.state, a.postcode, a.country]).join(', ') || d.display_name || ''};
+            addr:uniq([road, a.neighbourhood || a.suburb || a.hamlet, a.city || a.town || a.village || a.county, a.state, a.postcode, a.country]).join(', ') || d.display_name || '', post:a.postcode || ''};
   }
   function pickLocale(t, cc) {
     const sc = [[/[ಀ-೿]/,'kn'],[/[ऀ-ॿ]/,'hi'],[/[஀-௿]/,'ta'],[/[ఀ-౿]/,'te'],[/[ഀ-ൿ]/,'ml'],[/[ঀ-৿]/,'bn'],
@@ -566,10 +598,33 @@
     if (flagCache.has(cc)) return Promise.resolve(flagCache.get(cc));
     return new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { flagCache.set(cc, i); res(i); }; i.onerror = () => res(null); i.src = `https://flagcdn.com/w160/${cc}.png`; });
   }
+  const okPost = (p, cc) => { p = String(p || '').trim(); if (!p) return ''; if (cc === 'in') { p = p.replace(/\s/g, ''); return /^[1-9]\d{5}$/.test(p) ? p : ''; } return p.length <= 10 ? p : ''; };
+  async function getJ(u) { const c = new AbortController(), t = setTimeout(() => c.abort(), 8000); try { const r = await fetch(u, {signal:c.signal}); if (!r.ok) throw new Error('http'); return await r.json(); } finally { clearTimeout(t); } }
+  async function bestPostcode(pt, cc, hint) {   // vote between several reverse geocoders; the most common valid PIN wins
+    const v = new Map(), add = (p, w) => { p = okPost(p, cc); if (p) v.set(p, (v.get(p) || 0) + w); };
+    add(hint, 3);
+    await Promise.all([
+      getJ(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=16&lat=${pt.lat}&lon=${pt.lon}`).then(d => add((d.address || {}).postcode, 1)).catch(() => {}),
+      getJ(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pt.lat}&longitude=${pt.lon}&localityLanguage=en`).then(d => add(d.postcode, 2)).catch(() => {}),
+      getJ(`https://photon.komoot.io/reverse?lat=${pt.lat}&lon=${pt.lon}`).then(d => add((((d.features || [])[0] || {}).properties || {}).postcode, 2)).catch(() => {})]);
+    return [...v.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0])[0] || '';
+  }
+  async function fallbackPlace(pt) {              // used when Nominatim is busy or blocked
+    const d = await getJ(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pt.lat}&longitude=${pt.lon}&localityLanguage=en`);
+    const place = d.locality || d.city || '';
+    return {cc:(d.countryCode || '').toLowerCase(), title:uniq([place, d.principalSubdivision, d.countryName]).join(', ') || '—', addr:uniq([place, d.principalSubdivision, d.postcode, d.countryName]).join(', '), post:d.postcode || ''};
+  }
   async function lookupPlace(pt) {
     const key = pt.lat.toFixed(3) + ',' + pt.lon.toFixed(3);                     // about 110 m cells: one lookup per cell
     if (gcache.has(key)) return gcache.get(key);
-    const en = await nominatim('en', pt); let nat = null, locale = 'en-GB';
+    let en, nat = null, locale = 'en-GB';
+    try { en = await nominatim('en', pt); } catch (e) { en = await fallbackPlace(pt); }
+    try {
+      const pc = await bestPostcode(pt, en.cc, okPost(en.post, en.cc));
+      if (pc && pc !== en.post) { const parts = en.addr.split(', '); const i = en.post ? parts.indexOf(en.post) : -1;
+        if (i >= 0) parts[i] = pc; else parts.splice(Math.max(parts.length - 1, 0), 0, pc); en.addr = parts.join(', '); }
+      if (pc) en.post = pc; else if (en.post && !okPost(en.post, en.cc)) { en.addr = en.addr.split(', ').filter(x => x !== en.post).join(', '); en.post = ''; }
+    } catch (e) {}
     try { nat = await nominatim('xx', pt); locale = pickLocale(nat.title + nat.addr, en.cc); } catch (e) {}
     const res = {en, nat, locale, cc:en.cc}; gcache.set(key, res); if (gcache.size > 60) gcache.delete(gcache.keys().next().value); return res;
   }

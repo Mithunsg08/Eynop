@@ -4,6 +4,9 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
+- Geo Camera: new **Refresh** button (and tap the GPS chip) that takes a fresh high-accuracy fix, shows the accuracy (good / fair / weak) and reloads the address; tracking now always asks for a fresh position, and if the main address service is busy a second one fills in. The address PIN is checked against several sources.
+- Earth Zipcode: PIN codes are now confirmed by several map sources (India PINs must be 6 digits) for both live location and search, and the page shows GPS accuracy and which sources agreed. The location button refreshes with the best of several GPS readings.
+
 - Clipboard quick-save: one notification now stays while it is on, and tapping it after a copy saves the text straight away without opening the app; the notification stays for the next copy. It is put back if swiped away, restarted after the app is closed from recents, a reboot or an update, and when the app is opened.
 - Readable text and colours: the Video Player toast and dark Settings panels, the Background Removal colour swatches (they were blank), Geo Camera messages, and shared empty-state and warning labels when the phone is in dark mode. The contrast check now covers dark mode and empty colour buttons.
 
