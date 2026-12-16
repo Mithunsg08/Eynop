@@ -12,6 +12,7 @@ Everything here is served by Eynop itself so tools work offline and nothing is l
 | qrcode-generator-1.4.4.js | qrcode-generator | 1.4.4 | MIT | Barcode & QR |
 | jspdf-2.5.1.umd.min.js | jsPDF | 2.5.1 | MIT | Image to PDF |
 | jszip-3.10.1.min.js | JSZip | 3.10.1 | MIT or GPL-3.0 | Image to PDF |
+| lenis-1.3.11.min.js | Lenis | 1.3.11 | MIT | Website scrolling (eynop.com) |
 | lucide-0.468.0.min.js | Lucide icons | 0.468.0 | ISC | Earth ZIP code |
 
 Fonts in `../fonts/` come from the Fontsource packages (latin subset) and are open-licensed (SIL OFL or Apache 2.0).

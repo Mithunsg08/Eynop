@@ -12,6 +12,7 @@ Eynop itself is proprietary (see [LICENSE](LICENSE)). It includes, loads or depe
 | qrcode-generator | 1.4.4 | MIT | Barcode & QR | https://github.com/kazuhikoarase/qrcode-generator |
 | jsPDF | 2.5.1 | MIT | Image to PDF | https://github.com/parallax/jsPDF |
 | JSZip | 3.10.1 | MIT (Eynop uses it under the MIT option) | Image to PDF | https://stuk.github.io/jszip/ |
+| Lenis (smooth scrolling, website only) | 1.3.11 | MIT | Eynop website | https://lenis.darkroom.engineering |
 | Lucide icons | 0.468.0 | ISC | Earth ZIP code | https://lucide.dev |
 
 ### fabric.js 5.3.0

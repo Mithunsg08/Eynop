@@ -14,6 +14,7 @@ const LIBS = [
   ['qrcode-generator', 'qrcode-generator', '1.4.4', 'MIT', 'Barcode & QR', 'https://github.com/kazuhikoarase/qrcode-generator', 'Copyright (c) 2009 Kazuhiko Arase'],
   ['jsPDF', 'jspdf', '2.5.1', 'MIT', 'Image to PDF', 'https://github.com/parallax/jsPDF'],
   ['JSZip', 'jszip', '3.10.1', 'MIT (Eynop uses it under the MIT option)', 'Image to PDF', 'https://stuk.github.io/jszip/'],
+  ['Lenis (smooth scrolling, website only)', 'lenis', '1.3.11', 'MIT', 'Eynop website', 'https://lenis.darkroom.engineering', 'Copyright (c) 2024 darkroom.engineering'],
   ['Lucide icons', 'lucide', '0.468.0', 'ISC', 'Earth ZIP code', 'https://lucide.dev'],
 ];
 const MIT = `Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
