@@ -181,3 +181,5 @@ h1 .wd{display:inline-block;opacity:0;transform:translate3d(0,.45em,0);filter:bl
 .js .rvx.is-in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.aurora i,.ph .phone{animation:none}h1 .wd,.crumb,.ph .lead,.ph .btns,.ph .qa,.ph .fbar,.ph .tools-bar,.prose>.lead,.tool:not([hidden]){animation:none;opacity:1;transform:none;filter:none}.js .rvx{opacity:1;transform:none;transition:none}.pbar{display:none}@view-transition{navigation:none}}
 .cmp{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.cmp th,.cmp td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line,rgba(128,128,128,.25))}.cmp thead th{font-weight:700}.cmp tbody th{font-weight:600;width:26%}
+
+.ap-flow .node text.ic{stroke:none;paint-order:normal;fill:initial;font-size:34px;letter-spacing:0}
