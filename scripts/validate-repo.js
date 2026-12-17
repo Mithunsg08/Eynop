@@ -208,7 +208,7 @@ else pass('Privacy page exists');
   const exts = m ? m[1].split('|') : [];
   const used = new Set();
   for (const d of fs.readdirSync(root)) {
-    if (['tools', 'faq', 'eynop-flow', 'eynop-alarm-reminders', 'sitemap', 'features', 'about', 'privacy', 'security', 'licenses'].includes(d)) continue;   // website-only pages, not bundled
+    if (['tools', 'faq', 'eynop-flow', 'eynop-alarm-reminders', 'eynop-skip', 'sitemap', 'features', 'about', 'privacy', 'security', 'licenses'].includes(d)) continue;   // website-only pages, not bundled
     const f = path.join(root, d, 'index.html');
     if (!fs.existsSync(f)) continue;
     for (const x of fs.readFileSync(f, 'utf8').matchAll(/(?:href|src)=["']\.\.\/([A-Za-z0-9_.-]+\.[a-z0-9]+)["']/g)) used.add(x[1]);

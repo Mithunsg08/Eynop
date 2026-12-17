@@ -5,7 +5,7 @@
 [![Repository quality checks](https://github.com/Mithunsg08/eynop/actions/workflows/quality.yml/badge.svg)](https://github.com/Mithunsg08/eynop/actions/workflows/quality.yml)
 [![Android build](https://github.com/Mithunsg08/eynop/actions/workflows/android.yml/badge.svg)](https://github.com/Mithunsg08/eynop/actions/workflows/android.yml)
 
-49 free, private tools in one app. **No accounts, no ads. Your notes, photos and files stay on your device.**
+50 free, private tools in one app. **No accounts, no ads. Your notes, photos and files stay on your device.**
 
 Eynop is a free Android app, installable web app and website that replaces a pile of single-purpose apps: video and music player, voice, video and screen recorder, alarm clock, notes and to-do list, geo camera, image compressor and PDF maker, calculators, unit converter, clipboard manager, storage analyzer, QR scanner, password generator, trackers and games. Most tools work offline, and none needs a sign-up.
 

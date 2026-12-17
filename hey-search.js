@@ -12,6 +12,7 @@
 
   /* What people actually type for each tool (plain words, any order). */
   var KEYS = {
+    'skip-ads': 'skip ads advert youtube dailymotion twitch stream eynop skip button',
     'charge-guard': 'anti theft alarm snatch steal stolen phone guard security lock unplug charger protect find',
     'video-player': 'movie film mp4 mkv avi clip watch stream live tv television iptv youtube vlc player subtitle subtitles pip',
     'music-player': 'song songs audio mp3 tune tunes playlist equalizer eq radio spotify listen sleep timer queue',

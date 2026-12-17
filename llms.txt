@@ -16,6 +16,7 @@
 - [All tools](https://eynop.com/tools/): searchable list of every tool
 - [Features](https://eynop.com/features/): screenshots and details
 - [Eynop Flow](https://eynop.com/eynop-flow/): pass a file between tools
+- [Eynop Skip](https://eynop.com/eynop-skip/): presses a stream's own Skip button in an in-app browser (Android)
 - [Eynop Alarm Reminders](https://eynop.com/eynop-alarm-reminders/): one reminder system across tools
 - [FAQ](https://eynop.com/faq/): price, privacy, offline, permissions
 - [Privacy](https://eynop.com/privacy/): what is stored and what is sent

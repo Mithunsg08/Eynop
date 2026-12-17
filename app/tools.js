@@ -12,6 +12,7 @@ window.HEY_CATS = [
   { id: 'business', label: 'Business' }
 ];
 window.HEY_TOOLS = [
+  { id: 'skip-ads', name: 'Eynop Skip', cat: 'media', icon: '⏭️', net: 'online', appOnly: true, desc: 'Opens YouTube, Dailymotion and other streaming sites and presses their own Skip button for you the moment it appears. It does not block ads. Android app only.' },
   { id: 'charge-guard', name: 'Anti-Theft Guard', cat: 'utility', icon: '🛡️', net: 'offline', appOnly: true, desc: 'Alerts you with a loud alarm if it senses your phone being snatched or unplugged. It is an alert only and does not promise to protect or recover your phone. Android app only.', hide: 'footer' },
   { id: 'video-player', name: 'Video Player', cat: 'media', media: true, icon: '▶️', net: 'partial', perm: 'video', netNote: 'Videos on your phone work offline. Live TV and streaming need internet.', desc: 'Plays every video on your phone, live TV and streaming links.', hide: '.seo,footer' },
   { id: 'music-player', name: 'Music Player', cat: 'media', media: true, icon: '🎵', net: 'partial', perm: 'audio', netNote: 'Music on your phone works offline. Streaming needs internet.', desc: '3D player for all the music on your phone, plus streaming.', hide: '#about,footer' },

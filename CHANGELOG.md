@@ -4,6 +4,10 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
+### Eynop Skip (Android app)
+- New tool Eynop Skip: an in-app browser for YouTube, Dailymotion, Twitch, Vimeo or any https link that presses the site's own Skip button when it appears (toggle inside). It does not block or fast-forward ads. Entry button inside the Video and Music Players, plus a website page.
+
+
 ### Website alignment and Alarm Reminders on the home page
 - Home hero: the headline now fades out before the phone rises, so they no longer overlap on phones.
 - Eynop Flow scene on phones pans with the path; labels have a dark outline so the line never cuts through them.
