@@ -102,7 +102,7 @@ footer{background:var(--panel);color:var(--muted);font-size:.8rem;border-top:1px
 .ap-flow .node{opacity:.28;transition:opacity .5s var(--ease)}.ap-flow .node.on{opacity:1}
 .ap-flow .step{text-align:center;margin-top:2svh;min-height:6.5em}.ap-flow .step b{display:block;font-size:clamp(1.4rem,3vw,2.1rem);letter-spacing:-.03em}.ap-flow .step p{margin:6px auto 0;max-width:38ch;color:var(--muted);font-size:clamp(1rem,1.6vw,1.2rem)}
 .ap-flow .cnt{position:absolute;right:max(20px,calc(50% - 540px));bottom:5svh;font:500 .8rem var(--sf);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
-@media(max-width:700px){.ap-flow .node text{font-size:26px}.ap-flow svg{width:240vw;max-width:none;margin-left:0;will-change:transform}.ap-flow .pin{overflow:hidden}}
+@media(max-width:700px){.ap-flow .node text{font-size:26px}.ap-flow svg{width:190vw;max-width:none;margin-left:0;will-change:transform}.ap-flow .pin{overflow:hidden}}
 /* ===== bento ===== */
 .ap-bento{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.6vw,20px)}
 .ap-bento>div{position:relative;overflow:hidden;background:var(--panel);border-radius:var(--r);padding:clamp(24px,3.2vw,44px);min-height:clamp(240px,28vw,360px);display:flex;flex-direction:column;justify-content:space-between}

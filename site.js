@@ -89,6 +89,7 @@
   function flow() {
     var st = d.getElementById('flow-stage'); if (!st) return;
     var svg = st.querySelector('svg'), path = st.querySelector('.leg'), rider = st.querySelector('.rider'), nodes = [].slice.call(st.querySelectorAll('.node'));
+    if (innerWidth < 700) { svg.style.width = (innerWidth * 1.9) + 'px'; svg.style.maxWidth = 'none'; svg.style.marginLeft = '0'; }
     var title = st.querySelector('.step b'), body = st.querySelector('.step p'), cnt = st.querySelector('.cnt');
     var steps = JSON.parse(st.getAttribute('data-steps')), n = steps.length, cur = -1, len = path.getTotalLength();
     // 0.05-0.92 the line inks itself; the rider and the caption follow the nodes

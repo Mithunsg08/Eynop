@@ -50,7 +50,7 @@ const EXTRA = `
 @media (prefers-reduced-motion:reduce){.ph .phone,.cta::after{animation:none}}
 `;
 const PROGRESS = `<div class="scrollbar" id="sb" aria-hidden="true"></div><script>(function(){var b=document.getElementById('sb');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;b.style.transform='scaleX('+(m>0?h.scrollTop/m:0)+')'}addEventListener('scroll',u,{passive:true});u()})()</script>`;
-const page = (o, body, up) => HEAD({ ...o, up }).replace('<link rel="stylesheet" href="' + up + 'site.css">', '<style>' + EXTRA + '</style><link rel="stylesheet" href="' + up + 'site.css">') + NAV('tools', up) + body + FOOT(up) + `<script src="${up}track-config.js"></script><script src="${up}heytrack.js"></script></body></html>\n`;
+const page = (o, body, up) => HEAD({ ...o, up }).replace(new RegExp('<link rel="stylesheet" href="' + up.replace(/\./g, '\\.') + 'site\\.css[^"]*">'), (m) => '<style>' + EXTRA + '</style>' + m) + NAV('tools', up) + body + FOOT(up) + `<script src="${up}track-config.js"></script><script src="${up}heytrack.js"></script></body></html>\n`;
 const ldBreadcrumb = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
 const faqBlock = (qs) => `<div class="faqs">${qs.map(([q, a]) => `<details><summary>${esc(q)}</summary><div class="a"><p>${esc(a)}</p></div></details>`).join('')}</div>`;
 const ldFaq = (qs) => ({ '@type': 'FAQPage', mainEntity: qs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });

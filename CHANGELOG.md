@@ -4,6 +4,11 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
+### Flow scene and brand search
+- Flow scene on phones: first and last steps are always in view; site.css and site.js links carry a version so phones fetch the new files.
+- Home title and structured data lead with the Eynop brand name (alternate names Eynop app, Eynop.com).
+
+
 
 ### Website alignment and Alarm Reminders on the home page
 - Home hero: the headline now fades out before the phone rises, so they no longer overlap on phones.
