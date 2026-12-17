@@ -32,6 +32,10 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 - **Search, pinned tools, categories and recent tools** on the home screen.
 - **Back up and restore** your data to a file (versioned, validated, no login tokens), and **Delete all my data** in one place.
 
+## Video
+
+[Watch the 50-second Eynop video](assets/video/eynop-first-marketing.mp4) ([download or share](https://eynop.com/assets/video/eynop-first-marketing.mp4)). The music is original and made for Eynop; see [assets/video/README.md](assets/video/README.md).
+
 ## Tools
 
 | Tool | Category | Network | What it does |
