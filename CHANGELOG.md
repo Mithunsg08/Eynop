@@ -4,6 +4,12 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
+### Website alignment and Alarm Reminders on the home page
+- Home hero: the headline now fades out before the phone rises, so they no longer overlap on phones.
+- Eynop Flow scene on phones pans with the path; labels have a dark outline so the line never cuts through them.
+- Home page has an Eynop Alarm Reminders section linking to the comparison page, which now compares Eynop with Google Keep and Microsoft To Do using their official help pages.
+
+
 ### Flashlight, Video Player, sharing, invites, feature pages
 - Flashlight: screen-light colours now apply. In the Android app the torch, strobe and SOS run in a background service, so they stay on when you switch apps or lock the phone, with a "Turn off" button in the notification. Optional power-button shortcut (4 presses on, 2 off) counts screen on/off changes; best effort.
 - Video Player: bigger stage, no box over the whole video on tap, tidier controls, Up next no longer traps page scrolling, Dailymotion links use the current player, unsupported containers are retried and offer "Open in another app".

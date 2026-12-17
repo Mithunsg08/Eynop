@@ -59,20 +59,20 @@
     var n = steps.length, cur = -1;
     // 0.00-0.20 phone rises, headline lifts away | 0.12-0.26 words arrive | 0.24-0.97 one tool per slice, cross-fading at the end of each slice
     drive(st, function (p, vh) {
-      var rise = ease(range(p, 0.02, 0.2)), out = range(p, 0.1, 0.2), small = innerWidth < 760;
+      var rise = ease(range(p, 0.09, 0.23)), out = range(p, 0.02, 0.1), small = innerWidth < 760;
       dev.style.transform = 'translate3d(-50%,-50%,0) translate3d(0,' + (lerp(small ? 56 : 60, small ? -3 : 0, rise) * vh / 100) + 'px,0) scale(' + lerp(0.94, 1, rise) + ')';
       copy.style.opacity = String(1 - smooth(out)); copy.style.transform = 'translate3d(0,' + (-out * 7 * vh / 100) + 'px,0) scale(' + (1 - out * 0.05) + ')';
       copy.style.pointerEvents = out > 0.6 ? 'none' : '';
-      glow.style.opacity = String(range(p, 0.08, 0.3));
-      var sayA = smooth(range(p, 0.18, 0.28)); say.style.opacity = String(sayA);
-      var u = range(p, 0.24, 0.97) * n, i = clamp(Math.floor(u), 0, n - 1), f = u - i;
+      glow.style.opacity = String(range(p, 0.1, 0.3));
+      var sayA = smooth(range(p, 0.22, 0.3)); say.style.opacity = String(sayA);
+      var u = range(p, 0.26, 0.97) * n, i = clamp(Math.floor(u), 0, n - 1), f = u - i;
       imgs.forEach(function (im, j) {
         var a = 0;
         if (j === i) a = i < n - 1 ? 1 - smooth(range(f, 0.8, 1)) : 1; else if (j === i + 1) a = smooth(range(f, 0.8, 1));
-        if (j === 0 && p < 0.24) a = 1;
+        if (j === 0 && p < 0.26) a = 1;
         im.style.opacity = String(a); im.style.transform = 'translate3d(0,' + ((1 - a) * 2.5) + '%,0)';
       });
-      var idx = clamp(Math.floor(u + 0.15), 0, n - 1); if (p < 0.24) idx = 0;
+      var idx = clamp(Math.floor(u + 0.15), 0, n - 1); if (p < 0.26) idx = 0;
       if (idx !== cur) {
         cur = idx; var s = steps[idx];
         w.textContent = s.w; w.classList.remove('sw'); void w.offsetWidth; w.classList.add('sw');
@@ -88,7 +88,7 @@
   /* ---- scene 2: the Eynop Flow path draws itself ---- */
   function flow() {
     var st = d.getElementById('flow-stage'); if (!st) return;
-    var path = st.querySelector('.leg'), rider = st.querySelector('.rider'), nodes = [].slice.call(st.querySelectorAll('.node'));
+    var svg = st.querySelector('svg'), path = st.querySelector('.leg'), rider = st.querySelector('.rider'), nodes = [].slice.call(st.querySelectorAll('.node'));
     var title = st.querySelector('.step b'), body = st.querySelector('.step p'), cnt = st.querySelector('.cnt');
     var steps = JSON.parse(st.getAttribute('data-steps')), n = steps.length, cur = -1, len = path.getTotalLength();
     // 0.05-0.92 the line inks itself; the rider and the caption follow the nodes
@@ -96,6 +96,7 @@
       var k = ease(range(p, 0.05, 0.92)); path.style.strokeDashoffset = String(1 - k);
       var pt = path.getPointAtLength(len * k); rider.setAttribute('transform', 'translate(' + pt.x + ' ' + pt.y + ')');
       rider.style.opacity = String(range(p, 0.03, 0.08));
+      if (svg && innerWidth < 700) { var sw = svg.getBoundingClientRect().width, rx = pt.x / 1200 * sw; svg.style.transform = 'translate3d(' + clamp(innerWidth / 2 - rx, innerWidth - sw, 0) + 'px,0,0)'; } else if (svg) svg.style.transform = '';
       var idx = clamp(Math.round(k * (n - 1) + 0.0001), 0, n - 1); if (k * (n - 1) % 1 > 0.5 && idx < n - 1) idx = Math.floor(k * (n - 1)) + 1;
       var reach = Math.floor(k * (n - 1) + 0.02);
       nodes.forEach(function (nd, j) { nd.classList.toggle('on', j <= reach); });

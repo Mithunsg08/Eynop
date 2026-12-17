@@ -266,6 +266,14 @@ ${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)
 <g class="rider" opacity="0"><circle r="16" fill="#2997ff" opacity=".3"/><circle r="6" fill="#fff"/></g></svg>
 <div class="step" aria-live="polite"><b></b><p></p></div><span class="cnt" aria-hidden="true">01 / 05</span></div></section>
 
+<section id="alarm-reminders"><div class="wrap"><div class="sh" data-reveal><h2>Eynop Alarm Reminders.</h2><p>One reminder system across your habits, water, breathing, to-dos and spending.</p></div>
+<div class="ap-bento">
+<div class="a dk-t" data-reveal><div><span class="k">Rings like an alarm</span><h3>A nudge you can’t miss.</h3><p>Set a reminder inside the tool you are using. Keep it as a quiet notification, or let it ring like an alarm with Snooze and Stop.</p></div><a class="btn pri" href="eynop-alarm-reminders/">See how it compares</a></div>
+<div class="b" data-reveal style="--i:1"><div><span class="k">Built in</span><h3>Inside the tools.</h3></div><span class="big">6</span><p style="margin:0">tools share the same reminders.</p></div>
+<div class="c" data-reveal><div><span class="k">Every few minutes or hours</span><h3>Made for water and breaks.</h3><p>Repeat every 5, 10, 20 or 30 minutes, every hour, every day, or your own interval.</p></div></div>
+<div class="d" data-reveal style="--i:1"><div><span class="k">Compared</span><h3>Keep and To Do?</h3><p>See what Google Keep and Microsoft To Do offer, side by side. <a href="eynop-alarm-reminders/">Compare</a></p></div></div>
+</div></div></section>
+
 <section id="what-is"><div class="wrap"><div class="sh" data-reveal><h2>What is Eynop?</h2></div>
 <div class="what" data-reveal><div><p class="ans"><strong>Eynop is a free app and website that puts ${N} everyday tools in one place.</strong> It includes a video and music player, recorder, geo camera, document scanner, notes and to-dos, alarms, calculators, converters, trackers and games. There is no account and no advertising, and what you make stays on your device.</p>
 <p>It is built for people who would otherwise install a different app for every small job, each with its own sign-up, ads and uploads. Eynop runs on Android as an app (${APK_MB} MB), and on iPhone and computers in the browser.</p></div>
