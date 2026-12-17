@@ -141,7 +141,6 @@ public class MainActivity extends BridgeActivity {
     registerPlugin(HeyAlarmPlugin.class);
     registerPlugin(ChargeGuardPlugin.class);
     registerPlugin(FlashlightPlugin.class);
-    registerPlugin(SkipPlugin.class);
     registerPlugin(AppLockPlugin.class);
     registerPlugin(ScreenRecordPlugin.class);
     super.onCreate(savedInstanceState);

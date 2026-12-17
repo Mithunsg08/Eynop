@@ -5,7 +5,7 @@ import path from 'node:path';
 import { root, webTools } from './_test-lib.mjs';
 const SCRIPT = '<script src="../hey-nav.js" defer></script>';
 const ids = new Set(webTools().map(t => t.id));
-['licenses', 'charge-guard', 'skip-ads'].forEach(x => { if (fs.existsSync(path.join(root, x, 'index.html'))) ids.add(x); });
+['licenses', 'charge-guard'].forEach(x => { if (fs.existsSync(path.join(root, x, 'index.html'))) ids.add(x); });
 let n = 0;
 for (const id of ids) {
   const f = path.join(root, id, 'index.html');

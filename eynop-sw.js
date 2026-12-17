@@ -16,7 +16,7 @@ const TOOLS = [
   'password-generator', 'recorder', 'scientific-calculator', 'video-loop',
   'video-player', 'word-counter', 'world-clock',
   'unit-converter', 'qr-scanner', 'spirit-level', 'json-formatter', 'color-picker',
-  'expense-tracker', 'habit-tracker', 'focus-timer', 'geo-camera', 'alarm-clock', 'charge-guard', 'skip-ads',
+  'expense-tracker', 'habit-tracker', 'focus-timer', 'geo-camera', 'alarm-clock', 'charge-guard',
   'flashlight', 'countdown-timers', 'water-tracker', 'sleep-calculator', 'breathing', 'tally-counter', 'split-bills', 'date-calculator', 'encoder-hash', 'markdown-editor', 'image-resizer', 'spin-wheel', 'typing-test'
 ];
 

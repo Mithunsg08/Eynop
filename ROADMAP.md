@@ -1,6 +1,6 @@
 # Eynop roadmap (checked against the code, 10 Dec 2026)
 
-Principle: make the 48 web tools (plus the app-only Anti-Theft Guard, 51 entries in the registry including the external OpsReveal link) dependable, private and polished before adding more. Scores and ratings are intentionally not included: they cannot be measured from the code.
+Principle: make the 48 web tools (plus the app-only Anti-Theft Guard, 50 entries in the registry including the external OpsReveal link) dependable, private and polished before adding more. Scores and ratings are intentionally not included: they cannot be measured from the code.
 
 Legend: **Done** = present in code today (still needs on-device confirmation where marked) · **Gap** = not found in code · **Verify** = exists, quality unknown, test on a real phone.
 
