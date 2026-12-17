@@ -320,6 +320,32 @@ html .pop .cb{color:#fff!important}
 .ctl .row{gap:4px}
 .ctl .cb{display:inline-grid;place-items:center;line-height:1;padding:0}
 #bP{margin-right:8px}
+
+/* v107: full-screen mode, clean control layout */
+body.fsx-on .stage,body.fsx-on .wcol,body.fsx-on .watch,body.fsx-on main{transform:none!important;animation:none!important;filter:none!important;backdrop-filter:none!important;overflow:visible!important;contain:none!important}
+body.fsx-on .halo{display:none}
+body.fsx-on{overflow:hidden}
+.pl.fsx{position:fixed;inset:0;z-index:2147483000;width:100%;height:100%;max-height:none;border-radius:0;aspect-ratio:auto;margin:0;background:#000}
+.pl.fsx video{width:100%;height:100%;object-fit:contain}
+.ftop{position:absolute;left:0;right:0;top:0;z-index:7;display:none;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 14px 26px;background:linear-gradient(rgba(0,0,0,.75),transparent);color:#fff;transition:.35s var(--e)}
+.ftop span{font-weight:600;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl.has.fsx:not(.emb) .ftop,.pl.has:fullscreen:not(.emb) .ftop{display:flex}
+.pl.idle.play .ftop{opacity:0;transform:translateY(-14px)}
+#bRot{display:none}.pl.fsx #bRot,.pl:fullscreen #bRot{display:inline-grid}
+.pl.fsx .ctl{padding:56px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.ctl .row{flex-wrap:nowrap;justify-content:flex-start}
+.ctl .tm{order:0;flex:0 0 auto;margin:0;padding:0 8px}
+@media(max-width:700px){
+ .ctl{padding-top:44px}
+ .ctl .seek{height:34px;padding:14px 0}
+ .ctl #bM,.ctl .vol,.ctl .cb.d{display:none}
+ .ctl .tm{order:-1;flex:1 0 100%;margin:0 0 -4px;padding:0 4px;font-size:.78rem}
+ .ctl .row{flex-wrap:wrap;gap:2px}
+ .ctl .cb{min-width:40px;height:40px}
+ #bP{margin-right:0}
+}
+@media(min-width:701px){.pl.fsx .ctl #bM,.pl.fsx .ctl .vol,.pl.fsx .ctl .cb.d{display:inline-grid}.pl.fsx .ctl .vol{display:block}}
+.pl:fullscreen .ftop{padding-top:calc(8px + env(safe-area-inset-top))}
 </style>
 <script src="../install-prompt.js" defer></script>
 <meta property="og:site_name" content="Eynop">
@@ -365,6 +391,7 @@ html .pop .cb{color:#fff!important}
       <div class="spin"></div>
       <div class="fx l" id="fxL">−10s</div><div class="fx r" id="fxR">+10s</div>
       <div class="err" id="err"><b>Can’t play this</b><span class="hint" id="errM"></span><button class="btn hide" id="errO">Open in another app</button><button class="btn" id="errX">Dismiss</button></div>
+      <div class="ftop" id="ftop"><button class="cb" id="fClose" type="button" title="Exit full screen" aria-label="Exit full screen">←</button><span id="fTitle"></span></div>
       <div class="ctl" id="ctl">
         <input type="range" class="seek" id="seek" min="0" max="1000" value="0" aria-label="Seek">
         <div class="row">
@@ -377,6 +404,7 @@ html .pop .cb{color:#fff!important}
           <button class="cb d" id="bLp" title="Loop (R)">🔁</button>
           <button class="cb d" id="bPip" title="Picture in picture (I)">⧉</button>
           <button class="cb" id="bSet" title="Speed, brightness, sleep">⚙</button>
+          <button class="cb" id="bRot" type="button" title="Rotate: landscape or portrait" aria-label="Rotate screen">⟳</button>
           <button class="cb" id="bFs" title="Fullscreen (F)">⛶</button>
         </div>
       </div>
@@ -593,7 +621,7 @@ const stuckH=()=>{const h=$('header');return h&&getComputedStyle(h).position==='
 function syncHH(){document.documentElement.style.setProperty('--hh',stuckH()+'px')}
 function revealPlayer(){
   try{
-    if(document.fullscreenElement)return;
+    if(isFs())return;
     const el=$('#stage')||pl,top=stuckH()+8;
     const behavior=reduceMo.matches?'auto':'smooth';
     const go1=b=>{const r=el.getBoundingClientRect(),pr=pl.getBoundingClientRect(),vh=innerHeight||document.documentElement.clientHeight;
@@ -602,7 +630,7 @@ function revealPlayer(){
       try{window.scrollTo({top:y,left:0,behavior:b})}catch{window.scrollTo(0,y)}};
     go1(behavior);
     // layout can still shift (hero -> video, fonts, images); verify once it has settled
-    setTimeout(()=>{if(document.fullscreenElement)return;const pr=pl.getBoundingClientRect();if(pr.top<top-6||pr.top>(innerHeight||800)*.6)go1('auto')},reduceMo.matches?120:650);
+    setTimeout(()=>{if(isFs())return;const pr=pl.getBoundingClientRect();if(pr.top<top-6||pr.top>(innerHeight||800)*.6)go1('auto')},reduceMo.matches?120:650);
   }catch{try{pl.scrollIntoView()}catch{}}
 }
 const KIND={local:'Local',tv:'Live TV',stream:'Stream'};
@@ -624,7 +652,7 @@ function renderQueue(){
   const cu=$('.qi.cur',ul);if(cu){const t=cu.offsetTop-ul.offsetTop-ul.clientHeight/2+cu.offsetHeight/2;ul.scrollTop=Math.max(0,t)}
 }
 $('#ql').onclick=e=>{const li=e.target.closest('.qi');if(!li)return;const i=+li.dataset.i;if(i>=0&&i<queue.length){qi=i;open(queue[i],true)}};
-let plVis=true;function miniUI(){const on=!!(cur&&pl.classList.contains('has'))&&!plVis&&!document.fullscreenElement;$('#mini').classList.toggle('show',on);document.body.classList.toggle('mini-on',on)}
+let plVis=true;function miniUI(){const on=!!(cur&&pl.classList.contains('has'))&&!plVis&&!isFs();$('#mini').classList.toggle('show',on);document.body.classList.toggle('mini-on',on)}
 try{new IntersectionObserver(es=>{plVis=es[0].isIntersecting;miniUI()},{rootMargin:'-70px 0px 0px 0px',threshold:.12}).observe(pl)}catch{}
 $('#mBack').onclick=$('#mUp').onclick=()=>revealPlayer();
 $('#mP').onclick=()=>{if(pl.classList.contains('emb'))return revealPlayer();tog()};$('#mPr').onclick=()=>go(-1);$('#mNx').onclick=()=>go(1);
@@ -633,8 +661,11 @@ addEventListener('resize',syncHH);addEventListener('load',syncHH);syncHH();
 /* Android app: lets the host copy a phone video (up to 250 MB) so its sound can carry on in Android's own player with the screen off */
 const prep=(u,f)=>{try{if(f&&f.size<=250*1024*1024&&window.parent!==window&&window.parent.__heyPrepare)window.parent.__heyPrepare(u,f)}catch{}};
 async function open(it,rv){
-  cur=it;teardown();pl.classList.add('has');if(rv)revealPlayer();
-  $('#tt').textContent=it.title||'Untitled';$('#mt').textContent=it.meta||'';document.title=(it.title?it.title+' · ':'')+'Video Player';
+  cur=it;teardown();pl.classList.add('has');
+  $('#fTitle').textContent=it.title||'';
+  if(rv&&it.kind!=='embed'&&(NS()||matchMedia('(pointer:coarse)').matches)&&!isFs())autoFs=true;
+  if(rv)revealPlayer();
+  $('#tt').textContent=it.title||'Untitled';$('#fTitle').textContent=it.title||'';$('#mt').textContent=it.meta||'';document.title=(it.title?it.title+' · ':'')+'Video Player';
   $$('.it').forEach(el=>el.classList.toggle('cur',el.dataset.k===it.hk));
   addHist(it);renderQueue();nowUI();msMeta();msState();
   if(it.kind==='embed'){if(!navigator.onLine)return fail('You’re offline. Streaming sites need internet.');pl.classList.add('emb');fr.src=it.url;return}
@@ -740,8 +771,26 @@ async function autoSub(it){const id=store.get('vp5c'+it.hk,null);if(!id)return;c
 $('#subClr').onclick=async()=>{const k=(await dbo('readonly',s=>s.getAllKeys(IDBKeyRange.bound('sub:','sub:\uffff'))))||[];for(const n of k)await dbo('readwrite',s=>s.delete(n));toast('Saved captions deleted')};
 
 /* ---------- fullscreen, gestures, keys ---------- */
-const fs=()=>document.fullscreenElement?document.exitFullscreen():(pl.requestFullscreen||pl.webkitRequestFullscreen)?.call(pl);$('#bFs').onclick=fs;
-document.addEventListener('fullscreenchange',()=>{const fe=document.fullscreenElement;$('#bFs').textContent=fe?'⤓':'⛶';(fe||document.body).append($('#pop'),$('#cap'));miniUI();if(!fe)syncHH()});   // keep panels visible in fullscreen
+/* Full screen: in the Android app the player fills the whole screen (system bars hidden) and can be landscape or portrait; in a browser it uses the Fullscreen API. */
+const NS=()=>{try{const n=(window.parent&&window.parent.HeyNative)||window.HeyNative;return n&&n.hasScreen?n:null}catch{return null}};
+let fsx=false,rotMode=null,autoFs=false;
+const isFs=()=>fsx||!!document.fullscreenElement;
+const orientFor=()=>v.videoWidth&&v.videoHeight&&v.videoHeight>v.videoWidth?'portrait':'landscape';
+const tellShell=on=>{try{window.parent!==window&&window.parent.postMessage({type:'eynop:fullscreen',on},location.origin)}catch{}};
+function fsUI(){const on=isFs();$('#bFs').textContent=on?'⤓':'⛶';document.body.classList.toggle('fsx-on',fsx);(fsx?pl:document.fullscreenElement||document.body).append($('#pop'),$('#cap'));miniUI();if(!on)syncHH()}
+function enterFs(){rotMode=null;const n=NS();
+  if(n){fsx=true;pl.classList.add('fsx');tellShell(true);n.screenImmersive(true).catch(()=>{});n.screenOrientation(orientFor()).catch(()=>{});fsUI();return}
+  const r=pl.requestFullscreen||pl.webkitRequestFullscreen;if(r)Promise.resolve(r.call(pl)).then(()=>{try{screen.orientation.lock(orientFor()).catch(()=>{})}catch{}}).catch(()=>{})}
+function exitFs(){const n=NS();
+  if(fsx){fsx=false;pl.classList.remove('fsx');tellShell(false);if(n){n.screenImmersive(false).catch(()=>{});n.screenOrientation('auto').catch(()=>{})}fsUI();return}
+  if(document.fullscreenElement){document.exitFullscreen();try{screen.orientation.unlock()}catch{}}}
+const fs=()=>isFs()?exitFs():enterFs();
+function rot(){const now=rotMode||orientFor();rotMode=now==='landscape'?'portrait':'landscape';const n=NS();
+  if(n)n.screenOrientation(rotMode).catch(()=>{});else{try{screen.orientation.lock(rotMode).catch(()=>toast('Rotate your phone to change the view'))}catch{toast('Rotate your phone to change the view')}}}
+$('#bFs').onclick=fs;$('#bRot').onclick=rot;$('#fClose').onclick=exitFs;
+v.addEventListener('loadedmetadata',()=>{if(autoFs){autoFs=false;if(!isFs())enterFs();else if(fsx&&NS())NS().screenOrientation(orientFor()).catch(()=>{})}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsx)exitFs()});
+document.addEventListener('fullscreenchange',fsUI);   // keep panels visible in fullscreen
 const wake=()=>{pl.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>pl.classList.add('idle'),2600)};
 pl.onpointermove=pl.onpointerdown=wake;
 let lt=0;pl.onclick=e=>{if(e.target.closest('.ctl,.hero,.err')||pl.classList.contains('emb'))return;const n=Date.now(),x=e.offsetX/pl.clientWidth;if(n-lt<300){lt=0;if(x<.33)skip(-10);else if(x>.67)skip(10);else fs()}else{lt=n;setTimeout(()=>{if(lt===n)tog()},300)}};

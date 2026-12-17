@@ -2,8 +2,9 @@
 (function () {
   var C = window.Capacitor;
   var native = !!(C && C.isNativePlatform && C.isNativePlatform());
-  var FL = null, P = null, A = null, SR = null, AL = null, SH = null, FS = null, SA = null, CB = null, CQ = null;
+  var SM = null, FL = null, P = null, A = null, SR = null, AL = null, SH = null, FS = null, SA = null, CB = null, CQ = null;
   if (native) {
+    try { SM = C.registerPlugin ? C.registerPlugin('ScreenMode') : C.Plugins.ScreenMode; } catch (e) { SM = null; }
     try { FL = C.registerPlugin ? C.registerPlugin('Flashlight') : C.Plugins.Flashlight; } catch (e) { FL = null; }
     try { P = C.registerPlugin ? C.registerPlugin('MediaLibrary') : C.Plugins.MediaLibrary; } catch (e) { P = null; }
     try { A = C.registerPlugin ? C.registerPlugin('App') : C.Plugins.App; } catch (e) { A = null; }
@@ -22,6 +23,10 @@
     isNative: native,
     hasMedia: native && !!P,
     /* Background flashlight (foreground service with a notification Off button). Older builds lack it, so check hasFlash. */
+    /* Full-screen video: hide system bars, choose landscape or portrait. */
+    hasScreen: native && !!SM,
+    screenImmersive: function (on) { return SM.immersive({ on: !!on }); },
+    screenOrientation: function (mode) { return SM.orientation({ mode: mode }); },
     hasFlash: native && !!FL && !!FL.setShortcut,
     flashOn: function (mode, strobeMs) { return FL.on({ mode: mode, strobeMs: strobeMs || 250 }); },
     flashOff: function () { return FL.off(); },

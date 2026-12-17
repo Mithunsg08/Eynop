@@ -881,6 +881,7 @@
     $('actions').hidden = !inTool;
     $('newTab').hidden = !!NATIVE.isNative;
     document.body.classList.toggle('in-tool', inTool);
+    if (!inTool) document.body.classList.remove('fs-video');
     flClose(); if (inTool) flShow();
   }
   function openTool(t) {
@@ -1046,6 +1047,12 @@
       try { return !!frames[id] && frames[id].contentWindow === source; } catch (e) { return false; }
     });
   }
+  /* A tool (the Video Player) asks the shell to hide its bars so the tool can use the whole screen. */
+  window.addEventListener('message', function (e) {
+    if (e.origin !== location.origin || !isToolFrameSource(e.source)) return;
+    var d = e.data;
+    if (d && d.type === 'eynop:fullscreen') document.body.classList.toggle('fs-video', !!d.on);
+  });
   window.addEventListener('message', function (e) {
     // Only accept save requests from this site's own registered tool frames.
     // Embedded third-party players and unrelated windows must never reach the native file-writing bridge.

@@ -4,6 +4,10 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
+### Video Player full screen
+- Picking a video (after Import all or from the list) now opens it full screen on phones. In the Android app the whole screen is used (system bars hidden), starting in landscape or portrait to match the video, with a Rotate button to switch. Top bar with title and back, cleaner control row on phones.
+
+
 ### Home comparison
 - New "Alarm reminders" sheet in the home page comparison (Eynop vs Google Keep and Microsoft To Do), with sources.
 

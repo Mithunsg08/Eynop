@@ -574,3 +574,5 @@ body[data-density=spacious] .note{margin-top:20px;padding:16px 18px}
 .sheet-head .jump::-webkit-scrollbar{display:none}
 .sheet-head .jump button{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-weight:600;font-size:.88rem}
 .sheet-body .grp{scroll-margin-top:150px}
+
+body.fs-video .top,body.fs-video .fl,body.fs-video .fl-pop{display:none!important}body.in-tool.fs-video .frames{inset:0}
