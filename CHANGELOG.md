@@ -6,7 +6,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ### 49 tools, widgets page, IndexNow, Up next
 - Everywhere now says 49 tools (48 web tools plus Anti-Theft Guard, which is Android-only). OpsReveal stays an external link and is not counted. Anti-Theft Guard also appears on the home page grid.
-- The website has a new Eynop Widgets section and FAQ answer, and `llms.txt` mentions the widgets.
+- The website has a new Eynop Widgets section with preview images of all five widgets (`screenshots/widgets/`, light and dark; drawn from the widget design with `scripts/widgets/widgets.html`, not phone screenshots) and and FAQ answer, and `llms.txt` mentions the widgets.
 - IndexNow: `scripts/indexnow.mjs` and `.github/workflows/indexnow.yml` tell Bing, Yandex and other IndexNow engines about changed pages after a push. The public key file is in the repository root.
 - Video Player Up next: YouTube and Vimeo streams now move on to the next item when they finish (they did not before), and a video that cannot play is skipped while auto-advancing. Music Player skips an unplayable song while auto-advancing too.
 

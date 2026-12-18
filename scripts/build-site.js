@@ -20,6 +20,8 @@ const local = ALL.filter((t) => !t.external && !t.appOnly);
 const ext = ALL.filter((t) => t.external);
 const guard = ALL.find((t) => t.appOnly);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const WIDGET_FIGS = [["tools", "Quick Tools widget with eight tool tiles", 1120, 600, "Quick Tools"], ["clock", "Eynop clock widget with the time, date and four shortcuts", 1120, 600, "Clock"], ["note", "Quick Note widget: a Write a note bar with Scan and Alarm buttons", 1120, 600, "Quick Note"], ["daily", "Daily widget with Water, Habits and Breathe", 1120, 600, "Daily"], ["torch", "Flashlight widget, off", 1120, 600, "Flashlight"], ["alarm", "Next Alarm widget showing 6:30 AM", 1120, 600, "Next Alarm"]];
+const widgetFigs = WIDGET_FIGS.map(([id, alt, w, h, cap]) => `<figure style="margin:0;text-align:center" data-reveal><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/widgets/${id}-dark.webp"><img src="screenshots/widgets/${id}-light.webp" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:22px"></picture><figcaption class="fine" style="margin-top:8px">${cap}</figcaption></figure>`).join('');
 const NET = { offline: ['Works offline', 'ok'], partial: ['Partly online', 'mid'], online: ['Needs internet', 'net'] };
 const missing = local.filter((t) => !FD[t.id] || !fs.existsSync(path.join(root, 'screenshots', t.id + '.webp')));
 if (missing.length) { console.error('Missing features/screenshot for: ' + missing.map((t) => t.id).join(', ')); process.exit(1); }
@@ -275,7 +277,7 @@ ${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)
 <div class="b" data-reveal style="--i:1"><div><span class="k">Five widgets</span><h3>Pick your size.</h3></div><span class="big">5</span><p style="margin:0">Quick Tools, Quick Note, Flashlight, Next Alarm and Daily.</p></div>
 <div class="c" data-reveal><div><span class="k">Flashlight and Next Alarm</span><h3>Act without opening the app.</h3><p>Turn the torch on or off with one tap, and see your next alarm at a glance.</p></div></div>
 <div class="d" data-reveal style="--i:1"><div><span class="k">Private</span><h3>No data, no network.</h3><p>Widgets show only a clock, tool shortcuts and your next alarm time. They follow your phone’s light or dark mode.</p></div></div>
-</div><p class="fine" style="text-align:center;margin-top:18px">Android app only. Touch and hold your home screen, choose Widgets, then Eynop.</p></div></section>
+</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:28px">${widgetFigs}</div><p class="fine" style="text-align:center;margin-top:18px">Android app only. Previews show the widget design. Touch and hold your home screen, choose Widgets, then Eynop.</p></div></section>
 <section id="alarm-reminders"><div class="wrap"><div class="sh" data-reveal><h2>Eynop Alarm Reminders.</h2><p>One reminder system across your habits, water, breathing, to-dos and spending.</p></div>
 <div class="ap-bento">
 <div class="a dk-t" data-reveal><div><span class="k">Rings like an alarm</span><h3>A nudge you can’t miss.</h3><p>Set a reminder inside the tool you are using. Keep it as a quiet notification, or let it ring like an alarm with Snooze and Stop.</p></div><a class="btn pri" href="eynop-alarm-reminders/">See how it compares</a></div>

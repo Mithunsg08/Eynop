@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>Eynop widget previews</title>
+<style>
+:root{--card:#fff;--tile:#F2F2F7;--ink:#1D1D1F;--muted:#6E6E73;--accent:#0071E3;--on:#0071E3;--wp1:#cfe3ff;--wp2:#f6d9ff}
+body.dark{--card:#1C1C1E;--tile:#2C2C2E;--ink:#F5F5F7;--muted:#98989D;--accent:#0A84FF;--on:#0A84FF;--wp1:#14213d;--wp2:#2b1740}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.stage{display:grid;place-items:center;width:560px;height:300px;background:linear-gradient(135deg,var(--wp1),var(--wp2));padding:28px}
+.w{background:var(--card);border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.18);width:var(--w);height:var(--h);display:flex}
+.col{flex-direction:column}.pad{padding:14px}
+.t{flex:1;margin:3px;background:var(--tile);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.t i{font-style:normal;font-size:26px;line-height:1}.t b{font-size:11px;color:var(--muted)}
+.row{flex:1;display:flex}
+.clock{font-size:42px;font-weight:700;color:var(--ink);line-height:1}.date{font-size:14px;color:var(--muted);margin-top:3px}
+.pill{background:var(--tile);border-radius:40px}
+</style>
+<body id="b">
+<div id="clock" class="stage" style="--w:504px;--h:244px"><div class="w col pad"><div class="clock">9:41</div><div class="date">Friday, 18 December</div><div class="row" style="margin-top:10px"><div class="t"><i>📝</i><b>Notes</b></div><div class="t"><i>⏱</i><b>Focus</b></div><div class="t"><i>⏰</i><b>Alarm</b></div><div class="t"><i>📄</i><b>Scan</b></div></div></div></div>
+<div id="tools" class="stage" style="--w:504px;--h:244px"><div class="w col" style="padding:10px"><div class="row"><div class="t"><i>📄</i><b>Scan</b></div><div class="t"><i>📝</i><b>Notes</b></div><div class="t"><i>⏰</i><b>Alarm</b></div><div class="t"><i>🔦</i><b>Light</b></div></div><div class="row"><div class="t"><i>⏱</i><b>Focus</b></div><div class="t"><i>💧</i><b>Water</b></div><div class="t"><i>✅</i><b>Habits</b></div><div class="t"><i>🎬</i><b>Video</b></div></div></div></div>
+<div id="note" class="stage" style="--w:504px;--h:124px"><div class="w" style="padding:8px;align-items:stretch"><div class="pill" style="flex:1;display:flex;align-items:center;padding-left:18px;gap:10px;font-size:17px;color:var(--muted)"><span style="font-size:19px">📝</span>Write a note…</div><div class="pill" style="width:48px;margin-left:8px;display:grid;place-items:center;font-size:21px">📄</div><div class="pill" style="width:48px;margin-left:8px;display:grid;place-items:center;font-size:21px">⏰</div></div></div>
+<div id="daily" class="stage" style="--w:504px;--h:124px"><div class="w" style="padding:8px"><div class="t"><i>💧</i><b>Water</b></div><div class="t"><i>✅</i><b>Habits</b></div><div class="t"><i>🌬</i><b>Breathe</b></div></div></div>
+<div id="torch" class="stage" style="--w:244px;--h:124px"><div class="w col" style="padding:18px;justify-content:center"><div style="font-size:28px">🔦</div><div style="font-size:21px;font-weight:700;color:var(--ink);margin-top:6px">Off</div><div style="font-size:12px;font-weight:700;color:var(--muted)">Flashlight</div></div></div>
+<div id="torchon" class="stage" style="--w:244px;--h:124px"><div class="w col" style="padding:18px;justify-content:center;background:var(--on)"><div style="font-size:28px">🔦</div><div style="font-size:21px;font-weight:700;color:#fff;margin-top:6px">On</div><div style="font-size:12px;font-weight:700;color:#fff">Flashlight</div></div></div>
+<div id="alarm" class="stage" style="--w:244px;--h:244px"><div class="w col" style="padding:18px;justify-content:center"><div style="font-size:12px;font-weight:700;color:var(--muted)">⏰ Next alarm</div><div style="font-size:38px;font-weight:700;color:var(--ink);margin-top:8px">6:30 AM</div><div style="font-size:15px;font-weight:700;color:var(--accent);margin-top:2px">Sat</div></div></div>
+</body>
