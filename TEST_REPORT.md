@@ -6,7 +6,7 @@ This report covers **automated browser tests** (Chromium, phone-size 390 px and 
 
 ## Summary
 
-- Tools tested: **48** web tools (2 more are app-only or external and are not covered).
+- Tools tested: **48** web tools. Eynop has 49 tools in total; Anti-Theft Guard (app-only) and the external OpsReveal link are not covered.
 - Tools with at least one problem in the matrix below: **0**.
 - Tools with a functional scenario (the tool does its real job): **19 of 48**. The rest are covered by the generic checks only.
 

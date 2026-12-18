@@ -1,6 +1,6 @@
 # Eynop: full reference
 
-Updated 2026-12-16. Eynop is a free app and website with 48 private tools. No account, no ads. Site: https://eynop.com/
+Updated 2026-12-16. Eynop is a free app and website with 49 private tools. No account, no ads. Site: https://eynop.com/
 
 ## Video Player
 
@@ -1431,10 +1431,10 @@ Data: Eynop keeps nothing for this tool beyond what is on screen. There is no sa
 ## Frequently asked questions
 
 **What is Eynop?**
-Eynop (everything you need in one place) is a free app and website with 48 small tools, such as video and music players, a recorder, geo camera, document scanner, notes, alarms, calculators and converters. It needs no account, shows no ads and keeps your data on your device.
+Eynop (everything you need in one place) is a free app and website with 49 small tools, such as video and music players, a recorder, geo camera, document scanner, notes, alarms, calculators and converters. It needs no account, shows no ads and keeps your data on your device.
 
 **How many tools does Eynop have?**
-48 tools today, listed on the tools page, plus Anti-Theft Guard in the Android app. Each tool has its own page with screenshots, how-to steps and limits.
+49 tools today: 48 web tools listed on the tools page, plus Anti-Theft Guard, which is in the Android app only. Each web tool has its own page with screenshots, how-to steps and limits.
 
 **Does Eynop work on iPhone and computers?**
 Yes, in the browser: open the web app and use Add to Home Screen (iPhone) or your browser’s install button (computer). The downloadable Android app adds extras such as alarms, notifications, encrypted storage and Anti-Theft Guard.
@@ -1466,8 +1466,11 @@ No. It uses safeguards such as a Content Security Policy, blocked cleartext traf
 **What is Anti-Theft Guard?**
 An Android-app-only tool. It alerts you with a loud alarm if it senses the charger being unplugged or the phone being snatched. It is an alert only: Eynop does not promise to protect your phone, and it cannot stop a restart or power-off.
 
+**Does Eynop have home-screen widgets?**
+Yes, on Android. There are five: Quick Tools, Quick Note, Flashlight, Next Alarm and Daily. They open a tool with one tap, show no private data and use no network. Touch and hold your home screen, choose Widgets, then Eynop.
+
 **Does it work offline?**
-Yes, most of the 48 tools do. Each tool shows whether it works offline, partly online or needs internet.
+Yes, most of the 49 tools do. Each tool shows whether it works offline, partly online or needs internet.
 
 **What permissions does the Android app ask for, and why?**
 Only what a tool needs, when you use it: camera and microphone for recording and scanning, location for Geo Camera and Compass, notifications and exact alarms for reminders, and media access for the player. The Storage Analyzer can use Android’s All files access, which stays off until you switch it on in Android settings. The privacy page lists every permission.

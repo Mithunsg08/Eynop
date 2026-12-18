@@ -4,6 +4,12 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
+### 49 tools, widgets page, IndexNow, Up next
+- Everywhere now says 49 tools (48 web tools plus Anti-Theft Guard, which is Android-only). OpsReveal stays an external link and is not counted. Anti-Theft Guard also appears on the home page grid.
+- The website has a new Eynop Widgets section and FAQ answer, and `llms.txt` mentions the widgets.
+- IndexNow: `scripts/indexnow.mjs` and `.github/workflows/indexnow.yml` tell Bing, Yandex and other IndexNow engines about changed pages after a push. The public key file is in the repository root.
+- Video Player Up next: YouTube and Vimeo streams now move on to the next item when they finish (they did not before), and a video that cannot play is skipped while auto-advancing. Music Player skips an unplayable song while auto-advancing too.
+
 ### Widgets, Premium design, smaller APK
 - Five new Apple-style home-screen widgets (light and dark follow the phone, no private data, no network): Quick Tools (4x2 grid), Quick Note, Flashlight toggle, Next Alarm and Daily (Water, Habits, Breathe). The Clock widget got the same look.
 - New default look "Premium" (the website design: Inter, clean white or dark cards, blue accent) for the app and every tool. Settings > Design > Classic brings back the earlier warm Sand look; people who picked their own theme or font keep it.

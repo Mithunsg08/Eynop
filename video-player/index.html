@@ -542,7 +542,7 @@ const sz=b=>b>1e9?(b/1e9).toFixed(1)+' GB':b>1e6?(b/1e6).toFixed(0)+' MB':Math.m
 const nat=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
 let tT;const toast=(m,ms=2800)=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),ms)};
 const pl=$('#pl'),v=$('#v'),fr=$('#fr');
-let hls=null,objU=null,cur=null,queue=[],qi=-1,idleT,sleepT,hlsP=null;
+let autoAdv=false,curAuto=false;let hls=null,objU=null,cur=null,queue=[],qi=-1,idleT,sleepT,hlsP=null;
 
 /* ---------- online / offline ---------- */
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
@@ -612,7 +612,7 @@ $('#hClr').onclick=()=>{hist=[];store.set('vp4h',[]);renderHist();toast('History
 /* ---------- playback ---------- */
 const load=on=>pl.classList.toggle('ld',on);
 let curF=null,retry=0;
-const fail=m=>{load(false);$('#errM').textContent=m;$('#err').classList.add('show')};
+const fail=m=>{load(false);if(curAuto&&S.auto&&qi<queue.length-1){const me=cur;toast('Skipping a video that can’t play…');setTimeout(()=>{if(cur===me&&qi<queue.length-1){autoAdv=true;go(1)}},2200)}$('#errM').textContent=m;$('#err').classList.add('show')};
 $('#errX').onclick=()=>$('#err').classList.remove('show');
 function teardown(){document.body.dataset.mediaReady='false';if(hls){try{hls.destroy()}catch{}hls=null}if(objU){URL.revokeObjectURL(objU);objU=null}fr.src='about:blank';pl.classList.remove('emb');$('#err').classList.remove('show');try{v.pause();v.removeAttribute('src');$$('track',v).forEach(t=>t.remove());v.load()}catch{}}
 /* ---------- reveal the player after any "play" action ---------- */
@@ -661,7 +661,7 @@ addEventListener('resize',syncHH);addEventListener('load',syncHH);syncHH();
 /* Android app: lets the host copy a phone video (up to 250 MB) so its sound can carry on in Android's own player with the screen off */
 const prep=(u,f)=>{try{if(f&&f.size<=250*1024*1024&&window.parent!==window&&window.parent.__heyPrepare)window.parent.__heyPrepare(u,f)}catch{}};
 async function open(it,rv){
-  cur=it;teardown();pl.classList.add('has');
+  curAuto=autoAdv;autoAdv=false;cur=it;teardown();pl.classList.add('has');
   $('#fTitle').textContent=it.title||'';
   if(rv&&it.kind!=='embed'&&(NS()||matchMedia('(pointer:coarse)').matches)&&!isFs())autoFs=true;
   if(rv)revealPlayer();
@@ -684,7 +684,7 @@ async function open(it,rv){
         hls=new Hls({lowLatencyMode:true});hls.loadSource(src);hls.attachMedia(v);let r=0;
         hls.on(Hls.Events.ERROR,(e,d)=>{if(!d.fatal)return;if(d.type===Hls.ErrorTypes.NETWORK_ERROR&&r++<1)return hls.startLoad();if(d.type===Hls.ErrorTypes.MEDIA_ERROR&&r++<2)return hls.recoverMediaError();fail('This stream is offline or blocks browser playback. Try another channel.')})}
     }else v.src=src;
-    applyS();autoSub(it);await v.play().catch(()=>{});
+    applyS();autoSub(it);await v.play().catch(e=>{if(e&&e.name==='NotAllowedError')toast('Tap play to continue')});
   }catch{fail(navigator.onLine?'Couldn’t load that. If it’s a folder video, press “Reconnect” and allow access again.':'You’re offline.')}
 }
 const setQ=(l,i)=>{queue=l;qi=i;open(l[i],true)};
@@ -723,7 +723,14 @@ $('#errO')&&($('#errO').onclick=()=>{try{HeyNative.shareBlob(curF,curF.name,'Ope
 v.onloadedmetadata=()=>{if(S.res&&cur&&cur.src==='local'&&isFinite(v.duration)){const p=store.get('vp4t'+cur.hk,0);if(p>5&&p<v.duration-8){v.currentTime=p;toast('Resumed at '+fmt(p))}}};
 let lastSv=0;
 v.ontimeupdate=()=>{const d=v.duration;$('#tm').textContent=isFinite(d)?fmt(v.currentTime)+' / '+fmt(d):'● LIVE';if(isFinite(d)&&d>0){const p=v.currentTime/d*100;$('#seek').value=p*10;$('#seek').style.setProperty('--p',p+'%');if(cur&&cur.src==='local'&&Date.now()-lastSv>3000){lastSv=Date.now();store.set('vp4t'+cur.hk,v.currentTime)}}};
-v.onended=()=>{if(cur)store.set('vp4t'+cur.hk,0);if(S.auto&&qi<queue.length-1)go(1)};
+const adv=()=>{if(S.auto&&qi<queue.length-1){autoAdv=true;go(1)}};
+v.onended=()=>{if(cur)store.set('vp4t'+cur.hk,0);adv()};
+/* Up next for embedded streams: ask YouTube and Vimeo to report when the video finishes, then move on like a local file does */
+fr.addEventListener('load',()=>{try{if(!cur||cur.kind!=='embed')return;const u=cur.url||'',w=fr.contentWindow;if(!w)return;
+  if(/youtube\.com/.test(u)){w.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*');w.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange'],id:1,channel:'widget'}),'*')}
+  else if(/vimeo\.com/.test(u))w.postMessage(JSON.stringify({method:'addEventListener',value:'finish'}),'*')}catch{}});
+addEventListener('message',e=>{if(!cur||cur.kind!=='embed'||e.source!==fr.contentWindow)return;let d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch{return}}if(!d)return;
+  if((/youtube/.test(e.origin)&&d.event==='onStateChange'&&d.info===0)||(/vimeo/.test(e.origin)&&d.event==='finish'))adv()});
 v.onvolumechange=()=>{S.vol=v.volume;sv();$('#bM').textContent=v.muted||!v.volume?'🔇':'🔊';$('#vol').value=v.muted?0:v.volume};
 $('#bP').onclick=tog;$('#bPr').onclick=()=>go(-1,true);$('#bN').onclick=()=>go(1,true);
 $('#seek').oninput=e=>{if(isFinite(v.duration))v.currentTime=v.duration*e.target.value/1000};
@@ -953,10 +960,10 @@ $('#sr').onclick=e=>{const li=e.target.closest('.it');if(!li||li.dataset.i==null
 function parseLink(raw){let u=raw.trim();if(!/^[a-z]+:\/\//i.test(u))u='https://'+u;let x;try{x=new URL(u)}catch{return null}
   const h=x.hostname.replace(/^(www|m)\./,''),p=x.pathname,q=x.searchParams,par=location.hostname||'localhost';let m;
   const E=src=>({src:'stream',kind:'embed',url:src,title:h,hk:'s:'+x.href});
-  if(h==='youtu.be')return E(`https://www.youtube.com/embed/${p.slice(1)}?autoplay=1`);
-  if(h.endsWith('youtube.com')){if(q.get('v'))return E(`https://www.youtube.com/embed/${q.get('v')}?autoplay=1`);if(m=p.match(/^\/(shorts|live|embed)\/([\w-]+)/))return E(`https://www.youtube.com/embed/${m[2]}?autoplay=1`)}
+  if(h==='youtu.be')return E(`https://www.youtube.com/embed/${p.slice(1)}?autoplay=1&enablejsapi=1`);
+  if(h.endsWith('youtube.com')){if(q.get('v'))return E(`https://www.youtube.com/embed/${q.get('v')}?autoplay=1&enablejsapi=1`);if(m=p.match(/^\/(shorts|live|embed)\/([\w-]+)/))return E(`https://www.youtube.com/embed/${m[2]}?autoplay=1&enablejsapi=1`)}
   if(h==='twitch.tv'&&(m=p.match(/^\/(\w+)/)))return E(`https://player.twitch.tv/?channel=${m[1]}&parent=${par}&autoplay=true`);
-  if(h==='vimeo.com'&&(m=p.match(/\/(\d{5,})/)))return E(`https://player.vimeo.com/video/${m[1]}?autoplay=1`);
+  if(h==='vimeo.com'&&(m=p.match(/\/(\d{5,})/)))return E(`https://player.vimeo.com/video/${m[1]}?autoplay=1&api=1`);
   if(h==='archive.org'&&(m=p.match(/^\/details\/([^/]+)/)))return E(`https://archive.org/embed/${m[1]}`);
   return{src:'stream',kind:/\.m3u8(\?|$)/i.test(p)?'hls':'video',url:x.href,title:decodeURIComponent(p.split('/').pop()||h),hk:'s:'+x.href,meta:h}}
 

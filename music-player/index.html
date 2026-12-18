@@ -539,7 +539,7 @@ function audioProv(el,viz){
  el.addEventListener('play',()=>{if(me())setPlaying(true)});
  el.addEventListener('pause',()=>{if(me())setPlaying(false)});
  el.addEventListener('loadedmetadata',()=>{if(me()&&cur()&&isFinite(el.duration)&&!cur().dur){cur().dur=el.duration;renderQueue()}});
- el.addEventListener('error',()=>{if(me()&&el.getAttribute('src')){toast('Could not play this item (unsupported format or the link blocks playback)');setPlaying(false)}});
+ el.addEventListener('error',()=>{if(me()&&el.getAttribute('src')){toast('Could not play this item (unsupported format or the link blocks playback)');setPlaying(false);if(autoPlay&&lastAutoAt&&Date.now()-lastAutoAt<10000)setTimeout(()=>{if(me()&&!S.playing)next(true)},1500)}});
  const prov={load(it){if(viz)ensureCtx();el.src=it.src},play(){if(viz)ensureCtx();return el.play().catch(()=>{})},pause(){el.pause()},seek(t){el.currentTime=t},vol(v){el.volume=v},rate(r){el.defaultPlaybackRate=r;el.playbackRate=r},time(){return el.currentTime||0},dur(){return el.duration||0},stop(){el.pause();el.removeAttribute('src');el.load()}};
  return prov;
 }
@@ -728,7 +728,9 @@ function onEnded(){try{const it=cur();if(it)ls.set('mp_position',JSON.stringify(
  else if(!autoPlay){setPlaying(false);toast('Autoplay is off. Playback stopped.',2200)}
  else next(true)}
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.type!=='eynop:native-ended')return;if(cur())onEnded()});
+let lastAutoAt=0;
 function next(auto){
+ lastAutoAt=auto?Date.now():0;
  const c=cur();
  if(!auto&&c&&c.isList&&active&&active.step&&active.step(1))return;
  if(c&&c.kind==='spotify'&&SP.player&&!auto){SP.player.nextTrack();return}

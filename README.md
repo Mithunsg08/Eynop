@@ -9,6 +9,8 @@
 
 Eynop is a free Android app, installable web app and website that replaces a pile of single-purpose apps: video and music player, voice, video and screen recorder, alarm clock, notes and to-do list, geo camera, image compressor and PDF maker, calculators, unit converter, clipboard manager, storage analyzer, QR scanner, password generator, trackers and games. Most tools work offline, and none needs a sign-up.
 
+- **Home-screen widgets (Android):** Quick Tools, Quick Note, Flashlight, Next Alarm and Daily, in light and dark. No private data, no network.
+- **IndexNow:** `scripts/indexnow.mjs` and the IndexNow workflow tell search engines about changed pages. The public key file is `e8ee74c58b63300c882feeb3fbb9a9f8.txt` in the repository root.
 - **Website and installable web app:** https://eynop.com/
 - **Android app:** download the latest APK from the [Releases](https://github.com/Mithunsg08/eynop/releases) page (the website has an install guide)
 - **iPhone, iPad and computers:** open the web app and use *Add to Home Screen* or your browser's install button

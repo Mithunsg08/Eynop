@@ -10,7 +10,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const S = require('./build-site.js');
-const { HEAD, NAV, FOOT, BASE, N, esc, local, CATS, FD, FDET, NET, FAQ, CATINTRO, PERM_TXT, dataLine, badge, shot, APK, APK_MB, guard, root } = S;
+const { HEAD, NAV, FOOT, BASE, N, NW, esc, local, CATS, FD, FDET, NET, FAQ, CATINTRO, PERM_TXT, dataLine, badge, shot, APK, APK_MB, guard, root } = S;
 const MODIFIED = '2026-12-16';
 const write = (rel, txt) => { const f = path.join(root, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, txt); };
 const catOf = (t) => CATS.find((c) => c.id === t.cat) || { label: 'Tools' };
@@ -123,7 +123,7 @@ function hub() {
 <div class="fbar"><input id="q" type="search" placeholder="Search tools: e.g. compress, alarm, QR, notes" aria-label="Search tools"></div>
 <div class="tools-bar" role="group" aria-label="Filter by category"><button class="chip" aria-pressed="true" data-f="all">All ${N}</button>${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<button class="chip" aria-pressed="false" data-f="${c.id}">${esc(c.label)}</button>`).join('')}</div>
 <p class="fine" id="cnt" aria-live="polite"></p></div>${secs}
-${guard ? `<section class="cat" data-sec><h2 style="margin-top:34px">Android app only</h2><div class="grid3"><a class="tool" href="../features/#${guard.id}"><div class="tx"><h3>${esc(guard.icon)} ${esc(guard.name)}</h3><p>${esc(guard.desc)}</p><span class="bd ok">Android app only</span></div></a></div></section>` : ''}
+${guard ? `<section class="cat" data-sec><h2 style="margin-top:34px">Android app only</h2><div class="grid3"><a class="tool" href="../features/#${guard.id}" data-id="${guard.id}" data-cat="${guard.cat}" data-q="${esc((guard.name + ' ' + guard.desc).toLowerCase())}"><div class="tx"><h3>${esc(guard.icon)} ${esc(guard.name)}</h3><p>${esc(guard.desc)}</p><span class="bd ok">Android app only</span></div></a></div></section>` : ''}
 <div class="cta"><h2>Prefer to carry them all?</h2><p>The Android app is ${APK_MB} MB for all ${N} tools.</p><a class="btn pri" href="../#get-app" style="background:#FFC93C;color:#14213D">Download for Android</a><a class="btn" href="../app/">Open the web app</a></div>
 <div style="height:40px"></div></div></main>
 <script>(function(){var q=document.getElementById('q'),cnt=document.getElementById('cnt'),f='all',cards=[].slice.call(document.querySelectorAll('.tool[data-q]')),secs=[].slice.call(document.querySelectorAll('[data-sec]'));
@@ -135,7 +135,7 @@ q.addEventListener('input',run);[].forEach.call(document.querySelectorAll('[data
 /* ---------- FAQ page ---------- */
 const MORE_FAQ = [
   ['What is Eynop?', `Eynop (everything you need in one place) is a free app and website with ${N} small tools, such as video and music players, a recorder, geo camera, document scanner, notes, alarms, calculators and converters. It needs no account, shows no ads and keeps your data on your device.`],
-  [`How many tools does Eynop have?`, `${N} tools today, listed on the tools page, plus Anti-Theft Guard in the Android app. Each tool has its own page with screenshots, how-to steps and limits.`],
+  [`How many tools does Eynop have?`, `${N} tools today: ${NW} web tools listed on the tools page, plus Anti-Theft Guard, which is in the Android app only. Each web tool has its own page with screenshots, how-to steps and limits.`],
   ['Does Eynop work on iPhone and computers?', 'Yes, in the browser: open the web app and use Add to Home Screen (iPhone) or your browser’s install button (computer). The downloadable Android app adds extras such as alarms, notifications, encrypted storage and Anti-Theft Guard.'],
   ['What is Eynop Flow?', 'Eynop Flow lets compatible tools pass your file straight to the next one, for example scan a page, compress it, change its format and make a PDF, without saving or choosing the file again. The hand-over stays on your device.'],
   ['How can I contact Eynop?', 'Email info@eynop.com. Source code is public to read on GitHub (Mithunsg08/eynop).']
@@ -145,7 +145,7 @@ function faqPage() {
   const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'FAQPage', '@id': url + '#faq', url, name: 'Eynop frequently asked questions', dateModified: MODIFIED, isPartOf: { '@id': BASE + '/#site' }, mainEntity: all.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, ldBreadcrumb([['Eynop', BASE + '/'], ['FAQ', url]])] };
   const body = `<main id="main"><div class="wrap"><div class="ph"><p class="crumb"><a href="../">Eynop</a> › FAQ</p><h1>Questions, <em>answered.</em></h1><p class="lead">Straight answers about price, privacy, offline use, permissions and limits. If something is missing, write to <a href="mailto:info@eynop.com">info@eynop.com</a>.</p></div>
 <section class="pg faqs-wrap">${faqBlock(all)}</section>
-<section class="pg"><h2>Questions about a specific tool</h2><p style="color:var(--muted)">Each of the ${N} tools has its own page with how-to steps, limits and FAQ. <a href="../tools/">Browse all tools</a>.</p></section>
+<section class="pg"><h2>Questions about a specific tool</h2><p style="color:var(--muted)">Each of the ${NW} web tools has its own page with how-to steps, limits and FAQ. <a href="../tools/">Browse all tools</a>.</p></section>
 <div class="cta"><h2>Still curious?</h2><p>Try it: nothing to sign up for.</p><a class="btn pri" href="../app/" style="background:#FFC93C;color:#14213D">Open the web app</a><a class="btn" href="../#get-app">Download for Android</a></div><div style="height:40px"></div></div></main>`;
   return page({ title: 'Eynop FAQ: price, privacy, offline use and permissions', desc: 'Answers about Eynop: is it free, where your data is stored, which tools work offline, permissions, security, accessibility and installing on Android, iPhone and computers.', url, ld }, body, '../');
 }
@@ -166,7 +166,7 @@ ${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<section cla
 function llms() {
   const L = [`# Eynop`, '', `> Eynop (everything you need in one place) is a free app and website with ${N} small, private tools: video and music players, recorder, geo camera, document scanner, notes, alarms, calculators, converters, trackers and games. No account, no ads, data stays on the device. Android app (${APK_MB} MB) plus a web app that works on iPhone and computers.`, '',
     '## Key facts', '', `- Price: free. No account, no sign-up, no advertising.`, `- Privacy: processing happens on the device; Eynop has no server that receives user content. Private data in the Android app is encrypted (AES-256-GCM).`,
-    `- Offline: ${local.filter((t) => t.net === 'offline').length} of ${N} tools work fully offline; others (streaming, weather, speed test, downloads) use the internet for those parts.`, `- Eynop Flow: compatible tools pass a file straight to the next tool on the device.`, `- Contact: info@eynop.com. Source is public to read (all rights reserved): https://github.com/Mithunsg08/eynop`, '', '## Main pages', '',
+    `- Offline: ${local.filter((t) => t.net === 'offline').length} of ${N} tools work fully offline; others (streaming, weather, speed test, downloads) use the internet for those parts.`, `- Eynop Flow: compatible tools pass a file straight to the next tool on the device.`, `- Widgets (Android): Quick Tools, Quick Note, Flashlight, Next Alarm and Daily home-screen widgets. No private data, no network.`, `- Contact: info@eynop.com. Source is public to read (all rights reserved): https://github.com/Mithunsg08/eynop`, '', '## Main pages', '',
     `- [Home](${BASE}/): overview, Eynop Flow, storage calculator, comparisons`, `- [All tools](${BASE}/tools/): searchable list of every tool`, `- [Features](${BASE}/features/): screenshots and details`, `- [Eynop Flow](${BASE}/eynop-flow/): pass a file between tools`, `- [Eynop Alarm Reminders](${BASE}/eynop-alarm-reminders/): one reminder system across tools`, `- [FAQ](${BASE}/faq/): price, privacy, offline, permissions`, `- [Privacy](${BASE}/privacy/): what is stored and what is sent`, `- [Security](${BASE}/security/): safeguards and their limits`, `- [About](${BASE}/about/)`, '', '## Tools', ''];
   for (const c of CATS) { const ts = local.filter((t) => t.cat === c.id); if (!ts.length) continue; L.push(`### ${c.label}`, ''); ts.forEach((t) => L.push(`- [${t.name}](${BASE}/tools/${t.id}/): ${stripDot(t.desc)}. ${NET[t.net][0]}.`)); L.push(''); }
   L.push('## Optional', '', `- [Sitemap](${BASE}/sitemap.xml)`, `- [Full text for AI assistants](${BASE}/llms-full.txt)`, '');

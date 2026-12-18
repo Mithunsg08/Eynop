@@ -6,7 +6,7 @@ fs.mkdirSync(out, { recursive: true });
 /* Website-only content stays out of the APK: marketing video and music (assets), screenshots, the web tool listing, features and FAQ pages, sitemap, test output. This keeps the app small. */
 const skip = new Set(['native', 'node_modules', 'dashboard', 'signing', 'og', 'scripts', 'assets', 'screenshots', 'tools', 'features', 'faq', 'sitemap', 'benchmarks', 'test-results']);
 for (const name of fs.readdirSync(src)) {
-  if (skip.has(name) || name.startsWith('.')) continue;
+  if (/^[a-f0-9]{32}\.txt$/.test(name) || skip.has(name) || name.startsWith('.')) continue;
   const p = path.join(src, name), st = fs.statSync(p);
   if (st.isDirectory()) fs.cpSync(p, path.join(out, name), { recursive: true });
   else if (/\.(js|json|css|png|svg|webmanifest)$/.test(name)) fs.copyFileSync(p, path.join(out, name));

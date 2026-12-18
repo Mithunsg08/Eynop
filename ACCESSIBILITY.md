@@ -21,7 +21,7 @@ The tests read the browser's accessibility tree and live-region text. That shows
 - **Video Player**: icon buttons named with state (Play/Pause, Mute/Unmute, Full screen), `aria-pressed` for captions and loop, sliders speak time and volume, toasts are live regions, playback errors are alerts, controls reveal on keyboard focus, and the Captions dialog lists caption tracks found in the video so one can be chosen.
 - **Games and canvas**: Spin Wheel's canvas is an image whose text lists every option; Compass speaks its heading once it settles and its manual slider reports direction; Cyber Rush announces start, pause, resume, crash, level clear, garage and 25% progress, and its 3D view has a text description of the controls.
 
-## Last audit results (48 web tools)
+## Last audit results (48 web tools; Anti-Theft Guard is the 49th tool and is Android-only)
 - axe: no serious or critical findings. Two moderate remain: `heading-order` in Emulsion and `region` in Earth Zip Code.
 - Targets under 24px: none. Six controls are between 24 and 43px (above the WCAG 2.2 minimum, below the 44px design target).
 - Reduced motion: no looping animation remains. Cyber Rush, Dice Roller and Spin Wheel keep their motion on purpose because it is the tool.

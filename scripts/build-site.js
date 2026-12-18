@@ -23,7 +23,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const NET = { offline: ['Works offline', 'ok'], partial: ['Partly online', 'mid'], online: ['Needs internet', 'net'] };
 const missing = local.filter((t) => !FD[t.id] || !fs.existsSync(path.join(root, 'screenshots', t.id + '.webp')));
 if (missing.length) { console.error('Missing features/screenshot for: ' + missing.map((t) => t.id).join(', ')); process.exit(1); }
-const N = local.length;
+/* N = every Eynop tool: the web tools plus the app-only Anti-Theft Guard (OpsReveal is an external link and is not counted). NW = tools that have their own web page. */
+const NW = local.length, N = local.length + ALL.filter((t) => t.appOnly).length;
 
 const FONT = `<style>@font-face{font-family:"Geist";src:url(%fonts%fonts/geist-latin-ext.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:%EXT%}@font-face{font-family:"Geist";src:url(%fonts%fonts/geist-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:%LAT%}</style>`.replace('%EXT%', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF').replace('%LAT%', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD');
 /* Look: themes and fonts come from the app (app/app.js) so the website and the app always match. Sand + Lora is the default.
@@ -218,6 +219,7 @@ const FAQ = [
   ['What happens if I forget my password?', 'It cannot be recovered, by design: nobody, including us, can open the encrypted data. You can erase it and start fresh, or restore an encrypted backup with that backup’s own password.'],
   ['Is Eynop security-certified?', 'No. It uses safeguards such as a Content Security Policy, blocked cleartext traffic, disabled Android backup, Android Keystore encryption, encrypted backups, dependency audits and source checks, all verified automatically. That is not a certification or an independent audit, and SECURITY.md lists the limits.'],
   ['What is Anti-Theft Guard?', 'An Android-app-only tool. It alerts you with a loud alarm if it senses the charger being unplugged or the phone being snatched. It is an alert only: Eynop does not promise to protect your phone, and it cannot stop a restart or power-off.'],
+  ['Does Eynop have home-screen widgets?', 'Yes, on Android. There are five: Quick Tools, Quick Note, Flashlight, Next Alarm and Daily. They open a tool with one tap, show no private data and use no network. Touch and hold your home screen, choose Widgets, then Eynop.'],
   ['Does it work offline?', `Yes, most of the ${N} tools do. Each tool shows whether it works offline, partly online or needs internet.`],
   ['What permissions does the Android app ask for, and why?', 'Only what a tool needs, when you use it: camera and microphone for recording and scanning, location for Geo Camera and Compass, notifications and exact alarms for reminders, and media access for the player. The Storage Analyzer can use Android’s All files access, which stays off until you switch it on in Android settings. The privacy page lists every permission.'],
   ['Can the Clipboard Manager save everything I copy in the background?', 'Not in the background. Android 10 and later, and browsers, only let an app read the clipboard while it is open on screen. If you choose Allow all access, Eynop saves your last 1000 copies whenever the tool is open or you return to it. If you copy several things in a row elsewhere, only the latest one is picked up. Choose Only paste manually if you prefer to decide each time.'],
@@ -239,11 +241,11 @@ function home() {
     { '@type': 'WebPage', '@id': BASE + '/#page', url: BASE + '/', name: `Eynop: free all-in-one tools app for Android and web`, dateModified: '2026-12-16', speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#what-is h2', '#what-is .ans'] }, isPartOf: { '@id': BASE + '/#site' }, about: { '@id': BASE + '/#org' }, breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Eynop', item: BASE + '/' }] } },
     { '@type': 'HowTo', name: 'How to install Eynop', description: 'Install Eynop on Android, iPhone or a computer.', totalTime: 'PT2M', step: [{ '@type': 'HowToStep', name: 'Download', text: 'On Android, download Eynop.apk from the Get the app section. On iPhone or a computer, open the web app.', url: BASE + '/#get-app' }, { '@type': 'HowToStep', name: 'Install', text: 'Allow installs from your browser once and tap Install on Android, or choose Add to Home Screen (iPhone) or your browser install button (computer).' }, { '@type': 'HowToStep', name: 'Open a tool', text: 'Pick any tool. Most work offline. Private data in the Android app is encrypted on your device.' }] },
     { '@type': 'SoftwareApplication', name: 'Eynop', softwareVersion: '1.0', operatingSystem: 'Android', applicationCategory: 'UtilitiesApplication', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, downloadUrl: APK, image: BASE + '/og/eynop.jpg', description: `One free app with ${N} private tools: video and music player, recorder, alarm clock, notes, geo camera, converters, calculators and an Anti-Theft Guard.` },
-    { '@type': 'ItemList', name: 'Eynop tools', numberOfItems: N, itemListElement: ldTools },
+    { '@type': 'ItemList', name: 'Eynop tools', numberOfItems: NW, itemListElement: ldTools },
     { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
   ] };
   const hero = ['video-player', 'music-player', 'geo-camera'].map((id) => local.find((t) => t.id === id)).filter(Boolean);
-  const grid = local.map((t) => `<a class="tool" href="tools/${t.id}/" data-id="${t.id}" data-cat="${t.cat}" data-q="${esc((t.name + ' ' + t.desc).toLowerCase())}"><div class="im">${shot(t, '')}</div><div class="tx"><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${badge(t)}</div></a>`).join('');
+  const grid = local.map((t) => `<a class="tool" href="tools/${t.id}/" data-id="${t.id}" data-cat="${t.cat}" data-q="${esc((t.name + ' ' + t.desc).toLowerCase())}"><div class="im">${shot(t, '')}</div><div class="tx"><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${badge(t)}</div></a>`).join('') + (guard ? `<a class="tool" href="features/#${guard.id}" data-id="${guard.id}" data-cat="${guard.cat}" data-q="${esc((guard.name + ' ' + guard.desc).toLowerCase())}"><div class="im" style="display:grid;place-items:center;font-size:3rem">${guard.icon}</div><div class="tx"><h3>${esc(guard.name)}</h3><p>${esc(guard.desc)}</p><span class="bd ok">Android app only</span></div></a>` : '');
   const chips = `<button class="chip" aria-pressed="true" data-f="all">All ${N}</button>` + CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<button class="chip" aria-pressed="false" data-f="${c.id}">${esc(c.label)}</button>`).join('');
   return HEAD({ title: `Eynop: free all-in-one tools app for Android and web`, desc: `Eynop puts ${N} free, private tools in one app: players, recorder, scanner, notes, alarms and converters. Eynop Flow passes files between tools. No account, no ads.`, url: BASE + '/', up: '', ld }) + NAV('', '') + `
 <main id="main">
@@ -267,6 +269,13 @@ ${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)
 <g class="rider" opacity="0"><circle r="16" fill="#2997ff" opacity=".3"/><circle r="6" fill="#fff"/></g></svg>
 <div class="step" aria-live="polite"><b></b><p></p></div><span class="cnt" aria-hidden="true">01 / 05</span></div></section>
 
+<section id="widgets"><div class="wrap"><div class="sh" data-reveal><h2>Eynop Widgets.</h2><p>Your tools on the home screen, one tap away.</p></div>
+<div class="ap-bento">
+<div class="a dk-t" data-reveal><div><span class="k">Quick Tools</span><h3>Eight tools in one glance.</h3><p>A grid of Scan, Notes, Alarm, Light, Focus, Water, Habits and Video. Tap a tile and the tool opens straight away.</p></div></div>
+<div class="b" data-reveal style="--i:1"><div><span class="k">Five widgets</span><h3>Pick your size.</h3></div><span class="big">5</span><p style="margin:0">Quick Tools, Quick Note, Flashlight, Next Alarm and Daily.</p></div>
+<div class="c" data-reveal><div><span class="k">Flashlight and Next Alarm</span><h3>Act without opening the app.</h3><p>Turn the torch on or off with one tap, and see your next alarm at a glance.</p></div></div>
+<div class="d" data-reveal style="--i:1"><div><span class="k">Private</span><h3>No data, no network.</h3><p>Widgets show only a clock, tool shortcuts and your next alarm time. They follow your phone’s light or dark mode.</p></div></div>
+</div><p class="fine" style="text-align:center;margin-top:18px">Android app only. Touch and hold your home screen, choose Widgets, then Eynop.</p></div></section>
 <section id="alarm-reminders"><div class="wrap"><div class="sh" data-reveal><h2>Eynop Alarm Reminders.</h2><p>One reminder system across your habits, water, breathing, to-dos and spending.</p></div>
 <div class="ap-bento">
 <div class="a dk-t" data-reveal><div><span class="k">Rings like an alarm</span><h3>A nudge you can’t miss.</h3><p>Set a reminder inside the tool you are using. Keep it as a quiet notification, or let it ring like an alarm with Snooze and Stop.</p></div><a class="btn pri" href="eynop-alarm-reminders/">See how it compares</a></div>
@@ -428,7 +437,7 @@ function detail(t) {
 /* ---------------- features page ---------------- */
 function features() {
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'ItemList', name: 'Eynop tools and their features', numberOfItems: N, itemListElement: local.map((t, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'SoftwareApplication', name: t.name, url: BASE + '/' + t.id + '/', description: t.desc, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Android, iOS, Web', image: BASE + '/screenshots/' + t.id + '.webp', featureList: FD[t.id], offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } })) },
+    { '@type': 'ItemList', name: 'Eynop tools and their features', numberOfItems: NW, itemListElement: local.map((t, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'SoftwareApplication', name: t.name, url: BASE + '/' + t.id + '/', description: t.desc, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Android, iOS, Web', image: BASE + '/screenshots/' + t.id + '.webp', featureList: FD[t.id], offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } })) },
     { '@type': 'CollectionPage', name: 'Eynop features', dateModified: '2026-12-08', url: BASE + '/features/', description: `Screenshots and features of all ${N} Eynop tools.`, isPartOf: { '@id': BASE + '/#site' } },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Eynop', item: BASE + '/' }, { '@type': 'ListItem', position: 2, name: 'Features', item: BASE + '/features/' }] }
   ] };
@@ -447,7 +456,7 @@ ${body}${guardCard}</div></main>` + FOOT('../') + `<script src="../track-config.
 fs.mkdirSync(path.join(root, 'features'), { recursive: true });
 fs.writeFileSync(path.join(root, 'index.html'), home());
 fs.writeFileSync(path.join(root, 'features/index.html'), features());
-module.exports = { HEAD, NAV, FOOT, BASE, N, esc, local, ALL, CATS, FD, FDET, NET, FAQ, CATINTRO, PERM_TXT, dataLine, badge, shot, crumbLd, APK, APK_MB, CHECKED, guard, root };
+module.exports = { HEAD, NAV, FOOT, BASE, N, NW, esc, local, ALL, CATS, FD, FDET, NET, FAQ, CATINTRO, PERM_TXT, dataLine, badge, shot, crumbLd, APK, APK_MB, CHECKED, guard, root };
 if (require.main === module) console.log('Built index.html and features/index.html for', N, 'tools');
 
 /* ---------------- about page ---------------- */

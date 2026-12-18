@@ -29,7 +29,8 @@ counts.app = counts.web + counts.appOnly;
 
 const rules = [
   { file: 'README.md', key: 'app', re: /^(\s*)(\d+)( free, private tools in one app)/m },
-  { file: 'ROADMAP.md', key: 'web', re: /(make the )(\d+)( web tools \(plus)/ },
+  { file: 'ROADMAP.md', key: 'app', re: /(make the )(\d+)( tools \(the )/ },
+  { file: 'ROADMAP.md', key: 'web', re: /( \(the )(\d+)( web tools plus)/ },
   { file: 'ROADMAP.md', key: 'entries', re: /(Anti-Theft Guard, )(\d+)( entries in the registry)/ },
   { file: 'ROADMAP.md', key: 'web', re: /(open all )(\d+)( tools and fail)/ },
 ];

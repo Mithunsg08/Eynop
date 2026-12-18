@@ -1,13 +1,14 @@
 # Eynop
 
-> Eynop (everything you need in one place) is a free app and website with 48 small, private tools: video and music players, recorder, geo camera, document scanner, notes, alarms, calculators, converters, trackers and games. No account, no ads, data stays on the device. Android app (21.9 MB) plus a web app that works on iPhone and computers.
+> Eynop (everything you need in one place) is a free app and website with 49 small, private tools: video and music players, recorder, geo camera, document scanner, notes, alarms, calculators, converters, trackers and games. No account, no ads, data stays on the device. Android app (21.9 MB) plus a web app that works on iPhone and computers.
 
 ## Key facts
 
 - Price: free. No account, no sign-up, no advertising.
 - Privacy: processing happens on the device; Eynop has no server that receives user content. Private data in the Android app is encrypted (AES-256-GCM).
-- Offline: 41 of 48 tools work fully offline; others (streaming, weather, speed test, downloads) use the internet for those parts.
+- Offline: 41 of 49 tools work fully offline; others (streaming, weather, speed test, downloads) use the internet for those parts.
 - Eynop Flow: compatible tools pass a file straight to the next tool on the device.
+- Widgets (Android): Quick Tools, Quick Note, Flashlight, Next Alarm and Daily home-screen widgets. No private data, no network.
 - Contact: info@eynop.com. Source is public to read (all rights reserved): https://github.com/Mithunsg08/eynop
 
 ## Main pages
