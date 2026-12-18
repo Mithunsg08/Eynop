@@ -12,7 +12,7 @@ Plays every video on your phone, live TV and streaming links.
 Features:
 - Plays videos from your device: import files or whole folders, remembers where you stopped
 - Live TV from 100+ countries with an offline channel list
-- Search YouTube, Twitch, Dailymotion and more, or paste a link
+- Search YouTube, Twitch and more, or paste a link
 - Queue, mini bar, picture-in-picture, screenshots, subtitles, sleep timer, gestures and keyboard shortcuts
 - Lock-screen and headset controls: play/pause, ±10 s seek, previous/next
 

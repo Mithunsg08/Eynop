@@ -399,7 +399,7 @@ html.hey-in .top{justify-content:flex-end}
   <div class="pane" id="pane-add">
    <div class="drop"><i data-i="file" style="width:34px;height:34px;color:var(--a)"></i><b>Drop audio files anywhere</b>
     <p style="font-size:13px;color:var(--mut)">MP3 · MP4 · FLAC · WAV · M4A · OGG · Opus. Saved on your device only.</p>
-    <div class="btns"><button class="chip pri" id="pickFiles"><i data-i="file"></i>Choose files</button><button class="chip" id="pickDir"><i data-i="folder"></i>Folder</button></div></div>
+    <div class="btns"><button class="chip pri" id="pickFiles"><i data-i="file"></i>Choose files</button><button class="chip" id="pickDir"><i data-i="folder"></i>Folder</button><button class="chip" id="refSongs" title="Look for new songs now">↻ Refresh</button></div></div>
    <div class="card"><h3><i data-i="link"></i>Paste a link</h3><p>Direct audio link (MP3, M4A, …) keeps playing in the background.</p>
     <form class="field" id="linkForm"><input type="url" id="linkIn" placeholder="https://…" aria-label="Music link" autocomplete="off"><button class="chip pri" type="submit">Play</button></form>
     <div class="btns" style="justify-content:flex-start"><button class="chip" id="pasteBtn">Paste &amp; play</button></div></div>
@@ -1027,6 +1027,13 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||e.data.ty
 /* Android app: also read the phone's songs directly, so they appear even if the app shell sent them before this page was ready */
 async function pullPhoneSongs(ask){try{const n=window.parent&&window.parent!==window&&window.parent.HeyNative;if(!n||!n.isNative||!n.hasMedia)return;let ok=await n.has('audio');if(!ok&&ask)ok=await n.ensure('audio');if(!ok)return;const items=await n.scan('audio');window.dispatchEvent(new MessageEvent('message',{origin:location.origin,data:{type:'eynop:native-audio',items}}))}catch(e){}}
 setTimeout(()=>pullPhoneSongs(false),900);
+/* Newest songs first. Look for new songs every 2 minutes and on demand. */
+let refAt=0;
+async function refreshSongs(manual){const before=S.q.length;await pullPhoneSongs(false);refAt=Date.now();sortMode==='manual'||sortLib();renderQueue();if(manual){const n=S.q.length-before;toast(n>0?n+' new song'+(n>1?'s':'')+' found':'Up to date — newest songs are on top',2600)}}
+$('#refSongs').onclick=()=>refreshSongs(true);
+setInterval(()=>{if(!document.hidden)refreshSongs(false)},120000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-refAt>120000)refreshSongs(false)});
+
 let dc=0;const dropEl=$('#drop');
 addEventListener('dragenter',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){dc++;dropEl.classList.add('on')}});
 addEventListener('dragleave',()=>{dc=Math.max(0,dc-1);if(!dc)dropEl.classList.remove('on')});

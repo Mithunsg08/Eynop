@@ -13,6 +13,7 @@
 
   /* ---------- themes (white and black by default) ---------- */
   var THEMES = [
+    { id: 'premium',  name: 'Premium',  tone: 'light', bg: '#F5F5F7', panel: '#FFFFFF', panel2: '#EDEDF0', ink: '#1D1D1F', muted: '#6E6E73', line: '#E3E3E8', accent: '#0071E3', accentInk: '#FFFFFF' },
     { id: 'light',    name: 'Light',    tone: 'light', bg: '#FFFFFF', panel: '#F5F5F7', panel2: '#ECECF0', ink: '#1D1D1F', muted: '#5A5A5E', line: '#D2D2D7', accent: '#0071E3', accentInk: '#FFFFFF' },
     { id: 'paper',    name: 'Paper',    tone: 'light', bg: '#FFFFFF', panel: '#FFFFFF', panel2: '#F4F4F4', ink: '#000000', muted: '#5E5E5E', line: '#E6E6E6', accent: '#000000', accentInk: '#FFFFFF' },
     { id: 'dark',     name: 'Dark',     tone: 'dark',  bg: '#000000', panel: '#1C1C1E', panel2: '#2C2C2E', ink: '#F5F5F7', muted: '#A1A1A6', line: '#38383A', accent: '#0A84FF', accentInk: '#FFFFFF' },
@@ -45,12 +46,17 @@
   function get(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
 
-  var PREFS = Object.assign({ theme: 'sand', font: 'lora', layout: 'grid', density: 'spacious', scale: 'default', desc: true, text: false, resume: true }, get('eynop.prefs.v2', {}));
+  var STORED0 = get('eynop.prefs.v2', {});
+  var PREFS = Object.assign({ theme: 'auto', font: 'inter', look: 'premium', layout: 'grid', density: 'spacious', scale: 'default', desc: true, text: false, resume: true }, get('eynop.prefs.v2', {}));
   /* people who never chose a tile size were on 'comfortable', which felt tight: they move to the roomier 'spacious' once; anyone can switch back in Settings */
   if (!PREFS.densityV2) { if (PREFS.density === 'comfortable') PREFS.density = 'spacious'; PREFS.densityV2 = true; }
   var SCALES = { 'default': 1, large: 1.12, larger: 1.25 };
   /* new default look: Sand with Lora. People who were still on the old defaults (system theme, Geist) move over once; anyone can change it in Settings */
-  if (!PREFS.designSandV1) { if (PREFS.theme === 'auto') PREFS.theme = 'sand'; if (PREFS.font === 'geist') PREFS.font = 'lora'; PREFS.designSandV1 = 1; PREFS.themeAutoV1 = 1; put('eynop.prefs.v2', PREFS); }
+  if (!PREFS.designSandV1 && !(STORED0.theme === undefined && STORED0.font === undefined)) { if (PREFS.theme === 'auto') PREFS.theme = 'sand'; if (PREFS.font === 'geist') PREFS.font = 'lora'; PREFS.designSandV1 = 1; PREFS.themeAutoV1 = 1; put('eynop.prefs.v2', PREFS); }
+  /* premium look (the website design) is the new default. People still on the earlier warm defaults (Sand + Lora) move over once and can switch back with Design > Classic; anyone who picked their own theme or font keeps it. */
+  var LOOKS = { premium: { theme: 'auto', font: 'inter', density: 'spacious' }, classic: { theme: 'sand', font: 'lora', density: 'spacious' } };
+  if (!PREFS.designPremiumV1) { var fresh = STORED0.theme === undefined && STORED0.font === undefined; PREFS.look = (fresh || (PREFS.theme === 'sand' && PREFS.font === 'lora')) ? 'premium' : 'classic'; if (PREFS.look === 'premium') { PREFS.theme = 'auto'; PREFS.font = 'inter'; } PREFS.designPremiumV1 = 1; put('eynop.prefs.v2', PREFS); }
+  if (PREFS.look !== 'premium' && PREFS.look !== 'classic') PREFS.look = 'premium';
   if (PREFS.theme !== 'auto' && !themeById[PREFS.theme]) PREFS.theme = 'auto';
   var LAYOUT = get('eynop.layout.v1', { order: [], hidden: [] });
   var RECENT = get('eynop.recent.v1', []);
@@ -127,7 +133,7 @@
   /* ---------- theme + preferences ---------- */
   function resolveTheme() {
     if (PREFS.theme !== 'auto') return themeById[PREFS.theme];
-    return themeById[window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'];
+    return themeById[window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'premium'];
   }
   function applyTheme() {
     var t = resolveTheme(), s = document.documentElement.style;
@@ -137,6 +143,8 @@
     s.setProperty('--app-font', curFont().stack);
     document.documentElement.setAttribute('data-font', PREFS.font);
     document.documentElement.setAttribute('data-theme', PREFS.theme);
+    document.documentElement.setAttribute('data-look', PREFS.look);
+    document.body && document.body.setAttribute('data-look', PREFS.look);
     try { Object.keys(frames).forEach(function (k) { pushTheme(byId[k], frames[k]); }); } catch (e) { /* frames not ready yet */ }
     document.documentElement.setAttribute('data-tone', t.tone);
     var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', t.bg);
@@ -178,7 +186,10 @@
   document.querySelectorAll('.seg').forEach(function (s) {
     s.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      PREFS[s.getAttribute('data-pref')] = b.getAttribute('data-v'); savePrefs(); applyPrefs();
+      var key = s.getAttribute('data-pref'), val = b.getAttribute('data-v');
+      PREFS[key] = val;
+      if (key === 'look' && LOOKS[val]) { PREFS.theme = LOOKS[val].theme; PREFS.font = LOOKS[val].font; PREFS.density = LOOKS[val].density; renderThemes(); renderFonts(); }
+      savePrefs(); applyPrefs();
     });
   });
   $('optDesc').addEventListener('change', function (e) { PREFS.desc = e.target.checked; savePrefs(); applyPrefs(); });
@@ -881,7 +892,7 @@
     $('actions').hidden = !inTool;
     $('newTab').hidden = !!NATIVE.isNative;
     document.body.classList.toggle('in-tool', inTool);
-    if (!inTool) document.body.classList.remove('fs-video');
+    if (!inTool) { if (document.body.classList.contains('fs-video') && NATIVE.hasScreen) { try { NATIVE.screenImmersive(false).catch(function () {}); NATIVE.screenOrientation('reset').catch(function () {}); } catch (e) { /* ignore */ } } document.body.classList.remove('fs-video'); }
     flClose(); if (inTool) flShow();
   }
   function openTool(t) {

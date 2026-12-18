@@ -576,3 +576,22 @@ body[data-density=spacious] .note{margin-top:20px;padding:16px 18px}
 .sheet-body .grp{scroll-margin-top:150px}
 
 body.fs-video .top,body.fs-video .fl,body.fs-video .fl-pop{display:none!important}body.in-tool.fs-video .frames{inset:0}
+
+/* ===== Premium look (default): the Eynop website design, applied to the app. Classic (data-look=classic) keeps the earlier warm style. ===== */
+html[data-look=premium] body{font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
+html[data-look=premium] .home{background:var(--bg)}
+html[data-look=premium] .home-hello{color:var(--muted);letter-spacing:.12em;font-weight:600}
+html[data-look=premium] .home-title{font-weight:800;letter-spacing:-.055em;font-size:clamp(2.6rem,9vw,3.8rem)}
+html[data-look=premium] .top{background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+html[data-look=premium] .searchbox{height:54px;border-radius:999px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -20px rgba(0,0,0,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-look=premium] .chip-btn{border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+html[data-look=premium] .chip-btn[aria-pressed=true],html[data-look=premium] .cats .chip-btn[aria-selected=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+html[data-look=premium] .btn{border-radius:999px;font-weight:650;box-shadow:none}
+html[data-look=premium] .note{border-radius:24px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+html[data-look=premium] .tool{border-radius:28px;background:var(--panel);border:0;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -26px rgba(0,0,0,.30)}
+html[data-look=premium] .tool:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 28px 54px -26px rgba(0,0,0,.38)}
+html[data-look=premium] .tool .name,html[data-look=premium] .tool h3{font-weight:750;letter-spacing:-.025em}
+html[data-look=premium] .ico{border-radius:20px;box-shadow:none}
+html[data-theme=dark][data-look=premium] .tool,html[data-tone=dark][data-look=premium] .tool{box-shadow:inset 0 0 0 1px var(--line)}
+html[data-look=premium] .sheet,html[data-look=premium] .sheet-panel{border-radius:28px 28px 0 0}
+html[data-look=premium] .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}

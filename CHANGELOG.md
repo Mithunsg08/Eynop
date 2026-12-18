@@ -4,6 +4,13 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
+### Widgets, Premium design, smaller APK
+- Five new Apple-style home-screen widgets (light and dark follow the phone, no private data, no network): Quick Tools (4x2 grid), Quick Note, Flashlight toggle, Next Alarm and Daily (Water, Habits, Breathe). The Clock widget got the same look.
+- New default look "Premium" (the website design: Inter, clean white or dark cards, blue accent) for the app and every tool. Settings > Design > Classic brings back the earlier warm Sand look; people who picked their own theme or font keep it.
+- Video Player: Dailymotion removed (it did not play) from the app and the website. Leaving full screen now returns the app to portrait.
+- Video Player and Music Player: newest first, refresh every 2 minutes, plus a Refresh button.
+- The Android app bundle no longer includes the website-only files (marketing video and music, screenshots, tools and feature pages), so the APK is much smaller. Size to be confirmed from the CI build.
+
 ### Marketing video
 - `assets/video/eynop-first-marketing.mp4`: rebuilt in an Apple-style with HyperFrames: 45 seconds, real recordings of the app on device mockups, big calm type, and the original soundtrack (`assets/music/eynop-theme.mp3`). The editable project is in `scripts/video/`.
 

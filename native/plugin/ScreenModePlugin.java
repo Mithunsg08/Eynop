@@ -25,9 +25,23 @@ public class ScreenModePlugin extends Plugin {
       call.resolve();
     });
   }
+  /** Modes: landscape, portrait (locked), reset (back to portrait now, then follow the phone's auto-rotate), auto. */
   @PluginMethod public void orientation(PluginCall call) {
-    String m = call.getString("mode", "auto");
-    final int o = "landscape".equals(m) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : "portrait".equals(m) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
-    getActivity().runOnUiThread(() -> { try { getActivity().setRequestedOrientation(o); } catch (Exception ignored) { } call.resolve(); });
+    final String m = call.getString("mode", "auto");
+    getActivity().runOnUiThread(() -> {
+      try {
+        if ("reset".equals(m)) {
+          getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
+          /* A short moment in portrait, then let the phone's rotation setting decide again. */
+          new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            try { getActivity().setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED); } catch (Exception ignored) { }
+          }, 900);
+        } else {
+          int o = "landscape".equals(m) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE : "portrait".equals(m) ? ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
+          getActivity().setRequestedOrientation(o);
+        }
+      } catch (Exception ignored) { }
+      call.resolve();
+    });
   }
 }

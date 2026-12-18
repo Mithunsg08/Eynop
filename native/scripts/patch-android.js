@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), cp = require('child_process');
 const root = path.resolve(__dirname, '../android');
 const pkgDir = path.join(root, 'app/src/main/java/com/eynop/app');
 fs.mkdirSync(pkgDir, { recursive: true });
-for (const f of ['MediaLibraryPlugin.java', 'SaveJobs.java', 'SaveRetryReceiver.java', 'StorageAccessPlugin.java', 'ClipboardQueuePlugin.java', 'ClipCaptureActivity.java', 'SecureStoragePlugin.java', 'ChargeGuardService.java', 'ChargeGuardPlugin.java', 'ChargeGuardBootReceiver.java', 'AppLockPlugin.java', 'GuardAdminReceiver.java', 'EynopWidget.java', 'PlaybackService.java', 'MainActivity.java', 'UpdateWorker.java', 'HeyAlarmPlugin.java', 'AlarmScheduler.java', 'AlarmReceiver.java', 'AlarmActionReceiver.java', 'AlarmBootReceiver.java', 'AlarmRingingService.java', 'AlarmRingActivity.java', 'ScreenRecordPlugin.java', 'ScreenRecordService.java', 'KeepAliveService.java', 'ClipWatchService.java', 'ClipRestartReceiver.java', 'FlashlightService.java', 'FlashlightPlugin.java', 'ScreenModePlugin.java'])
+for (const f of ['MediaLibraryPlugin.java', 'SaveJobs.java', 'SaveRetryReceiver.java', 'StorageAccessPlugin.java', 'ClipboardQueuePlugin.java', 'ClipCaptureActivity.java', 'SecureStoragePlugin.java', 'ChargeGuardService.java', 'ChargeGuardPlugin.java', 'ChargeGuardBootReceiver.java', 'AppLockPlugin.java', 'GuardAdminReceiver.java', 'EynopWidget.java', 'EynopToolsWidget.java', 'EynopNoteWidget.java', 'EynopTorchWidget.java', 'EynopAlarmWidget.java', 'EynopDailyWidget.java', 'PlaybackService.java', 'MainActivity.java', 'UpdateWorker.java', 'HeyAlarmPlugin.java', 'AlarmScheduler.java', 'AlarmReceiver.java', 'AlarmActionReceiver.java', 'AlarmBootReceiver.java', 'AlarmRingingService.java', 'AlarmRingActivity.java', 'ScreenRecordPlugin.java', 'ScreenRecordService.java', 'KeepAliveService.java', 'ClipWatchService.java', 'ClipRestartReceiver.java', 'FlashlightService.java', 'FlashlightPlugin.java', 'ScreenModePlugin.java'])
   fs.copyFileSync(path.resolve(__dirname, '../plugin', f), path.join(pkgDir, f));
 
 const mp = path.join(root, 'app/src/main/AndroidManifest.xml');
@@ -66,27 +66,78 @@ if (!m.includes('ScreenRecordService')) m = m.replace('</application>', '    <se
 if (!m.includes('PlaybackService')) m = m.replace('</application>', '    <service android:name=".PlaybackService" android:exported="false" android:foregroundServiceType="mediaPlayback" />\n    </application>');
 /* Keyboard: resize the WebView so focused inputs stay visible above the on-screen keyboard. */
 m = m.replace(/(<activity\b[^>]*android:name="(?:\.|com\.eynop\.app\.)?MainActivity"[^>]*?)(\s*>)/, (all, head, tail) => head.includes('windowSoftInputMode') ? all : head + ' android:windowSoftInputMode="adjustResize"' + tail);
-/* Home-screen widget: layout, size info and background */
+/* Home-screen widgets (Apple-style): colours, shapes, layouts and provider info. Light and dark follow the phone. */
 (function () {
   const r = path.join(root, 'app/src/main/res');
-  for (const d of ['layout', 'xml', 'drawable']) fs.mkdirSync(path.join(r, d), { recursive: true });
-  fs.writeFileSync(path.join(r, 'drawable/hey_widget_bg.xml'), '<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#F2FFFFFF" /><corners android:radius="22dp" /></shape>\n');
-  fs.writeFileSync(path.join(r, 'drawable/hey_widget_btn.xml'), '<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android"><solid android:color="#F5F5F7" /><corners android:radius="14dp" /></shape>\n');
-  const btn = (id, label) => '    <TextView android:id="@+id/' + id + '" android:layout_width="0dp" android:layout_height="52dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:background="@drawable/hey_widget_btn" android:gravity="center" android:textColor="#000000" android:textSize="12sp" android:text="' + label + '" />\n';
+  for (const d of ['layout', 'xml', 'drawable', 'values', 'values-night']) fs.mkdirSync(path.join(r, d), { recursive: true });
+  const H = '<?xml version="1.0" encoding="utf-8"?>\n';
+  const NS = 'xmlns:android="http://schemas.android.com/apk/res/android"';
+  const colors = (c) => H + '<resources>\n' + Object.keys(c).map((k) => '  <color name="' + k + '">' + c[k] + '</color>').join('\n') + '\n</resources>\n';
+  fs.writeFileSync(path.join(r, 'values/hey_widget_colors.xml'), colors({ hw_card: '#FFFFFF', hw_tile: '#F2F2F7', hw_ink: '#1D1D1F', hw_muted: '#6E6E73', hw_accent: '#0071E3', hw_on: '#0071E3', hw_on_ink: '#FFFFFF' }));
+  fs.writeFileSync(path.join(r, 'values-night/hey_widget_colors.xml'), colors({ hw_card: '#1C1C1E', hw_tile: '#2C2C2E', hw_ink: '#F5F5F7', hw_muted: '#98989D', hw_accent: '#0A84FF', hw_on: '#0A84FF', hw_on_ink: '#FFFFFF' }));
+  const shape = (color, radius) => H + '<shape ' + NS + '><solid android:color="@color/' + color + '" /><corners android:radius="' + radius + 'dp" /></shape>\n';
+  fs.writeFileSync(path.join(r, 'drawable/hey_widget_bg.xml'), shape('hw_card', 26));
+  fs.writeFileSync(path.join(r, 'drawable/hey_widget_on.xml'), shape('hw_on', 26));
+  fs.writeFileSync(path.join(r, 'drawable/hey_widget_btn.xml'), shape('hw_tile', 18));
+  fs.writeFileSync(path.join(r, 'drawable/hey_widget_pill.xml'), shape('hw_tile', 40));
+  const root0 = (id, extra) => H + '<LinearLayout ' + NS + ' android:id="@+id/' + id + '" android:layout_width="match_parent" android:layout_height="match_parent" ' + extra;
+  const tv = (txt, size, color, style, extra) => '<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="' + txt + '" android:textSize="' + size + 'sp" android:textColor="@color/' + color + '"' + (style ? ' android:textStyle="' + style + '"' : '') + ' android:includeFontPadding="false"' + (extra || '') + ' />';
+  /* a tile = emoji over a small label; the whole tile is the tap target */
+  const tile = (id, emoji, label, h) => '    <LinearLayout android:id="@+id/' + id + '" android:layout_width="0dp" android:layout_height="' + (h || 'match_parent') + '" android:layout_weight="1" android:layout_margin="3dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/hey_widget_btn">\n      ' +
+    tv(emoji, 24, 'hw_ink') + '\n      ' + tv(label, 11, 'hw_muted', 'bold', ' android:layout_marginTop="4dp"') + '\n    </LinearLayout>\n';
+  const row = (tiles) => '  <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">\n' + tiles + '  </LinearLayout>\n';
+  /* Clock + 4 buttons */
   fs.writeFileSync(path.join(r, 'layout/hey_widget.xml'),
-    '<?xml version="1.0" encoding="utf-8"?>\n<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/hw_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="14dp" android:background="@drawable/hey_widget_bg">\n' +
+    root0('hw_root', 'android:orientation="vertical" android:padding="14dp" android:background="@drawable/hey_widget_bg">\n') +
     '  <LinearLayout android:id="@+id/hw_clock" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">\n' +
-    '    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="h:mm" android:format24Hour="HH:mm" android:textColor="#000000" android:textSize="38sp" android:textStyle="bold" />\n' +
-    '    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE, d MMMM" android:format24Hour="EEEE, d MMMM" android:textColor="#515154" android:textSize="14sp" />\n' +
-    '  </LinearLayout>\n  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp">\n' +
-    btn('hw_notes', '\uD83D\uDCDD&#10;Notes') + btn('hw_timer', '\u23F1&#10;Focus') + btn('hw_alarm', '\u23F0&#10;Alarm') + btn('hw_scan', '\uD83D\uDCC4&#10;Scan') +
+    '    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="h:mm" android:format24Hour="HH:mm" android:textColor="@color/hw_ink" android:textSize="40sp" android:textStyle="bold" android:includeFontPadding="false" />\n' +
+    '    <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE, d MMMM" android:format24Hour="EEEE, d MMMM" android:textColor="@color/hw_muted" android:textSize="14sp" android:layout_marginTop="2dp" />\n' +
+    '  </LinearLayout>\n  <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:layout_marginTop="8dp">\n' +
+    tile('hw_notes', '\uD83D\uDCDD', 'Notes') + tile('hw_timer', '\u23F1', 'Focus') + tile('hw_alarm', '\u23F0', 'Alarm') + tile('hw_scan', '\uD83D\uDCC4', 'Scan') +
     '  </LinearLayout>\n</LinearLayout>\n');
-  fs.writeFileSync(path.join(r, 'xml/hey_widget_info.xml'),
-    '<?xml version="1.0" encoding="utf-8"?>\n<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" android:minWidth="250dp" android:minHeight="110dp" android:targetCellWidth="4" android:targetCellHeight="2" android:updatePeriodMillis="0" android:resizeMode="horizontal" android:widgetCategory="home_screen" android:initialLayout="@layout/hey_widget" />\n');
+  /* Quick Tools 4x2 */
+  fs.writeFileSync(path.join(r, 'layout/hey_widget_tools.xml'),
+    root0('ht_root', 'android:orientation="vertical" android:padding="10dp" android:background="@drawable/hey_widget_bg">\n') +
+    row(tile('ht_scan', '\uD83D\uDCC4', 'Scan') + tile('ht_notes', '\uD83D\uDCDD', 'Notes') + tile('ht_alarm', '\u23F0', 'Alarm') + tile('ht_torch', '\uD83D\uDD26', 'Light')) +
+    row(tile('ht_timer', '\u23F1', 'Focus') + tile('ht_water', '\uD83D\uDCA7', 'Water') + tile('ht_habits', '\u2705', 'Habits') + tile('ht_video', '\uD83C\uDFAC', 'Video')) +
+    '</LinearLayout>\n');
+  /* Quick Note pill */
+  fs.writeFileSync(path.join(r, 'layout/hey_widget_note.xml'),
+    root0('hn_root', 'android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp" android:background="@drawable/hey_widget_bg">\n') +
+    '  <LinearLayout android:id="@+id/hn_note" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center_vertical" android:paddingStart="16dp" android:background="@drawable/hey_widget_pill">\n    ' +
+    tv('\uD83D\uDCDD', 18, 'hw_ink') + '\n    ' + tv('Write a note\u2026', 16, 'hw_muted', null, ' android:layout_marginStart="10dp"') + '\n  </LinearLayout>\n' +
+    '  <TextView android:id="@+id/hn_scan" android:layout_width="44dp" android:layout_height="match_parent" android:layout_marginStart="8dp" android:gravity="center" android:text="\uD83D\uDCC4" android:textSize="20sp" android:background="@drawable/hey_widget_pill" />\n' +
+    '  <TextView android:id="@+id/hn_alarm" android:layout_width="44dp" android:layout_height="match_parent" android:layout_marginStart="8dp" android:gravity="center" android:text="\u23F0" android:textSize="20sp" android:background="@drawable/hey_widget_pill" />\n' +
+    '</LinearLayout>\n');
+  /* Daily check-in */
+  fs.writeFileSync(path.join(r, 'layout/hey_widget_daily.xml'),
+    root0('hd_root', 'android:orientation="horizontal" android:padding="8dp" android:background="@drawable/hey_widget_bg">\n') +
+    tile('hd_water', '\uD83D\uDCA7', 'Water') + tile('hd_habits', '\u2705', 'Habits') + tile('hd_breathe', '\uD83C\uDF2C', 'Breathe') + '</LinearLayout>\n');
+  /* Flashlight toggle */
+  fs.writeFileSync(path.join(r, 'layout/hey_widget_torch.xml'),
+    root0('hf_root', 'android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp" android:background="@drawable/hey_widget_bg">\n') +
+    '  ' + tv('\uD83D\uDD26', 26, 'hw_ink', null, ' android:id="@+id/hf_icon"') + '\n  ' + tv('Off', 20, 'hw_ink', 'bold', ' android:id="@+id/hf_state" android:layout_marginTop="6dp"') + '\n  ' + tv('Flashlight', 12, 'hw_muted', 'bold', ' android:id="@+id/hf_label"') + '\n</LinearLayout>\n');
+  /* Next alarm */
+  fs.writeFileSync(path.join(r, 'layout/hey_widget_alarm.xml'),
+    root0('ha_root', 'android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp" android:background="@drawable/hey_widget_bg">\n') +
+    '  ' + tv('\u23F0 Next alarm', 12, 'hw_muted', 'bold') + '\n  ' + tv('\u2014', 34, 'hw_ink', 'bold', ' android:id="@+id/ha_time" android:layout_marginTop="6dp"') + '\n  ' + tv('', 14, 'hw_accent', 'bold', ' android:id="@+id/ha_sub" android:layout_marginTop="2dp"') + '\n</LinearLayout>\n');
+  const info = (name, w, h, cw, ch, layout, resize, period) => fs.writeFileSync(path.join(r, 'xml/' + name + '.xml'),
+    H + '<appwidget-provider ' + NS + ' android:minWidth="' + w + 'dp" android:minHeight="' + h + 'dp" android:targetCellWidth="' + cw + '" android:targetCellHeight="' + ch + '" android:updatePeriodMillis="' + (period || 0) + '" android:resizeMode="' + resize + '" android:widgetCategory="home_screen" android:initialLayout="@layout/' + layout + '" android:previewLayout="@layout/' + layout + '" />\n');
+  info('hey_widget_info', 250, 110, 4, 2, 'hey_widget', 'horizontal|vertical');
+  info('hey_widget_tools_info', 250, 110, 4, 2, 'hey_widget_tools', 'horizontal|vertical');
+  info('hey_widget_note_info', 250, 40, 4, 1, 'hey_widget_note', 'horizontal');
+  info('hey_widget_daily_info', 250, 40, 4, 1, 'hey_widget_daily', 'horizontal');
+  info('hey_widget_torch_info', 110, 40, 2, 1, 'hey_widget_torch', 'horizontal|vertical');
+  info('hey_widget_alarm_info', 110, 110, 2, 2, 'hey_widget_alarm', 'horizontal|vertical', 1800000);
 })();
 const alarmComponents = [
   '<activity android:name=".ClipCaptureActivity" android:exported="false" android:excludeFromRecents="true" android:noHistory="true" android:launchMode="singleInstance" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />',
-  '<receiver android:name=".EynopWidget" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/hey_widget_info" /></receiver>',
+  '<receiver android:name=".EynopWidget" android:label="Eynop Clock" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/hey_widget_info" /></receiver>',
+  '<receiver android:name=".EynopToolsWidget" android:label="Eynop Quick Tools" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/hey_widget_tools_info" /></receiver>',
+  '<receiver android:name=".EynopNoteWidget" android:label="Eynop Quick Note" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/hey_widget_note_info" /></receiver>',
+  '<receiver android:name=".EynopDailyWidget" android:label="Eynop Daily" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/hey_widget_daily_info" /></receiver>',
+  '<receiver android:name=".EynopTorchWidget" android:label="Eynop Flashlight" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/hey_widget_torch_info" /></receiver>',
+  '<receiver android:name=".EynopAlarmWidget" android:label="Eynop Next Alarm" android:exported="false"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="android.app.action.NEXT_ALARM_CLOCK_CHANGED" /></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/hey_widget_alarm_info" /></receiver>',
   '<receiver android:name=".GuardAdminReceiver" android:exported="true" android:permission="android.permission.BIND_DEVICE_ADMIN"><meta-data android:name="android.app.device_admin" android:resource="@xml/guard_admin" /><intent-filter><action android:name="android.app.action.DEVICE_ADMIN_ENABLED" /></intent-filter></receiver>',
   '<service android:name=".FlashlightService" android:exported="false" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Keeps the flashlight on with an Off button" /></service>',
   '<service android:name=".ChargeGuardService" android:exported="false" android:directBootAware="true" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Watches the charger and sounds an alarm if it is unplugged" /></service>',
