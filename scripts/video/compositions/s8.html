@@ -1,0 +1,29 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:#fff;font-family:Inter,sans-serif;color:#1d1d1f}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.phone{position:absolute;background:#000;box-shadow:0 0 0 2px #8e8e93,0 0 0 10px #1c1c1e,0 0 0 12px #b9b9bf,0 90px 160px rgba(0,0,0,.30),0 30px 60px rgba(0,0,0,.18)}
+.scr{position:absolute;inset:0;overflow:hidden}
+.scr video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+
+#s8logo{position:absolute;left:810px;top:110px;width:300px;height:300px;border-radius:68px;box-shadow:0 40px 90px rgba(20,33,61,.32),0 12px 30px rgba(20,33,61,.2)}
+#s8wm{top:440px;font-size:250px}
+#s8tg{top:735px;font-size:70px;font-weight:700;color:#6e6e73;letter-spacing:-.035em}
+#s8btn{position:absolute;left:660px;top:850px;width:600px;height:130px;border-radius:65px;background:#1d1d1f;color:#fff;font-weight:700;font-size:62px;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center}
+#s8fr{top:1010px;font-size:34px;font-weight:600;color:#86868b;letter-spacing:0}
+</style>
+<div id="root" data-composition-id="s8" data-width="1920" data-height="1080">
+<img id="s8logo" src="assets/logo.png"><div class="h" id="s8wm">Eynop</div><div class="h" id="s8tg">Everything you need in one place.</div><div id="s8btn">eynop.com</div><div class="h" id="s8fr">Free  ·  Android  ·  Web</div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const E="expo.out",S="power3.out";
+tl.fromTo("#s8logo",{scale:2.2,y:200,opacity:0},{scale:1,y:0,opacity:1,duration:1,ease:"expo.out"},0);
+tl.fromTo("#s8wm",{opacity:0,y:60,filter:"blur(16px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.8,ease:E},.35);
+tl.fromTo("#s8tg",{opacity:0,y:30},{opacity:1,y:0,duration:.7,ease:S},.85);
+tl.fromTo("#s8btn",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.7,ease:"back.out(1.6)"},1.2);
+tl.fromTo("#s8fr",{opacity:0},{opacity:1,duration:.6,ease:S},1.8);
+window.__timelines["s8"]=tl;
+</script>
+</template>

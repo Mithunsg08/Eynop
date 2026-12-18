@@ -1,0 +1,27 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:#000;font-family:Inter,sans-serif;color:#1d1d1f}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.phone{position:absolute;background:#000;box-shadow:0 0 0 2px #8e8e93,0 0 0 10px #1c1c1e,0 0 0 12px #b9b9bf,0 90px 160px rgba(0,0,0,.30),0 30px 60px rgba(0,0,0,.18)}
+.scr{position:absolute;inset:0;overflow:hidden}
+.scr video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+
+.l4{position:absolute;left:150px;font-weight:800;font-size:200px;letter-spacing:-.05em;line-height:.98;color:#f5f5f7}
+#s4a{top:300px}#s4b{top:560px;color:#86868b}
+#s4p{left:1180px;top:60px}
+#s4p{box-shadow:0 0 0 2px #6e6e73,0 0 0 10px #1c1c1e,0 0 0 12px #8e8e93,0 0 120px rgba(120,150,255,.18)}
+</style>
+<div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+<div class="l4" id="s4a">Every<br>video.</div><div class="l4" id="s4b" style="font-size:110px;top:690px;line-height:1.05">Full screen.<br>Any format.</div><div class="phone" id="s4p" style="width:472px;height:1023px;border-radius:87px;"><div class="scr" style="border-radius:87px"><video style="position:absolute;left:0;top:0;width:472px;height:1023px;object-fit:cover" id="s4pv" class="clip" src="assets/player.mp4" muted playsinline data-start="0" data-duration="7.5" data-playback-rate="0.9067"></video></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const E="expo.out",S="power3.out";
+tl.fromTo("#s4p",{x:700,opacity:0},{x:0,opacity:1,duration:1.4,ease:"power4.out"},.2);
+tl.fromTo("#s4a",{opacity:0,x:-60,filter:"blur(14px)"},{opacity:1,x:0,filter:"blur(0px)",duration:.9,ease:E},.1);
+tl.fromTo("#s4b",{opacity:0,y:40},{opacity:1,y:0,duration:.8,ease:S},2.2);
+tl.to("#s4p",{y:-30,scale:1.03,duration:6,ease:"power1.inOut"},1.6);
+window.__timelines["s4"]=tl;
+</script>
+</template>

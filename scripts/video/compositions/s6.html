@@ -1,0 +1,28 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:#ffc83d;font-family:Inter,sans-serif;color:#1d1d1f}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:800;letter-spacing:-.045em;line-height:1;white-space:nowrap}
+.phone{position:absolute;background:#000;box-shadow:0 0 0 2px #8e8e93,0 0 0 10px #1c1c1e,0 0 0 12px #b9b9bf,0 90px 160px rgba(0,0,0,.30),0 30px 60px rgba(0,0,0,.18)}
+.scr{position:absolute;inset:0;overflow:hidden}
+.scr video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+
+.l6{position:absolute;left:130px;font-weight:800;color:#1d1d1f;letter-spacing:-.05em;line-height:.98}
+#s6a{top:260px;font-size:165px}#s6b{top:520px;font-size:120px;font-weight:700;color:#5a4400}
+#s6w{position:absolute;left:1150px;top:40px;width:640px;height:1000px}
+#s6p{left:75px;top:60px}
+</style>
+<div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+<div class="l6" id="s6a">Reminders</div><div class="l6" id="s6b">that ring<br>like an alarm.</div><div id="s6w" data-layout-allow-overflow><div class="phone" id="s6p" style="width:490px;height:1062px;border-radius:91px;transform-origin:60% 78%"><div class="scr" style="border-radius:91px"><video style="position:absolute;left:0;top:0;width:490px;height:1062px;object-fit:cover" id="s6pv" class="clip" src="assets/notes2.mp4" muted playsinline data-start="0" data-duration="7.5" data-playback-rate="0.72"></video></div></div></div>
+</div>
+<script>
+const tl=gsap.timeline({paused:true});
+const E="expo.out",S="power3.out";
+tl.fromTo("#s6a",{opacity:0,x:-60,filter:"blur(14px)"},{opacity:1,x:0,filter:"blur(0px)",duration:.9,ease:E},.1);
+tl.fromTo("#s6b",{opacity:0,y:40},{opacity:1,y:0,duration:.8,ease:S},.9);
+tl.fromTo("#s6p",{y:1000},{y:0,duration:1.5,ease:"power4.out"},.2);
+tl.to("#s6a,#s6b",{opacity:0,duration:.5,ease:S},3.2);
+tl.to("#s6p",{scale:1.8,x:-300,duration:1.6,ease:"power3.inOut"},3.4);
+window.__timelines["s6"]=tl;
+</script>
+</template>
