@@ -288,6 +288,14 @@
    "exception": "Same as eynop_native_alarms: direct-boot alarm schedule, intentionally unencrypted."
   },
   {
+   "pattern": "sharedprefs:eynop_widgets",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "app",
+   "kind": "sharedprefs",
+   "why": "Each home-screen widget's colour, light or dark choice and the list of tool shortcuts it shows. No personal content."
+  },
+  {
    "pattern": "sharedprefs:eynop_flashlight",
    "class": "preferences",
    "encrypted": false,

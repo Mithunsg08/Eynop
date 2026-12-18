@@ -21,18 +21,24 @@ public class EynopTorchWidget extends AppWidgetProvider {
     Intent t = new Intent(c, EynopTorchWidget.class).setAction(ACTION_TOGGLE);
     PendingIntent pi = PendingIntent.getBroadcast(c, 91, t, fl);
     for (int id : ids) {
+      EynopWidgetKit.Look l = EynopWidgetKit.look(c, id);
+      boolean gradient = EynopWidgetKit.pal(c, id) > 0;
+      int bg = !on ? l.bg : (gradient ? R.drawable.hey_wg_light : R.drawable.hey_widget_on);
+      int ink = !on ? l.ink : (gradient ? 0xFF1D1D1F : 0xFFFFFFFF);
+      int muted = !on ? l.muted : (gradient ? 0xFF6E6E73 : 0xFFFFFFFF);
       RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.hey_widget_torch);
-      v.setInt(R.id.hf_root, "setBackgroundResource", on ? R.drawable.hey_widget_on : R.drawable.hey_widget_bg);
-      v.setTextViewText(R.id.hf_icon, on ? "\uD83D\uDD26" : "\uD83D\uDD26");
+      v.setInt(R.id.hf_root, "setBackgroundResource", bg);
+      v.setInt(R.id.hf_icon, "setBackgroundResource", l.glass && !on ? R.drawable.hey_chip_glass : R.drawable.hey_chip_7);
       v.setTextViewText(R.id.hf_state, on ? "On" : "Off");
-      v.setTextColor(R.id.hf_state, c.getResources().getColor(on ? R.color.hw_on_ink : R.color.hw_ink));
-      v.setTextColor(R.id.hf_label, c.getResources().getColor(on ? R.color.hw_on_ink : R.color.hw_muted));
+      v.setTextColor(R.id.hf_state, ink);
+      v.setTextColor(R.id.hf_label, muted);
       v.setOnClickPendingIntent(R.id.hf_root, pi);
       mgr.updateAppWidget(id, v);
     }
   }
 
   @Override public void onUpdate(Context c, AppWidgetManager mgr, int[] ids) { render(c, mgr, ids); }
+  @Override public void onDeleted(Context c, int[] ids) { EynopWidgetKit.clear(c, ids); }
 
   @Override public void onReceive(final Context c, Intent i) {
     super.onReceive(c, i);

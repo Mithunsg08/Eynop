@@ -30,17 +30,9 @@ public class EynopWidget extends AppWidgetProvider {
 
   @Override
   public void onUpdate(Context c, AppWidgetManager mgr, int[] ids) {
-    for (int id : ids) {
-      RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.hey_widget);
-      bind(c, v, R.id.hw_notes, "notes-to-do-list");
-      bind(c, v, R.id.hw_timer, "focus-timer");
-      bind(c, v, R.id.hw_alarm, "alarm-clock");
-      bind(c, v, R.id.hw_scan, "document-scanner");
-      Intent open = new Intent(c, MainActivity.class);
-      open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0);
-      v.setOnClickPendingIntent(R.id.hw_clock, PendingIntent.getActivity(c, 7, open, flags));
-      mgr.updateAppWidget(id, v);
-    }
+    for (int id : ids) EynopWidgetKit.renderSlots(c, mgr, id, "clock");
   }
+
+  @Override
+  public void onDeleted(Context c, int[] ids) { EynopWidgetKit.clear(c, ids); }
 }

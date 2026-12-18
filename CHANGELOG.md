@@ -4,6 +4,10 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
+### Widgets redesign and customisation
+- Widgets redesigned: soft icon chips, larger rounded cards, glass tiles and colour gradients. Each widget now opens a settings screen when you add it (and from Reconfigure on Android 12 or later) to pick a colour (Classic, Ocean, Orchid, Berry, Sunset, Forest, Graphite), Auto, Light or Dark for Classic, and which tools it shows (from 18). Choices stay on the device.
+- Website widget previews redrawn to match.
+
 ### 49 tools, widgets page, IndexNow, Up next
 - Everywhere now says 49 tools (48 web tools plus Anti-Theft Guard, which is Android-only). OpsReveal stays an external link and is not counted. Anti-Theft Guard also appears on the home page grid.
 - The website has a new Eynop Widgets section with preview images of all five widgets (`screenshots/widgets/`, light and dark; drawn from the widget design with `scripts/widgets/widgets.html`, not phone screenshots) and and FAQ answer, and `llms.txt` mentions the widgets.

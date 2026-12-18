@@ -1467,7 +1467,7 @@ No. It uses safeguards such as a Content Security Policy, blocked cleartext traf
 An Android-app-only tool. It alerts you with a loud alarm if it senses the charger being unplugged or the phone being snatched. It is an alert only: Eynop does not promise to protect your phone, and it cannot stop a restart or power-off.
 
 **Does Eynop have home-screen widgets?**
-Yes, on Android. There are five: Quick Tools, Quick Note, Flashlight, Next Alarm and Daily. They open a tool with one tap, show no private data and use no network. Touch and hold your home screen, choose Widgets, then Eynop.
+Yes, on Android. There are five: Quick Tools, Quick Note, Flashlight, Next Alarm and Daily, plus the Clock widget. Each one can be customised: pick a colour (Classic, Ocean, Orchid, Berry, Sunset, Forest or Graphite), light or dark, and the tools it shows. They open a tool with one tap, show no private data and use no network. Touch and hold your home screen, choose Widgets, then Eynop.
 
 **Does it work offline?**
 Yes, most of the 49 tools do. Each tool shows whether it works offline, partly online or needs internet.

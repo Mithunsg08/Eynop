@@ -1,23 +1,36 @@
 <!doctype html><meta charset="utf-8"><title>Eynop widget previews</title>
 <style>
-:root{--card:#fff;--tile:#F2F2F7;--ink:#1D1D1F;--muted:#6E6E73;--accent:#0071E3;--on:#0071E3;--wp1:#cfe3ff;--wp2:#f6d9ff}
-body.dark{--card:#1C1C1E;--tile:#2C2C2E;--ink:#F5F5F7;--muted:#98989D;--accent:#0A84FF;--on:#0A84FF;--wp1:#14213d;--wp2:#2b1740}
+:root{--card:#fff;--tile:#F2F2F7;--ink:#1D1D1F;--muted:#6E6E73;--accent:#0071E3;--wp1:#d7e6ff;--wp2:#f3dcff}
+body.dark{--card:#1C1C1E;--tile:#2C2C2E;--ink:#F5F5F7;--muted:#98989D;--accent:#0A84FF;--wp1:#14213d;--wp2:#2b1740}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.stage{display:grid;place-items:center;width:560px;height:300px;background:linear-gradient(135deg,var(--wp1),var(--wp2));padding:28px}
-.w{background:var(--card);border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.18);width:var(--w);height:var(--h);display:flex}
-.col{flex-direction:column}.pad{padding:14px}
-.t{flex:1;margin:3px;background:var(--tile);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
-.t i{font-style:normal;font-size:26px;line-height:1}.t b{font-size:11px;color:var(--muted)}
+.stage{display:grid;place-items:center;width:560px;height:300px;background:linear-gradient(135deg,var(--wp1),var(--wp2))}
+.w{border-radius:30px;box-shadow:0 18px 40px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.08);display:flex;background:var(--card);color:var(--ink)}
+.g1{background:linear-gradient(135deg,#0A84FF,#5E5CE6)}.g2{background:linear-gradient(135deg,#BF5AF2,#5E5CE6)}.g3{background:linear-gradient(135deg,#FF2D55,#FF6482)}
+.g4{background:linear-gradient(135deg,#FF9F0A,#FF453A)}.g5{background:linear-gradient(135deg,#30D158,#0A9F9F)}.g6{background:linear-gradient(135deg,#3A3A3C,#1C1C1E)}
+.glass{--tile:rgba(255,255,255,.2);--ink:#fff;--muted:rgba(255,255,255,.82)}
+.col{flex-direction:column}
+.t{flex:1;margin:4px;background:var(--tile);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.t u{width:var(--c,44px);height:var(--c,44px);border-radius:17px;display:grid;place-items:center;font-size:calc(var(--c,44px)*.52);text-decoration:none;background:color-mix(in srgb,var(--k) 22%,transparent)}
+.glass .t u{background:rgba(255,255,255,.25)}
+.t b{font-size:12px;color:var(--muted);font-weight:700}
 .row{flex:1;display:flex}
-.clock{font-size:42px;font-weight:700;color:var(--ink);line-height:1}.date{font-size:14px;color:var(--muted);margin-top:3px}
+.clock{font-size:46px;font-weight:700;line-height:1;letter-spacing:-.02em}.date{font-size:15px;color:var(--muted);margin-top:4px;font-weight:500}
 .pill{background:var(--tile);border-radius:40px}
+.ic{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;font-size:25px;background:color-mix(in srgb,#FFD60A 28%,transparent)}
+.glass .ic{background:rgba(255,255,255,.25)}
 </style>
-<body id="b">
-<div id="clock" class="stage" style="--w:504px;--h:244px"><div class="w col pad"><div class="clock">9:41</div><div class="date">Friday, 18 December</div><div class="row" style="margin-top:10px"><div class="t"><i>📝</i><b>Notes</b></div><div class="t"><i>⏱</i><b>Focus</b></div><div class="t"><i>⏰</i><b>Alarm</b></div><div class="t"><i>📄</i><b>Scan</b></div></div></div></div>
-<div id="tools" class="stage" style="--w:504px;--h:244px"><div class="w col" style="padding:10px"><div class="row"><div class="t"><i>📄</i><b>Scan</b></div><div class="t"><i>📝</i><b>Notes</b></div><div class="t"><i>⏰</i><b>Alarm</b></div><div class="t"><i>🔦</i><b>Light</b></div></div><div class="row"><div class="t"><i>⏱</i><b>Focus</b></div><div class="t"><i>💧</i><b>Water</b></div><div class="t"><i>✅</i><b>Habits</b></div><div class="t"><i>🎬</i><b>Video</b></div></div></div></div>
-<div id="note" class="stage" style="--w:504px;--h:124px"><div class="w" style="padding:8px;align-items:stretch"><div class="pill" style="flex:1;display:flex;align-items:center;padding-left:18px;gap:10px;font-size:17px;color:var(--muted)"><span style="font-size:19px">📝</span>Write a note…</div><div class="pill" style="width:48px;margin-left:8px;display:grid;place-items:center;font-size:21px">📄</div><div class="pill" style="width:48px;margin-left:8px;display:grid;place-items:center;font-size:21px">⏰</div></div></div>
-<div id="daily" class="stage" style="--w:504px;--h:124px"><div class="w" style="padding:8px"><div class="t"><i>💧</i><b>Water</b></div><div class="t"><i>✅</i><b>Habits</b></div><div class="t"><i>🌬</i><b>Breathe</b></div></div></div>
-<div id="torch" class="stage" style="--w:244px;--h:124px"><div class="w col" style="padding:18px;justify-content:center"><div style="font-size:28px">🔦</div><div style="font-size:21px;font-weight:700;color:var(--ink);margin-top:6px">Off</div><div style="font-size:12px;font-weight:700;color:var(--muted)">Flashlight</div></div></div>
-<div id="torchon" class="stage" style="--w:244px;--h:124px"><div class="w col" style="padding:18px;justify-content:center;background:var(--on)"><div style="font-size:28px">🔦</div><div style="font-size:21px;font-weight:700;color:#fff;margin-top:6px">On</div><div style="font-size:12px;font-weight:700;color:#fff">Flashlight</div></div></div>
-<div id="alarm" class="stage" style="--w:244px;--h:244px"><div class="w col" style="padding:18px;justify-content:center"><div style="font-size:12px;font-weight:700;color:var(--muted)">⏰ Next alarm</div><div style="font-size:38px;font-weight:700;color:var(--ink);margin-top:8px">6:30 AM</div><div style="font-size:15px;font-weight:700;color:var(--accent);margin-top:2px">Sat</div></div></div>
+<body id="b"><div id="root"></div>
+<script>
+const T={scan:['📄','Scan','#0A84FF'],notes:['📝','Notes','#FF9F0A'],alarm:['⏰','Alarm','#FF453A'],light:['🔦','Light','#FFD60A'],focus:['⏱','Focus','#BF5AF2'],water:['💧','Water','#64D2FF'],habits:['✅','Habits','#30D158'],video:['🎬','Video','#FF375F'],music:['🎵','Music','#FF375F'],breathe:['🌬','Breathe','#64D2FF']};
+const tile=(k,c)=>{const t=T[k];return `<div class="t" style="--k:${t[2]};--c:${c||44}px"><u>${t[0]}</u><b>${t[1]}</b></div>`};
+const stage=(id,w,h,cls,inner,style='')=>`<div id="${id}" class="stage"><div class="w ${cls}" style="width:${w}px;height:${h}px;${style}">${inner}</div></div>`;
+document.getElementById('root').innerHTML=[
+ stage('tools',504,244,'col','<div class="row">'+['scan','notes','alarm','light'].map(k=>tile(k,40)).join('')+'</div><div class="row">'+['focus','water','habits','video'].map(k=>tile(k,40)).join('')+'</div>','padding:10px'),
+ stage('clock',504,244,'g1 glass col','<div style="padding:4px 6px 0"><div class="clock">9:41</div><div class="date">Friday, 18 December</div></div><div class="row" style="margin-top:10px">'+['notes','focus','alarm','scan'].map(k=>tile(k,38)).join('')+'</div>','padding:16px'),
+ stage('note',504,104,'g2 glass','<div class="pill" style="flex:1;display:flex;align-items:center;padding-left:20px;gap:12px;font-size:18px;color:var(--muted);margin:4px"><span style="font-size:20px">📝</span>Write a note…</div><div class="t" style="flex:none;width:76px;--c:44px;gap:0"><u>📄</u></div><div class="t" style="flex:none;width:76px;--c:44px;gap:0"><u>⏰</u></div>','padding:6px'),
+ stage('daily',504,124,'g5 glass',['water','habits','breathe'].map(k=>tile(k,40)).join(''),'padding:8px'),
+ stage('torch',244,124,'g4 glass col','<div class="ic" style="margin-bottom:10px">🔦</div><div style="font-size:22px;font-weight:700">Off</div><div style="font-size:12px;font-weight:700;color:var(--muted)">Flashlight</div>','padding:16px;justify-content:center'),
+ stage('alarm',244,244,'g6 glass col','<div style="font-size:13px;font-weight:700;color:var(--muted)">⏰ Next alarm</div><div style="font-size:40px;font-weight:700;margin-top:8px;letter-spacing:-.02em">6:30 AM</div><div style="font-size:16px;font-weight:700;margin-top:2px">Sat</div>','padding:20px;justify-content:center')
+].join('');
+</script>
 </body>

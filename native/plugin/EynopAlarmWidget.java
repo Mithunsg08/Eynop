@@ -24,12 +24,19 @@ public class EynopAlarmWidget extends AppWidgetProvider {
     } catch (Exception ignored) { }
     for (int id : ids) {
       RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.hey_widget_alarm);
+      EynopWidgetKit.Look l = EynopWidgetKit.look(c, id);
+      v.setInt(R.id.ha_root, "setBackgroundResource", l.bg);
+      v.setTextColor(R.id.ha_title, l.muted);
+      v.setTextColor(R.id.ha_time, l.ink);
+      v.setTextColor(R.id.ha_sub, l.glass ? 0xFFFFFFFF : c.getResources().getColor(R.color.hw_accent));
       v.setTextViewText(R.id.ha_time, time == null ? "\u2014" : time);
       v.setTextViewText(R.id.ha_sub, time == null ? "No alarm set" : day);
       EynopWidget.bind(c, v, R.id.ha_root, "alarm-clock");
       mgr.updateAppWidget(id, v);
     }
   }
+
+  @Override public void onDeleted(Context c, int[] ids) { EynopWidgetKit.clear(c, ids); }
 
   @Override public void onReceive(Context c, android.content.Intent i) {
     super.onReceive(c, i);
