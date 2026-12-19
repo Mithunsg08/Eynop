@@ -7,7 +7,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 ### Release hold, repeat options, desktop apps (draft)
 - Release hold: pushes to main no longer publish the `android-latest` release that installed apps update from. Run the Build Android app workflow by hand with `publish_latest` ticked to release. Website and GitHub content still publish normally.
 - Alarm Clock: repeat days now show as selected (the skin was repainting selected days and radio chips). New quick repeat chips: Every day, Weekdays, Weekends, Every 2 days and Custom days (every N days, 2 to 365).
-- Desktop apps for Windows, Linux and macOS (`desktop/`, Electron). Built by hand with the Build desktop apps workflow; not published, not code-signed.
+- Desktop apps for Windows, Linux and macOS (`desktop/`, Electron). Built by hand with the Build desktop apps workflow (`publish_release` puts them on the public `desktop-latest` release); not code-signed. The website has a Desktop section and FAQ answer.
 - Wording: README no longer says "Eynop was called Eynop", states that not every value is encrypted, mentions the optional download count, and has a Status and limits section. The home page stat now says "accounts or ads".
 
 ### Widgets redesign and customisation

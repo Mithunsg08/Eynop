@@ -221,6 +221,7 @@ const FAQ = [
   ['What happens if I forget my password?', 'It cannot be recovered, by design: nobody, including us, can open the encrypted data. You can erase it and start fresh, or restore an encrypted backup with that backup’s own password.'],
   ['Is Eynop security-certified?', 'No. It uses safeguards such as a Content Security Policy, blocked cleartext traffic, disabled Android backup, Android Keystore encryption, encrypted backups, dependency audits and source checks, all verified automatically. That is not a certification or an independent audit, and SECURITY.md lists the limits.'],
   ['What is Anti-Theft Guard?', 'An Android-app-only tool. It alerts you with a loud alarm if it senses the charger being unplugged or the phone being snatched. It is an alert only: Eynop does not promise to protect your phone, and it cannot stop a restart or power-off.'],
+  ['Is there a Windows, Mac or Linux app?', 'Yes. Eynop for desktop runs the same tools on Windows (installer or portable), macOS (Intel and Apple silicon) and Linux (AppImage or .deb). Download it from the GitHub releases page. The builds are not code-signed yet, so Windows or macOS may show a warning the first time. Android-only features such as background alarms, widgets and Anti-Theft Guard are not in it. There is no iPhone or iPad app yet.'],
   ['Does Eynop have home-screen widgets?', 'Yes, on Android. There are five: Quick Tools, Quick Note, Flashlight, Next Alarm and Daily, plus the Clock widget. Each one can be customised: pick a colour (Classic, Ocean, Orchid, Berry, Sunset, Forest or Graphite), light or dark, and the tools it shows. They open a tool with one tap, show no private data and use no network. Touch and hold your home screen, choose Widgets, then Eynop.'],
   ['Does it work offline?', `Yes, most of the ${N} tools do. Each tool shows whether it works offline, partly online or needs internet.`],
   ['What permissions does the Android app ask for, and why?', 'Only what a tool needs, when you use it: camera and microphone for recording and scanning, location for Geo Camera and Compass, notifications and exact alarms for reminders, and media access for the player. The Storage Analyzer can use Android’s All files access, which stays off until you switch it on in Android settings. The privacy page lists every permission.'],
@@ -271,6 +272,13 @@ ${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)
 <g class="rider" opacity="0"><circle r="16" fill="#2997ff" opacity=".3"/><circle r="6" fill="#fff"/></g></svg>
 <div class="step" aria-live="polite"><b></b><p></p></div><span class="cnt" aria-hidden="true">01 / 05</span></div></section>
 
+<section id="desktop"><div class="wrap"><div class="sh" data-reveal><h2>Eynop for desktop.</h2><p>The same tools on Windows, macOS and Linux.</p></div>
+<div class="ap-bento">
+<div class="a dk-t" data-reveal><div><span class="k">Windows</span><h3>Installer or portable.</h3><p>Windows 10 and 11, 64-bit. Run the installer, or the portable file with no install. <a href="https://github.com/Mithunsg08/eynop/releases">Download from GitHub</a></p></div></div>
+<div class="b" data-reveal style="--i:1"><div><span class="k">macOS</span><h3>Intel and Apple silicon.</h3></div><p style="margin:0">A .dmg or .zip. Right-click the app and choose Open the first time.</p></div>
+<div class="c" data-reveal><div><span class="k">Linux</span><h3>AppImage or .deb.</h3><p>Make the AppImage executable and run it, or install the .deb on Debian and Ubuntu.</p></div></div>
+<div class="d" data-reveal style="--i:1"><div><span class="k">Private</span><h3>Everything stays on your computer.</h3><p>No account, no ads. Android-only features (background alarms, widgets, Anti-Theft Guard) are not in the desktop app. The builds are not code-signed yet, so Windows and macOS may show a warning.</p></div></div>
+</div></div></section>
 <section id="widgets"><div class="wrap"><div class="sh" data-reveal><h2>Eynop Widgets.</h2><p>Your tools on the home screen, one tap away.</p></div>
 <div class="ap-bento">
 <div class="a dk-t" data-reveal><div><span class="k">Quick Tools</span><h3>Your tools, your choice.</h3><p>Choose the tools each widget shows from 18, such as Scan, Notes, Alarm, Light, Focus, Water, Habits, Video, Music and Calc. Tap a tile and the tool opens straight away.</p></div></div>

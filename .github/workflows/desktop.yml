@@ -1,12 +1,12 @@
 name: Build desktop apps
 
 # Windows, Linux and macOS builds of Eynop. Manual only, so nothing is built or published by a normal push.
-# The installers are saved as workflow artifacts. A DRAFT release (visible only to the maintainer) is made only when "draft_release" is ticked.
+# The installers are saved as workflow artifacts. They are put on the public "desktop-latest" release only when "publish_release" is ticked.
 on:
   workflow_dispatch:
     inputs:
-      draft_release:
-        description: 'Also attach the installers to a DRAFT release (not public until you publish it by hand).'
+      publish_release:
+        description: 'Also attach the installers to the public "desktop-latest" release (downloads on GitHub). Off by default: builds are only kept as workflow artifacts.'
         type: boolean
         required: false
         default: false
@@ -15,7 +15,21 @@ permissions:
   contents: write
 
 jobs:
+  release:
+    if: inputs.publish_release == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make sure the release exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view desktop-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create desktop-latest --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title "Eynop for Windows, Linux and macOS" \
+            --notes "Eynop desktop apps. These builds are not code-signed. Windows may show a SmartScreen warning (More info, then Run anyway). macOS may say the app cannot be checked: right-click the app, choose Open, then Open. Linux: make the AppImage executable, or install the .deb."
+
   build:
+    needs: release
+    if: ${{ !cancelled() && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
     strategy:
       fail-fast: false
       matrix:
@@ -44,20 +58,12 @@ jobs:
             desktop/dist/*.dmg
             desktop/dist/*.zip
           if-no-files-found: error
-      - name: Attach to a draft release
-        if: inputs.draft_release == true
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
-        with:
-          tag_name: desktop-draft-${{ github.run_number }}
-          name: Eynop for Windows, Linux and macOS (draft ${{ github.run_number }})
-          draft: true
-          body: |
-            Draft. Not public until published by hand.
-
-            These builds are not code-signed. Windows may show a SmartScreen warning ("More info", then "Run anyway"). macOS may say the app cannot be checked: right-click the app, choose Open, then Open.
-          files: |
-            desktop/dist/*.exe
-            desktop/dist/*.AppImage
-            desktop/dist/*.deb
-            desktop/dist/*.dmg
-            desktop/dist/*.zip
+      - name: Attach to the desktop-latest release
+        if: inputs.publish_release == true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          files=(desktop/dist/*.exe desktop/dist/*.AppImage desktop/dist/*.deb desktop/dist/*.dmg desktop/dist/*.zip)
+          gh release upload desktop-latest "${files[@]}" --repo "$GITHUB_REPOSITORY" --clobber

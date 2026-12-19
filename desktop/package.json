@@ -51,7 +51,8 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "perMachine": false
+      "perMachine": false,
+      "artifactName": "Eynop-Setup-${version}-win-${arch}.exe"
     },
     "linux": {
       "target": [
@@ -84,6 +85,9 @@
       "icon": "build/icon.png",
       "identity": null
     },
-    "asar": true
+    "asar": true,
+    "portable": {
+      "artifactName": "Eynop-Portable-${version}-win-${arch}.exe"
+    }
   }
 }

@@ -12,7 +12,7 @@ npm run dist      # make installers for the system you are on (output in dist/)
 `prepare-www` copies the app and tools (the same files the Android app bundles, saved offline) into `desktop/www` first.
 
 ## Build all three systems
-Run the **Build desktop apps** workflow by hand (Actions tab). It makes Windows (`.exe` installer and portable), Linux (`.AppImage` and `.deb`) and macOS (`.dmg` and `.zip`, Intel and Apple silicon) and keeps them as workflow artifacts. Tick *draft_release* to also put them on a draft release that only the maintainer can see. Nothing is published automatically.
+Run the **Build desktop apps** workflow by hand (Actions tab). It makes Windows (`.exe` installer and portable), Linux (`.AppImage` and `.deb`) and macOS (`.dmg` and `.zip`, Intel and Apple silicon) and keeps them as workflow artifacts. Tick *publish_release* to also put them on the public `desktop-latest` release. Nothing is published automatically.
 
 ## Status
 - **Not code-signed yet.** Windows may show a SmartScreen warning and macOS may say the app cannot be checked until it is signed (a Windows certificate and an Apple Developer account are needed for that).
