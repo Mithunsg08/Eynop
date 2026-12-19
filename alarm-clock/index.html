@@ -149,7 +149,9 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
       <label for="fStop" style="margin-top:10px">Stop at (optional)</label><input id="fStop" type="time">
       <small id="fEveryHint" style="display:block;color:var(--muted);margin-top:5px"></small>
     </div></div>
-  <div class="field"><label>Repeat</label><div class="days" id="fDays" role="group" aria-label="Repeat on"></div></div>
+  <div class="field"><label>Repeat</label><div class="days" id="fDays" role="group" aria-label="Repeat on"></div>
+    <div class="chips" id="fQuick" role="group" aria-label="Quick repeat" style="margin-top:10px"></div>
+    <div id="fStepRow" hidden style="margin-top:10px"><label for="fStepN" style="display:inline">Repeat every</label> <input id="fStepN" type="number" min="2" max="365" value="3" style="width:84px;display:inline-block"> <span>days, starting on the date below (or the next time it comes round).</span></div></div>
   <div class="field"><label>Tone</label><div class="tones" id="fTones" role="radiogroup" aria-label="Alarm tone"></div>
     <div class="addtone" id="addToneBox" hidden><input type="file" id="fToneFile" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.opus,.flac" hidden>
       <button class="btn sec" id="fAddTone" type="button">+ Add your own tone</button>
@@ -181,9 +183,18 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
   function fmt(t) { var p = parts(t), d = new Date(2000, 0, 1, p.h, p.m); var s = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); var m = s.match(/^(.*?)\s?(AM|PM|am|pm)$/); return m ? { t: m[1], ap: m[2].toUpperCase() } : { t: s, ap: '' }; }
   var EVERY = [[0, 'Off'], [5, '5 min'], [10, '10 min'], [15, '15 min'], [30, '30 min'], [60, 'Every hour'], [120, '2 hours'], [-1, 'Custom']];
   function seriesOf(a, now) { return HeyRemind.series({ every: a.every, start: a.estart || 'time', time: a.time, stop: a.stop || '', startedAt: a.startedAt || 0, days: a.days || [], date: a.date || '' }, now || Date.now(), 48); }
+  /* "Every N days": the next occurrences, counted from the start date */
+  function stepList(a, n) {
+    var p = parts(a.time), b = (a.stepStart || '').split('-').map(Number), out = [], now = Date.now(), guard = 0;
+    if (b.length < 3 || !(a.step > 1)) return out;
+    var d = new Date(b[0], b[1] - 1, b[2], p.h, p.m, 0, 0);
+    while (out.length < n && guard++ < 4000) { if (+d > now) out.push(+d); d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + a.step, p.h, p.m, 0, 0); }
+    return out;
+  }
   function everyText(n) { return n >= 60 ? (n % 60 ? Math.floor(n / 60) + ' h ' + String(n % 60).padStart(2, '0') + ' min' : (n === 60 ? 'hour' : n / 60 + ' hours')) : n + ' min'; }
   function nextAt(a) {
     if (a.every > 0) { var sr = seriesOf(a); return sr.length ? sr[0] : Infinity; }
+    if (a.step > 1) { var sl = stepList(a, 1); return sl.length ? sl[0] : Infinity; }
     var p = parts(a.time), now = new Date(), best = Infinity;
     if (a.date) { var bits = a.date.split("-").map(Number); var once = new Date(bits[0], bits[1] - 1, bits[2], p.h, p.m, 0, 0); return once > now ? +once : Infinity; }
     var days = a.days.length ? a.days : [0, 1, 2, 3, 4, 5, 6];
@@ -191,7 +202,7 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
     return best;
   }
   /* one-time alarms switch themselves off after they have rung */
-  alarms.forEach(function (a) { if (a.on && a.every > 0 && a.estart === 'now' && !isFinite(nextAt(a))) a.on = false; else if (a.on && a.date && !isFinite(nextAt(a))) a.on = false; else if (a.on && !a.date && !a.days.length && a.fireAt && a.fireAt < Date.now() - 60000) a.on = false; });
+  alarms.forEach(function (a) { if (a.on && a.every > 0 && a.estart === 'now' && !isFinite(nextAt(a))) a.on = false; else if (a.on && a.date && !isFinite(nextAt(a))) a.on = false; else if (a.on && !(a.step > 1) && !a.date && !a.days.length && a.fireAt && a.fireAt < Date.now() - 60000) a.on = false; });
 
   function info(t) {
     var e = document.getElementById('syncInfo');
@@ -219,7 +230,10 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
       alarms.filter(function (a) { return a.on && a.every > 0; }).forEach(function (a) {
         seriesOf(a).forEach(function (t, k) { items.push({ id: 400000000 + (a.id % 1000000) * 100 + k, title: a.label || 'Alarm', body: 'Every ' + everyText(a.every), tone: a.tone, alarm: true, snooze: a.snooze, at: t }); });
       });
-      alarms.filter(function (a) { return a.on && !(a.every > 0); }).forEach(function (a) {
+      alarms.filter(function (a) { return a.on && a.step > 1 && !(a.every > 0); }).forEach(function (a) {
+        stepList(a, 30).forEach(function (t, k) { items.push({ id: 500000000 + (a.id % 1000000) * 100 + k, title: a.label || 'Alarm', body: 'Every ' + a.step + ' days', tone: a.tone, alarm: true, snooze: a.snooze, at: t }); });
+      });
+      alarms.filter(function (a) { return a.on && !(a.every > 0) && !(a.step > 1); }).forEach(function (a) {
         var p = parts(a.time), it = { id: a.id, title: a.label || 'Alarm', body: fmt(a.time).t + ' ' + fmt(a.time).ap, tone: a.tone, alarm: true, snooze: a.snooze };
         if (a.days.length && !a.date) it.repeat = { weekdays: a.days.map(function (d) { return d + 1; }), hour: p.h, minute: p.m };
         else {
@@ -242,7 +256,7 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
     if (d) out.push(d + ' day' + (d > 1 ? 's' : '')); if (h) out.push(h + ' h'); if (mm || !out.length) out.push(mm + ' min');
     return out.join(' ');
   }
-  function repeatText(a) { if (a.every > 0) return 'Every ' + everyText(a.every) + (a.estart === 'now' ? ' from ' + fmt(a.time).t + ' ' + fmt(a.time).ap : ', ' + fmt(a.time).t + ' ' + fmt(a.time).ap) + (a.stop ? ' to ' + fmt(a.stop).t + ' ' + fmt(a.stop).ap : ''); if (a.date) return new Date(a.date + "T00:00:00").toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" }); if (!a.days.length) return "Once"; if (a.days.length === 7) return "Every day"; if (a.days.join() === "1,2,3,4,5") return "Weekdays"; if (a.days.join() === "0,6") return "Weekends"; return a.days.map(function (d) { return DAYNAMES[d]; }).join(" "); }
+  function repeatText(a) { if (a.every > 0) return 'Every ' + everyText(a.every) + (a.estart === 'now' ? ' from ' + fmt(a.time).t + ' ' + fmt(a.time).ap : ', ' + fmt(a.time).t + ' ' + fmt(a.time).ap) + (a.stop ? ' to ' + fmt(a.stop).t + ' ' + fmt(a.stop).ap : ''); if (a.step > 1) return 'Every ' + a.step + ' days, ' + fmt(a.time).t + ' ' + fmt(a.time).ap; if (a.date) return new Date(a.date + "T00:00:00").toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" }); if (!a.days.length) return "Once"; if (a.days.length === 7) return "Every day"; if (a.days.join() === "1,2,3,4,5") return "Weekdays"; if (a.days.join() === "0,6") return "Weekends"; return a.days.map(function (d) { return DAYNAMES[d]; }).join(" "); }
   function render() {
     var list = $('list'); list.textContent = '';
     alarms.slice().sort(function (a, b) { return nextAt(a) - nextAt(b); }).forEach(function (a) {
@@ -337,8 +351,25 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
   function buildDays() {
     var box = $('fDays'); box.textContent = '';
     DAYS.forEach(function (d, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = d; b.setAttribute('aria-label', DAYNAMES[i]); b.setAttribute('aria-pressed', String(formDays.indexOf(i) !== -1));
-      b.onclick = function () { var k = formDays.indexOf(i); if (k === -1) formDays.push(i); else formDays.splice(k, 1); b.setAttribute('aria-pressed', String(k === -1)); }; box.appendChild(b); });
+      b.onclick = function () { var k = formDays.indexOf(i); if (k === -1) formDays.push(i); else formDays.splice(k, 1); formStep = 0; b.setAttribute('aria-pressed', String(k === -1)); buildQuick(); }; box.appendChild(b); });
   }
+  var formStep = 0, formStepCustom = false;
+  function buildQuick() {
+    var box = $('fQuick'); box.textContent = '';
+    var ds = formDays.slice().sort().join();
+    var opts = [['Every day', !formStep && ds === '0,1,2,3,4,5,6', function () { formDays = [0, 1, 2, 3, 4, 5, 6]; formStep = 0; }],
+      ['Weekdays', !formStep && ds === '1,2,3,4,5', function () { formDays = [1, 2, 3, 4, 5]; formStep = 0; }],
+      ['Weekends', !formStep && ds === '0,6', function () { formDays = [0, 6]; formStep = 0; }],
+      ['Every 2 days', formStep === 2 && !formStepCustom, function () { formDays = []; formStep = 2; formStepCustom = false; }],
+      ['Custom days', formStep > 0 && (formStep !== 2 || formStepCustom), function () { formDays = []; formStepCustom = true; formStep = Math.max(2, +$('fStepN').value || 3); }]];
+    opts.forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = o[0]; b.setAttribute('aria-pressed', String(!!o[1]));
+      b.onclick = function () { o[2](); if (formStep) $('fDate').value = $('fDate').value; $('fStepRow').hidden = !formStepCustom; if (formStepCustom) $('fStepN').value = formStep; buildDays(); buildQuick(); };
+      box.appendChild(b);
+    });
+    $('fStepRow').hidden = !formStepCustom;
+  }
+  $('fStepN').onchange = function () { formStep = Math.max(2, Math.min(365, +$('fStepN').value || 3)); $('fStepN').value = formStep; buildQuick(); };
   function buildEvery() {
     var box = $('fEvery'); box.textContent = '';
     EVERY.forEach(function (o) {
@@ -360,14 +391,14 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
   function openSheet(a) {
     editing = a || null; formEvery = a && a.every > 0 ? a.every : 0; formStart = a && a.estart ? a.estart : 'time'; formCustom = formEvery > 0 && !EVERY.some(function (o) { return o[0] === formEvery; });
     $('fCH').value = formEvery ? Math.floor(formEvery / 60) : 1; $('fCM').value = formEvery ? formEvery % 60 : 3; $('fStop').value = a && a.stop ? a.stop : ''; buildEvery(); $('sTitle').textContent = a ? 'Edit alarm' : 'New alarm';
-    $('fTime').value = a ? a.time : '07:00'; { var t0 = new Date(); $('fDate').min = t0.getFullYear() + '-' + String(t0.getMonth() + 1).padStart(2, '0') + '-' + String(t0.getDate()).padStart(2, '0'); } $('fDate').value = a ? (a.date || '') : ''; $('fLabel').value = a ? a.label : ''; formDays = a ? a.days.slice() : []; formTone = a ? a.tone : 'classic';
-    $('fSnooze').value = String(a ? a.snooze : 10); $('delRow').hidden = !a; buildDays(); buildTones(); $('scrim').hidden = false; $('fTime').focus();
+    $('fTime').value = a ? a.time : '07:00'; { var t0 = new Date(); $('fDate').min = t0.getFullYear() + '-' + String(t0.getMonth() + 1).padStart(2, '0') + '-' + String(t0.getDate()).padStart(2, '0'); } $('fDate').value = a ? (a.date || '') : ''; $('fLabel').value = a ? a.label : ''; formDays = a ? a.days.slice() : []; formStep = a && a.step > 1 ? a.step : 0; formStepCustom = formStep > 0 && formStep !== 2; if (formStep) { $('fDate').value = a.stepStart || ''; $('fStepN').value = formStep; } formTone = a ? a.tone : 'classic';
+    $('fSnooze').value = String(a ? a.snooze : 10); $('delRow').hidden = !a; buildDays(); buildQuick(); buildTones(); $('scrim').hidden = false; $('fTime').focus();
   }
   function closeSheet() { if (stopPreview) stopPreview(); $('scrim').hidden = true; }
   $('add').onclick = function () { openSheet(null); };
   $('sCancel').onclick = closeSheet;
   $('scrim').addEventListener('click', function (e) { if (e.target === $('scrim')) closeSheet(); });
-  $('fDate').addEventListener('change', function () { if ($('fDate').value) { formDays = []; buildDays(); } });
+  $('fDate').addEventListener('change', function () { if ($('fDate').value && !formStep) { formDays = []; buildDays(); buildQuick(); } });
   $('sSave').onclick = function () {
     var chosenDate = $('fDate').value;
     var today = new Date(), todayKey = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
@@ -377,6 +408,12 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
     var now0 = new Date(), hm0 = String(now0.getHours()).padStart(2, '0') + ':' + String(now0.getMinutes()).padStart(2, '0'), fromNow = formEvery > 0 && formStart === 'now';
     if (fromNow) { chosenDate = ''; }
     var data = { every: formEvery > 0 ? formEvery : 0, estart: formEvery > 0 ? formStart : '', stop: formEvery > 0 ? ($('fStop').value || '') : '', startedAt: fromNow ? Date.now() : 0, time: fromNow ? hm0 : ($('fTime').value || '07:00'), date: chosenDate || '', label: $('fLabel').value.trim(), days: chosenDate || fromNow ? [] : formDays.slice().sort(), tone: formTone, snooze: +$('fSnooze').value, on: true, fireAt: 0 };
+    data.step = 0; data.stepStart = '';
+    if (formStep > 1 && !(formEvery > 0)) {
+      var tp2 = parts(data.time), t1 = new Date(today.getFullYear(), today.getMonth(), today.getDate(), tp2.h, tp2.m, 0, 0);
+      if (t1 <= today) t1.setDate(t1.getDate() + 1);
+      data.step = formStep; data.stepStart = chosenDate || (t1.getFullYear() + '-' + String(t1.getMonth() + 1).padStart(2, '0') + '-' + String(t1.getDate()).padStart(2, '0')); data.date = ''; data.days = [];
+    }
     if (editing) Object.assign(editing, data); else alarms.push(Object.assign({ id: uid() }, data));
     closeSheet(); ensurePerm(); sync(); render();
   };

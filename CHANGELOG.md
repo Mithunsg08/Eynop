@@ -4,6 +4,12 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased
 
+### Release hold, repeat options, desktop apps (draft)
+- Release hold: pushes to main no longer publish the `android-latest` release that installed apps update from. Run the Build Android app workflow by hand with `publish_latest` ticked to release. Website and GitHub content still publish normally.
+- Alarm Clock: repeat days now show as selected (the skin was repainting selected days and radio chips). New quick repeat chips: Every day, Weekdays, Weekends, Every 2 days and Custom days (every N days, 2 to 365).
+- Desktop apps for Windows, Linux and macOS (`desktop/`, Electron). Built by hand with the Build desktop apps workflow; not published, not code-signed.
+- Wording: README no longer says "Eynop was called Eynop", states that not every value is encrypted, mentions the optional download count, and has a Status and limits section. The home page stat now says "accounts or ads".
+
 ### Widgets redesign and customisation
 - Widgets redesigned: soft icon chips, larger rounded cards, glass tiles and colour gradients. Each widget now opens a settings screen when you add it (and from Reconfigure on Android 12 or later) to pick a colour (Classic, Ocean, Orchid, Berry, Sunset, Forest, Graphite), Auto, Light or Dark for Classic, and which tools it shows (from 18). Choices stay on the device.
 - Website widget previews redrawn to match.

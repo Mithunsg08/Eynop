@@ -18,11 +18,11 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 - **Security, described plainly:** https://eynop.com/security/
 - **Contact:** info@eynop.com
 
-> Eynop was called Eynop until December 2026. Some internal names keep the old spelling on purpose so nothing breaks: the Android package `com.eynop.app` (changing it would stop updates installing over existing copies), storage keys such as `eynop.prefs.v2`, the service worker file `eynop-sw.js`, and the `Eynop.apk` update file that older installs still look for. The website and app use the new name.
+> Eynop was called HeyTools until December 2026. Some internal names keep the old spelling on purpose so nothing breaks: the Android package `com.eynop.app` (changing it would stop updates installing over existing copies), storage keys such as `eynop.prefs.v2`, the service worker file `eynop-sw.js`, and the `Eynop.apk` update file that older installs still look for. The website and app use the new name.
 
 ## What makes it different
 
-- **Private by design.** Data lives in on-device storage. There is no Eynop server that receives it, no account and no ads. In the Android app, private tool data is encrypted on the device (AES-256-GCM, with a key in the Android Keystore or one derived from your password). The [privacy page](https://eynop.com/privacy/) lists every outside service a tool can contact and every permission the app may ask for.
+- **Private by design.** Data lives in on-device storage. No Eynop server receives your tool data, and there is no account and there are no ads. Two things can reach the internet only if you choose them: an anonymous download count (off by default, sent to a Google Apps Script) and the outside services a tool names on the privacy page. In the Android app, private tool data (notes, clipboard, recordings and similar) is encrypted on the device (AES-256-GCM, with a key in the Android Keystore or one derived from your password). Not everything is encrypted: video and music library lists, alarm times and general preferences are stored in plain form (the privacy page lists them). The [privacy page](https://eynop.com/privacy/) lists every outside service a tool can contact and every permission the app may ask for.
 - **Offline where it says so.** Fonts and libraries ship with the app (`fonts/`, `vendor/`). Tools labelled *Works offline* make no outside requests, and a test (`scripts/validate-repo.js`, `scripts/test-offline.mjs`) enforces it.
 - **Media that keeps playing.** Music and video keep playing when you leave the tool or lock the screen, with media controls in the Android notification.
 - **Alarms and reminders** with a master switch, quiet hours, a test notification and an *alarm reliability* check (notification permission, exact alarms, battery limits).
@@ -179,3 +179,12 @@ See [SECURITY.md](SECURITY.md) to report a problem and for how the app is harden
 ## Testing
 
 Every tool is tested automatically: it loads without errors, the layout holds at 320 px with 200% text, colours are readable in light and dark mode, and the tools with scenarios are checked doing a real task. The latest per-tool results are in [TEST_REPORT.md](TEST_REPORT.md); refresh it with `node scripts/make-test-report.mjs`. Checks on a real phone are listed in [DEVICE_TESTING.md](DEVICE_TESTING.md).
+
+## Desktop apps
+Windows, Linux and macOS builds live in `desktop/` (see `desktop/README.md`). They are built by hand and are not published yet.
+
+## Status and limits
+- **New.** Eynop is version 1.0 and has had this name since December 2026. Expect rough edges.
+- **One maker.** It is built and maintained by one person, and the licence is all rights reserved (see License below).
+- **Tested in browsers, not on every phone.** Automated checks cover every web tool (see `TEST_REPORT.md`). Behaviour on real phones is still being confirmed for: alarms after a restart, background playback, screen recording, widgets and Anti-Theft Guard.
+- **Encryption.** Private tool data is encrypted on the device as described above. Some stored values are not (listed on the privacy page), so "encrypted" does not mean every value.

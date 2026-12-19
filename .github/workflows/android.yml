@@ -7,6 +7,11 @@ on:
         description: 'Also publish a permanent numbered release with this tag (for example v1.0.140). Leave empty for a normal build.'
         required: false
         default: ''
+      publish_latest:
+        description: 'Publish this build as the "latest" release that the app updates from. Off by default: pushes to main only build and keep the APK as a workflow artifact, so installed apps are not updated.'
+        type: boolean
+        required: false
+        default: false
   push:
     branches: [main]
     paths-ignore: ['**.md', 'dashboard/**']
@@ -149,8 +154,9 @@ jobs:
           name: Eynop-apk
           path: Eynop.apk
 
+      # Release hold: installed apps update from this release, so it is only published when someone runs the workflow by hand with "publish_latest" ticked.
       - name: Publish the latest APK as a release
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_latest == true && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           tag_name: android-latest

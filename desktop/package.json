@@ -1,0 +1,89 @@
+{
+  "name": "eynop-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Eynop for Windows, Linux and macOS: every Eynop tool in one app. Everything runs on your computer.",
+  "author": "Eynop <info@eynop.com>",
+  "homepage": "https://eynop.com/",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "prepare-www": "node scripts/prepare-www.js",
+    "start": "npm run prepare-www && electron .",
+    "dist": "npm run prepare-www && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.eynop.desktop",
+    "productName": "Eynop",
+    "copyright": "Eynop",
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json",
+      "www/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "artifactName": "Eynop-${version}-${os}-${arch}.${ext}",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "maintainer": "Eynop <info@eynop.com>",
+      "executableName": "eynop"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.png",
+      "identity": null
+    },
+    "asar": true
+  }
+}

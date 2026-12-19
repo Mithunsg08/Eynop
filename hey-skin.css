@@ -125,10 +125,10 @@ html:not([data-hey-skin="off"]) :is(.card,.panel,.box,.pane,.stat):not(.hs-keep,
 html:not([data-hey-skin="off"]) :is(.chip):not(.hs-keep,[data-hs-keep]){
   border-radius:var(--hs-r-pill)!important;font-family:var(--hs-font)!important;font-weight:600;min-height:40px;box-shadow:none!important;
 }
-html:not([data-hey-skin="off"]) :is(.chip):not(.on,[aria-pressed="true"],[aria-selected="true"],.active,.sel,.hs-keep,[data-hs-keep]){
+html:not([data-hey-skin="off"]) :is(.chip):not(.on,[aria-pressed="true"],[aria-checked="true"],[aria-selected="true"],.active,.sel,.hs-keep,[data-hs-keep]){
   background-color:var(--hs-surface)!important;background-image:none!important;color:var(--hs-ink)!important;border:1px solid var(--hs-line)!important;
 }
-html:not([data-hey-skin="off"]) :is(.chip):is(.on,[aria-pressed="true"],[aria-selected="true"],.active,.sel):not(.hs-keep,[data-hs-keep]){
+html:not([data-hey-skin="off"]) :is(.chip):is(.on,[aria-pressed="true"],[aria-checked="true"],[aria-selected="true"],.active,.sel):not(.hs-keep,[data-hs-keep]){
   background-color:var(--hs-accent)!important;background-image:none!important;color:var(--hs-accent-ink)!important;border:1px solid transparent!important;
 }
 html:not([data-hey-skin="off"]) [role="tab"]:not(.hs-keep,[data-hs-keep]){
@@ -318,13 +318,13 @@ html[data-hey-app] :is(button,.btn,.chip,.tab){transform:none}
 html[data-hey-app] :is(button,.btn):disabled{opacity:.45}
 /* chips */
 html[data-hey-app] .chip:not(.hs-keep,[data-hs-keep]){border-radius:var(--hs-r-pill)!important;min-height:40px;background-color:var(--hs-surface)!important;color:var(--hs-ink)!important;border:1px solid var(--hs-line)!important;font-weight:600;box-shadow:none!important}
-html[data-hey-app] .chip:is(.on,.active,.sel,[aria-pressed="true"],[aria-selected="true"]):not(.hs-keep,[data-hs-keep]){background-color:var(--hs-accent)!important;color:var(--hs-accent-ink)!important;border-color:transparent!important}
+html[data-hey-app] .chip:is(.on,.active,.sel,[aria-pressed="true"],[aria-checked="true"],[aria-selected="true"]):not(.hs-keep,[data-hs-keep]){background-color:var(--hs-accent)!important;color:var(--hs-accent-ink)!important;border-color:transparent!important}
 /* tabs / segmented controls: one surface pill track, accent selected, one row that scrolls */
 html[data-hey-app] :is(.tabs,.seg,.segment,[role="tablist"],nav.tabs,.modes):not(.hs-keep,[data-hs-keep],:has(>.chip)){background-color:var(--hs-surface)!important;border:1px solid var(--hs-line)!important;border-radius:var(--hs-r-pill)!important;box-shadow:none!important;padding:3px!important;gap:2px!important;display:flex;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%;box-sizing:border-box}
 html[data-hey-app] :is(.tabs,.seg,.segment,[role="tablist"],nav.tabs,.modes)::-webkit-scrollbar{display:none}
 html[data-hey-app] :is(.tabs,.seg,.segment,[role="tablist"],nav.tabs,.modes):has(>.chip){background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important;gap:8px}
 html[data-hey-app] :is(.tabs,.seg,.segment,[role="tablist"],nav.tabs,.modes):not(:has(>.chip))>:is(button,a,.tab,[role="tab"]){flex:1 0 auto;border-radius:var(--hs-r-pill)!important;min-height:40px;background:transparent!important;background-image:none!important;color:var(--hs-muted)!important;border:0!important;box-shadow:none!important;font-weight:600;white-space:nowrap}
-html[data-hey-app] :is(.tabs,.seg,.segment,[role="tablist"],nav.tabs,.modes):not(:has(>.chip))>:is(.on,.active,.sel,.is-active,[aria-selected="true"],[aria-pressed="true"],[aria-current="true"],[aria-current="page"]){background:var(--hs-accent)!important;color:var(--hs-accent-ink)!important}
+html[data-hey-app] :is(.tabs,.seg,.segment,[role="tablist"],nav.tabs,.modes):not(:has(>.chip))>:is(.on,.active,.sel,.is-active,[aria-selected="true"],[aria-pressed="true"],[aria-checked="true"],[aria-current="true"],[aria-current="page"]){background:var(--hs-accent)!important;color:var(--hs-accent-ink)!important}
 html[data-hey-app] :is(.tabs,.seg,.segment)>:is(.pill,i.pill){background:var(--hs-accent)!important;border-radius:var(--hs-r-pill)!important;box-shadow:none!important}
 html[data-hey-app] :is(.tabs,.seg,.segment,[role="tablist"])>:is(.on,.active,[aria-selected="true"]) *{color:inherit}
 html[data-hey-app] .tab:is(.on,.active,[aria-selected="true"])>*{color:inherit!important}
@@ -417,3 +417,8 @@ html[data-hey-app] :is(.perm,.banner,.notice) > :is(button,.btn){flex:0 0 auto;w
 /* empty states stack and centre instead of splitting into two columns */
 html[data-hey-app] :is(.hey-empty,li.hey-empty){display:grid!important;grid-template-columns:1fr!important;justify-items:center;text-align:center}
 html[data-hey-app] .hey-empty :is(p,.hey-empty__title,.hey-empty__text){text-align:center;margin:0}
+
+/* Day pickers and radio buttons must look selected (they use aria-pressed or aria-checked, which the skin used to repaint). */
+html:not([data-hey-skin="off"]) :is(.days button,[role="radiogroup"] button,button[role="radio"],[role="radio"]):is([aria-pressed="true"],[aria-checked="true"]):not(.hs-keep,[data-hs-keep]){
+  background-color:var(--hs-accent)!important;background-image:none!important;color:var(--hs-accent-ink)!important;border-color:transparent!important;
+}

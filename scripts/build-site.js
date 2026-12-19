@@ -260,7 +260,7 @@ function home() {
 </div></section>
 <noscript><section class="dk" style="padding:40px 0"><div class="wrap"><p class="lead" style="margin:auto;text-align:center">${N} private tools in one app: ${STEPS.map((s) => `<a href="tools/${s.id}/">${esc(s.n)}</a>`).join(', ')} and more.</p></div></section></noscript>
 
-<section class="ap-stats dk"><div class="wrap"><div data-reveal><b data-count="${N}">${N}</b><span>tools in one app</span></div><div data-reveal style="--i:1"><b>0</b><span>accounts, ads or Eynop servers</span></div><div data-reveal style="--i:2"><b data-count="${offlineN}">${offlineN}</b><span>tools that work fully offline</span></div><div data-reveal style="--i:3"><b class="sm">AES-256</b><span>encryption for private data in the app</span></div></div></section>
+<section class="ap-stats dk"><div class="wrap"><div data-reveal><b data-count="${N}">${N}</b><span>tools in one app</span></div><div data-reveal style="--i:1"><b>0</b><span>accounts or ads</span></div><div data-reveal style="--i:2"><b data-count="${offlineN}">${offlineN}</b><span>tools that work fully offline</span></div><div data-reveal style="--i:3"><b class="sm">AES-256</b><span>encryption for private data in the app</span></div></div></section>
 
 <section class="stage ap-flow dk" id="flow-stage" data-steps="${esc(JSON.stringify(FLOW))}" aria-labelledby="flow-h">
 <div class="pin"><h2 id="flow-h">Pass it on.<br>Don’t pick it again.</h2><p class="sub">Eynop Flow hands your file from one tool to the next, right on your device.</p>

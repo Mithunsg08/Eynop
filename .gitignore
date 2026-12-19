@@ -1,1 +1,4 @@
 test-results/
+desktop/node_modules/
+desktop/www/
+desktop/dist/
