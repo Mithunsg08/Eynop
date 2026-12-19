@@ -33,6 +33,9 @@ final class EynopWidgetKit {
   static SharedPreferences sp(Context c) { return c.getSharedPreferences("eynop_widgets", Context.MODE_PRIVATE); }
   static int pal(Context c, int id) { return sp(c).getInt("p" + id, 0); }
   static int mode(Context c, int id) { return sp(c).getInt("m" + id, 0); }
+  /** 0 = solid, 1 = low, 2 = medium, 3 = high, 4 = clear (more transparent as the number grows). */
+  static int alpha(Context c, int id) { int a = sp(c).getInt("a" + id, 0); return a < 0 || a > 4 ? 0 : a; }
+  static String sfx(int a) { return a <= 0 ? "" : "_a" + a; }
 
   static int slots(String kind) {
     if ("tools".equals(kind)) return 8;
@@ -69,15 +72,15 @@ final class EynopWidgetKit {
     return out;
   }
 
-  static void save(Context c, int id, int pal, int mode, String csv) {
-    SharedPreferences.Editor e = sp(c).edit().putInt("p" + id, pal).putInt("m" + id, mode);
+  static void save(Context c, int id, int pal, int mode, int alpha, String csv) {
+    SharedPreferences.Editor e = sp(c).edit().putInt("p" + id, pal).putInt("m" + id, mode).putInt("a" + id, alpha);
     if (csv != null) e.putString("t" + id, csv);
     e.apply();
   }
 
   static void clear(Context c, int[] ids) {
     SharedPreferences.Editor e = sp(c).edit();
-    for (int id : ids) e.remove("p" + id).remove("m" + id).remove("t" + id);
+    for (int id : ids) e.remove("p" + id).remove("m" + id).remove("a" + id).remove("t" + id);
     e.apply();
   }
 
@@ -96,18 +99,22 @@ final class EynopWidgetKit {
 
   static Look look(Context c, int id) {
     Look l = new Look();
-    int p = pal(c, id), m = mode(c, id);
+    int p = pal(c, id), m = mode(c, id), a = alpha(c, id);
+    String x = sfx(a);
     if (p > 0 && p < PALETTES.length) {
-      l.bg = res(c, "hey_wg_g" + p, "drawable"); l.tile = R.drawable.hey_tile_glass; l.pill = R.drawable.hey_pill_glass;
+      l.bg = res(c, "hey_wg_g" + p + x, "drawable"); l.tile = R.drawable.hey_tile_glass; l.pill = R.drawable.hey_pill_glass;
       l.ink = 0xFFFFFFFF; l.muted = 0xCCFFFFFF; l.glass = true;
     } else if (m == 1) {
-      l.bg = R.drawable.hey_wg_light; l.tile = R.drawable.hey_tile_light; l.pill = R.drawable.hey_pill_light; l.ink = 0xFF1D1D1F; l.muted = 0xFF6E6E73;
+      l.bg = res(c, "hey_wg_light" + x, "drawable"); l.tile = res(c, "hey_tile_light" + x, "drawable"); l.pill = res(c, "hey_pill_light" + x, "drawable"); l.ink = 0xFF1D1D1F; l.muted = 0xFF6E6E73;
     } else if (m == 2) {
-      l.bg = R.drawable.hey_wg_dark; l.tile = R.drawable.hey_tile_dark; l.pill = R.drawable.hey_pill_dark; l.ink = 0xFFF5F5F7; l.muted = 0xFF98989D;
+      l.bg = res(c, "hey_wg_dark" + x, "drawable"); l.tile = res(c, "hey_tile_dark" + x, "drawable"); l.pill = res(c, "hey_pill_dark" + x, "drawable"); l.ink = 0xFFF5F5F7; l.muted = 0xFF98989D;
     } else {
-      l.bg = R.drawable.hey_widget_bg; l.tile = R.drawable.hey_widget_btn; l.pill = R.drawable.hey_widget_pill;
+      l.bg = res(c, "hey_widget_bg" + x, "drawable"); l.tile = res(c, "hey_widget_btn" + x, "drawable"); l.pill = res(c, "hey_widget_pill" + x, "drawable");
       l.ink = c.getResources().getColor(R.color.hw_ink); l.muted = c.getResources().getColor(R.color.hw_muted);
     }
+    if (l.bg == 0) l.bg = R.drawable.hey_widget_bg;
+    if (l.tile == 0) l.tile = R.drawable.hey_widget_btn;
+    if (l.pill == 0) l.pill = R.drawable.hey_widget_pill;
     return l;
   }
 

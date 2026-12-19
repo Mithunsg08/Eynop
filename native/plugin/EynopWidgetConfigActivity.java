@@ -27,10 +27,10 @@ public class EynopWidgetConfigActivity extends Activity {
     {0, 0}, {0xFF0A84FF, 0xFF5E5CE6}, {0xFFBF5AF2, 0xFF5E5CE6}, {0xFFFF2D55, 0xFFFF6482},
     {0xFFFF9F0A, 0xFFFF453A}, {0xFF30D158, 0xFF0A9F9F}, {0xFF3A3A3C, 0xFF1C1C1E}
   };
-  private int id, pal, mode, n;
+  private int id, pal, mode, alpha, n;
   private String kind;
   private final ArrayList<String> sel = new ArrayList<String>();
-  private LinearLayout swatches, modes;
+  private LinearLayout swatches, modes, levels;
   private TextView count, done;
 
   private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
@@ -51,6 +51,7 @@ public class EynopWidgetConfigActivity extends Activity {
     n = EynopWidgetKit.slots(kind);
     pal = EynopWidgetKit.pal(this, id);
     mode = EynopWidgetKit.mode(this, id);
+    alpha = EynopWidgetKit.alpha(this, id);
     for (String t : EynopWidgetKit.tools(this, id, kind)) sel.add(t);
 
     ScrollView sv = new ScrollView(this);
@@ -78,6 +79,14 @@ public class EynopWidgetConfigActivity extends Activity {
     modes = new LinearLayout(this);
     modes.setOrientation(LinearLayout.HORIZONTAL);
     root.addView(modes);
+
+    root.addView(section("Transparency"));
+    levels = new LinearLayout(this);
+    levels.setOrientation(LinearLayout.HORIZONTAL);
+    root.addView(levels);
+    TextView tip = label("Clear shows your wallpaper through the widget. On a clear widget pick Light (dark text) or Dark (white text) above, or a colour (white text), to match your wallpaper.", 12, false, 0xFF6E6E73);
+    tip.setPadding(0, dp(6), 0, 0);
+    root.addView(tip);
 
     if (n > 0) {
       root.addView(section("Tools"));
@@ -162,6 +171,24 @@ public class EynopWidgetConfigActivity extends Activity {
       t.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { mode = m; pal = 0; refresh(); } });
       modes.addView(t);
     }
+    levels.removeAllViews();
+    String[] lv = {"Solid", "Low", "Medium", "High", "Clear"};
+    for (int i = 0; i < lv.length; i++) {
+      final int a = i;
+      TextView t = label(lv[i], 13, true, i == alpha ? Color.WHITE : 0xFF1D1D1F);
+      t.setGravity(Gravity.CENTER);
+      t.setPadding(dp(12), dp(10), dp(12), dp(10));
+      GradientDrawable g = new GradientDrawable();
+      g.setCornerRadius(dp(30));
+      g.setColor(i == alpha ? 0xFF0071E3 : 0xFFE5E5EA);
+      t.setBackground(g);
+      LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+      lp.rightMargin = dp(6);
+      t.setLayoutParams(lp);
+      t.setContentDescription("Transparency " + lv[i]);
+      t.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { alpha = a; refresh(); } });
+      levels.addView(t);
+    }
     boolean ok = n == 0 || sel.size() == n;
     if (count != null) count.setText("Selected " + sel.size() + " of " + n);
     GradientDrawable d = new GradientDrawable();
@@ -174,7 +201,7 @@ public class EynopWidgetConfigActivity extends Activity {
   private void finishUp() {
     StringBuilder csv = new StringBuilder();
     for (String t : sel) { if (csv.length() > 0) csv.append(','); csv.append(t); }
-    EynopWidgetKit.save(this, id, pal, mode, n > 0 ? csv.toString() : null);
+    EynopWidgetKit.save(this, id, pal, mode, alpha, n > 0 ? csv.toString() : null);
     AppWidgetManager m = AppWidgetManager.getInstance(this);
     if (n > 0) EynopWidgetKit.renderSlots(this, m, id, kind);
     else if ("torch".equals(kind)) EynopTorchWidget.render(this, m, new int[]{id});

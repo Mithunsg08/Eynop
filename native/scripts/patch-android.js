@@ -73,8 +73,12 @@ m = m.replace(/(<activity\b[^>]*android:name="(?:\.|com\.eynop\.app\.)?MainActiv
   const H = '<?xml version="1.0" encoding="utf-8"?>\n';
   const NS = 'xmlns:android="http://schemas.android.com/apk/res/android"';
   const colors = (c) => H + '<resources>\n' + Object.keys(c).map((k) => '  <color name="' + k + '">' + c[k] + '</color>').join('\n') + '\n</resources>\n';
-  fs.writeFileSync(path.join(r, 'values/hey_widget_colors.xml'), colors({ hw_card: '#FFFFFF', hw_tile: '#F2F2F7', hw_ink: '#1D1D1F', hw_muted: '#6E6E73', hw_accent: '#0071E3', hw_on: '#0071E3', hw_on_ink: '#FFFFFF' }));
-  fs.writeFileSync(path.join(r, 'values-night/hey_widget_colors.xml'), colors({ hw_card: '#1C1C1E', hw_tile: '#2C2C2E', hw_ink: '#F5F5F7', hw_muted: '#98989D', hw_accent: '#0A84FF', hw_on: '#0A84FF', hw_on_ink: '#FFFFFF' }));
+  /* transparency levels 1..4 (Low, Medium, High, Clear): background and tile alpha as hex */
+  const BGA = ['FF', 'CC', '8C', '4D', '00'], TLA = ['FF', 'E6', 'B3', '80', '40'];
+  const argb = (hex, aa) => '#' + aa + hex.replace('#', '');
+  const alphaColors = (card, tile) => { const o = {}; for (let k = 1; k <= 4; k++) { o['hw_card_a' + k] = argb(card, BGA[k]); o['hw_tile_a' + k] = argb(tile, TLA[k]); } return o; };
+  fs.writeFileSync(path.join(r, 'values/hey_widget_colors.xml'), colors({ hw_card: '#FFFFFF', hw_tile: '#F2F2F7', hw_ink: '#1D1D1F', hw_muted: '#6E6E73', hw_accent: '#0071E3', hw_on: '#0071E3', hw_on_ink: '#FFFFFF', ...alphaColors('#FFFFFF', '#F2F2F7') }));
+  fs.writeFileSync(path.join(r, 'values-night/hey_widget_colors.xml'), colors({ hw_card: '#1C1C1E', hw_tile: '#2C2C2E', hw_ink: '#F5F5F7', hw_muted: '#98989D', hw_accent: '#0A84FF', hw_on: '#0A84FF', hw_on_ink: '#FFFFFF', ...alphaColors('#1C1C1E', '#2C2C2E') }));
   const shape = (fill, radius) => H + '<shape ' + NS + '><solid android:color="' + fill + '" /><corners android:radius="' + radius + 'dp" /></shape>\n';
   const W = (n, x) => fs.writeFileSync(path.join(r, 'drawable/' + n + '.xml'), x);
   /* automatic (follows the phone) */
@@ -89,6 +93,15 @@ m = m.replace(/(<activity\b[^>]*android:name="(?:\.|com\.eynop\.app\.)?MainActiv
   /* colour backgrounds: Ocean, Orchid, Berry, Sunset, Forest, Graphite */
   [['#0A84FF', '#5E5CE6'], ['#BF5AF2', '#5E5CE6'], ['#FF2D55', '#FF6482'], ['#FF9F0A', '#FF453A'], ['#30D158', '#0A9F9F'], ['#3A3A3C', '#1C1C1E']].forEach((g, i) =>
     W('hey_wg_g' + (i + 1), H + '<shape ' + NS + '><gradient android:startColor="' + g[0] + '" android:endColor="' + g[1] + '" android:angle="315" android:type="linear" /><corners android:radius="28dp" /></shape>\n'));
+  /* transparent variants of every background, tile and pill: name_a1 .. name_a4 */
+  for (let k = 1; k <= 4; k++) {
+    W('hey_widget_bg_a' + k, shape('@color/hw_card_a' + k, 28)); W('hey_widget_btn_a' + k, shape('@color/hw_tile_a' + k, 20)); W('hey_widget_pill_a' + k, shape('@color/hw_tile_a' + k, 40));
+    W('hey_wg_light_a' + k, shape(argb('#FFFFFF', BGA[k]), 28)); W('hey_wg_dark_a' + k, shape(argb('#1C1C1E', BGA[k]), 28));
+    W('hey_tile_light_a' + k, shape(argb('#F2F2F7', TLA[k]), 20)); W('hey_tile_dark_a' + k, shape(argb('#2C2C2E', TLA[k]), 20));
+    W('hey_pill_light_a' + k, shape(argb('#F2F2F7', TLA[k]), 40)); W('hey_pill_dark_a' + k, shape(argb('#2C2C2E', TLA[k]), 40));
+    [['#0A84FF', '#5E5CE6'], ['#BF5AF2', '#5E5CE6'], ['#FF2D55', '#FF6482'], ['#FF9F0A', '#FF453A'], ['#30D158', '#0A9F9F'], ['#3A3A3C', '#1C1C1E']].forEach((g, i) =>
+      W('hey_wg_g' + (i + 1) + '_a' + k, H + '<shape ' + NS + '><gradient android:startColor="' + argb(g[0], BGA[k]) + '" android:endColor="' + argb(g[1], BGA[k]) + '" android:angle="315" android:type="linear" /><corners android:radius="28dp" /></shape>\n'));
+  }
   /* soft tinted icon chips, one per tool colour */
   ['#0A84FF', '#BF5AF2', '#FF375F', '#FF9F0A', '#30D158', '#64D2FF', '#FF453A', '#FFD60A', '#8E8E93'].forEach((c, i) => W('hey_chip_' + i, shape('#38' + c.slice(1), 17)));
   const root0 = (id, extra) => H + '<LinearLayout ' + NS + ' android:id="@+id/' + id + '" android:layout_width="match_parent" android:layout_height="match_parent" ' + extra;

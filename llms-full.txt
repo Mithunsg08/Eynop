@@ -1470,7 +1470,7 @@ An Android-app-only tool. It alerts you with a loud alarm if it senses the charg
 Yes. Eynop for desktop runs the same tools on Windows (installer or portable), macOS (Intel and Apple silicon) and Linux (AppImage or .deb). Download it from the GitHub releases page. The builds are not code-signed yet, so Windows or macOS may show a warning the first time. Android-only features such as background alarms, widgets and Anti-Theft Guard are not in it. There is no iPhone or iPad app yet.
 
 **Does Eynop have home-screen widgets?**
-Yes, on Android. There are five: Quick Tools, Quick Note, Flashlight, Next Alarm and Daily, plus the Clock widget. Each one can be customised: pick a colour (Classic, Ocean, Orchid, Berry, Sunset, Forest or Graphite), light or dark, and the tools it shows. They open a tool with one tap, show no private data and use no network. Touch and hold your home screen, choose Widgets, then Eynop.
+Yes, on Android. There are five: Quick Tools, Quick Note, Flashlight, Next Alarm and Daily, plus the Clock widget. Each one can be customised: pick a colour (Classic, Ocean, Orchid, Berry, Sunset, Forest or Graphite), light or dark, how transparent it is (Solid, Low, Medium, High or fully Clear, so your wallpaper shows through), and the tools it shows. They open a tool with one tap, show no private data and use no network. Touch and hold your home screen, choose Widgets, then Eynop.
 
 **Does it work offline?**
 Yes, most of the 49 tools do. Each tool shows whether it works offline, partly online or needs internet.
