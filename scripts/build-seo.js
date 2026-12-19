@@ -154,7 +154,7 @@ function faqPage() {
 function sitemapPage() {
   const url = BASE + '/sitemap/';
   const ld = { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', url, name: 'Eynop sitemap', dateModified: MODIFIED, isPartOf: { '@id': BASE + '/#site' } }, ldBreadcrumb([['Eynop', BASE + '/'], ['Sitemap', url]])] };
-  const main = [['Home', ''], ['All tools', 'tools/'], ['Features with screenshots', 'features/'], ['FAQ', 'faq/'], ['Eynop Flow', 'eynop-flow/'], ['Eynop Alarm Reminders', 'eynop-alarm-reminders/'], ['About', 'about/'], ['Privacy', 'privacy/'], ['Security', 'security/'], ['Open the web app', 'app/'], ['Licenses', 'licenses/']];
+  const main = [['Home', ''], ['All tools', 'tools/'], ['Features with screenshots', 'features/'], ['FAQ', 'faq/'], ['Eynop Flow', 'eynop-flow/'], ['Eynop Alarm Reminders', 'eynop-alarm-reminders/'], ['About', 'about/'], ['Privacy', 'privacy/'], ['Security', 'security/'], ['Terms', 'terms/'], ['Open the web app', 'app/'], ['Licenses', 'licenses/']];
   const body = `<main id="main"><div class="wrap"><div class="ph"><p class="crumb"><a href="../">Eynop</a> › Sitemap</p><h1>Sitemap</h1><p class="lead">Every page on eynop.com. Machine-readable versions: <a href="../sitemap.xml">sitemap.xml</a>, <a href="../llms.txt">llms.txt</a>.</p></div>
 <section class="pg"><h2>Main pages</h2><ul>${main.map(([n, h]) => `<li><a href="../${h}">${n}</a></li>`).join('')}</ul></section>
 ${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<section class="pg"><h2>${esc(c.label)}</h2><ul>${local.filter((t) => t.cat === c.id).map((t) => `<li><a href="../tools/${t.id}/">${esc(t.name)}</a>: ${esc(stripDot(t.desc))}. <a href="../${t.id}/">Open</a></li>`).join('')}</ul></section>`).join('')}
@@ -189,7 +189,7 @@ const AI = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User
 const robots = () => ['# Eynop welcomes search engines and AI assistants to read its public pages.', 'User-agent: *', 'Allow: /', 'Disallow: /dashboard/', 'Disallow: /test-results/', '', ...AI.flatMap((b) => [`User-agent: ${b}`, 'Allow: /', 'Disallow: /dashboard/', '']), `Sitemap: ${BASE}/sitemap.xml`, `# AI summary of the site: ${BASE}/llms.txt`, ''].join('\n');
 function sitemapXml() {
   const exists = (r) => fs.existsSync(path.join(root, r, 'index.html'));
-  const u = [['', 1.0, MODIFIED], ['tools/', 0.9, MODIFIED], ['features/', 0.8, MODIFIED], ['faq/', 0.7, MODIFIED], ['eynop-flow/', 0.7, MODIFIED], ['eynop-alarm-reminders/', 0.7, MODIFIED], ['about/', 0.5], ['privacy/', 0.6], ['security/', 0.6], ['app/', 0.7], ['sitemap/', 0.3], ['licenses/', 0.2]];
+  const u = [['', 1.0, MODIFIED], ['tools/', 0.9, MODIFIED], ['features/', 0.8, MODIFIED], ['faq/', 0.7, MODIFIED], ['eynop-flow/', 0.7, MODIFIED], ['eynop-alarm-reminders/', 0.7, MODIFIED], ['about/', 0.5], ['privacy/', 0.6], ['security/', 0.6], ['terms/', 0.4], ['app/', 0.7], ['sitemap/', 0.3], ['licenses/', 0.2]];
   local.forEach((t) => u.push([`tools/${t.id}/`, 0.8, MODIFIED]));
   local.forEach((t) => { if (exists(t.id)) u.push([`${t.id}/`, 0.6]); });
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + u.map(([p, pr, d]) => `  <url><loc>${BASE}/${p}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}<changefreq>${p.startsWith('tools') || p === '' ? 'weekly' : 'monthly'}</changefreq><priority>${pr.toFixed(1)}</priority></url>`).join('\n') + '\n</urlset>\n';

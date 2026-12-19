@@ -4,6 +4,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased (website and docs only)
 
+- Privacy page section 4 (device detection) and a new Terms page (TERMS.md) in plain words.
 - Website: the desktop download button now detects Windows, macOS or Linux and downloads the right file directly; all other installers are listed under it.
 - Security scan log (SECURITY_SCAN.md) published; jsPDF upgraded to 4.2.1; Music Player external link guard.
 - Alarm Clock: "Test my alarm (2 minutes)", battery and autostart help per phone brand, and a warning until a test has rung on that phone. A running test now survives saving other alarms.

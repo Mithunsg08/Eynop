@@ -52,6 +52,17 @@
     <li>There are no advertising SDKs, no cross-app tracking and no crash-reporting service.</li>
   </ul>
 
+  <h2 id="device">4. Device detection on the website and in the app</h2>
+  <p>Eynop looks at what kind of device you use so it can show the right download or the right help. Here is exactly what happens, and whether anything is stored.</p>
+  <ul>
+    <li><b>On eynop.com (choosing your download).</b> Your browser tells the page its system (for example Windows, Mac, Linux, Android or iPhone). The page reads this <b>on your device</b> to show the right download first. It is <b>not stored</b> and <b>not sent</b> to Eynop or anyone else by that code.</li>
+    <li><b>Desktop download button.</b> To find the current file names, the page asks GitHub (api.github.com). GitHub receives your IP address and browser details like any website does, and GitHub serves the file when you download it. Eynop does not receive or keep that information. See GitHub&rsquo;s own privacy statement.</li>
+    <li><b>Our website host.</b> eynop.com is served by GitHub Pages. Like any web host, it may keep ordinary access logs under its own policy. Eynop runs no server of its own and has no access to them.</li>
+    <li><b>Optional counter (off by default).</b> If you switch on &ldquo;Share anonymous download counts&rdquo;, the device type (such as &ldquo;Android phone&rdquo; or &ldquo;Windows computer&rdquo;) is <b>stored by the project maintainer</b> with the other counter fields listed in section 3. A random number made on your device is kept in your browser storage so repeat visits count once. Turn it off and nothing more is sent.</li>
+    <li><b>Alarm Clock help (Android app).</b> The tool reads your phone&rsquo;s browser details <b>on the device</b> to guess the brand (Xiaomi, Samsung, Motorola and others) and show the right battery steps. The brand you pick and whether a test alarm rang are <b>stored only on your device</b> and are never sent.</li>
+    <li><b>Not collected:</b> advertising IDs, fingerprints, contacts, precise location or a list of your apps.</li>
+  </ul>
+
   <h2>Permissions the Android app may ask for</h2>
   <p>Each permission is asked for only when a tool needs it, and you can refuse or withdraw it in your phone settings.</p>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Data table 2, scrollable"><table>

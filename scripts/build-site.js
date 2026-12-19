@@ -192,7 +192,7 @@ nav.m a.btn{white-space:nowrap}
 `;
 const MARK = '<svg class="mk" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#14213D"/><rect x="6" y="6" width="10" height="10" rx="3" fill="#FFC93C"/><rect x="16" y="16" width="10" height="10" rx="3" fill="#2B4EFF"/></svg>';
 const NAV = (cur, up) => `<header class="top"><div class="wrap bar"><a class="logo" href="${up}" aria-label="Eynop home">${MARK}Eynop</a><nav class="m" aria-label="Main"><a href="${up}tools/"${cur === 'tools' ? ' aria-current="page"' : ''}>Tools</a><a href="${up}features/"${cur === 'features' ? ' aria-current="page"' : ''}>Features</a><a class="hide-s" href="${up}eynop-flow/">Eynop Flow</a><a class="hide-s" href="${up}eynop-alarm-reminders/">Alarm Reminders</a><a class="hide-s" href="${up}privacy/">Privacy</a><a class="hide-s" href="${up}security/">Security</a><a class="hide-s" href="${up}about/"${cur === 'about' ? ' aria-current="page"' : ''}>About</a><a class="btn pri" href="${up}#get-app">Get the app</a>${LOOK_BTN}</nav></div></header>`;
-const FOOT = (up) => `<footer><div class="wrap"><div class="fl"><a href="${up}">Home</a><a href="${up}tools/">All tools</a><a href="${up}features/">Features</a><a href="${up}faq/">FAQ</a><a href="${up}about/">About</a><a href="${up}privacy/">Privacy</a><a href="${up}security/">Security</a><a href="${up}sitemap/">Sitemap</a><a href="${up}licenses/">Licenses</a><a href="https://github.com/Mithunsg08/eynop" rel="noopener">GitHub</a><a href="mailto:info@eynop.com">info@eynop.com</a></div>© <span id="yr">2026</span> Eynop: everything you need in one place. No accounts, no ads. Built to run on your device. Safeguards are listed honestly on the <a href="${up}privacy/">privacy page</a>; <strong>Eynop has not been independently security audited</strong> and these are not a security certification. Report problems to info@eynop.com (subject: security).</div></footer><script>document.getElementById('yr').textContent=new Date().getFullYear()</script><script src="${up}vendor/lenis-1.3.11.min.js"></script><script src="${up}site.js?v=${ASSETV}" defer></script>`;
+const FOOT = (up) => `<footer><div class="wrap"><div class="fl"><a href="${up}">Home</a><a href="${up}tools/">All tools</a><a href="${up}features/">Features</a><a href="${up}faq/">FAQ</a><a href="${up}about/">About</a><a href="${up}privacy/">Privacy</a><a href="${up}security/">Security</a><a href="${up}terms/">Terms</a><a href="${up}sitemap/">Sitemap</a><a href="${up}licenses/">Licenses</a><a href="https://github.com/Mithunsg08/eynop" rel="noopener">GitHub</a><a href="mailto:info@eynop.com">info@eynop.com</a></div>© <span id="yr">2026</span> Eynop: everything you need in one place. No accounts, no ads. Built to run on your device. Safeguards are listed honestly on the <a href="${up}privacy/">privacy page</a>; <strong>Eynop has not been independently security audited</strong> and these are not a security certification. Report problems to info@eynop.com (subject: security).</div></footer><script>document.getElementById('yr').textContent=new Date().getFullYear()</script><script src="${up}vendor/lenis-1.3.11.min.js"></script><script src="${up}site.js?v=${ASSETV}" defer></script>`;
 const HEAD = ({ title, desc, url, up, ld, og = 'og/eynop.jpg' }) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
@@ -543,6 +543,15 @@ function security() {
 <p class="lead">What Eynop does to protect what it stores, how we check it, and what none of it can promise. Contact: <a href="mailto:info@eynop.com">info@eynop.com</a>.</p>
 ${body}</div></main>` + FOOT('../') + '</body></html>';
 }
+function terms() {
+  const body = mdToHtml(fs.readFileSync(path.join(root, 'TERMS.md'), 'utf8'));
+  return HEAD({ title: 'Eynop terms of use in plain words', desc: 'Plain-language terms for using Eynop: free, no accounts or ads, how device detection works, no warranty, and where the software and name stand.', url: BASE + '/terms/', up: '../', ld: crumbLd('Terms of use', BASE + '/terms/') }) + NAV('security', '../') + `
+<main id="main"><div class="wrap prose wide pv" style="padding-top:clamp(28px,5vw,56px)"><p class="crumb"><a href="../">Eynop</a> › Terms · <span>Last updated 19 December 2026</span></p>
+<h1 style="font-size:clamp(2.1rem,5vw,3.2rem)">Terms, <em>in plain words</em></h1>
+${body.replace('<h1>Terms of use</h1>','')}</div></main>` + FOOT('../') + '</body></html>';
+}
+fs.mkdirSync(path.join(root, 'terms'), { recursive: true });
+fs.writeFileSync(path.join(root, 'terms/index.html'), terms());
 fs.mkdirSync(path.join(root, 'privacy'), { recursive: true });
 fs.writeFileSync(path.join(root, 'privacy/index.html'), privacy());
 fs.mkdirSync(path.join(root, 'security'), { recursive: true });
