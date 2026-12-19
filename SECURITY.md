@@ -34,13 +34,18 @@ Android only installs an update signed with the same key, so losing it forces ev
 
 - Pin every dependency to an exact version, and prefer versions that are at least two weeks old.
 - Libraries in `vendor/` are listed with their source in `vendor/README.md`. Update them deliberately, then run the validator.
-- Tools marked *Needs internet* may load helper code from a CDN (for example Tailwind in Earth ZIP code). Keep those URLs pinned.
+- Earth ZIP code no longer loads Tailwind from a CDN; its styles ship in `vendor/`. A few other tools (Image to PDF for Office and video conversion) still load pinned helper code from cdnjs or jsDelivr, and the privacy page lists them.
 
 ## Storage classification
 
 Every key and store Eynop uses is classified (highly sensitive, personal, application preferences, temporary, public) in [STORAGE_CLASSIFICATION.md](STORAGE_CLASSIFICATION.md), with the machine-readable policy in [storage-policy.json](storage-policy.json). `node scripts/audit-storage.js` runs in CI and fails on any unclassified key or any unencrypted sensitive entry without a documented exception. This is a source review, not a certification.
 
 ## Known limits
+
+- **The Content Security Policy is deliberately loose.** Broad HTTPS connections stay open so streaming, link-download and lookup tools can reach the services you choose, so it is not a strict allowlist. It limits what a page can load as scripts and frames, but it is not a barrier against a malicious script that already runs inside a tool.
+- **Signing-key risk remains in principle.** The Android signing key lives only in GitHub Secrets. If the maker's GitHub account or secrets were compromised, an attacker could sign a malicious update. Android only installs updates you accept, and Eynop does not force updates. Two-factor sign-in on the maker's account and the pinned CI actions reduce this risk; they do not remove it.
+- **Write your passwords down somewhere safe.** Data and backup passwords cannot be recovered.
+- **If you store anything private, use password mode.** No-password mode does not protect an unlocked phone.
 
 - **Anti-Theft Guard cannot stop a hardware force-restart or the power menu.** Android does not let an ordinary app block those without accessibility or device-owner powers, which Play Protect rejects for sideloaded apps. A snatch cannot be detected if the phone is already moving.
 - **No-password mode is encryption at rest only.** It protects copied files and backups, not a phone that is unlocked and in someone's hand.

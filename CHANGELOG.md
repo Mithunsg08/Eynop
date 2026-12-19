@@ -5,6 +5,8 @@ Format: newest first. Each release lists what changed for users. Build number = 
 ## Unreleased (website and docs only)
 
 - Eynop Flow leftovers now expire after 10 minutes (was 6 hours) and are swept when a tool opens.
+- Earth ZIP code now ships its Tailwind styles locally (no CDN).
+- SECURITY.md states the loose CSP and the signing-key risk plainly.
 - README, privacy page and SECURITY.md now state that backups and Clipboard history are encrypted.
 - Real-device "not yet verified" list added to the test report.
 

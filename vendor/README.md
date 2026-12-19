@@ -16,3 +16,6 @@ Everything here is served by Eynop itself so tools work offline and nothing is l
 | lucide-0.468.0.min.js | Lucide icons | 0.468.0 | ISC | Earth ZIP code |
 
 Fonts in `../fonts/` come from the Fontsource packages (latin subset) and are open-licensed (SIL OFL or Apache 2.0).
+
+## tailwind-3.4.17-earthzip.css
+Tailwind CSS 3.4.17 compiled for `earth-zipcode/index.html` only (`darkMode: 'class'`, brand and cyber colours from that page). Rebuild with `npx tailwindcss@3.4.17 -c <config> -i <input> -o vendor/tailwind-3.4.17-earthzip.css --minify` after changing classes on that page. Replaces the cdn.tailwindcss.com script so the tool works offline and loads no outside code.

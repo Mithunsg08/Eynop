@@ -60,31 +60,8 @@
     }
     </script>
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0fdf4',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            900: '#14532d',
-                        },
-                        cyber: {
-                            bg: '#050811',
-                            card: '#0d1527',
-                            border: '#1e293b',
-                            accent: '#38bdf8'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind CSS 3.4.17, built once and shipped locally (no CDN) -->
+    <link rel="stylesheet" href="../vendor/tailwind-3.4.17-earthzip.css">
 
     <!-- Three.js & OrbitControls -->
     <script src="../vendor/three-r128.min.js"></script>
