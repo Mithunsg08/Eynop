@@ -30,6 +30,8 @@ Eynop uses the safeguards listed below and checks them automatically on every ch
 
 Android only installs an update signed with the same key, so losing it forces everyone to reinstall. The key belongs in **GitHub Secrets** (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`), never in the Actions cache, which is readable by visitors of a public repository. Moving an existing cached key is described in [SIGNING.md](SIGNING.md). Keep an offline copy of the key and its password.
 
+The latest self-run scan results are in [SECURITY_SCAN.md](SECURITY_SCAN.md).
+
 ## Release integrity and key plan
 
 Done: the signing key is only in GitHub Secrets; actions are pinned to commit SHAs; every `android-latest` release lists the APK SHA-256 and the signing certificate SHA-256 in its notes, next to `Eynop.apk.sha256`.

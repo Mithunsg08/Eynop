@@ -189,6 +189,7 @@ Windows, Linux and macOS builds live in `desktop/` (see `desktop/README.md`). Do
 - **New.** Eynop is version 1.0 and has had this name since December 2026. Expect rough edges.
 - **One maker.** It is built and maintained by one person, and the licence is all rights reserved (see License below).
 - **Tested in browsers, not on every phone.** Automated checks cover every web tool (see `TEST_REPORT.md`). Behaviour on real phones is still being confirmed for: alarms after a restart, background playback, screen recording, widgets and Anti-Theft Guard.
+- **Security scans are published.** See [SECURITY_SCAN.md](SECURITY_SCAN.md) for what was scanned, what was fixed and what is not covered. It is a self-run scan, not an audit.
 - **Backups are always encrypted.** The backup file is encrypted (AES-256-GCM) with its own password, and there is no option to export an unencrypted backup. Older unencrypted backup files can still be restored, never created. Keep the password: it cannot be recovered.
 - **Open pull requests are automatic dependency updates** (Dependabot), not unfinished features. They are reviewed before merging because they change the build tools.
 - **Encryption.** Private tool data is encrypted on the device as described above. Some stored values are not (listed on the privacy page), so "encrypted" does not mean every value.

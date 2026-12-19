@@ -763,7 +763,7 @@ let hueTok=0;
 function applyItem(it){
  document.body.dataset.mediaReady='true';
  $('#nTitle').textContent=it.title||'Untitled';$('#nArtist').textContent=it.artist||'';
- $('#label').style.background=bg(it);{const o=$('#nOpen');o.hidden=!it.orig;if(it.orig)o.href=it.orig}document.title=`${it.title} · Music Player`;
+ $('#label').style.background=bg(it);{const o=$('#nOpen');const ok=/^https?:\/\//i.test(it.orig||'');o.hidden=!ok;if(ok)o.href=it.orig}document.title=`${it.title} · Music Player`;
  const tok=++hueTok;if(it.cover)extractHue(it.cover).then(h=>{if(tok===hueTok)setHue(h==null?it.hue:h)});else setHue(it.hue);
  document.body.classList.add('has-q');
  if('mediaSession'in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:it.artist,artwork:it.cover?[{src:it.cover}]:[]})}catch(e){}}

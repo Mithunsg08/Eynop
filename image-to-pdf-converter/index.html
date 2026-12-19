@@ -213,7 +213,7 @@ async function canvasOf(f){const i=await imgEl(f),c=document.createElement('canv
 const blobOf=(c,t)=>new Promise(r=>c.toBlob(r,MIME[t],.92));
 async function zip(items,name){await load('../vendor/jszip-3.10.1.min.js');const z=new JSZip();items.forEach(i=>z.file(i.name,i.blob));const blob=await z.generateAsync({type:'blob'},m=>p(90+m.percent/10,'Packing ZIP…'));return{blob,name}}
 async function pdfjs(){await load(CD+'pdf.js/3.11.174/pdf.min.js');if(!pdfjs.w){pdfjs.w=URL.createObjectURL(await(await fetch(CD+'pdf.js/3.11.174/pdf.worker.min.js')).blob());pdfjsLib.GlobalWorkerOptions.workerSrc=pdfjs.w}}
-async function jsp(){await load('../vendor/jspdf-2.5.1.umd.min.js');return window.jspdf.jsPDF}
+async function jsp(){await load('../vendor/jspdf-4.2.1.umd.min.js');return window.jspdf.jsPDF}
 function textPdf(J,text){const d=new J({unit:'pt',format:'a4'});let y=50;d.setFontSize(11);d.splitTextToSize(text,495).forEach(l=>{if(y>790){d.addPage();y=50}d.text(l,50,y);y+=15});return d.output('blob')}
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const wordBlob=t=>new Blob(['<html lang="en" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"></head><body>'+t.split('\n').map(l=>'<p>'+esc(l)+'</p>').join('')+'</body></html>'],{type:'application/msword'});

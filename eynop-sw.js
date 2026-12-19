@@ -6,7 +6,7 @@
    - Fonts and libraries are shipped with the app. Nothing is fetched from Google or a CDN.
    - Everything else (speed tests, streams, APIs, range requests) goes straight to the network.
    Bump VERSION whenever the app shell or any tool implementation changes. */
-const VERSION = 'eynop-app-v117';
+const VERSION = 'eynop-app-v118';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const TOOLS = [
@@ -179,7 +179,7 @@ const LIBS = [
   './vendor/OrbitControls-r128.js',
   './vendor/fabric-5.3.0.min.js',
   './vendor/tailwind-3.4.17-earthzip.css',
-  './vendor/jspdf-2.5.1.umd.min.js',
+  './vendor/jspdf-4.2.1.umd.min.js',
   './vendor/jszip-3.10.1.min.js',
   './vendor/lucide-0.468.0.min.js',
   './vendor/qrcode-generator-1.4.4.js',

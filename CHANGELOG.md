@@ -4,6 +4,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased (website and docs only)
 
+- Security scan log (SECURITY_SCAN.md) published; jsPDF upgraded to 4.2.1; Music Player external link guard.
 - Alarm Clock: "Test my alarm (2 minutes)", battery and autostart help per phone brand, and a warning until a test has rung on that phone. A running test now survives saving other alarms.
 - Spotify tokens are kept in memory only. Privacy Dashboard shows what is and is not encrypted. Anti-Theft Guard text states it cannot stop a force-restart.
 - DEVICE_TESTING.md has a dated results table (all Not tested so far). The website footer says Eynop is not independently audited.
