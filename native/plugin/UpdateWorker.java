@@ -57,7 +57,7 @@ public class UpdateWorker extends Worker {
       long mine = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
       SharedPreferences sp = ctx.getSharedPreferences("eynop_update", Context.MODE_PRIVATE);
       if (latest > mine && sp.getInt("notified", 0) < latest) {
-        if (show(ctx, latest)) sp.edit().putInt("notified", latest).apply();
+        if (show(ctx, latest, whatsNew(body))) sp.edit().putInt("notified", latest).apply();
       }
       return Result.success();
     } catch (Exception e) {
@@ -65,7 +65,25 @@ public class UpdateWorker extends Worker {
     }
   }
 
-  private boolean show(Context ctx, int latest) {
+  /** The bullet lines under "What's new" in the release notes, one per line, or "" when there are none. */
+  static String whatsNew(String body) {
+    try {
+      int i = body.indexOf("What's new");
+      if (i < 0) i = body.indexOf("What\u2019s new");
+      if (i < 0) return "";
+      StringBuilder out = new StringBuilder();
+      String[] lines = body.substring(i).split("\\r?\\n");
+      int n = 0;
+      for (int k = 1; k < lines.length && n < 6; k++) {
+        String t = lines[k].trim();
+        if (t.startsWith("## ")) break;
+        if (t.startsWith("- ") || t.startsWith("* ")) { if (out.length() > 0) out.append('\n'); out.append("\u2022 ").append(t.substring(2).replace("**", "").replace("`", "")); n++; }
+      }
+      return out.toString();
+    } catch (Exception e) { return ""; }
+  }
+
+  private boolean show(Context ctx, int latest, String notes) {
     if (!NotificationManagerCompat.from(ctx).areNotificationsEnabled()) return false;
     NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
     if (Build.VERSION.SDK_INT >= 26 && nm != null) {
@@ -80,7 +98,8 @@ public class UpdateWorker extends Worker {
     android.app.Notification n = new NotificationCompat.Builder(ctx, CHANNEL)
       .setSmallIcon(android.R.drawable.stat_sys_download_done)
       .setContentTitle("Eynop update ready")
-      .setContentText("A new version (build " + latest + ") is ready. Tap to download.")
+      .setContentText(notes.isEmpty() ? "A new version (build " + latest + ") is ready. Tap to download." : "What's new: " + notes.split("\n")[0].replace("\u2022 ", ""))
+      .setStyle(new NotificationCompat.BigTextStyle().bigText((notes.isEmpty() ? "A new version (build " + latest + ") is ready." : "What's new in build " + latest + ":\n" + notes) + "\nTap to download."))
       .setContentIntent(pi)
       .setAutoCancel(true)
       .build();

@@ -2,8 +2,11 @@
 
 Format: newest first. Each release lists what changed for users. Build number = GitHub Actions run number shown in Settings.
 
+**Every bullet under the newest section is shown to people as "What's new"** in the app's update banner, the update notification and the GitHub release notes. Write each one in plain words about what changes for them, one short line each (the first six are shown).
+
 ## Unreleased (website and docs only)
 
+- Update notices now say what is updating: the in-app banner and the update notification list "What's new", taken from the release notes.
 - Alarm Clock recognises iQOO phones as the vivo family for battery help. First real-phone result recorded in DEVICE_TESTING.md (iQOO, test alarm rang).
 - Optional manual workflow "Real-device lab" runs the APK on real Samsung, Motorola, Xiaomi, Google and OnePlus phones in Firebase Test Lab (free quota). Setup in DEVICE_TESTING.md.
 - Widgets: transparency control (Solid, Low, Medium, High, Clear) in the widget settings, for every colour and appearance.

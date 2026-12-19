@@ -1455,16 +1455,30 @@
     $('checkUpdate').hidden = !NATIVE.isNative;
     if (!NATIVE.isNative && isAndroid && !standalone) $('getApp').hidden = false;
   }
-  function showUpdate(latest, asset) {
+  /* bullet lines under "What's new" in the release notes (at most 6) */
+  function whatsNew(body) {
+    var lines = String(body || '').split(/\r?\n/), i = -1, out = [];
+    for (var k = 0; k < lines.length; k++) if (/what.s new/i.test(lines[k])) { i = k; break; }
+    if (i < 0) return out;
+    for (var j = i + 1; j < lines.length && out.length < 6; j++) {
+      var t = lines[j].trim();
+      if (/^##\s/.test(t)) break;
+      if (/^[-*]\s/.test(t)) out.push('\u2022 ' + t.slice(2).replace(/[*`]/g, ''));
+    }
+    return out;
+  }
+  function showUpdate(latest, asset, body) {
     var id = String(latest || asset.updated_at);
-    $('updateMsg').textContent = 'A new version of Eynop is ready.';
+    var notes = whatsNew(body);
+    $('updateMsg').textContent = notes.length ? 'A new version of Eynop is ready. What\u2019s new:\n' + notes.join('\n') : 'A new version of Eynop is ready.';
+    $('updateMsg').style.whiteSpace = 'pre-line';
     $('updateBar').hidden = false;
     $('updateGo').onclick = function () { if (window.HeyTrack) HeyTrack.event('update_click'); NATIVE.openUrl(APK_URL); };
     $('updateLater').onclick = function () { $('updateBar').hidden = true; };
     if (get('eynop.update.seen', '') !== id) {                   // tell the person once per new version
       put('eynop.update.seen', id);
       if (window.HeyNotify && HeyNotify.isNative) HeyNotify.requestPermission().then(function () {
-        HeyNotify.schedule([{ id: 99001, title: 'Eynop update ready', body: 'Open Eynop to download the new version.', at: Date.now() + 1500 }]);
+        HeyNotify.schedule([{ id: 99001, title: 'Eynop update ready', body: notes.length ? 'What\u2019s new: ' + notes[0].replace(/^\u2022 /, '') : 'Open Eynop to download the new version.', at: Date.now() + 1500 }]);
       });
     }
   }
@@ -1476,7 +1490,7 @@
       if (!asset) { if (manual) toast('No update found'); return; }
       var m = (rel.body || '').match(/build\D{0,3}(\d+)/i), latest = m ? +m[1] : 0;
       var newer = (latest && BUILD.run) ? latest > BUILD.run : (BUILD.built ? Date.parse(asset.updated_at) - BUILD.built > 20 * 60 * 1000 : false);
-      if (newer) showUpdate(latest, asset); else if (manual) toast('You have the latest version');
+      if (newer) showUpdate(latest, asset, rel.body); else if (manual) toast('You have the latest version');
     }).catch(function () { if (manual) toast('Could not check. Are you online?'); });
   }
   $('checkUpdate').addEventListener('click', function () { checkUpdate(true); });

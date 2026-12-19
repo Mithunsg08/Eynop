@@ -154,6 +154,22 @@ jobs:
           name: Eynop-apk
           path: Eynop.apk
 
+      - name: Write the release notes (what is in this update)
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_latest == true && github.ref == 'refs/heads/main'
+        run: |
+          {
+            echo "Eynop ${{ steps.ver.outputs.version }} · Build ${{ github.run_number }}"
+            echo
+            echo "## What's new"
+            node scripts/release-notes.mjs --bullets
+            echo
+            echo "## Install"
+            echo "Download Eynop.apk on your phone and open it. The APK signature is verified against the existing Eynop update certificate."
+            echo
+            echo "SHA-256: ${{ steps.apk.outputs.sha }}"
+            echo "Check it on a computer: download Eynop.apk.sha256 into the same folder and run \`sha256sum -c Eynop.apk.sha256\`."
+            echo "Signing certificate SHA-256: ${{ steps.apk.outputs.cert }}"
+          } > latest-notes.md
       # Release hold: installed apps update from this release, so it is only published when someone runs the workflow by hand with "publish_latest" ticked.
       - name: Publish the latest APK as a release
         if: github.event_name == 'workflow_dispatch' && inputs.publish_latest == true && github.ref == 'refs/heads/main'
@@ -161,15 +177,7 @@ jobs:
         with:
           tag_name: android-latest
           name: Eynop for Android (latest)
-          body: |
-            Eynop ${{ steps.ver.outputs.version }} · Build ${{ github.run_number }}
-
-            Download Eynop.apk on your phone and open it.
-            The APK signature is verified against the existing Eynop update certificate.
-
-            SHA-256: ${{ steps.apk.outputs.sha }}
-            Check it on a computer: download Eynop.apk.sha256 into the same folder and run `sha256sum -c Eynop.apk.sha256`.
-            Signing certificate SHA-256: ${{ steps.apk.outputs.cert }}
+          body_path: latest-notes.md
           files: |
             Eynop.apk
             Eynop.apk.sha256
