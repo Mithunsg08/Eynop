@@ -85,3 +85,17 @@ Run by `node scripts/run-all-checks.mjs` and in CI (`.github/workflows/quality.y
 - Tools that need the internet (Internet Speed, Earth's Zipcode, World Clock time sync, Geo Camera weather, streaming and downloads) were tested without a network. Only their offline parts are checked.
 - Tools that use the camera, microphone, torch, compass or motion sensors ran with a fake device or none, so only the screens and error messages are checked, not real readings.
 - The Android build is compiled and signed in CI (`android.yml`); installing it and using the notification, widget, alarm and storage features is a manual step.
+
+## Not yet verified on real phones
+
+Everything above runs in a headless browser, a CI emulator build or code review. These behaviours still need a person with real devices and are not claimed as tested:
+
+- Alarms and reminders after a reboot, with battery saver on, and on Samsung, Xiaomi and OnePlus phones
+- Background playback with the screen off (Music Player, Video Player)
+- Screen recording, camera and microphone permission flows
+- Home-screen widgets on different launchers
+- Anti-Theft Guard
+- Return to portrait after leaving full screen
+- Windows and macOS desktop apps (built in CI, never run by the maker); iPhone has no native app
+
+Bug reports from real devices are welcome through the contact address on the site.

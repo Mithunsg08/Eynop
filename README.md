@@ -28,6 +28,7 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 - **Alarms and reminders** with a master switch, quiet hours, a test notification and an *alarm reliability* check (notification permission, exact alarms, battery limits).
 - **Recording.** Voice, video and screen recording, saved on your device.
 - **Clipboard Manager.** Choose *Allow all access* to keep your last 1000 copies automatically while the tool is open, add copies from a notification button even when the app is closed, merge several copies into one, or choose *Only paste manually*.
+- **Clipboard history is encrypted.** The saved copies (up to 1000) are stored encrypted like other private tool data. Copies that look like passwords, codes, card numbers or keys are masked and removed after 5 minutes, and *Don't save sensitive items* stops them being saved at all. The detection is a best guess, so turn Allow all access off if you copy secrets often.
 - **Storage Analyzer.** Finds big, old and duplicate files. In the Android app you can turn on optional full access in Android settings to scan the whole phone.
 - **Workflows.** After a tool makes a file, a **Next step** button next to Download asks what to do next (compress, resize or change format, convert or make a PDF, remove background, read a QR code) and opens that tool with the file already loaded, so you never save, pick or upload it again. See [Workflows](#workflows-how-tools-pass-files-on).
 - **Long jobs keep going.** Compressing, converting and background removal continue if you switch apps.
@@ -98,7 +99,7 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 `eynop-flow.js` is a small shared script that moves a file from one tool to the next without saving it.
 
 - **What you see:** a **Next step** button beside Download on the result screen of Document Scanner, Image Compress, Image Resizer, Universal Converter, Background Removal, Video Loop, Barcode Generate and Geo Camera (right after a photo and in its viewer). It opens a "What do you want to do next?" card listing only the tools that fit that file.
-- **How it works:** the file is copied into this browser's own storage (IndexedDB database `eynop-flow`), the next tool opens, finds it and puts it into its normal file picker, then deletes it. Leftovers are deleted after 6 hours. Nothing is uploaded.
+- **How it works:** the file is copied into this browser's own storage (IndexedDB database `eynop-flow`), the next tool opens, finds it and puts it into its normal file picker, then deletes it. The copy is not encrypted while it waits. It is deleted as soon as the next tool takes it, and anything left behind (for example after a crash) is deleted the next time an Eynop tool opens once it is more than 10 minutes old. Nothing is uploaded.
 - **Adding it to a tool:** load `../eynop-flow.js` in `<head>`, then call `EynopFlow.attach(buttonBesideDownload, () => [{ blob, name }])` (or an array of `{ label, get }` when there are several versions). To make a tool *receive* files, load the script and make sure it has a normal `<input type="file">` with the right `accept`; nothing else is needed.
 - **Which tools are offered for which file type:** the `NEXT` list at the top of `eynop-flow.js`.
 - **Checked by:** `scripts/test-flow.mjs`.
@@ -187,4 +188,6 @@ Windows, Linux and macOS builds live in `desktop/` (see `desktop/README.md`). Do
 - **New.** Eynop is version 1.0 and has had this name since December 2026. Expect rough edges.
 - **One maker.** It is built and maintained by one person, and the licence is all rights reserved (see License below).
 - **Tested in browsers, not on every phone.** Automated checks cover every web tool (see `TEST_REPORT.md`). Behaviour on real phones is still being confirmed for: alarms after a restart, background playback, screen recording, widgets and Anti-Theft Guard.
+- **Backups are always encrypted.** The backup file is encrypted (AES-256-GCM) with its own password, and there is no option to export an unencrypted backup. Older unencrypted backup files can still be restored, never created. Keep the password: it cannot be recovered.
+- **Open pull requests are automatic dependency updates** (Dependabot), not unfinished features. They are reviewed before merging because they change the build tools.
 - **Encryption.** Private tool data is encrypted on the device as described above. Some stored values are not (listed on the privacy page), so "encrypted" does not mean every value.

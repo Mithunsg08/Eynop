@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   if (window.EynopFlow) return;
-  var DB = 'eynop-flow', ST = 'handoff', TTL = 6 * 3600 * 1000, MAXB = 250 * 1024 * 1024;
+  var DB = 'eynop-flow', ST = 'handoff', TTL = 10 * 60 * 1000, MAXB = 250 * 1024 * 1024;
 
   /* which tools can take which kind of file, in the order they are offered */
   var NEXT = [
@@ -68,7 +68,9 @@
   function send(toolId, files) {
     var rec = { id: String(Date.now()) + Math.random().toString(36).slice(2), to: toolId, from: selfId(), created: Date.now(),
       files: files.map(function (f) { return { name: f.name, type: f.blob.type || '', blob: f.blob }; }) };
-    return put(rec).then(function () { go(toolId); });
+    /* clear anything left behind before saving the new copy */
+    return open().then(function (db) { return all(db).then(function (recs) { var n = Date.now(); recs.forEach(function (r) { if (n - r.created > TTL) del(db, r.id); }); }); }).catch(function () {})
+      .then(function () { return put(rec); }).then(function () { go(toolId); });
   }
 
   /* ---------- the "Next step" bar ---------- */
@@ -231,7 +233,7 @@
       return all(db).then(function (recs) {
         var now = Date.now(), mine = null;
         recs.forEach(function (r) {
-          if (now - r.created > TTL) { del(db, r.id); return; }
+          if (now - r.created > TTL || (now - r.created > 120000 && r.to === me)) { del(db, r.id); return; }
           if (r.to === me && now - r.created < 120000 && (!mine || r.created > mine.created)) mine = r;
         });
         if (!mine) return;
