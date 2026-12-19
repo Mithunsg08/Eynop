@@ -173,7 +173,7 @@ jobs:
       # Release hold: installed apps update from this release, so it is only published when someone runs the workflow by hand with "publish_latest" ticked.
       - name: Publish the latest APK as a release
         if: github.event_name == 'workflow_dispatch' && inputs.publish_latest == true && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: android-latest
           name: Eynop for Android (latest)
@@ -188,7 +188,7 @@ jobs:
 
       - name: Publish a permanent numbered release (kept, never overwritten)
         if: github.event_name == 'workflow_dispatch' && inputs.release_tag != '' && env.HEY_CI_ONLY != 'true'
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: ${{ inputs.release_tag }}
           name: Eynop ${{ steps.ver.outputs.version }} (build ${{ github.run_number }})
