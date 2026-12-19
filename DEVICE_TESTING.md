@@ -30,6 +30,7 @@ This table is only filled in by a person holding the phone. Nothing here is clai
 
 | Date | Phone | Android | Eynop version | Alarm (closed / locked / restart) | Battery and autostart | Result | Tester |
 |---|---|---|---|---|---|---|---|
+| 2026-12-19 | iQOO (vivo family, model not recorded) | not recorded | latest build at the time | "Test my alarm" rang (reported by the maker); closed, locked and restart cases not recorded | Not recorded | Pass (in-app test only) | maker |
 | not yet | Xiaomi / Redmi / POCO | n/a | n/a | Not tested | Not tested | Not tested | n/a |
 | not yet | Samsung | n/a | n/a | Not tested | Not tested | Not tested | n/a |
 | not yet | Motorola | n/a | n/a | Not tested | Not tested | Not tested | n/a |

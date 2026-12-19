@@ -131,7 +131,7 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
   <section class="rel" id="rel" aria-live="polite" hidden>
     <b id="relHead">Alarm check</b>
     <p id="relBody"></p>
-    <label style="display:block;margin:4px 0" for="relBrand">My phone is a <select id="relBrand"><option value="">(detected automatically)</option><option value="xiaomi">Xiaomi / Redmi / POCO</option><option value="samsung">Samsung</option><option value="motorola">Motorola</option><option value="oppo">OnePlus / Oppo / realme</option><option value="vivo">vivo</option><option value="other">Other</option></select></label>
+    <label style="display:block;margin:4px 0" for="relBrand">My phone is a <select id="relBrand"><option value="">(detected automatically)</option><option value="xiaomi">Xiaomi / Redmi / POCO</option><option value="samsung">Samsung</option><option value="motorola">Motorola</option><option value="oppo">OnePlus / Oppo / realme</option><option value="vivo">vivo / iQOO</option><option value="other">Other</option></select></label>
     <div id="relGuide" hidden></div>
     <div class="row"><button class="btn" id="relTestBtn" type="button">Test my alarm (2 minutes)</button><button class="btn" id="relBattBtn" type="button" hidden>Open battery settings</button><button class="btn" id="relAutoBtn" type="button" hidden>Open autostart</button></div>
   </section>
@@ -499,7 +499,7 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
     var RK = 'eynop.alarm.reliability.v1', TEST_ID = 900001, WAIT = 120000;
     var box = $('rel'); if (!box || !(window.HeyNative && window.HeyNative.isNative)) return;
     var ua = navigator.userAgent || '';
-    var brand = /xiaomi|redmi|poco|hyperos|miui|\bMI \b|M\d{4}[A-Z]\d/i.test(ua) ? 'xiaomi' : /SM-[A-Z]\d|samsung/i.test(ua) ? 'samsung' : /moto|XT\d{4}/i.test(ua) ? 'motorola' : /oneplus|CPH\d{4}|oppo|realme/i.test(ua) ? 'oppo' : /vivo/i.test(ua) ? 'vivo' : 'other';
+    var brand = /xiaomi|redmi|poco|hyperos|miui|\bMI \b|M\d{4}[A-Z]\d/i.test(ua) ? 'xiaomi' : /SM-[A-Z]\d|samsung/i.test(ua) ? 'samsung' : /moto|XT\d{4}/i.test(ua) ? 'motorola' : /oneplus|CPH\d{4}|oppo|realme/i.test(ua) ? 'oppo' : /vivo|iqoo|\bV\d{4}[A-Z]{0,2}\b|\bI\d{4}\b/i.test(ua) ? 'vivo' : 'other';
     var GUIDES = {
       xiaomi: ['Open Settings > Apps > Manage apps > Eynop.', 'Turn Autostart on.', 'Open Battery saver (or Battery) and choose No restrictions.', 'Open Recent apps, long-press the Eynop card and tap the lock icon.'],
       samsung: ['Open Settings > Apps > Eynop > Battery and choose Unrestricted.', 'Open Settings > Battery > Background usage limits.', 'Remove Eynop from Sleeping apps and Deep sleeping apps, and add it to Never sleeping apps.'],
@@ -508,7 +508,7 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
       vivo: ['Open Settings > Battery > Background power consumption and allow Eynop.', 'Allow Autostart for Eynop in i Manager or Settings > Apps.'],
       other: ['Open Settings > Apps > Eynop > Battery and choose Unrestricted or No restrictions.', 'If your phone has Autostart or Background activity, allow it for Eynop.']
     };
-    var NAMES = { xiaomi: 'Xiaomi / Redmi / POCO', samsung: 'Samsung', motorola: 'Motorola', oppo: 'OnePlus / Oppo / realme', vivo: 'vivo', other: 'your phone' };
+    var NAMES = { xiaomi: 'Xiaomi / Redmi / POCO', samsung: 'Samsung', motorola: 'Motorola', oppo: 'OnePlus / Oppo / realme', vivo: 'vivo / iQOO', other: 'your phone' };
     function load() { try { return JSON.parse(localStorage.getItem(RK) || '{}') || {}; } catch (e) { return {}; } }
     function save(o) { try { localStorage.setItem(RK, JSON.stringify(o)); } catch (e) { /* ignore */ } }
     var st = load(), timer = 0, battery = 'unknown';
