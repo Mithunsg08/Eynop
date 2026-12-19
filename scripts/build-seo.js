@@ -67,7 +67,7 @@ function toolFaq(t) {
   if (d.how.length) qs.push([`How do I use ${t.name}?`, d.how.join(' ')]);
   if (d.limits.length) qs.push([`What are the limits of ${t.name}?`, d.limits.join(' ')]);
   if (t.perm && PERM_TXT[t.perm]) qs.push([`What permission does ${t.name} need?`, `${PERM_TXT[t.perm]} The permission is only asked for when you use the tool, and you can refuse it.`]);
-  qs.push([`Does ${t.name} work on iPhone and on a computer?`, `Yes. Open ${t.name} in your browser on any phone or computer and use Add to Home Screen or your browser's install button. On Android you can also install the Eynop app (${APK_MB} MB for all ${N} tools).`]);
+  qs.push([`Does ${t.name} work on iPhone and on a computer?`, `Yes. Open ${t.name} in your browser on any phone or computer. On iPhone use Add to Home Screen. On Windows, Mac and Linux you can install the Eynop desktop app, and on Android the Eynop app (${APK_MB} MB for all ${N} tools).`]);
   return qs;
 }
 function related(t) {
@@ -136,7 +136,7 @@ q.addEventListener('input',run);[].forEach.call(document.querySelectorAll('[data
 const MORE_FAQ = [
   ['What is Eynop?', `Eynop (everything you need in one place) is a free app and website with ${N} small tools, such as video and music players, a recorder, geo camera, document scanner, notes, alarms, calculators and converters. It needs no account, shows no ads and keeps your data on your device.`],
   [`How many tools does Eynop have?`, `${N} tools today: ${NW} web tools listed on the tools page, plus Anti-Theft Guard, which is in the Android app only. Each web tool has its own page with screenshots, how-to steps and limits.`],
-  ['Does Eynop work on iPhone and computers?', 'Yes, in the browser: open the web app and use Add to Home Screen (iPhone) or your browser’s install button (computer). The downloadable Android app adds extras such as alarms, notifications, encrypted storage and Anti-Theft Guard.'],
+  ['Does Eynop work on iPhone and computers?', 'Yes. On iPhone, open the web app and use Add to Home Screen. On computers, download the Eynop desktop app for Windows, macOS or Linux (or use the web app in the browser). The downloadable Android app adds extras such as alarms, notifications, encrypted storage and Anti-Theft Guard.'],
   ['What is Eynop Flow?', 'Eynop Flow lets compatible tools pass your file straight to the next one, for example scan a page, compress it, change its format and make a PDF, without saving or choosing the file again. The hand-over stays on your device.'],
   ['How can I contact Eynop?', 'Email info@eynop.com. Source code is public to read on GitHub (Mithunsg08/eynop).']
 ];

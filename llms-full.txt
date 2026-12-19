@@ -1437,7 +1437,7 @@ Eynop (everything you need in one place) is a free app and website with 49 small
 49 tools today: 48 web tools listed on the tools page, plus Anti-Theft Guard, which is in the Android app only. Each web tool has its own page with screenshots, how-to steps and limits.
 
 **Does Eynop work on iPhone and computers?**
-Yes, in the browser: open the web app and use Add to Home Screen (iPhone) or your browser’s install button (computer). The downloadable Android app adds extras such as alarms, notifications, encrypted storage and Anti-Theft Guard.
+Yes. On iPhone, open the web app and use Add to Home Screen. On computers, download the Eynop desktop app for Windows, macOS or Linux (or use the web app in the browser). The downloadable Android app adds extras such as alarms, notifications, encrypted storage and Anti-Theft Guard.
 
 **What is Eynop Flow?**
 Eynop Flow lets compatible tools pass your file straight to the next one, for example scan a page, compress it, change its format and make a PDF, without saving or choosing the file again. The hand-over stays on your device.
@@ -1488,4 +1488,4 @@ We have worked to make it usable: keyboard access, labelled controls, focus hand
 The source is public to read, but it is not open source: all rights are reserved and copying or redistributing it needs written permission. Bundled libraries keep their own open-source licenses, listed on the licenses page.
 
 **How do I install it?**
-On Android, download the APK from the Get the app section. On iPhone, iPad and computers, open the web app and use Add to Home Screen or your browser’s install button.
+On Android, download the APK from the Get the app section. On iPhone, iPad, open the web app and use Add to Home Screen. On Windows, Mac and Linux, download the Eynop desktop app.

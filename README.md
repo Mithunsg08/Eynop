@@ -13,7 +13,8 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 - **IndexNow:** `scripts/indexnow.mjs` and the IndexNow workflow tell search engines about changed pages. The public key file is `e8ee74c58b63300c882feeb3fbb9a9f8.txt` in the repository root.
 - **Website and installable web app:** https://eynop.com/
 - **Android app:** download the latest APK from the [Releases](https://github.com/Mithunsg08/eynop/releases) page (the website has an install guide)
-- **iPhone, iPad and computers:** open the web app and use *Add to Home Screen* or your browser's install button
+- **iPhone and iPad:** open the web app and use *Add to Home Screen* (no native iOS app yet).
+- **Windows, macOS and Linux:** download the desktop app from the [desktop-latest release](https://github.com/Mithunsg08/eynop/releases/tag/desktop-latest) (not code-signed yet), or use the web app in the browser
 - **Privacy in plain words:** https://eynop.com/privacy/
 - **Security, described plainly:** https://eynop.com/security/
 - **Contact:** info@eynop.com
