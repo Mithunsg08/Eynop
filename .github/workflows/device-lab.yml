@@ -1,0 +1,48 @@
+name: Real-device lab (Firebase Test Lab)
+
+# Manual only. Runs the published Android APK on real phones of several brands in Firebase Test Lab.
+# It opens the app and taps around (a "Robo" test) to catch crashes and blank screens on each brand.
+# It does NOT prove alarms ring: that still needs a person (see DEVICE_TESTING.md).
+# One-time setup (needs your own Google account): see DEVICE_TESTING.md, "Cloud device lab".
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: 'APK to test (default: the latest published Android APK)'
+        required: false
+        default: 'https://github.com/Mithunsg08/eynop/releases/download/android-latest/Eynop.apk'
+      brands:
+        description: 'Brands to test, separated by spaces'
+        required: false
+        default: 'Samsung Motorola Xiaomi Google OnePlus'
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check the secrets exist
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          PROJECT: ${{ secrets.FIREBASE_PROJECT_ID }}
+        run: |
+          if [ -z "$SA" ] || [ -z "$PROJECT" ]; then
+            echo "::error::Add the FIREBASE_SERVICE_ACCOUNT_JSON and FIREBASE_PROJECT_ID secrets first (see DEVICE_TESTING.md, Cloud device lab)."; exit 1
+          fi
+      - name: Download the APK
+        run: curl -fL --retry 3 -o Eynop.apk "${{ inputs.apk_url }}"
+      - name: Sign in to Google Cloud (key is removed afterwards)
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          PROJECT: ${{ secrets.FIREBASE_PROJECT_ID }}
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          gcloud auth activate-service-account --key-file="$RUNNER_TEMP/sa.json"
+          gcloud config set project "$PROJECT"
+          rm -f "$RUNNER_TEMP/sa.json"
+      - name: Run on real phones
+        run: scripts/device-lab.sh Eynop.apk ${{ inputs.brands }}

@@ -41,3 +41,17 @@ How to add a row: run **Test my alarm (2 minutes)** inside the Alarm Clock tool,
 - The Alarm tool shows "Alarms not confirmed on this phone yet" until a 2-minute test alarm has rung there.
 - It reads Android's battery-optimisation state, shows step-by-step guides for Xiaomi, Samsung, Motorola, OnePlus/Oppo and vivo, and has one-tap buttons for the battery and autostart settings pages.
 - If the test alarm does not ring within about 2 minutes, it says so and shows the guide.
+
+## Cloud device lab (free, optional)
+
+The workflow `Real-device lab (Firebase Test Lab)` runs the latest APK on real phones of several brands (Samsung, Motorola, Xiaomi, Google, OnePlus, whichever the lab offers that day) using Google's free Spark quota (5 real-device runs a day). It opens Eynop and taps through it to catch crashes and blank screens on each brand. **It does not prove alarms ring, wake the phone after a restart, or survive a brand's battery saver.** Those still need a person with the phone (the table above).
+
+One-time setup, done by the maker with their own Google account:
+
+1. Create a Firebase project at console.firebase.google.com (the free Spark plan is enough) and note its project ID.
+2. In Google Cloud console for that project, enable the **Cloud Testing API** and the **Cloud Tool Results API**.
+3. Create a service account with the roles **Firebase Test Lab Admin** and **Storage Admin** (for the results bucket), and download its JSON key.
+4. In this repository: Settings, Secrets and variables, Actions, add `FIREBASE_SERVICE_ACCOUNT_JSON` (paste the whole JSON) and `FIREBASE_PROJECT_ID`.
+5. Actions, **Real-device lab**, Run workflow. The log ends with a link to the results (screenshots, video, logs per phone).
+
+Record each brand's outcome in the results table above, noting that it was a cloud Robo run, not an alarm test.

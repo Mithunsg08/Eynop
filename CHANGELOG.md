@@ -4,6 +4,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased (website and docs only)
 
+- Optional manual workflow "Real-device lab" runs the APK on real Samsung, Motorola, Xiaomi, Google and OnePlus phones in Firebase Test Lab (free quota). Setup in DEVICE_TESTING.md.
 - Widgets: transparency control (Solid, Low, Medium, High, Clear) in the widget settings, for every colour and appearance.
 - Privacy page section 4 (device detection) and a new Terms page (TERMS.md) in plain words.
 - Website: the desktop download button now detects Windows, macOS or Linux and downloads the right file directly; all other installers are listed under it.
