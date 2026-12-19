@@ -181,7 +181,7 @@ See [SECURITY.md](SECURITY.md) to report a problem and for how the app is harden
 Every tool is tested automatically: it loads without errors, the layout holds at 320 px with 200% text, colours are readable in light and dark mode, and the tools with scenarios are checked doing a real task. The latest per-tool results are in [TEST_REPORT.md](TEST_REPORT.md); refresh it with `node scripts/make-test-report.mjs`. Checks on a real phone are listed in [DEVICE_TESTING.md](DEVICE_TESTING.md).
 
 ## Desktop apps
-Windows, Linux and macOS builds live in `desktop/` (see `desktop/README.md`). Download them from the [releases page](https://github.com/Mithunsg08/eynop/releases) (the `desktop-latest` release). They are built by hand with the Build desktop apps workflow (tick `publish_release`) and are not code-signed yet.
+Windows, Linux and macOS builds live in `desktop/` (see `desktop/README.md`). Download them from the [releases page](https://github.com/Mithunsg08/eynop/releases/tag/desktop-latest). They are built by hand with the Build desktop apps workflow (tick `publish_release`) and are not code-signed yet.
 
 ## Status and limits
 - **New.** Eynop is version 1.0 and has had this name since December 2026. Expect rough edges.
