@@ -30,6 +30,14 @@ Eynop uses the safeguards listed below and checks them automatically on every ch
 
 Android only installs an update signed with the same key, so losing it forces everyone to reinstall. The key belongs in **GitHub Secrets** (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`), never in the Actions cache, which is readable by visitors of a public repository. Moving an existing cached key is described in [SIGNING.md](SIGNING.md). Keep an offline copy of the key and its password.
 
+## Release integrity and key plan
+
+Done: the signing key is only in GitHub Secrets; actions are pinned to commit SHAs; every `android-latest` release lists the APK SHA-256 and the signing certificate SHA-256 in its notes, next to `Eynop.apk.sha256`.
+
+Owner actions (these need the maker's own account and cannot be done from code): turn on two-factor sign-in and branch protection (require a pull request and passing checks on `main`) for the GitHub account, and keep an offline encrypted copy of the keystore and its password.
+
+Not done yet: build provenance attestations (GitHub `attest-build-provenance`, to be added once its action commit can be pinned), a store or F-Droid listing so users do not rely on one account, and an independent security review of the storage encryption and the update path. Until a review exists, treat everything here as safeguards, not evidence.
+
 ## Supply chain
 
 - Pin every dependency to an exact version, and prefer versions that are at least two weeks old.
@@ -51,6 +59,6 @@ Every key and store Eynop uses is classified (highly sensitive, personal, applic
 - **No-password mode is encryption at rest only.** It protects copied files and backups, not a phone that is unlocked and in someone's hand.
 - **Not encrypted:** the video and music library files, alarm times and general preferences.
 - A compromised or rooted device, or malicious code running in the app, may expose data while it is unlocked.
-- Browser session storage (used for Spotify tokens) is not hardware-backed.
+- Spotify tokens are kept in memory only (nothing is written to storage). The short-lived sign-in verifier uses tab session storage, which is not hardware-backed.
 - Forgotten passwords (data or backup) cannot be recovered.
 - Public streaming and API services used by some tools (see the privacy page) can see the requests you make to them.

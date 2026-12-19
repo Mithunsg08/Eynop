@@ -134,6 +134,17 @@ dialog,.dlg{border:0}
     <p class="note" id="idbNote"></p>
   </section>
 
+  <section class="sec" id="encryption" aria-labelledby="h-enc">
+    <h2 id="h-enc">What is encrypted</h2>
+    <p class="note">Encrypted means AES-256-GCM on this device. In password mode the key is protected by your password; in no-password mode it only protects copied files, not an unlocked phone. If you store anything private, use password mode.</p>
+    <ul class="rows">
+      <li><b>Encrypted:</b> notes, to-dos, habits, expenses, Clipboard Manager history, backups (always, with their own password), saved private tool data.</li>
+      <li><b>Not encrypted:</b> alarm times and labels (the Android scheduler must read them), video and music library files and lists, general settings and themes.</li>
+      <li><b>Waiting briefly, not encrypted:</b> a file handed from one tool to the next through Eynop Flow, deleted when the next tool takes it or after 10 minutes.</li>
+      <li><b>Memory only:</b> Spotify sign-in tokens. They are never written to storage.</li>
+    </ul>
+  </section>
+
   <section class="sec" id="controls" aria-labelledby="h-ctl">
     <h2 id="h-ctl">Controls</h2>
     <p class="sub">Delete everything, or choose whether to share anonymous download counts.</p>

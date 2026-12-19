@@ -261,6 +261,14 @@
    "exception": "Typing speed scores only, no text is stored; intentionally plain so the test works without unlocking."
   },
   {
+   "pattern": "eynop.alarm.reliability.v1",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "alarm-clock",
+   "kind": "web",
+   "why": "When the last Test my alarm ran and whether it rang on this phone."
+  },
+  {
    "pattern": "eynop.alarms.v1",
    "class": "personal",
    "encrypted": false,

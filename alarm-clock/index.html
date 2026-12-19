@@ -100,6 +100,11 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
 .empty{border:1.5px dashed var(--line);border-radius:22px;margin:0 0 16px;animation:aIn .4s var(--ease) both}
 .empty b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:2px}
 .perm{animation:aIn .3s var(--ease) both}
+
+.rel{background:var(--card,#fff);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin:0 0 16px;font-size:.92rem}
+.rel.warn{background:#FFF4D6;color:#3A2E00;border-color:transparent}.rel.good{border-color:#2FA463}
+.rel b{display:block;margin-bottom:4px}.rel p{margin:4px 0}.rel ol{margin:6px 0 8px 20px;padding:0}.rel .row{flex-wrap:wrap}
+@media (prefers-color-scheme:dark){.rel.warn{background:#3A2E10;color:#F5E3A8}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.next,.al,.scrim,.sheet,.empty,.perm{animation:none!important}}
 </style>
 <script src="../install-prompt.js" defer></script>
@@ -123,6 +128,13 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
   <p class="sub">14 tones, repeat days and snooze.</p>
   <div class="next" id="next" aria-live="polite"><b id="nextT">No alarm set</b><span id="nextS">Tap New alarm to add one.</span></div>
   <div class="perm" id="perm" hidden><span id="permTxt">Allow notifications so alarms can ring.</span><button class="btn" id="permBtn" type="button">Allow</button></div>
+  <section class="rel" id="rel" aria-live="polite" hidden>
+    <b id="relHead">Alarm check</b>
+    <p id="relBody"></p>
+    <label style="display:block;margin:4px 0" for="relBrand">My phone is a <select id="relBrand"><option value="">(detected automatically)</option><option value="xiaomi">Xiaomi / Redmi / POCO</option><option value="samsung">Samsung</option><option value="motorola">Motorola</option><option value="oppo">OnePlus / Oppo / realme</option><option value="vivo">vivo</option><option value="other">Other</option></select></label>
+    <div id="relGuide" hidden></div>
+    <div class="row"><button class="btn" id="relTestBtn" type="button">Test my alarm (2 minutes)</button><button class="btn" id="relBattBtn" type="button" hidden>Open battery settings</button><button class="btn" id="relAutoBtn" type="button" hidden>Open autostart</button></div>
+  </section>
   <ul id="list" aria-label="Alarms"></ul>
   <p class="empty" id="empty"><b>No alarms yet</b>Tap New alarm, then pick a time, an optional date and a tone.</p>
   <section class="seo" aria-label="About this tool">
@@ -481,6 +493,66 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
   } catch (e) {}
 
 
+
+  /* ---- alarm reliability: test alarm, battery / autostart help, warning until a test has rung on this phone ---- */
+  (function () {
+    var RK = 'eynop.alarm.reliability.v1', TEST_ID = 900001, WAIT = 120000;
+    var box = $('rel'); if (!box || !(window.HeyNative && window.HeyNative.isNative)) return;
+    var ua = navigator.userAgent || '';
+    var brand = /xiaomi|redmi|poco|hyperos|miui|\bMI \b|M\d{4}[A-Z]\d/i.test(ua) ? 'xiaomi' : /SM-[A-Z]\d|samsung/i.test(ua) ? 'samsung' : /moto|XT\d{4}/i.test(ua) ? 'motorola' : /oneplus|CPH\d{4}|oppo|realme/i.test(ua) ? 'oppo' : /vivo/i.test(ua) ? 'vivo' : 'other';
+    var GUIDES = {
+      xiaomi: ['Open Settings > Apps > Manage apps > Eynop.', 'Turn Autostart on.', 'Open Battery saver (or Battery) and choose No restrictions.', 'Open Recent apps, long-press the Eynop card and tap the lock icon.'],
+      samsung: ['Open Settings > Apps > Eynop > Battery and choose Unrestricted.', 'Open Settings > Battery > Background usage limits.', 'Remove Eynop from Sleeping apps and Deep sleeping apps, and add it to Never sleeping apps.'],
+      motorola: ['Open Settings > Apps > Eynop > Battery.', 'Choose Unrestricted (not Optimized).', 'In Settings > Battery > Adaptive battery, keep it off for Eynop if the list shows it.'],
+      oppo: ['Open Settings > Battery > More settings > Optimise battery use and set Eynop to Don\u2019t optimise.', 'Open Settings > Apps > Eynop > Battery and allow background activity and auto launch.'],
+      vivo: ['Open Settings > Battery > Background power consumption and allow Eynop.', 'Allow Autostart for Eynop in i Manager or Settings > Apps.'],
+      other: ['Open Settings > Apps > Eynop > Battery and choose Unrestricted or No restrictions.', 'If your phone has Autostart or Background activity, allow it for Eynop.']
+    };
+    var NAMES = { xiaomi: 'Xiaomi / Redmi / POCO', samsung: 'Samsung', motorola: 'Motorola', oppo: 'OnePlus / Oppo / realme', vivo: 'vivo', other: 'your phone' };
+    function load() { try { return JSON.parse(localStorage.getItem(RK) || '{}') || {}; } catch (e) { return {}; } }
+    function save(o) { try { localStorage.setItem(RK, JSON.stringify(o)); } catch (e) { /* ignore */ } }
+    var st = load(), timer = 0, battery = 'unknown';
+    if (st.brand && GUIDES[st.brand]) { brand = st.brand; $('relBrand').value = st.brand; }
+    $('relBrand').addEventListener('change', function () { st.brand = this.value; save(st); if (this.value) brand = this.value; paint(); });
+    function guide() {
+      var g = $('relGuide'); g.hidden = false;
+      g.innerHTML = '<p><b>' + NAMES[brand] + ': let alarms run in the background</b></p><ol>' + GUIDES[brand].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol><p>Menu names differ a little between versions.</p>';
+    }
+    function paint(msg) {
+      box.hidden = false;
+      var verified = st.verifiedAt && !st.failedAt || (st.verifiedAt && st.verifiedAt > (st.failedAt || 0));
+      box.className = 'rel ' + (verified ? 'good' : 'warn');
+      $('relHead').textContent = verified ? 'Alarms confirmed on this phone' : 'Alarms not confirmed on this phone yet';
+      var t = msg || (verified ? 'A test alarm rang on ' + new Date(st.verifiedAt).toLocaleDateString() + '. Run the test again after a phone update or if alarms ever miss.' : 'Some phones stop alarms to save battery. Run the 2-minute test and lock your phone: this notice goes away once the alarm has rung.');
+      if (battery === 'restricted') t += ' Battery restrictions are on for Eynop, which can stop alarms.';
+      $('relBody').textContent = t;
+      $('relBattBtn').hidden = battery !== 'restricted' && verified;
+      $('relAutoBtn').hidden = brand !== 'xiaomi' && brand !== 'oppo' && brand !== 'vivo';
+      if (battery === 'restricted' || !verified || st.failedAt) guide(); else $('relGuide').hidden = true;
+    }
+    function check() {
+      if (!st.testAt) return;
+      HeyNotify.alarmState().then(function (r) {
+        var t = ((r && r.alarms) || []).filter(function (a) { return a.id === TEST_ID; })[0];
+        if (t && t.lastFiredAt >= st.testAt) { st.verifiedAt = t.lastFiredAt; st.testAt = 0; delete st.failedAt; save(st); clearInterval(timer); paint('The test alarm rang. Your alarms work on this phone.'); }
+        else if (Date.now() > st.testAt + WAIT + 45000) { st.failedAt = Date.now(); st.testAt = 0; save(st); clearInterval(timer); paint('The test alarm did not ring. Follow the steps below, then test again.'); }
+        else paint('Test running: lock your phone and wait up to 2 minutes for the alarm.');
+      }).catch(function () { /* try again at the next tick */ });
+    }
+    function refreshBattery() { return HeyNotify.batteryState().then(function (b) { battery = b; paint(); }).catch(function () { paint(); }); }
+    $('relTestBtn').addEventListener('click', function () {
+      HeyNotify.testAlarm().then(function (r) {
+        if (r !== 'scheduled') { paint(r === 'unsupported' ? 'Alarm tests need the Android app.' : String(r)); return; }
+        st.testAt = Date.now(); delete st.failedAt; save(st);
+        clearInterval(timer); timer = setInterval(check, 5000); check();
+      });
+    });
+    $('relBattBtn').addEventListener('click', function () { HeyNotify.openBatterySettings(); });
+    $('relAutoBtn').addEventListener('click', function () { if (HeyNotify.openAutostartSettings) HeyNotify.openAutostartSettings(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { refreshBattery(); check(); } });
+    paint(); refreshBattery();
+    if (st.testAt) { timer = setInterval(check, 5000); check(); }
+  })();
   render(); ensurePerm(); sync();
   if (HeyNotify.whenNative) HeyNotify.whenNative(function () { ensurePerm(); sync(); });
   setInterval(render, 30000);

@@ -16,10 +16,10 @@ if (android.includes('android:name=".AlarmBootReceiver" android:enabled="true" a
 else fail('Alarm boot receiver export state needs review');
 
 const music = read('music-player/index.html');
-if (music.includes("secureSession.set('mp_sp',JSON.stringify(SP.tok))") &&
+if (!music.includes("secureSession.set('mp_sp'") &&
     music.includes("secureSession.set('mp_ver',ver)") &&
-    music.includes("secureSession.get('mp_ver','')")) pass('Spotify tokens and PKCE verifier use tab-scoped session storage');
-else fail('Spotify credentials or PKCE verifier are not consistently stored in session storage');
+    music.includes("secureSession.get('mp_ver','')")) pass('Spotify tokens are memory-only; only the short-lived PKCE verifier uses tab-scoped session storage');
+else fail('Spotify tokens must not be written to storage, and the PKCE verifier must stay in session storage');
 if (music.includes("ls.del('mp_sp');ls.del('mp_ver');")) pass('Legacy persistent Spotify token and verifier keys are cleared on upgrade');
 else fail('Legacy persistent Spotify credential cleanup is missing');
 if (!music.includes("ls.set('mp_sp',") && !music.includes("ls.set('mp_ver',")) pass('Spotify credentials are not written to localStorage');

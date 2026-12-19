@@ -55,7 +55,11 @@ final class AlarmScheduler {
     if (!canScheduleExact(c)) throw new SecurityException("Exact alarm access is disabled");
     note(c,"app sent "+incoming.length()+" alarm(s)");
     JSONArray old=read(c);
-    for(int i=0;i<old.length();i++){JSONObject o=old.optJSONObject(i);if(o!=null)cancelId(c,o.optInt("id",-1));}
+    JSONObject keepTest=null;
+    for(int i=0;i<old.length();i++){JSONObject o=old.optJSONObject(i);if(o==null)continue;
+      /* a running "Test my alarm" must survive the app saving the normal alarm list */
+      if(o.optInt("id",-1)==TEST_ID){keepTest=o;continue;}
+      cancelId(c,o.optInt("id",-1));}
     JSONArray clean=new JSONArray();
     for(int i=0;i<incoming.length();i++){
       JSONObject o=incoming.optJSONObject(i); if(o==null)continue;
@@ -70,6 +74,7 @@ final class AlarmScheduler {
       } else { n.put("snoozeAt",0L); n.put("snoozed",false); n.put("lastFiredAt",0L); }
       clean.put(n);
     }
+    if(keepTest!=null&&indexOf(clean,TEST_ID)<0)clean.put(keepTest);
     write(c,clean);
     scheduleAll(c);
   }
@@ -175,7 +180,7 @@ final class AlarmScheduler {
     a.put("body", "If you can hear this, your alarms will ring.");
     a.put("label", "Alarm test");
     a.put("tone", "classic");
-    a.put("at", System.currentTimeMillis() + 60000L);
+    a.put("at", System.currentTimeMillis() + 120000L);
     a.put("time", "");
     a.put("days", new JSONArray());
     a.put("snooze", 1);

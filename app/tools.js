@@ -12,7 +12,7 @@ window.HEY_CATS = [
   { id: 'business', label: 'Business' }
 ];
 window.HEY_TOOLS = [
-  { id: 'charge-guard', name: 'Anti-Theft Guard', cat: 'utility', icon: '🛡️', net: 'offline', appOnly: true, desc: 'Alerts you with a loud alarm if it senses your phone being snatched or unplugged. It is an alert only and does not promise to protect or recover your phone. Android app only.', hide: 'footer' },
+  { id: 'charge-guard', name: 'Anti-Theft Guard', cat: 'utility', icon: '🛡️', net: 'offline', appOnly: true, desc: 'Alerts you with a loud alarm if it senses your phone being snatched or unplugged. It is an alert only: it cannot stop a force-restart or the power menu, and it does not promise to protect or recover your phone. Android app only.', hide: 'footer' },
   { id: 'video-player', name: 'Video Player', cat: 'media', media: true, icon: '▶️', net: 'partial', perm: 'video', netNote: 'Videos on your phone work offline. Live TV and streaming need internet.', desc: 'Plays every video on your phone, live TV and streaming links.', hide: '.seo,footer' },
   { id: 'music-player', name: 'Music Player', cat: 'media', media: true, icon: '🎵', net: 'partial', perm: 'audio', netNote: 'Music on your phone works offline. Streaming needs internet.', desc: '3D player for all the music on your phone, plus streaming.', hide: '#about,footer' },
   { id: 'recorder', name: 'Recorder', cat: 'media', icon: '⏺️', net: 'offline', perm: 'mic', desc: 'Record voice, video or your screen. Saved on your device.', hide: 'article.seo,footer' },
