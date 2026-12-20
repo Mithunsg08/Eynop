@@ -4,7 +4,16 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 **Every bullet under the newest section is shown to people as "What's new"** in the app's update banner, the update notification and the GitHub release notes. Write each one in plain words about what changes for them, one short line each (the first six are shown).
 
-## Unreleased (website and docs only)
+## Unreleased (Android app)
+
+- Widgets can now be see-through: pick Solid, Low, Medium, High or Clear transparency for any widget colour.
+- Update notices now tell you what is new in the update, in the app banner and in the notification.
+- Alarm Clock can test itself: "Test my alarm" rings in 2 minutes, with battery help for your phone brand.
+- Share now always tells you what happened, and copies to the clipboard if sharing is not available.
+- Habit Tracker has a new Share button.
+- Spotify sign-in is no longer kept on your phone after you close the app.
+
+## Website, docs and desktop notes (not shown in updates)
 
 - Share now always tells you what happened, and Notes, To-Do, Expenses, Split Bills and the new Share button in Habit Tracker copy to the clipboard when no share sheet is available.
 - Desktop: Screen recorder can capture your screen, alarms and timers ring even when you leave the tool, and the window comes to the front when one goes off.
