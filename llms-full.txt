@@ -15,6 +15,7 @@ Features:
 - Search YouTube, Twitch and more, or paste a link
 - Queue, mini bar, picture-in-picture, screenshots, subtitles, sleep timer, gestures and keyboard shortcuts
 - Lock-screen and headset controls: play/pause, ±10 s seek, previous/next
+- Stream search shows suggestions under the box as you type, like YouTube, plus your recent searches (kept only while Save history is on)
 
 How to use:
 1. Tap Import all and allow folder access, or tap Choose files.
@@ -436,6 +437,8 @@ Features:
 - Rings on time in the app, even with the screen off, using your own tone too
 - Repeat days and labels
 - Alarms and your tones stay on your device
+- Alarms are listed by time of day, 12:00 AM first, with a button to sort by next to ring
+- Test my alarm: rings 2 minutes from now, with battery and autostart help for your phone brand
 
 How to use:
 1. Tap New alarm.
@@ -1450,6 +1453,9 @@ Yes, it is free, and there is no account, no sign-up and no advertising. You can
 
 **Where is my data stored?**
 On your device. Notes, trackers, expenses, recordings and photos are never sent to a Eynop server, because there is no such server. In the Android app, private tool data is encrypted on the device.
+
+**What is Flow Studio?**
+A way to connect Eynop tools into a flow. Pick one of 31 ready-made flows, or build your own by adding tools, reordering them and adding a note to each step. A bar over each tool says what to do and takes you to the next. Flows are saved on your device and can be shared as a link or a code. A flow does not copy your data between tools yet, and has no schedules or home-screen shortcuts yet.
 
 **Which tools use the internet?**
 Mainly Music Player and Video Player (streaming, live TV, search), Geo Camera (weather, address, map), Earth’s Zipcode, Internet Speed and Media Downloads. Everything else works offline. The privacy page lists every service and what it receives.

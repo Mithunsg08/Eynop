@@ -32,6 +32,9 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 - **Clipboard history is encrypted.** The saved copies (up to 1000) are stored encrypted like other private tool data. Copies that look like passwords, codes, card numbers or keys are masked and removed after 5 minutes, and *Don't save sensitive items* stops them being saved at all. The detection is a best guess, so turn Allow all access off if you copy secrets often.
 - **Storage Analyzer.** Finds big, old and duplicate files. In the Android app you can turn on optional full access in Android settings to scan the whole phone.
 - **Workflows.** After a tool makes a file, a **Next step** button next to Download asks what to do next (compress, resize or change format, convert or make a PDF, remove background, read a QR code) and opens that tool with the file already loaded, so you never save, pick or upload it again. See [Workflows](#workflows-how-tools-pass-files-on).
+- **Flow Studio.** Connect tools into flows: 31 ready-made ones (Daily Planning, Study Mode, Bill Splitting, Scan to PDF and more) or your own. Add tools, reorder them, add a note to each step, start with one tap, and share a flow as a link or code. See [Flow Studio](#flow-studio-connect-tools-into-flows).
+- **Video Player search suggestions.** The stream search shows suggestions as you type, plus your recent searches (saved only while Save history is on).
+- **Alarm Clock order.** Alarms are listed by time of day (12:00 AM first); a button switches to next-to-ring.
 - **Long jobs keep going.** Compressing, converting and background removal continue if you switch apps.
 - **Search, pinned tools, categories and recent tools** on the home screen.
 - **Back up and restore** your data to a file (versioned, validated, no login tokens), and **Delete all my data** in one place.
@@ -95,6 +98,17 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 | 🎲 [Dice Roller](https://eynop.com/dice-roller/) | Games | Works offline | Realistic 3D dice with five game modes. |
 | 🔍 [OpsReveal](https://opsreveal.preventloss.org/) | Business | Needs internet | Retail loss prevention audits. Opens its own site. |
 
+## Flow Studio: connect tools into flows
+
+`app/flows-data.js` holds the ready-made flows (a list of tool ids with one instruction per step); `app/flows.js` is Flow Studio and the progress bar that runs over each tool.
+
+- **Ready-made:** 31 flows in six groups: Productivity, Health and routine, Money, Security and privacy, Smart utilities, Photos and files. Flows that need a tool missing on the device (for example phone-only tools on a computer) are hidden.
+- **Your own:** add tools, reorder, add a note per step (up to 12 steps, 40 flows), rename, save, start with one tap. History lists the last 20 runs.
+- **Share:** a flow is encoded as a link or code. Importing validates it, shows it first and adds it only on confirmation; it never runs anything by itself.
+- **Storage:** `eynop.flows.mine.v1`, `eynop.flows.history.v1` and `eynop.flows.active.v1` (on this device only, listed in `storage-policy.json`).
+- **Limits:** a flow opens each tool in order and shows what to do. It does not pass data between tools (only files, via Workflows below), and it has no conditions, schedules, event triggers or home-screen shortcuts yet (see `ROADMAP.md`).
+- **Adding a flow:** add an entry to `app/flows-data.js`; every tool id must exist in `app/tools.js`.
+
 ## Workflows: how tools pass files on
 
 `eynop-flow.js` is a small shared script that moves a file from one tool to the next without saving it.
@@ -125,6 +139,7 @@ This list says what is and is not proven, so you do not have to guess.
 | `eynop-sw.js` | Service worker: small shell first, then every tool, font and library in the background |
 | `heynotify.js` | Notifications and alarms (Android native plugin, browser fallback) |
 | `heyremind.js` | Shared reminder settings (every 5 minutes, hourly, at a set time, ring like an alarm) |
+| `app/flows.js`, `app/flows-data.js` | Flow Studio: ready-made and custom flows, progress bar, sharing |
 | `eynop-flow.js` | Workflows: passes a result from one tool to the next (Compress, Resize, PDF...) |
 | `fonts/`, `vendor/` | Self-hosted fonts and libraries (versions and licences in `vendor/README.md`) |
 | `privacy/` | The privacy page |

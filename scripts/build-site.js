@@ -16,6 +16,7 @@ const DT_NO = ALL.filter((t) => t.desktop === 'no'), DT_LIM = ALL.filter((t) => 
 const DESKTOP_LISTS = '<div class="ap-bento"><div class="a" data-reveal><div><span class="k">Works fully (' + DT_OK.length + ')</span><p>' + DT_OK.map((t) => _esc(t.name)).join(', ') + '.</p></div></div>'
   + '<div class="b" data-reveal style="--i:1"><div><span class="k">Works with limits (' + DT_LIM.length + ')</span><ul style="margin:8px 0 0;padding-left:18px">' + DT_LIM.map((t) => '<li><b>' + _esc(t.name) + '</b>: ' + _esc(t.desktopNote.replace(/^Desktop: /, '')) + '</li>').join('') + '</ul></div></div>'
   + '<div class="c" data-reveal><div><span class="k">Not in the desktop app (' + DT_NO.length + ')</span><ul style="margin:8px 0 0;padding-left:18px">' + DT_NO.map((t) => '<li><b>' + _esc(t.name) + '</b>: ' + _esc(t.desktopNote) + '</li>').join('') + '</ul><p style="margin-top:10px">Also Android only: background alarms, home-screen widgets and the update notification.</p></div></div></div>';
+const FLOWDATA = (() => { const ctx = { window: {} }; require('vm').runInNewContext(fs.readFileSync(path.join(root, 'app/flows-data.js'), 'utf8'), ctx); return ctx.window; })();
 const FD = JSON.parse(fs.readFileSync(path.join(root, 'features-data.json'), 'utf8'));
 const FDET = JSON.parse(fs.readFileSync(path.join(root, 'features-detail.json'), 'utf8'));
 const SPOL = JSON.parse(fs.readFileSync(path.join(root, 'storage-policy.json'), 'utf8'));
@@ -221,6 +222,7 @@ const shot = (t, w) => `<img src="${w}screenshots/${t.id}.webp" alt="${esc(t.nam
 const FAQ = [
   ['Is Eynop really free? Do I need an account?', 'Yes, it is free, and there is no account, no sign-up and no advertising. You can open any tool straight away.'],
   ['Where is my data stored?', 'On your device. Notes, trackers, expenses, recordings and photos are never sent to a Eynop server, because there is no such server. In the Android app, private tool data is encrypted on the device.'],
+  ['What is Flow Studio?', `A way to connect Eynop tools into a flow. Pick one of ${FLOWDATA.EYNOP_FLOWS.length} ready-made flows, or build your own by adding tools, reordering them and adding a note to each step. A bar over each tool says what to do and takes you to the next. Flows are saved on your device and can be shared as a link or a code. A flow does not copy your data between tools yet, and has no schedules or home-screen shortcuts yet.`],
   ['Which tools use the internet?', `Mainly Music Player and Video Player (streaming, live TV, search), Geo Camera (weather, address, map), Earth’s Zipcode, Internet Speed and Media Downloads. Everything else works offline. The privacy page lists every service and what it receives.`],
   ['Can I lock my private data with a password or my fingerprint?', 'In the Android app you choose: a password (with optional fingerprint or face unlock, which needs the password to turn on), or no password, where the data is still encrypted with a key kept on the device and opens automatically.'],
   ['What happens if I forget my password?', 'It cannot be recovered, by design: nobody, including us, can open the encrypted data. You can erase it and start fresh, or restore an encrypted backup with that backup’s own password.'],
@@ -277,6 +279,13 @@ ${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)
 <g class="rider" opacity="0"><circle r="16" fill="#2997ff" opacity=".3"/><circle r="6" fill="#fff"/></g></svg>
 <div class="step" aria-live="polite"><b></b><p></p></div><span class="cnt" aria-hidden="true">01 / 05</span></div></section>
 
+<section id="flow-studio"><div class="wrap"><div class="sh" data-reveal><h2>Flow Studio.</h2><p>Connect your tools into flows. Start one with a tap.</p></div>
+<div class="ap-bento">
+<div class="a dk-t" data-reveal><div><span class="k">Ready-made</span><h3>${FLOWDATA.EYNOP_FLOWS.length} flows to start with.</h3><p>Daily Planning, Study Mode, Meeting Flow, Bill Splitting, Privacy Check-up, Travel Preparation, Scan to PDF and more. A bar over each tool says what to do, then takes you to the next.</p></div></div>
+<div class="b" data-reveal style="--i:1"><div><span class="k">Build your own</span><h3>Pick, reorder, save.</h3></div><p style="margin:0">Add tools, move them around, write a note for each step and rename the flow.</p></div>
+<div class="c" data-reveal><div><span class="k">Share</span><h3>As a link or a code.</h3><p>Send a flow to a friend. They read it first and add it only if they want it.</p></div></div>
+<div class="d" data-reveal style="--i:1"><div><span class="k">Private</span><h3>Saved on your device.</h3><p>No account, no upload. A flow opens each tool in order; it does not copy your data between tools yet, and has no schedules or shortcuts yet. <a href="eynop-flow/">See every flow</a></p></div></div>
+</div></div></section>
 <section id="desktop"><div class="wrap"><div class="sh" data-reveal><h2>Eynop for desktop.</h2><p>The same tools on Windows, macOS and Linux.</p></div>
 <div class="ap-bento">
 <div class="a dk-t" data-reveal><div><span class="k">Windows</span><h3>Installer or portable.</h3><p>Windows 10 and 11, 64-bit. Run the installer, or the portable file with no install. <a href="https://github.com/Mithunsg08/eynop/releases/tag/desktop-latest">Download from GitHub</a></p></div></div>

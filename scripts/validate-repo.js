@@ -179,6 +179,24 @@ else pass('Privacy page exists');
   else pass('Sitemap lists all ' + localIds.length + ' local tools');
 }
 
+/* Flow Studio: every ready-made flow uses real tool ids, each at least two steps */
+{
+  const ctx = { window: {} };
+  require('vm').runInNewContext(read('app/flows-data.js'), ctx);
+  const ids = new Set(localIds.concat(['opsreveal']));
+  const bad = [];
+  const seen = new Set();
+  for (const f of ctx.window.EYNOP_FLOWS) {
+    if (seen.has(f.id)) bad.push('duplicate id ' + f.id);
+    seen.add(f.id);
+    if (!ctx.window.EYNOP_FLOW_CATS.some((c) => c.id === f.cat)) bad.push(f.id + ': unknown group ' + f.cat);
+    if (f.steps.length < 2 || f.steps.length > 12) bad.push(f.id + ': needs 2 to 12 steps');
+    for (const st of f.steps) if (!ids.has(st[0])) bad.push(f.id + ': unknown tool ' + st[0]);
+  }
+  if (bad.length) fail('Flow Studio data problems: ' + bad.join('; '));
+  else pass(ctx.window.EYNOP_FLOWS.length + ' ready-made flows use real tools');
+}
+
 /* Android hardening stays in place */
 {
   const pa = read('native/scripts/patch-android.js');

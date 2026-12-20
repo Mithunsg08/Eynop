@@ -4,7 +4,8 @@
   "Live TV from 100+ countries with an offline channel list",
   "Search YouTube, Twitch and more, or paste a link",
   "Queue, mini bar, picture-in-picture, screenshots, subtitles, sleep timer, gestures and keyboard shortcuts",
-  "Lock-screen and headset controls: play/pause, ±10 s seek, previous/next"
+  "Lock-screen and headset controls: play/pause, ±10 s seek, previous/next",
+  "Stream search shows suggestions under the box as you type, like YouTube, plus your recent searches (kept only while Save history is on)"
  ],
  "music-player": [
   "3D spinning vinyl with a live visualizer and full-screen mode",
@@ -89,7 +90,9 @@
   "Alarms with 14 built-in tones, or add your own sound from your phone (MP3, M4A, WAV or OGG)",
   "Rings on time in the app, even with the screen off, using your own tone too",
   "Repeat days and labels",
-  "Alarms and your tones stay on your device"
+  "Alarms and your tones stay on your device",
+  "Alarms are listed by time of day, 12:00 AM first, with a button to sort by next to ring",
+  "Test my alarm: rings 2 minutes from now, with battery and autostart help for your phone brand"
  ],
  "notes-to-do-list": [
   "Notes and a to-do list in one place",
