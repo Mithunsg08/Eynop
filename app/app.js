@@ -7,7 +7,7 @@
   var byId = {}, catLabel = {};
   TOOLS.forEach(function (t) { byId[t.id] = t; });
   CATS.forEach(function (c) { catLabel[c.id] = c.label; });
-  window.EynopShell = { tools: TOOLS, toast: function (m) { toast(m); } };   // used by Flow Studio (flows.js)
+  window.EynopShell = { tools: TOOLS, toast: function (m) { toast(m); }, saveFile: function (n, t, m) { saveTextFile(n, t, m); } };   // used by Flow Studio (flows.js)
 
   var NET = { offline: 'Works offline', partial: 'Partly offline', online: 'Needs internet' };
   var PERM_LABEL = { video: 'Asks for your videos', audio: 'Asks for your music', camera: 'Asks for the camera', mic: 'Asks for mic + camera', motion: 'Asks for the motion sensor', geo: 'Asks for camera + location', torch: 'Asks for the camera (torch)' };
@@ -1295,7 +1295,7 @@
     var b64 = btoa(unescape(encodeURIComponent(text)));
     if (NATIVE.hasSave) {
       NATIVE.saveStart(name, mime).then(function (r) { return NATIVE.saveChunk(r.id, b64).then(function () { return NATIVE.saveFinish(r.id); }); })
-        .then(function (r) { toast('Saved to ' + ((r && r.where) || 'your phone')); }).catch(function () { toast('Could not save the backup'); });
+        .then(function (r) { toast('Saved to ' + ((r && r.where) || 'your phone')); }).catch(function () { toast('Could not save the file'); });
       return;
     }
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: mime })); a.download = name;

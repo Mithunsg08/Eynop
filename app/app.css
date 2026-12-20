@@ -631,3 +631,10 @@ textarea.fs-in{resize:vertical}
 body.flow-on.in-tool .frames{bottom:calc(var(--flowbar-h,68px) + env(safe-area-inset-bottom))!important}
 @media(prefers-reduced-motion:reduce){.fs-mini{transition:none}}
 .fs-card .btn:not(.primary):not(.danger){box-shadow:inset 0 0 0 1px var(--line);background:var(--bg)}
+
+.fs-fav{width:40px;height:40px;font-size:1.3rem;flex:none}.fs-fav[aria-pressed=true]{color:#E8A400}
+.fs-search{margin:0 0 4px}
+.fs-prog{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.88rem}.fs-prog .done{color:var(--ok)}.fs-prog .now{font-weight:700}.fs-prog .todo{color:var(--muted)}
+.fs-prev li{margin:6px 0}.fs-prev li span{display:block;color:var(--muted);font-size:.88rem}
+.fb-dots{display:flex;gap:5px;margin-top:3px}.fb-dots i{width:18px;height:5px;border-radius:3px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}.fb-dots i.done{background:var(--ok);box-shadow:none}.fb-dots i.now{background:var(--accent);box-shadow:none}
+.fb-t .fb-dots{display:flex;overflow:visible;-webkit-line-clamp:unset}

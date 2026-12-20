@@ -52,3 +52,6 @@ Do not claim every tool is offline. Each tool is labelled Works offline / Partly
 ## Flow Studio: what exists and what does not (December 2026)
 Done: 31 ready-made flows, a builder (add, reorder, rename, per-step notes), one-tap start, a progress bar over each tool, history, and sharing as a link or code. Everything is stored on the device.
 Not done yet: passing data between tools (only files via Eynop Flow), conditions, schedules, event triggers, Android home-screen shortcuts, and flow-sharing beyond a link or code. Phone-only tools are skipped on computers.
+
+Added after review (December 2026): flow search, favourites, preview before start, progress ticks, duplicate, export and import as files, and smarter next-step suggestions after a file is saved.
+Still open from the review: text handoff between tools, home screen favourites row and tool status dots, workspaces, new tools (PDF Splitter, PDF Page Organizer, Metadata Cleaner and others), encrypted temporary Flow files, Quick Panel, Universal Search, Automation. A "Generate QR code" suggestion was not added because the QR maker takes text, not files.

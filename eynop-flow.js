@@ -107,10 +107,24 @@
     (document.body || document.documentElement).appendChild(back); barEl = back; document.addEventListener('keydown', onKey, true);
     var f = card.querySelector('.hf-list button'); if (f) try { f.focus(); } catch (e) { /* ignore */ }
   }
+  /* Smart suggestions: what usually comes next, by the tool the file came from. The rest follow in the usual order. */
+  var AFTER = {
+    'image-compress': { 'image-resizer': 'Set exact dimensions after shrinking the size', 'image-to-pdf-converter': 'Put it in a PDF to send', 'background-removal': 'Cut out the subject' },
+    'image-resizer': { 'image-compress': 'Make the resized file lighter', 'image-to-pdf-converter': 'Put it in a PDF to send', 'background-removal': 'Cut out the subject' },
+    'background-removal': { 'image-resizer': 'Size the cut-out for where it is going', 'image-compress': 'Make the PNG lighter', 'image-to-pdf-converter': 'Put it in a PDF' },
+    'document-scanner': { 'image-to-pdf-converter': 'Turn the scan into a PDF', 'image-compress': 'Make the scan smaller to send', 'image-resizer': 'Resize or rotate the scan' },
+    'geo-camera': { 'image-compress': 'Make the photo smaller to send', 'image-to-pdf-converter': 'Keep it as proof in a PDF', 'image-resizer': 'Resize it' },
+    'recorder': { 'image-compress': 'Make the recording smaller to share', 'image-to-pdf-converter': 'Convert it to another format' },
+    'video-loop': { 'image-compress': 'Make the loop smaller' }
+  };
   function tools(files) {
     var k = kindOf(files[0].blob.type, files[0].name), me = selfId();
     for (var i = 1; i < files.length; i++) if (kindOf(files[i].blob.type, files[i].name) !== k) return [];
-    return NEXT.filter(function (n) { return n.id !== me && n.kinds.indexOf(k) >= 0; });
+    var list = NEXT.filter(function (n) { return n.id !== me && n.kinds.indexOf(k) >= 0; }), pref = AFTER[me];
+    if (!pref) return list;
+    var rank = function (n) { var r = Object.keys(pref).indexOf(n.id); return r < 0 ? 99 : r; };
+    return list.map(function (n, i) { return { n: n, i: i }; }).sort(function (a, b) { return (rank(a.n) - rank(b.n)) || (a.i - b.i); })
+      .map(function (x, j) { return pref[x.n.id] ? Object.assign({}, x.n, { hint: pref[x.n.id], top: j === 0 }) : x.n; });
   }
   function bar(files, sticky) {
     var list = tools(files);
@@ -125,7 +139,7 @@
     list.forEach(function (t) {
       var b = mk('button', { type: 'button', 'class': 'hs-keep' });
       b.appendChild(mk('span', { 'class': 'hf-ico', 'aria-hidden': 'true' }, t.icon || '➜'));
-      var tx = mk('span', { 'class': 'hf-tx' }); tx.appendChild(mk('b', {}, t.label)); tx.appendChild(mk('small', {}, t.hint)); b.appendChild(tx);
+      var tx = mk('span', { 'class': 'hf-tx' }); tx.appendChild(mk('b', {}, t.label + (t.top ? ' (suggested)' : ''))); tx.appendChild(mk('small', {}, t.hint)); b.appendChild(tx);
       b.onclick = function () { b.disabled = true; send(t.id, files).catch(function () { b.disabled = false; toast('Could not pass the file on. Open ' + NAMES[t.id] + ' and choose it there.'); }); };
       ul.appendChild(b);
     });

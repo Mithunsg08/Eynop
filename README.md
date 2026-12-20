@@ -103,9 +103,12 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 `app/flows-data.js` holds the ready-made flows (a list of tool ids with one instruction per step); `app/flows.js` is Flow Studio and the progress bar that runs over each tool.
 
 - **Ready-made:** 31 flows in six groups: Productivity, Health and routine, Money, Security and privacy, Smart utilities, Photos and files. Flows that need a tool missing on the device (for example phone-only tools on a computer) are hidden.
-- **Your own:** add tools, reorder, add a note per step (up to 12 steps, 40 flows), rename, save, start with one tap. History lists the last 20 runs.
+- **Your own:** add tools, reorder, add a note per step (up to 12 steps, 40 flows), rename, save, duplicate, start with one tap. History lists the last 20 runs.
+- **Find and pin:** search flows by name, group or tool; pin favourites (they go first and show on the home screen).
+- **Preview and progress:** every flow shows all its steps before it starts; the bar and the home screen show which steps are done and which remain.
+- **Files:** export your flows to `eynop-flows.json` and import them back (plain text: tool names and step notes only).
 - **Share:** a flow is encoded as a link or code. Importing validates it, shows it first and adds it only on confirmation; it never runs anything by itself.
-- **Storage:** `eynop.flows.mine.v1`, `eynop.flows.history.v1` and `eynop.flows.active.v1` (on this device only, listed in `storage-policy.json`).
+- **Storage:** `eynop.flows.mine.v1`, `eynop.flows.fav.v1`, `eynop.flows.history.v1` and `eynop.flows.active.v1` (on this device only, listed in `storage-policy.json`).
 - **Limits:** a flow opens each tool in order and shows what to do. It does not pass data between tools (only files, via Workflows below), and it has no conditions, schedules, event triggers or home-screen shortcuts yet (see `ROADMAP.md`).
 - **Adding a flow:** add an entry to `app/flows-data.js`; every tool id must exist in `app/tools.js`.
 
@@ -116,7 +119,7 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 - **What you see:** a **Next step** button beside Download on the result screen of Document Scanner, Image Compress, Image Resizer, Universal Converter, Background Removal, Video Loop, Barcode Generate and Geo Camera (right after a photo and in its viewer). It opens a "What do you want to do next?" card listing only the tools that fit that file.
 - **How it works:** the file is copied into this browser's own storage (IndexedDB database `eynop-flow`), the next tool opens, finds it and puts it into its normal file picker, then deletes it. The copy is not encrypted while it waits. It is deleted as soon as the next tool takes it, and anything left behind (for example after a crash) is deleted the next time an Eynop tool opens once it is more than 10 minutes old. Nothing is uploaded.
 - **Adding it to a tool:** load `../eynop-flow.js` in `<head>`, then call `EynopFlow.attach(buttonBesideDownload, () => [{ blob, name }])` (or an array of `{ label, get }` when there are several versions). To make a tool *receive* files, load the script and make sure it has a normal `<input type="file">` with the right `accept`; nothing else is needed.
-- **Which tools are offered for which file type:** the `NEXT` list at the top of `eynop-flow.js`.
+- **Which tools are offered for which file type:** the `NEXT` list at the top of `eynop-flow.js`. **Smart suggestions:** the `AFTER` table puts the usual next step first, marked "(suggested)", based on the tool the file came from.
 - **Checked by:** `scripts/test-flow.mjs`.
 
 ## Honest limits

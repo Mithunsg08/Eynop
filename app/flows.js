@@ -8,7 +8,7 @@
   'use strict';
   var SH = window.EynopShell;
   if (!SH || !window.EYNOP_FLOWS) return;
-  var K_MINE = 'eynop.flows.mine.v1', K_HIST = 'eynop.flows.history.v1', K_ACT = 'eynop.flows.active.v1';
+  var K_FAV = 'eynop.flows.fav.v1', K_MINE = 'eynop.flows.mine.v1', K_HIST = 'eynop.flows.history.v1', K_ACT = 'eynop.flows.active.v1';
   var MAX_STEPS = 12, MAX_FLOWS = 40, MAX_HIST = 20, LINK = 'https://eynop.com/app/#/flows/import/';
   var tools = SH.tools, tb = {}, all = {};
   tools.forEach(function (t) { tb[t.id] = t; });
@@ -54,6 +54,17 @@
   function avail(steps) { return steps.filter(function (s) { return tb[s.t]; }); }
   function tname(id) { return (all[id] && all[id].name) || id; }
   function ticon(id) { return (all[id] && all[id].icon) || '🔹'; }
+  function favs() { var a = load(K_FAV, []); return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string'; }).slice(0, 60) : []; }
+  function isFav(id) { return favs().indexOf(id) >= 0; }
+  function toggleFav(f) { var a = favs(), i = a.indexOf(f.id); if (i >= 0) a.splice(i, 1); else a.unshift(f.id); save(K_FAV, a); }
+  function allFlows() { return mine().concat(ready()); }
+  function byFav(list) { var a = favs(); return list.slice().sort(function (x, y) { var i = a.indexOf(x.id), j = a.indexOf(y.id); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); }); }
+  function catLabel(id) { var c = window.EYNOP_FLOW_CATS.filter(function (x) { return x.id === id; })[0]; return c ? c.label : ''; }
+  function matches(f, q) {
+    q = String(q || '').trim().toLowerCase(); if (!q) return true;
+    var hay = [f.name, f.blurb || '', f.cat ? catLabel(f.cat) : 'my flow'].concat(f.steps.map(function (st) { return tname(st.t); })).join(' ').toLowerCase();
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
   function hist() { var a = load(K_HIST, []); return Array.isArray(a) ? a.slice(0, MAX_HIST) : []; }
   function addHist(a, ok) {
     var l = hist(); l.unshift({ n: a.name, t: Date.now(), ok: !!ok, at: Math.min(a.i + 1, a.steps.length), of: a.steps.length, steps: a.steps });
@@ -88,14 +99,14 @@
   }
 
   /* ---------- running a flow ---------- */
-  var act = (function () { var a = load(K_ACT, null); a = a && clean(a) ? Object.assign(clean(a), { i: Math.max(0, Math.min(+a.i || 0, MAX_STEPS)) }) : null; if (a) { a.steps = avail(a.steps); if (a.steps.length < 2) a = null; else a.i = Math.min(a.i, a.steps.length - 1); } return a; })();
+  var act = (function () { var a = load(K_ACT, null); a = a && clean(a) ? Object.assign(clean(a), { i: Math.max(0, Math.min(+a.i || 0, MAX_STEPS)), done: Array.isArray(a.done) ? a.done.filter(function (d) { return d >= 0 && d < MAX_STEPS; }) : [] }) : null; if (a) { a.steps = avail(a.steps); if (a.steps.length < 2) a = null; else a.i = Math.min(a.i, a.steps.length - 1); } return a; })();
   function saveAct() { if (act) save(K_ACT, act); else { try { localStorage.removeItem(K_ACT); } catch (e) { /* ignore */ } } }
   function hashId() { var m = String(location.hash || '').match(/^#\/?([^/?#]+)/); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
   function start(f) {
     var steps = avail(f.steps);
     if (steps.length < 2) { say('This flow needs tools that are not on this device.'); return; }
     if (act) addHist(act, false);
-    act = { id: f.id, name: f.name, steps: steps, i: 0 }; saveAct(); closeStudio(); go(0);
+    act = { id: f.id, name: f.name, steps: steps, i: 0, done: [] }; saveAct(); closeStudio(); go(0);
   }
   function go(i) {
     if (!act) return; act.i = Math.max(0, Math.min(i, act.steps.length - 1)); saveAct();
@@ -104,6 +115,7 @@
   }
   function next() {
     if (!act) return;
+    act.done = (act.done || []).filter(function (d) { return d !== act.i; }).concat(act.i);
     if (act.i < act.steps.length - 1) { go(act.i + 1); return; }
     var n = act.name; addHist(Object.assign({}, act, { i: act.steps.length - 1 }), true); act = null; saveAct(); paintBar(); paintStrip();
     say('Flow finished: ' + n + ' 🎉'); location.hash = '#/';
@@ -111,12 +123,17 @@
   function stop() {
     if (!act) return; addHist(act, false); act = null; saveAct(); paintBar(); paintStrip(); say('Flow stopped.');
   }
+  function stepState(i) { return (act.done || []).indexOf(i) >= 0 ? 'done' : (i === act.i ? 'now' : 'todo'); }
+  function progressText() {
+    var d = 0; act.steps.forEach(function (x, i) { if (stepState(i) === 'done') d++; });
+    return d + ' done, ' + (act.steps.length - d) + ' to go';
+  }
   var bar = null;
   function buildBar() {
     var wrap = $('frameWrap'); if (!wrap || bar) return;
     bar = h('div', { class: 'flowbar', id: 'flowBar', role: 'region', 'aria-label': 'Flow progress', hidden: true }, [
       h('button', { class: 'fb-x', type: 'button', 'aria-label': 'Stop this flow', onclick: stop, text: '✕' }),
-      h('div', { class: 'fb-t' }, [h('b', { id: 'fbName' }), h('span', { id: 'fbSay' })]),
+      h('div', { class: 'fb-t' }, [h('b', { id: 'fbName' }), h('span', { id: 'fbSay' }), h('span', { class: 'fb-dots', id: 'fbDots', role: 'img' })]),
       h('button', { class: 'btn fb-b', id: 'fbBack', type: 'button', 'aria-label': 'Previous step', onclick: function () { go(act.i - 1); }, text: '‹' }),
       h('button', { class: 'btn primary fb-n', id: 'fbNext', type: 'button' })
     ]);
@@ -130,12 +147,15 @@
       if (at < 0) { for (var k = 0; k < act.steps.length; k++) if (act.steps[k].t === id) { at = k; break; } }
       if (at >= 0) { act.i = at; saveAct(); }
       var st = act.steps[act.i], last = act.i === act.steps.length - 1;
-      $('fbName').textContent = act.name + ' · step ' + (act.i + 1) + ' of ' + act.steps.length + (at < 0 ? ' (you are in another tool)' : '');
+      $('fbName').textContent = act.name + ' · ' + (act.i + 1) + '/' + act.steps.length + (at < 0 ? ' · other tool' : '');
       $('fbSay').textContent = at < 0 ? 'Tap Next to return to ' + tname(st.t) + '.' : (st.n || tname(st.t));
       $('fbBack').hidden = act.i === 0 || at < 0;
       var nb = $('fbNext');
       if (at < 0) { nb.textContent = tname(st.t) + ' ›'; nb.setAttribute('aria-label', 'Go back to ' + tname(st.t)); nb.onclick = function () { go(act.i); }; }
       else { nb.textContent = last ? 'Finish ✓' : tname(act.steps[act.i + 1].t) + ' ›'; nb.setAttribute('aria-label', last ? 'Finish this flow' : 'Next step: ' + tname(act.steps[act.i + 1].t)); nb.onclick = next; }
+      var dots = $('fbDots'); dots.textContent = '';
+      act.steps.forEach(function (x, i) { dots.appendChild(h('i', { class: stepState(i), title: tname(x.t) })); });
+      dots.setAttribute('aria-label', 'Progress: ' + progressText());
       on = true;
     }
     bar.hidden = !on; document.body.classList.toggle('flow-on', on);
@@ -151,14 +171,16 @@
     var q = $('q'), searching = q && q.value.trim(), editing = document.body.classList.contains('editing');
     box.hidden = !!searching || editing; if (box.hidden) return;
     row.textContent = '';
-    if (act) row.appendChild(mini('▶️', 'Continue: ' + act.name, 'Step ' + (act.i + 1) + ' of ' + act.steps.length, function () { go(act.i); }, 'fs-cont'));
-    mine().slice(0, 4).forEach(function (f) { row.appendChild(mini('⭐', f.name, f.steps.length + ' steps · yours', function () { start(f); })); });
-    ready().slice(0, 6).forEach(function (f) { row.appendChild(mini(f.icon, f.name, f.steps.length + ' steps', function () { start(f); })); });
+    if (act) row.appendChild(mini('▶️', 'Continue: ' + act.name, 'Step ' + (act.i + 1) + ' of ' + act.steps.length + ' · ' + progressText(), function () { go(act.i); }, 'fs-cont'));
+    var fv = favs(), seen = {}, shown = 0;
+    byFav(allFlows()).filter(function (f) { return fv.indexOf(f.id) >= 0; }).forEach(function (f) { seen[f.id] = 1; shown++; row.appendChild(mini('★', f.name, f.steps.length + ' steps · pinned', function () { openPreview(f); })); });
+    mine().slice(0, 4).forEach(function (f) { if (seen[f.id]) return; seen[f.id] = 1; row.appendChild(mini('⭐', f.name, f.steps.length + ' steps · yours', function () { openPreview(f); })); });
+    ready().filter(function (f) { return !seen[f.id]; }).slice(0, Math.max(3, 7 - shown)).forEach(function (f) { row.appendChild(mini(f.icon, f.name, f.steps.length + ' steps', function () { openPreview(f); })); });
     row.appendChild(mini('✨', 'Flow Studio', 'Browse, build and share', function () { openStudio(); }, 'fs-studio'));
   }
 
   /* ---------- Flow Studio ---------- */
-  var wrap = null, tab = 'ready', cat = 'all', ed = null, picking = false, pq = '', imp = null, impMsg = '', delArm = '';
+  var wrap = null, tab = 'ready', cat = 'all', fq = '', pv = null, ed = null, picking = false, pq = '', imp = null, impMsg = '', delArm = '';
   function chain(steps) {
     var d = h('div', { class: 'fs-chain', role: 'list' });
     steps.forEach(function (s, i) {
@@ -179,48 +201,96 @@
     }
     paintStudio(); wrap.hidden = false; try { $('fsDone').focus(); } catch (e) { /* ignore */ }
   }
-  function closeStudio() { if (wrap) wrap.hidden = true; ed = null; picking = false; imp = null; impMsg = ''; paintStrip(); }
+  function closeStudio() { if (wrap) wrap.hidden = true; ed = null; picking = false; imp = null; impMsg = ''; pv = null; paintStrip(); }
   function seg(items, cur, fn) {
     return h('div', { class: 'seg fs-seg', role: 'group' }, items.map(function (it) { return h('button', { type: 'button', 'aria-pressed': String(it[0] === cur), onclick: function () { fn(it[0]); }, text: it[1] }); }));
   }
   function paintStudio() {
     var b = $('fsBody'); if (!b) return; b.textContent = '';
     if (imp) return paintImport(b);
+    if (pv) return paintPreview(b);
     if (ed) return picking ? paintPicker(b) : paintEditor(b);
     b.appendChild(seg([['ready', 'Ready-made'], ['mine', 'My flows'], ['hist', 'History']], tab, function (t) { tab = t; delArm = ''; paintStudio(); }));
-    if (act) b.appendChild(h('div', { class: 'set fs-act' }, [h('span', { text: 'Running: ' + act.name + ' (step ' + (act.i + 1) + ' of ' + act.steps.length + ')' }), h('button', { class: 'btn primary', type: 'button', onclick: function () { closeStudio(); go(act.i); }, text: 'Continue' }), h('button', { class: 'btn', type: 'button', onclick: function () { stop(); paintStudio(); }, text: 'Stop' })]));
+    if (act) b.appendChild(h('div', { class: 'set fs-act' }, [h('span', { text: 'Running: ' + act.name + ' · ' + progressText() }), h('ol', { class: 'fs-prog' }, act.steps.map(function (x, i) { var st = stepState(i); return h('li', { class: st, text: (st === 'done' ? '✓ ' : st === 'now' ? '● ' : '○ ') + tname(x.t) }); })), h('button', { class: 'btn primary', type: 'button', onclick: function () { closeStudio(); go(act.i); }, text: 'Continue' }), h('button', { class: 'btn', type: 'button', onclick: function () { stop(); paintStudio(); }, text: 'Stop' })]));
     if (tab === 'ready') paintReady(b); else if (tab === 'mine') paintMine(b); else paintHist(b);
-    b.appendChild(h('p', { class: 'hint fs-note', text: 'A flow opens the right tool for each step and tells you what to do. Your flows stay on this device. Schedules, conditions and passing data between tools are not available yet.' }));
+    b.appendChild(h('p', { class: 'hint fs-note', text: 'Flow files are plain text: they hold tool names and your step notes, so keep secrets out of notes. A flow opens the right tool for each step and tells you what to do. Your flows stay on this device. Schedules, conditions and passing data between tools are not available yet.' }));
   }
   function flowCard(f, own) {
-    var kids = [h('div', { class: 'fs-head' }, [h('span', { class: 'fs-ico', 'aria-hidden': 'true', text: own ? '⭐' : f.icon }), h('div', { class: 'fs-mt' }, [h('b', { text: f.name }), h('small', { text: own ? f.steps.length + ' steps · yours' : f.blurb })])]), chain(f.steps)];
-    var btns = [h('button', { class: 'btn primary', type: 'button', onclick: function () { start(f); }, text: 'Start' })];
+    var fav = isFav(f.id);
+    var kids = [h('div', { class: 'fs-head' }, [h('span', { class: 'fs-ico', 'aria-hidden': 'true', text: own ? '⭐' : f.icon }), h('div', { class: 'fs-mt' }, [h('b', { text: f.name }), h('small', { text: own ? f.steps.length + ' steps · yours' : f.blurb })]),
+      h('button', { class: 'icon-btn fs-fav', type: 'button', 'aria-pressed': String(fav), 'aria-label': (fav ? 'Unpin ' : 'Pin ') + f.name + (fav ? '' : ' to the top'), onclick: function () { toggleFav(f); paintStudio(); }, text: fav ? '★' : '☆' })]), chain(f.steps)];
+    var btns = [h('button', { class: 'btn primary', type: 'button', onclick: function () { pv = f; paintStudio(); }, text: 'Preview & start' })];
     if (own) {
-      btns.push(h('button', { class: 'btn', type: 'button', onclick: function () { ed = { id: f.id, name: f.name, steps: f.steps.map(function (s) { return { t: s.t, n: s.n }; }) }; paintStudio(); }, text: 'Edit' }));
+      btns.push(h('button', { class: 'btn', type: 'button', onclick: function () { ed = { id: f.id, name: f.name, steps: f.steps.map(function (x) { return { t: x.t, n: x.n }; }) }; paintStudio(); }, text: 'Edit' }));
+      btns.push(h('button', { class: 'btn', type: 'button', onclick: function () {
+        var l = mine(); if (l.length >= MAX_FLOWS) { say('You can keep up to ' + MAX_FLOWS + ' flows. Delete one first.'); return; }
+        var c = clean({ name: (f.name + ' (copy)').slice(0, 40), steps: f.steps }); c.id = uid(); l.unshift(c); saveMine(l); paintStudio(); say('Duplicated. The copy is at the top.');
+      }, text: 'Duplicate' }));
       btns.push(h('button', { class: 'btn', type: 'button', onclick: function () { share(f); }, text: 'Share' }));
       btns.push(h('button', { class: 'btn' + (delArm === f.id ? ' danger' : ''), type: 'button', onclick: function () {
         if (delArm !== f.id) { delArm = f.id; paintStudio(); setTimeout(function () { if (delArm === f.id) { delArm = ''; if (wrap && !wrap.hidden) paintStudio(); } }, 3500); return; }
-        saveMine(mine().filter(function (x) { return x.id !== f.id; })); delArm = ''; paintStudio(); say('Flow deleted.');
+        saveMine(mine().filter(function (x) { return x.id !== f.id; })); save(K_FAV, favs().filter(function (x) { return x !== f.id; })); delArm = ''; paintStudio(); say('Flow deleted.');
       }, text: delArm === f.id ? 'Tap again to delete' : 'Delete' }));
     } else {
-      btns.push(h('button', { class: 'btn', type: 'button', onclick: function () { ed = { id: null, name: f.name + ' (mine)', steps: avail(f.steps).map(function (s) { return { t: s.t, n: s.n }; }) }; paintStudio(); }, text: 'Customize' }));
+      btns.push(h('button', { class: 'btn', type: 'button', onclick: function () { ed = { id: null, name: f.name + ' (mine)', steps: avail(f.steps).map(function (x) { return { t: x.t, n: x.n }; }) }; paintStudio(); }, text: 'Customize' }));
     }
     kids.push(h('div', { class: 'row-btns' }, btns));
     return h('article', { class: 'set fs-card' }, kids);
   }
+  function searchBox(ph) {
+    return h('input', { class: 'fs-in fs-search', type: 'search', placeholder: ph, 'aria-label': ph, value: fq, autocomplete: 'off', oninput: function (e) { fq = e.target.value; var pos = e.target.selectionStart; paintStudio(); var n = $('fsBody').querySelector('.fs-search'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { /* ignore */ } } } });
+  }
+  function paintPreview(b) {
+    var f = pv, steps = avail(f.steps), miss = f.steps.length - steps.length;
+    b.appendChild(h('div', { class: 'set fs-card' }, [
+      h('div', { class: 'fs-head' }, [h('span', { class: 'fs-ico', 'aria-hidden': 'true', text: f.icon || '⭐' }), h('div', { class: 'fs-mt' }, [h('b', { text: f.name }), h('small', { text: steps.length + ' steps' + (f.blurb ? ' · ' + f.blurb : '') })])]),
+      h('ol', { class: 'fs-steps fs-prev' }, steps.map(function (x) { return h('li', {}, [h('b', { text: ticon(x.t) + ' ' + tname(x.t) }), x.n ? h('span', { text: x.n }) : null]); })),
+      miss ? h('p', { class: 'hint', text: miss + ' step' + (miss > 1 ? 's are' : ' is') + ' not available on this device and will be skipped.' }) : null,
+      h('div', { class: 'row-btns' }, [
+        h('button', { class: 'btn primary', type: 'button', onclick: function () { start(f); }, text: 'Begin' }),
+        h('button', { class: 'btn', type: 'button', onclick: function () { pv = null; paintStudio(); }, text: 'Back' })])]));
+  }
+  function openPreview(f) { pv = f; openStudio(); }
+  /* export / import flows as a file */
+  function exportFlows() {
+    var l = mine(); if (!l.length) { say('You have no flows of your own to export yet.'); return; }
+    var text = JSON.stringify({ app: 'eynop-flows', v: 1, exported: new Date().toISOString(), flows: l.map(function (f) { return { name: f.name, steps: f.steps }; }) }, null, 1);
+    if (SH.saveFile) SH.saveFile('eynop-flows.json', text, 'application/json'); else say('Saving files is not available here.');
+  }
+  function importFile(file) {
+    if (!file) return;
+    if (file.size > 300000) { say('That file is too big to be a flow file.'); return; }
+    var fr = new FileReader();
+    fr.onerror = function () { say('Could not read that file.'); };
+    fr.onload = function () {
+      var j; try { j = JSON.parse(String(fr.result)); } catch (e) { j = null; }
+      if (!j || j.app !== 'eynop-flows' || j.v !== 1 || !Array.isArray(j.flows)) { say('That is not an Eynop flows file.'); return; }
+      var l = mine(), add = 0;
+      j.flows.slice(0, MAX_FLOWS).forEach(function (x) { var c = clean(x); if (c && l.length < MAX_FLOWS) { c.id = uid(); l.push(c); add++; } });
+      saveMine(l); tab = 'mine'; paintStudio();
+      say(add ? add + ' flow' + (add > 1 ? 's' : '') + ' added to My flows.' : 'No usable flows in that file.');
+    };
+    fr.readAsText(file);
+  }
   function paintReady(b) {
     var cats = [['all', 'All']].concat(window.EYNOP_FLOW_CATS.map(function (c) { return [c.id, c.label]; }));
     b.appendChild(h('div', { class: 'fs-cats', role: 'group', 'aria-label': 'Flow categories' }, cats.map(function (c) { return h('button', { class: 'chip-btn', type: 'button', 'aria-pressed': String(cat === c[0]), onclick: function () { cat = c[0]; paintStudio(); }, text: c[1] }); })));
-    var list = ready().filter(function (f) { return cat === 'all' || f.cat === cat; });
-    if (!list.length) b.appendChild(h('p', { class: 'empty', text: 'No ready-made flows in this group work on this device.' }));
+    b.appendChild(searchBox('Search flows by name, group or tool'));
+    var list = byFav(ready().filter(function (f) { return (cat === 'all' || f.cat === cat) && matches(f, fq); }));
+    if (!list.length) b.appendChild(h('p', { class: 'empty', text: fq ? 'No flows match “' + fq + '”.' : 'No ready-made flows in this group work on this device.' }));
     list.forEach(function (f) { b.appendChild(flowCard(f, false)); });
   }
   function paintMine(b) {
     b.appendChild(h('div', { class: 'row-btns' }, [
       h('button', { class: 'btn primary', type: 'button', onclick: function () { ed = { id: null, name: 'My flow', steps: [] }; paintStudio(); }, text: '+ New flow' }),
-      h('button', { class: 'btn', type: 'button', onclick: function () { imp = { code: '', f: null }; impMsg = ''; paintStudio(); }, text: 'Import' })]));
-    var l = mine();
-    if (!l.length) b.appendChild(h('div', { class: 'set' }, [h('b', { text: 'Build your own' }), h('p', { class: 'set-s', text: 'Pick tools in the order you use them, rename the flow and start it with one tap. You can also tap Customize on any ready-made flow.' })]));
+      h('button', { class: 'btn', type: 'button', onclick: function () { imp = { code: '', f: null }; impMsg = ''; paintStudio(); }, text: 'Import code' }),
+      h('button', { class: 'btn', type: 'button', onclick: exportFlows, text: 'Export file' }),
+      h('button', { class: 'btn', type: 'button', onclick: function () { $('fsFile').click(); }, text: 'Import file' }),
+      h('input', { id: 'fsFile', type: 'file', accept: '.json,application/json', hidden: true, 'aria-label': 'Choose a flows file', onchange: function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; importFile(f); } })]));
+    var l = byFav(mine().filter(function (f) { return matches(f, fq); }));
+    if (mine().length > 3) b.appendChild(searchBox('Search your flows'));
+    if (mine().length && !l.length) b.appendChild(h('p', { class: 'empty', text: 'No flows match “' + fq + '”.' }));
+    if (!mine().length) b.appendChild(h('div', { class: 'set' }, [h('b', { text: 'Build your own' }), h('p', { class: 'set-s', text: 'Pick tools in the order you use them, rename the flow and start it with one tap. You can also tap Customize on any ready-made flow.' })]));
     l.forEach(function (f) { b.appendChild(flowCard(f, true)); });
   }
   function paintHist(b) {
@@ -231,7 +301,7 @@
       var f = clean({ name: e.n, steps: e.steps });
       b.appendChild(h('article', { class: 'set fs-card' }, [
         h('div', { class: 'fs-head' }, [h('span', { class: 'fs-ico', 'aria-hidden': 'true', text: e.ok ? '✅' : '⏸️' }), h('div', { class: 'fs-mt' }, [h('b', { text: String(e.n || 'Flow').slice(0, 40) }), h('small', { text: (e.ok ? 'Finished' : 'Stopped at step ' + e.at + ' of ' + e.of) + ' · ' + ago(e.t) })])]),
-        f ? h('div', { class: 'row-btns' }, [h('button', { class: 'btn', type: 'button', onclick: function () { start(f); }, text: 'Run again' })]) : null]));
+        f ? h('div', { class: 'row-btns' }, [h('button', { class: 'btn', type: 'button', onclick: function () { pv = f; paintStudio(); }, text: 'Preview & run again' })]) : null]));
     });
   }
   function paintEditor(b) {
@@ -298,11 +368,11 @@
   function fromHash(id) {
     var m = String(id || '').match(/^flows\/import\/(.+)$/), f = m ? dec(m[1]) : null;
     try { history.replaceState(null, '', location.pathname + location.search + '#/'); } catch (e) { /* ignore */ }
-    tab = 'mine'; ed = null; picking = false;
+    tab = 'mine'; ed = null; picking = false; pv = null;
     if (m) { if (f) { imp = { code: m[1], f: f }; } else { imp = { code: m[1], f: null }; impMsg = 'That link is not a valid Eynop flow.'; } } else imp = null;
     openStudio();
   }
-  window.EynopFlows = { fromHash: fromHash, open: openStudio, start: start };
+  window.EynopFlows = { fromHash: fromHash, open: openStudio, start: start, preview: openPreview };
 
   var o = $('flowOpen'); if (o) o.addEventListener('click', function () { openStudio(); });
   var q = $('q'); if (q) q.addEventListener('input', paintStrip);

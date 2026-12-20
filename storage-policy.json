@@ -261,6 +261,14 @@
    "exception": "Typing speed scores only, no text is stored; intentionally plain so the test works without unlocking."
   },
   {
+   "pattern": "eynop.flows.fav.v1",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "app",
+   "kind": "web",
+   "why": "Flows you pinned to the top in Flow Studio."
+  },
+  {
    "pattern": "eynop.flows.mine.v1",
    "class": "preferences",
    "encrypted": false,
