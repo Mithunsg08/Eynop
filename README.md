@@ -185,6 +185,9 @@ Every tool is tested automatically: it loads without errors, the layout holds at
 ## Desktop apps
 Windows, Linux and macOS builds live in `desktop/` (see `desktop/README.md`). Download them from the [releases page](https://github.com/Mithunsg08/eynop/releases/tag/desktop-latest). They are built by hand with the Build desktop apps workflow (tick `publish_release`) and are not code-signed yet.
 
+### What works in the desktop app
+Every tool listed in `app/tools.js` has a `desktop` marker: tools that need a phone (Anti-Theft Guard, Compass, Spirit Level, Flashlight) are hidden in the desktop app; tools marked `limited` open with a short note on what differs (for example, alarms and timers ring only while Eynop is running, and a computer has no GPS so Geo Camera uses an approximate location that it asks about first). The full list is on the website, in the Desktop section, and is generated from the same file. Android-only: background alarms, home-screen widgets, the update notification, Anti-Theft Guard.
+
 ## Status and limits
 - **New.** Eynop is version 1.0 and has had this name since December 2026. Expect rough edges.
 - **One maker.** It is built and maintained by one person, and the licence is all rights reserved (see License below).

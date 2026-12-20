@@ -449,6 +449,7 @@ h1{background:linear-gradient(120deg,var(--ink) 55%,var(--accent));-webkit-backg
     var n = new Date(); $('ringT').textContent = n.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); $('ringL').textContent = it.title || 'Alarm';
     $('ringSnooze').hidden = !(a && a.snooze); $('ring').hidden = false;
     if (stopRing) stopRing(); stopRing = HeyTones.play(it.tone || 'classic', { loop: true, volume: 1 });
+    try { window.parent.postMessage({ type: 'eynop:ring', tool: 'alarm-clock' }, location.origin); } catch (e) { /* not inside the app */ }
     if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
   }
   var nativeRing = null;

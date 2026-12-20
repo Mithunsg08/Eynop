@@ -19,3 +19,9 @@ Run the **Build desktop apps** workflow by hand (Actions tab). It makes Windows 
 - Android-only features are not in the desktop app: reliable background alarms, Anti-Theft Guard, widgets, background media notifications. Tools use their web versions. Notifications and alarms only work while the app is open.
 - **iPhone and iPad** are not covered: an iOS app needs a Mac with Xcode and an Apple Developer account.
 - Tested here: the app starts from the packaged Linux build, loads the app screen, and local storage and encryption (Web Crypto) work. Windows and macOS builds have not been run yet.
+
+## What works on desktop
+
+Tools that need a phone (Anti-Theft Guard, Compass, Spirit Level, Flashlight) are hidden. Tools that behave differently show a short note when opened (for example: alarms and timers ring only while Eynop is running, so minimise it instead of closing it; a computer has no GPS, so Geo Camera offers an approximate location after asking you). The list is generated from `app/tools.js` and shown on the website. Screen recording uses your system's screen capture; on Linux with Wayland, the system asks which screen to share.
+
+Fixes in this version need a new desktop build: run the **Build desktop apps** workflow again (with `publish_release` ticked) to refresh the downloads.

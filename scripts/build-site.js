@@ -11,6 +11,11 @@ const APK = 'https://github.com/Mithunsg08/eynop/releases/download/android-lates
 const sandbox = { window: {} };
 new Function('window', fs.readFileSync(path.join(root, 'app/tools.js'), 'utf8'))(sandbox.window);
 const CATS = sandbox.window.HEY_CATS, ALL = sandbox.window.HEY_TOOLS;
+const _esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const DT_NO = ALL.filter((t) => t.desktop === 'no'), DT_LIM = ALL.filter((t) => t.desktop === 'limited'), DT_OK = ALL.filter((t) => !t.desktop && !t.external && !t.appOnly);
+const DESKTOP_LISTS = '<div class="ap-bento"><div class="a" data-reveal><div><span class="k">Works fully (' + DT_OK.length + ')</span><p>' + DT_OK.map((t) => _esc(t.name)).join(', ') + '.</p></div></div>'
+  + '<div class="b" data-reveal style="--i:1"><div><span class="k">Works with limits (' + DT_LIM.length + ')</span><ul style="margin:8px 0 0;padding-left:18px">' + DT_LIM.map((t) => '<li><b>' + _esc(t.name) + '</b>: ' + _esc(t.desktopNote.replace(/^Desktop: /, '')) + '</li>').join('') + '</ul></div></div>'
+  + '<div class="c" data-reveal><div><span class="k">Not in the desktop app (' + DT_NO.length + ')</span><ul style="margin:8px 0 0;padding-left:18px">' + DT_NO.map((t) => '<li><b>' + _esc(t.name) + '</b>: ' + _esc(t.desktopNote) + '</li>').join('') + '</ul><p style="margin-top:10px">Also Android only: background alarms, home-screen widgets and the update notification.</p></div></div></div>';
 const FD = JSON.parse(fs.readFileSync(path.join(root, 'features-data.json'), 'utf8'));
 const FDET = JSON.parse(fs.readFileSync(path.join(root, 'features-detail.json'), 'utf8'));
 const SPOL = JSON.parse(fs.readFileSync(path.join(root, 'storage-policy.json'), 'utf8'));
@@ -279,6 +284,9 @@ ${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)
 <div class="c" data-reveal><div><span class="k">Linux</span><h3>AppImage or .deb.</h3><p>Make the AppImage executable and run it, or install the .deb on Debian and Ubuntu.</p></div></div>
 <div class="d" data-reveal style="--i:1"><div><span class="k">Private</span><h3>Everything stays on your computer.</h3><p>No account, no ads. Android-only features (background alarms, widgets, Anti-Theft Guard) are not in the desktop app. The builds are not code-signed yet, so Windows and macOS may show a warning.</p></div></div>
 </div></div></section>
+<section id="desktop-works"><div class="wrap"><div class="sh" data-reveal><h2>What works on desktop.</h2><p>Plainly, tool by tool. Tools that need a phone are hidden in the desktop app.</p></div>
+${DESKTOP_LISTS}
+</div></section>
 <section id="widgets"><div class="wrap"><div class="sh" data-reveal><h2>Eynop Widgets.</h2><p>Your tools on the home screen, one tap away.</p></div>
 <div class="ap-bento">
 <div class="a dk-t" data-reveal><div><span class="k">Quick Tools</span><h3>Your tools, your choice.</h3><p>Choose the tools each widget shows from 18, such as Scan, Notes, Alarm, Light, Focus, Water, Habits, Video, Music and Calc. Tap a tile and the tool opens straight away.</p></div></div>

@@ -1,7 +1,7 @@
 /* Eynop desktop app (Windows, Linux, macOS).
    The app and every tool are bundled in ./www and served from a private eynop:// address, so the tools run on this computer, work offline
    and keep their data in this app's own storage. Nothing here talks to an Eynop server. */
-const { app, BrowserWindow, Menu, protocol, net, shell, session, dialog } = require('electron');
+const { app, BrowserWindow, Menu, protocol, net, shell, session, dialog, desktopCapturer, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const { pathToFileURL } = require('url');
@@ -33,7 +33,7 @@ function create() {
     width: 1180, height: 820, minWidth: 420, minHeight: 560,
     title: 'Eynop', backgroundColor: '#F5F5F7', show: false,
     icon: path.join(__dirname, 'build', 'icon.png'),
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: true }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: true, backgroundThrottling: false }
   });
   win.once('ready-to-show', () => win.show());
   /* links to other websites open in the normal browser, never inside the app */
@@ -57,6 +57,17 @@ app.whenReady().then(() => {
     const ok = ['media', 'geolocation', 'notifications', 'clipboard-read', 'clipboard-sanitized-write', 'fullscreen', 'display-capture', 'midi'].includes(permission);
     cb(ok && isOwn(wc.getURL()));
   });
+  /* screen recording: let the tool capture a screen. Own pages only. Chooses the first screen (the system picker appears on Wayland). */
+  session.defaultSession.setDisplayMediaRequestHandler((request, callback) => {
+    if (!isOwn(request.frame && request.frame.url)) { callback({}); return; }
+    desktopCapturer.getSources({ types: ['screen', 'window'] }).then((sources) => {
+      const screen = sources.find((s) => /^screen:/.test(s.id)) || sources[0];
+      if (!screen) { callback({}); return; }
+      callback({ video: screen, audio: 'loopback' });
+    }).catch(() => callback({}));
+  });
+  /* an alarm or timer went off: bring the window forward and flash it so it is noticed */
+  ipcMain.on('eynop:attention', () => { if (!win) return; try { if (win.isMinimized()) win.restore(); win.show(); win.focus(); win.flashFrame(true); setTimeout(() => { try { win.flashFrame(false); } catch (e) { /* closed */ } }, 8000); } catch (e) { /* closed */ } });
   const tpl = [
     ...(process.platform === 'darwin' ? [{ role: 'appMenu' }] : []),
     { label: 'File', submenu: [{ label: 'Home', accelerator: 'CmdOrCtrl+H', click: () => win && win.loadURL(HOME) }, { type: 'separator' }, process.platform === 'darwin' ? { role: 'close' } : { role: 'quit' }] },

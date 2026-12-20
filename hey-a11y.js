@@ -196,3 +196,7 @@
   function start() { skipLink(); watch(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+/* wording that fits the device (computers say "this device", not "my phone") */
+(function () { try { var cs = document.currentScript, base = cs && cs.src ? cs.src.replace(/hey-a11y\.js.*$/, '') : '../'; var w = document.createElement('script'); w.src = base + 'hey-words.js'; w.defer = true; document.head.appendChild(w); } catch (e) { /* ignore */ } })();
+/* which tool this page is, so wide windows can centre it at its own width */
+try { var hp = location.pathname.split('/').filter(Boolean); document.documentElement.setAttribute('data-hey-tool', (hp[hp.length - 1] || '').replace(/\.html$/, '') === 'index' ? hp[hp.length - 2] || '' : hp[hp.length - 1] || ''); } catch (e) { /* ignore */ }

@@ -100,6 +100,7 @@ li.hey-empty{display:grid;justify-items:center;border:0}
 <meta name="twitter:image" content="https://eynop.com/og/habit-tracker.jpg"><style id="hey-a11y">@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
 <link rel="stylesheet" href="../hey-skin.css">
 <link rel="stylesheet" href="../hey-a11y.css">
+<script src="../hey-share.js" defer></script>
 <script src="../hey-a11y.js" defer></script>
 <script src="../hey-nav.js" defer></script>
 </head>
@@ -108,7 +109,7 @@ li.hey-empty{display:grid;justify-items:center;border:0}
 <h1>Habit Tracker</h1>
 <p class="lead">Tap to check in each day and keep your streak alive.</p>
 <div class="chips" role="group" aria-label="View" style="margin-bottom:14px"><button class="chip on" id="vList" type="button" aria-pressed="true">List</button><button class="chip" id="vCal" type="button" aria-pressed="false">Calendar</button></div>
-<div class="card" id="listCard"><h2>Today <span class="sub" id="today"></span></h2><div class="sub" id="prog"></div><ul class="h" id="list"></ul></div>
+<div class="card" id="listCard"><h2>Today <span class="sub" id="today"></span></h2><div class="sub" id="prog"></div><ul class="h" id="list"></ul><div class="row" style="margin-top:12px"><button id="shareHabits" class="alt" type="button">Share my habits</button></div></div>
 <div class="card hide" id="calCard"><h2>Calendar</h2><label for="calHabit" style="margin-top:0">Habit</label><select id="calHabit"></select><div id="calBody"><div class="calhd" style="margin-top:14px"><button class="alt x" id="cPrev" type="button" aria-label="Previous month">‹</button><strong id="cTitle"></strong><button class="alt x" id="cNext" type="button" aria-label="Next month">›</button></div><div class="cal" id="calGrid"></div><div class="grid3" style="margin-top:14px"><div class="stat"><b id="sCur">0</b><span>Current streak</span></div><div class="stat"><b id="sBest">0</b><span>Best streak</span></div><div class="stat"><b id="s30">0%</b><span>Last 30 days</span></div></div></div><p class="msg" id="calEmpty"></p></div>
 <div class="card" id="remind"></div>
 <div class="card"><h2>New habit</h2><div class="row" style="margin:0"><input id="name" maxlength="40" placeholder="e.g. Drink water, Read 10 pages" style="flex:1;min-width:200px"><button id="add" class="sig" type="button">Add</button></div><p class="msg" id="msg" role="status" aria-live="polite"></p></div>
@@ -144,6 +145,7 @@ const key=d=>{const t=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return t.t
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T=key(new Date());$('today').textContent='· '+new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});
 function streak(h){let n=0,d=new Date();if(!h.d.includes(key(d)))d.setDate(d.getDate()-1);while(h.d.includes(key(d))){n++;d.setDate(d.getDate()-1)}return n}
+$('shareHabits').onclick=()=>{const lines=st.h.map(h=>(h.d.includes(T)?'[x] ':'[ ] ')+h.n+' ('+streak(h)+'-day streak)');heyShare('My habits',(lines.join('\n')||'No habits yet')+'\n\nTracked with Eynop: https://eynop.com/habit-tracker/')};
 let draw=function(){
  const done=st.h.filter(h=>h.d.includes(T)).length;$('prog').textContent=st.h.length?done+' of '+st.h.length+' done today':'Add your first habit below.';
  $('list').innerHTML=!st.h.length?'<li class="hey-empty" style="display:grid"><p class="hey-empty__title">No habits yet</p><p class="hey-empty__text">Add one below, like Drink water, then tap the circle each day to check in.</p></li>':st.h.map(h=>{let strip='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);strip+=`<i class="${h.d.includes(key(d))?'on':''}" title="${key(d)}">${'SMTWTFS'[d.getDay()]}</i>`}

@@ -3,7 +3,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var NATIVE = window.HeyNative || { isNative: false, hasMedia: false };
   /* tools marked appOnly need the Android app (background services), so the website and PWA do not list them */
-  var TOOLS = window.HEY_TOOLS.filter(function (t) { return !t.appOnly || NATIVE.isNative; }), CATS = window.HEY_CATS;
+  var TOOLS = window.HEY_TOOLS.filter(function (t) { return (!t.appOnly || NATIVE.isNative) && !(window.EynopDesktop && t.desktop === 'no'); }), CATS = window.HEY_CATS;
   var byId = {}, catLabel = {};
   TOOLS.forEach(function (t) { byId[t.id] = t; });
   CATS.forEach(function (c) { catLabel[c.id] = c.label; });
@@ -605,9 +605,11 @@
     } catch (e) { /* ignore */ }
     return false;
   }
+  var DESKTOP_KEEP = ['alarm-clock', 'countdown-timers', 'focus-timer', 'water-tracker', 'habit-tracker', 'notes-to-do-list'];
   function leave(id) {
     var t = byId[id], f = frames[id]; if (!f) return;
     if (t && t.media && mediaAvailable(f)) { f.hidden = true; syncPlayback(); }
+    else if (window.EynopDesktop && DESKTOP_KEEP.indexOf(id) >= 0) { f.hidden = true; }   // desktop has no background service: alarms and timers live in the page, so it stays loaded
     else if (t && t.keep && keepBusy(f)) { f.hidden = true; syncPlayback(); }      // a long job (compressing, removing a background...) carries on out of sight
     else { dropFrame(id); syncPlayback(); }
   }
@@ -902,6 +904,7 @@
     $('title').textContent = t.name; document.title = t.name + ' | Eynop';
     editing = false; document.body.classList.remove('editing');
     recordRecent(t.id); rememberLast(t.id); setChrome(); renderNav();
+    if (window.EynopDesktop && t.desktopNote && !frames[t.id]) { try { toast(t.desktopNote); } catch (e) { /* ignore */ } }
     if (frames[t.id]) { hideGate(); showFrame(t.id); loading.classList.add('done'); }          // still running: just show it again
     else { showFrame(null); if (t.perm && !permDone(t.id)) showGate(t); else { hideGate(); loadTool(t); } }
     syncPlayback();
@@ -1062,6 +1065,7 @@
   window.addEventListener('message', function (e) {
     if (e.origin !== location.origin || !isToolFrameSource(e.source)) return;
     var d = e.data;
+    if (d && d.type === 'eynop:ring' && window.EynopDesktop) { try { window.EynopDesktop.attention(); var rt = byId[d.tool]; if (rt && current !== d.tool) openTool(rt); } catch (x) { /* ignore */ } return; }
     if (d && d.type === 'eynop:fullscreen') document.body.classList.toggle('fs-video', !!d.on);
   });
   window.addEventListener('message', function (e) {

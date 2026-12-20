@@ -295,7 +295,7 @@ html[data-hey-app] :is(body>.wrap>h1:first-child,body>main>h1:first-child,body>h
 html[data-hey-app] :is(.lead,.tagline,.hello,.hero p.sub){display:none!important}
 /* page gutters: 16px, full width */
 html[data-hey-app] body{padding-left:0!important;padding-right:0!important}
-html[data-hey-app] body>:is(.wrap,main,.app,.container,.page,.shell,.stage-wrap,main.wrap){padding-left:16px!important;padding-right:16px!important;padding-top:12px;max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+html[data-hey-app] body>:is(.wrap,main,.app,.container,.page,.shell,.stage-wrap,main.wrap){padding-left:16px!important;padding-right:16px!important;padding-top:12px;max-width:var(--hey-maxw,none)!important;width:auto!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
 html[data-hey-app] body>:is(.wrap,main,.app,.container,.page,.shell) :is(header,main,nav.tabs,.tabs,section,article,.card,.panel){max-width:none}
 html[data-hey-app] :is(img,video,canvas,svg,table,pre,textarea,select,input){max-width:100%}
 /* headings, text */
@@ -422,3 +422,42 @@ html[data-hey-app] .hey-empty :is(p,.hey-empty__title,.hey-empty__text){text-ali
 html:not([data-hey-skin="off"]) :is(.days button,[role="radiogroup"] button,button[role="radio"],[role="radio"]):is([aria-pressed="true"],[aria-checked="true"]):not(.hs-keep,[data-hs-keep]){
   background-color:var(--hs-accent)!important;background-image:none!important;color:var(--hs-accent-ink)!important;border-color:transparent!important;
 }
+
+/* desktop and wide windows: keep each tool at its own comfortable width, centred (generated; the Android app is narrower than every limit) */
+html[data-hey-app][data-hey-tool="alarm-clock"]{--hey-maxw:640px}
+html[data-hey-app][data-hey-tool="background-removal"]{--hey-maxw:1040px}
+html[data-hey-app][data-hey-tool="barcode-generate"]{--hey-maxw:1120px}
+html[data-hey-app][data-hey-tool="breathing"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="calculator"]{--hey-maxw:1080px}
+html[data-hey-app][data-hey-tool="clipboard-manager"]{--hey-maxw:720px}
+html[data-hey-app][data-hey-tool="color-picker"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="compass"]{--hey-maxw:980px}
+html[data-hey-app][data-hey-tool="countdown-timers"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="date-calculator"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="document-scanner"]{--hey-maxw:980px}
+html[data-hey-app][data-hey-tool="emulsion"]{--hey-maxw:1480px}
+html[data-hey-app][data-hey-tool="encoder-hash"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="expense-tracker"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="flashlight"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="focus-timer"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="habit-tracker"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="image-compress"]{--hey-maxw:980px}
+html[data-hey-app][data-hey-tool="image-resizer"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="json-formatter"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="markdown-editor"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="media-downloads"]{--hey-maxw:980px}
+html[data-hey-app][data-hey-tool="password-generator"]{--hey-maxw:1040px}
+html[data-hey-app][data-hey-tool="qr-scanner"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="recorder"]{--hey-maxw:600px}
+html[data-hey-app][data-hey-tool="scientific-calculator"]{--hey-maxw:960px}
+html[data-hey-app][data-hey-tool="sleep-calculator"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="spin-wheel"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="spirit-level"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="split-bills"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="storage-analyzer"]{--hey-maxw:980px}
+html[data-hey-app][data-hey-tool="tally-counter"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="typing-test"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="unit-converter"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="water-tracker"]{--hey-maxw:760px}
+html[data-hey-app][data-hey-tool="word-counter"]{--hey-maxw:1180px}
+html[data-hey-app][data-hey-tool="world-clock"]{--hey-maxw:1180px}

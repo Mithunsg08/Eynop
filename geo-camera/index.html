@@ -528,13 +528,29 @@
     if (e.code === 1) { try { navigator.geolocation.clearWatch(watchId); } catch (x) {} watchId = null; }
     gpsUI(); redrawStamp();
   }
+  /* a computer has no GPS chip, and the desktop app has no Google location key, so the exact fix usually fails there */
+  const isComputer = !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || !!window.EynopDesktop;
+  async function approxLocation() {
+    if (!confirm('This computer has no GPS. Eynop can ask ipwho.is for your approximate location (usually the city, within a few km) from your internet connection. That service will see your IP address. Continue?')) return false;
+    try {
+      const r = await fetch('https://ipwho.is/', {cache:'no-store'}); const j = await r.json();
+      if (!j || j.success === false || typeof j.latitude !== 'number') throw new Error('no result');
+      const c = {latitude:j.latitude, longitude:j.longitude, accuracy:5000, altitude:null};
+      if (!geo) geo = {lat:c.latitude, lon:c.longitude, acc:c.accuracy, alt:null, cc:'', temp:null, wx:'', tz:null, en:{title:'Locating…', addr:'Fetching address…'}, nat:null, locale:'en-GB'};
+      else Object.assign(geo, {lat:c.latitude, lon:c.longitude, acc:c.accuracy, alt:null});
+      geoState = 'granted'; approx = true; lastWeather = null; gpsUI(); redrawStamp();
+      toast('Approximate location (±5 km) from your internet connection');
+      await refreshPlace(true); return true;
+    } catch (e) { toast('Could not get an approximate location. Check your internet connection.'); return false; }
+  }
+  let approx = false;
   const timeOK = () => tOff != null && performance.now() - lastSync < 180000;
   function gpsUI() {
     const chip = $('gpsChip'), t = $('gpsTxt'); let cls = 'warn', txt;
-    if (geoState === 'granted' && geo) { cls = 'ok'; txt = 'GPS ±' + Math.round(geo.acc) + ' m'; if (st.priv !== 'exact') txt += ' · ' + (st.priv === 'hide' ? 'hidden' : 'rounded'); }
+    if (geoState === 'granted' && geo) { cls = approx ? 'warn' : 'ok'; txt = approx ? 'Approximate location ±5 km' : 'GPS ±' + Math.round(geo.acc) + ' m'; if (st.priv !== 'exact') txt += ' · ' + (st.priv === 'hide' ? 'hidden' : 'rounded'); }
     else if (geoState === 'denied') { cls = 'bad'; txt = 'Location off · tap to allow'; }
     else if (geoState === 'unsupported') { cls = 'bad'; txt = 'Location not supported'; }
-    else if (geoState === 'unavailable' || geoState === 'timeout') { txt = geo ? 'GPS signal weak' : 'No GPS signal · retry'; }
+    else if (geoState === 'unavailable' || geoState === 'timeout') { txt = geo ? 'GPS signal weak' : (isComputer ? 'No GPS on this computer · tap Refresh' : 'No GPS signal · retry'); }
     else txt = 'Locating…';
     txt += timeOK() ? ' · time verified' : ' · device time';
     t.textContent = txt; chip.className = 'gc-chip hs-keep ' + cls;
@@ -564,7 +580,8 @@
       await refreshPlace(true);
     } else {
       const code = best.err && best.err.code; geoState = code === 1 ? 'denied' : code === 3 ? 'timeout' : 'unavailable'; gpsUI(); redrawStamp();
-      toast(code === 1 ? 'Location is off – allow it in phone settings, then tap Refresh' : 'No GPS fix yet – move to open sky and tap Refresh');
+      if (isComputer && !geo) { refreshing = false; b.disabled = false; bt.textContent = 'Refresh'; await approxLocation(); return; }
+      toast(code === 1 ? 'Location is off – allow it in your device settings, then tap Refresh' : 'No GPS fix yet – move to open sky and tap Refresh');
     }
     if (geoState !== 'denied') startGeo();   // keep tracking live after the refresh
     refreshing = false; b.disabled = false; bt.textContent = 'Refresh';

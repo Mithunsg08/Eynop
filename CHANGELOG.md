@@ -6,6 +6,12 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased (website and docs only)
 
+- Share now always tells you what happened, and Notes, To-Do, Expenses, Split Bills and the new Share button in Habit Tracker copy to the clipboard when no share sheet is available.
+- Desktop: Screen recorder can capture your screen, alarms and timers ring even when you leave the tool, and the window comes to the front when one goes off.
+- Desktop: a computer has no GPS, so Geo Camera now offers an approximate location (it asks first).
+- Desktop: wording says "this device" instead of "my phone", tools are centred at a comfortable width, and tools that need a phone are hidden.
+- Password Generator: long passwords wrap neatly instead of stacking letters.
+
 - Update notices now say what is updating: the in-app banner and the update notification list "What's new", taken from the release notes.
 - Alarm Clock recognises iQOO phones as the vivo family for battery help. First real-phone result recorded in DEVICE_TESTING.md (iQOO, test alarm rang).
 - Optional manual workflow "Real-device lab" runs the APK on real Samsung, Motorola, Xiaomi, Google and OnePlus phones in Firebase Test Lab (free quota). Setup in DEVICE_TESTING.md.

@@ -1706,7 +1706,7 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 38px; 
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  function say(r){if(r==='copied'){try{alert('Sharing is not available here, so it was copied.')}catch(e){}}}
+  function say(r){/* heyShare already shows a message */}
   var sn=$('share-note');if(sn)sn.onclick=function(){var t=($('note-title').value||'').trim(),b=$('note-body').value||'';heyShare(t||'Note',(t?t+'\n\n':'')+b+'\n\nWritten in Eynop: https://eynop.com/notes-to-do-list/').then(say)};
   var st=$('share-todos');if(st)st.onclick=function(){var lines=[].slice.call(document.querySelectorAll('#todo-list li.todo')).map(function(li){var e=li.querySelector('.t-text');return (li.classList.contains('is-done')?'[x] ':'[ ] ')+(e?e.textContent.trim():'')});heyShare('To-do list',(lines.join('\n')||'No tasks yet')+'\n\nMade with Eynop: https://eynop.com/notes-to-do-list/').then(say)};
 })();
