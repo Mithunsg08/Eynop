@@ -261,6 +261,38 @@
    "exception": "Typing speed scores only, no text is stored; intentionally plain so the test works without unlocking."
   },
   {
+   "pattern": "eynop.flows.mine.v1",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "app",
+   "kind": "web",
+   "why": "Flows you built or imported in Flow Studio (tool order and your step notes)."
+  },
+  {
+   "pattern": "eynop.flows.history.v1",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "app",
+   "kind": "web",
+   "why": "Which flows you ran and when (last 20); can be cleared in Flow Studio."
+  },
+  {
+   "pattern": "eynop.flows.active.v1",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "app",
+   "kind": "web",
+   "why": "The flow you are in the middle of, so it can continue after a reload."
+  },
+  {
+   "pattern": "eynop.alarm.sort.v1",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "alarm-clock",
+   "kind": "web",
+   "why": "How the alarm list is ordered (by time of day or next to ring)."
+  },
+  {
    "pattern": "eynop.alarm.reliability.v1",
    "class": "preferences",
    "encrypted": false,
@@ -454,6 +486,15 @@
    "kind": "web",
    "why": "Cached channel/stream lists.",
    "exception": "Intentionally unencrypted: video library data (channels the person added)."
+  },
+  {
+   "pattern": "vp5rs",
+   "class": "personal",
+   "encrypted": false,
+   "tool": "video-player",
+   "kind": "web",
+   "why": "Your last 8 stream searches, shown as suggestions. Only saved while Save history is on.",
+   "exception": "Intentionally unencrypted: short list of search words; turn off Save history or tap the cross beside an item to remove it."
   },
   {
    "pattern": "vp5tv",

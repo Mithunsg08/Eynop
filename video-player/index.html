@@ -109,6 +109,15 @@ video::cue{color:var(--cc,#fff);background:var(--cb,rgba(0,0,0,.7));font-size:va
 .tabs button{flex:1;min-width:max-content;padding:11px 18px;border-radius:99px;font-weight:600;color:var(--m);transition:.35s var(--e);font-size:.92rem}
 .tabs button:hover{color:var(--t)}.tabs button.on{background:var(--ac);color:var(--aci);box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .tp{display:none;padding:6px 18px 20px;gap:12px;flex-direction:column}.tp.on{display:flex;animation:up .5s var(--e) both}
+.sbox{position:relative;flex:1;min-width:130px}.sbox .inp{width:100%}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;margin:0;padding:6px;list-style:none;background:var(--s);border:1px solid var(--l);border-radius:16px;box-shadow:0 18px 48px rgba(0,0,0,.45);max-height:min(60vh,380px);overflow:auto;animation:up .18s var(--e) both}
+.sug[hidden]{display:none}
+.sug li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;cursor:pointer;min-height:44px;color:var(--t)}
+.sug li:hover,.sug li.on{background:var(--s2)}
+.sug .si{flex:none;width:20px;text-align:center;color:var(--m)}
+.sug .st{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sug .st b{font-weight:700}
+.sug .sx{flex:none;width:32px;height:32px;border-radius:50%;color:var(--m);font-size:1rem}.sug .sx:hover{background:var(--l);color:var(--t)}
+.sug .sh{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--m);padding:8px 12px 4px;cursor:default;min-height:0}.sug .sh:hover{background:none}
 .tool{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .inp{flex:1;min-width:130px;padding:12px 16px;border-radius:14px;background:var(--bg);outline:0;color:var(--t);border:1px solid transparent;transition:.25s}
 .inp:focus{border-color:var(--m)}select.inp{flex:0 1 190px}select.inp option{background:var(--s);color:var(--t)}
@@ -256,7 +265,7 @@ html{overflow-x:clip}body{overflow-x:clip}.wcol{overflow-x:clip}input:focus-visi
 :is(input:not([type=range],[type=checkbox],[type=radio],[type=file],[type=hidden],[type=color],[type=button],[type=submit]),select,textarea){font-size:16px!important;line-height:normal!important;min-height:48px;height:48px;padding:0 14px!important;width:100%;min-width:0;max-width:100%;text-overflow:clip!important;overflow:visible;caret-color:var(--t);color:var(--t);-webkit-text-fill-color:var(--t);box-sizing:border-box}
 .pop :is(input:not([type=range],[type=checkbox]),select){color:#fff;-webkit-text-fill-color:#fff;caret-color:#fff}
 :is(input,textarea)::placeholder{color:var(--m);opacity:.8;-webkit-text-fill-color:var(--m)}
-.tool{gap:8px}.tool .inp{flex:1 1 100%}.tool select.inp{flex:1 1 calc(50% - 4px)}
+.tool{gap:8px}.tool .inp{flex:1 1 100%}.tool .sbox{flex:1 1 100%}.tool select.inp{flex:1 1 calc(50% - 4px)}
 .tool .btn{flex:1 1 calc(50% - 4px);min-height:48px;padding:0 16px;text-align:center}.tool .btn.xl{flex:1 1 100%}
 .tool .lab{flex:1 1 100%;min-height:44px}.tool .hint{flex:1 1 100%}
 .btn,.chip{min-height:48px;padding-top:0;padding-bottom:0}
@@ -435,7 +444,7 @@ body.fsx-on{overflow:hidden}
     </div>
     <div class="tp" id="t-st">
       <div class="chips" id="plats"></div>
-      <div class="tool"><input class="inp" id="sq" type="search" placeholder="Search or paste a link…"><button class="btn pri" id="sg">Search</button></div>
+      <div class="tool"><div class="sbox"><input class="inp" id="sq" type="search" placeholder="Search or paste a link…" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" enterkeyhint="search"><ul class="sug" id="sug" role="listbox" aria-label="Search suggestions" hidden></ul></div><button class="btn pri" id="sg">Search</button></div>
       <p class="hint" id="sh"></p>
       <ul class="grid" id="sr"></ul>
     </div>
@@ -944,7 +953,7 @@ $('#tvl').onclick=e=>{if(e.target.closest('[data-more]')){tvS+=200;return drawTV
 const PL={youtube:['YouTube','Search YouTube…','Type a topic or paste a link, then click a result.'],archive:['Internet Archive','Search free movies & documentaries…','Free public-domain films from archive.org.'],link:['Any link','Paste a video or stream URL…','Direct MP4/WebM, HLS .m3u8, Twitch, Vimeo, YouTube and more.']};
 let plat='youtube',res=[];
 function plats(){$('#plats').innerHTML=Object.entries(PL).map(([k,p])=>`<button class="chip${k===plat?' on':''}" data-p="${k}">${p[0]}</button>`).join('');$('#sq').placeholder=PL[plat][1];$('#sh').textContent=navigator.onLine?PL[plat][2]:'Streaming needs internet. Everything else works offline.'}
-$('#plats').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;plat=b.dataset.p;res=[];plats();drawRes()};
+$('#plats').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;plat=b.dataset.p;res=[];plats();drawRes();sgHide()};
 async function fj(u,ms=7000){const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(t)}}
 async function search(q){const e=encodeURIComponent(q);
   if(plat==='archive'){const r=await fj(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(q+' AND mediatype:(movies)')}&fl%5B%5D=identifier&fl%5B%5D=title&rows=24&output=json`);return r.response.docs.map(d=>({title:[].concat(d.title)[0],sub:'Internet Archive',thumb:'https://archive.org/services/img/'+d.identifier,url:'https://archive.org/details/'+d.identifier}))}
@@ -952,10 +961,52 @@ async function search(q){const e=encodeURIComponent(q);
 async function doS(){const q=$('#sq').value.trim();if(!q)return toast('Type something first');
   if(!navigator.onLine)return toast('Streaming needs internet — you’re offline');
   if(/^(https?:\/\/|www\.)\S+$/i.test(q)||plat==='link'){const it=parseLink(q);if(!it)return toast('That doesn’t look like a valid link');return setQ([it],0)}
+  sgHide();rsAdd(q);
   $('#sr').innerHTML='<li class="empty">Searching…</li>';
   try{res=await search(q)}catch{$('#sr').innerHTML='<li class="empty">Search servers are busy. Try again in a moment, try the Internet Archive, or paste a YouTube link.</li>';return}drawRes()}
 function drawRes(){$('#sr').innerHTML=res.length?res.map((r,i)=>`<li class="it" data-i="${i}"><div class="th">${r.thumb?`<img loading="lazy" alt="" referrerpolicy="no-referrer" src="${esc(r.thumb)}" onerror="this.remove()">`:'▶'}</div><div class="mt"><b>${esc(r.title)}</b><small>${esc(r.sub||'')}</small></div></li>`).join(''):'<li class="empty"><span class="ei">🔎</span><b>Find something to watch</b><span>Pick a platform, type a topic or paste a link, then press Search.</span></li>'}
-$('#sg').onclick=doS;$('#sq').onkeydown=e=>{if(e.key==='Enter')doS()};
+/* search suggestions: recent searches plus live suggestions, shown in a dropdown under the box */
+const rsGet=()=>store.get('vp5rs',[]).filter(x=>typeof x==='string').slice(0,8);
+function rsAdd(q){if(!S.hist)return;const l=rsGet().filter(x=>x.toLowerCase()!==q.toLowerCase());l.unshift(q);store.set('vp5rs',l.slice(0,8))}
+function rsDel(q){store.set('vp5rs',rsGet().filter(x=>x!==q))}
+let sgList=[],sgI=-1,sgN=0,sgT=0,sgC=null;
+const isLinkQ=q=>/^(https?:\/\/|www\.)\S+$/i.test(q)||plat==='link';
+function sgHide(){const u=$('#sug');u.hidden=true;$('#sq').setAttribute('aria-expanded','false');sgI=-1;$('#sq').removeAttribute('aria-activedescendant')}
+function sgDraw(q){const u=$('#sug');
+  if(!sgList.length){sgHide();return}
+  const ql=q.toLowerCase();
+  u.innerHTML=(q?'':'<li class="sh" role="presentation">Recent searches</li>')+sgList.map((x,i)=>{
+    const t=esc(x.t),k=q&&x.t.toLowerCase().startsWith(ql)?'<span>'+esc(x.t.slice(0,q.length))+'</span><b>'+esc(x.t.slice(q.length))+'</b>':t;
+    return `<li role="option" id="sg${i}" data-i="${i}"><span class="si" aria-hidden="true">${x.r?'🕘':'🔍'}</span><span class="st">${k}</span>${x.r?`<button class="sx" data-del="${i}" aria-label="Remove ${esc(x.t)} from recent searches" tabindex="-1">✕</button>`:''}</li>`}).join('');
+  u.hidden=false;$('#sq').setAttribute('aria-expanded','true');sgI=-1}
+async function sgFetch(q){
+  if(sgC)sgC.abort();sgC=new AbortController;const sig=sgC.signal,e=encodeURIComponent(q),to=ms=>new Promise((_,r)=>setTimeout(r,ms));
+  const j=async u=>{const r=await fetch(u,{signal:sig});if(!r.ok)throw 0;return r.json()};
+  if(plat==='archive'){const r=await Promise.race([j(`https://archive.org/advancedsearch.php?q=${encodeURIComponent('title:('+q+'*) AND mediatype:(movies)')}&fl%5B%5D=title&rows=8&sort%5B%5D=downloads+desc&output=json`),to(4000)]);return [...new Set(r.response.docs.map(d=>[].concat(d.title)[0]))]}
+  const r=await Promise.any([`https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=${e}`,'https://pipedapi.kavin.rocks/suggestions?query='+e,'https://pipedapi.adminforge.de/suggestions?query='+e].map(async u=>{const a=await Promise.race([j(u),to(3500)]);if(!Array.isArray(a[1])||!a[1].length)throw 0;return a[1]}));
+  return r}
+function sgUpdate(){clearTimeout(sgT);const q=$('#sq').value.trim(),n=++sgN;
+  const rec=rsGet().filter(x=>!q||x.toLowerCase().includes(q.toLowerCase())).slice(0,q?3:8).map(t=>({t,r:1}));
+  if(isLinkQ(q)){sgHide();return}
+  sgList=rec;sgDraw(q);
+  if(!q||!navigator.onLine)return;
+  sgT=setTimeout(async()=>{let more=[];try{more=await sgFetch(q)}catch{}
+    if(n!==sgN)return;const have=new Set(rec.map(x=>x.t.toLowerCase()));
+    sgList=rec.concat(more.filter(t=>typeof t==='string'&&!have.has(t.toLowerCase())).slice(0,8-rec.length).map(t=>({t,r:0})));sgDraw(q)},160)}
+function sgPick(i){const x=sgList[i];if(!x)return;$('#sq').value=x.t;sgHide();doS()}
+function sgMove(d){if(!sgList.length)return;const li=[...$('#sug').querySelectorAll('[data-i]')];sgI=(sgI+d+li.length)%li.length;li.forEach((el,k)=>el.classList.toggle('on',k===sgI));const a=li[sgI];$('#sq').setAttribute('aria-activedescendant',a.id);a.scrollIntoView({block:'nearest'})}
+$('#sq').addEventListener('input',sgUpdate);
+$('#sq').addEventListener('focus',()=>{if($('#sug').hidden)sgUpdate()});
+$('#sug').addEventListener('pointerdown',e=>{e.preventDefault();const d=e.target.closest('[data-del]');if(d){const x=sgList[+d.dataset.del];if(x){rsDel(x.t);sgUpdate()}return}const li=e.target.closest('[data-i]');if(li)sgPick(+li.dataset.i)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sbox'))sgHide()});
+$('#sq').addEventListener('blur',()=>setTimeout(sgHide,120));
+$('#sg').onclick=doS;
+$('#sq').onkeydown=e=>{const open=!$('#sug').hidden;
+  if(e.key==='ArrowDown'){e.preventDefault();if(!open)sgUpdate();else sgMove(1)}
+  else if(e.key==='ArrowUp'&&open){e.preventDefault();sgMove(-1)}
+  else if(e.key==='Escape'&&open){e.preventDefault();sgHide()}
+  else if(e.key==='Enter'){if(open&&sgI>=0){e.preventDefault();sgPick(sgI)}else{sgHide();doS()}}};
+
 $('#sr').onclick=e=>{const li=e.target.closest('.it');if(!li||li.dataset.i==null)return;setQ(res.map(r=>{const it=parseLink(r.url);it.title=r.title;it.meta=r.sub;return it}),+li.dataset.i)};
 function parseLink(raw){let u=raw.trim();if(!/^[a-z]+:\/\//i.test(u))u='https://'+u;let x;try{x=new URL(u)}catch{return null}
   const h=x.hostname.replace(/^(www|m)\./,''),p=x.pathname,q=x.searchParams,par=location.hostname||'localhost';let m;

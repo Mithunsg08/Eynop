@@ -6,6 +6,9 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased (Android app)
 
+- Flow Studio: 31 ready-made flows (Daily Planning, Study Mode, Bill Splitting, Scan to PDF and more) and a builder for your own. Pick tools, reorder them, add a note to each step, then start the flow with one tap. Share a flow as a link or a code.
+- Video Player: the stream search now shows suggestions under the box as you type, like YouTube, plus your recent searches.
+- Alarm Clock: alarms are now listed by time of day, 12:00 AM first. A button switches back to "next to ring".
 - Widgets can now be see-through: pick Solid, Low, Medium, High or Clear transparency for any widget colour.
 - Update notices now tell you what is new in the update, in the app banner and in the notification.
 - Alarm Clock can test itself: "Test my alarm" rings in 2 minutes, with battery help for your phone brand.

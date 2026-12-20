@@ -47,3 +47,8 @@ AI chatbot, social features, cloud storage, built-in browser, crypto wallet, mes
 ## Wording rule
 
 Do not claim every tool is offline. Each tool is labelled Works offline / Partly online / Needs internet, and the privacy page lists the external services.
+
+
+## Flow Studio: what exists and what does not (December 2026)
+Done: 31 ready-made flows, a builder (add, reorder, rename, per-step notes), one-tap start, a progress bar over each tool, history, and sharing as a link or code. Everything is stored on the device.
+Not done yet: passing data between tools (only files via Eynop Flow), conditions, schedules, event triggers, Android home-screen shortcuts, and flow-sharing beyond a link or code. Phone-only tools are skipped on computers.

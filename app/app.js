@@ -7,6 +7,7 @@
   var byId = {}, catLabel = {};
   TOOLS.forEach(function (t) { byId[t.id] = t; });
   CATS.forEach(function (c) { catLabel[c.id] = c.label; });
+  window.EynopShell = { tools: TOOLS, toast: function (m) { toast(m); } };   // used by Flow Studio (flows.js)
 
   var NET = { offline: 'Works offline', partial: 'Partly offline', online: 'Needs internet' };
   var PERM_LABEL = { video: 'Asks for your videos', audio: 'Asks for your music', camera: 'Asks for the camera', mic: 'Asks for mic + camera', motion: 'Asks for the motion sensor', geo: 'Asks for camera + location', torch: 'Asks for the camera (torch)' };
@@ -919,6 +920,7 @@
   }
   function route() {
     var id = decodeURIComponent((location.hash || '').replace(/^#\/?/, '')).replace(/\/$/, '');
+    if (/^flows(\/|$)/.test(id)) { showHome(); if (window.EynopFlows) window.EynopFlows.fromHash(id); return; }   // Flow Studio and shared-flow links
     var t = byId[id];
     if (t && !t.external) openTool(t); else showHome();
   }
