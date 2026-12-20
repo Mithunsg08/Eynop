@@ -16,6 +16,7 @@ const DT_NO = ALL.filter((t) => t.desktop === 'no'), DT_LIM = ALL.filter((t) => 
 const DESKTOP_LISTS = '<div class="ap-bento"><div class="a" data-reveal><div><span class="k">Works fully (' + DT_OK.length + ')</span><p>' + DT_OK.map((t) => _esc(t.name)).join(', ') + '.</p></div></div>'
   + '<div class="b" data-reveal style="--i:1"><div><span class="k">Works with limits (' + DT_LIM.length + ')</span><ul style="margin:8px 0 0;padding-left:18px">' + DT_LIM.map((t) => '<li><b>' + _esc(t.name) + '</b>: ' + _esc(t.desktopNote.replace(/^Desktop: /, '')) + '</li>').join('') + '</ul></div></div>'
   + '<div class="c" data-reveal><div><span class="k">Not in the desktop app (' + DT_NO.length + ')</span><ul style="margin:8px 0 0;padding-left:18px">' + DT_NO.map((t) => '<li><b>' + _esc(t.name) + '</b>: ' + _esc(t.desktopNote) + '</li>').join('') + '</ul><p style="margin-top:10px">Also Android only: background alarms, home-screen widgets and the update notification.</p></div></div></div>';
+const vidBox = require('./video-box.js');
 const FLOWDATA = (() => { const ctx = { window: {} }; require('vm').runInNewContext(fs.readFileSync(path.join(root, 'app/flows-data.js'), 'utf8'), ctx); return ctx.window; })();
 const FD = JSON.parse(fs.readFileSync(path.join(root, 'features-data.json'), 'utf8'));
 const FDET = JSON.parse(fs.readFileSync(path.join(root, 'features-detail.json'), 'utf8'));
@@ -249,6 +250,8 @@ function home() {
     { '@type': 'Organization', '@id': BASE + '/#org', name: 'Eynop', alternateName: ['Eynop app', 'Eynop.com', 'Eynop tools'], slogan: 'Everything you need in one place', email: 'info@eynop.com', contactPoint: { '@type': 'ContactPoint', email: 'info@eynop.com', contactType: 'customer support', availableLanguage: 'en' }, url: BASE + '/', logo: BASE + '/og/eynop.jpg', sameAs: ['https://github.com/Mithunsg08/eynop'] },
     { '@type': 'WebSite', '@id': BASE + '/#site', name: 'Eynop', alternateName: ['Eynop', 'Eynop app', 'Eynop.com'], url: BASE + '/', description: 'Free, private, local-first tools for your phone and browser.', publisher: { '@id': BASE + '/#org' }, inLanguage: 'en', potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: BASE + '/?q={search_term_string}' }, 'query-input': 'required name=search_term_string' } },
     { '@type': 'WebPage', '@id': BASE + '/#page', url: BASE + '/', name: `Eynop: free all-in-one tools app for Android and web`, dateModified: '2026-12-16', speakable: { '@type': 'SpeakableSpecification', cssSelector: ['#what-is h2', '#what-is .ans'] }, isPartOf: { '@id': BASE + '/#site' }, about: { '@id': BASE + '/#org' }, breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Eynop', item: BASE + '/' }] } },
+    { '@type': 'VideoObject', name: 'Eynop in 45 seconds', description: 'A 45-second look at Eynop: one app with 49 private tools, with real screens from the app.', thumbnailUrl: BASE + '/assets/video/eynop-first-marketing-poster.jpg', contentUrl: BASE + '/assets/video/eynop-first-marketing.mp4', uploadDate: '2026-12-18', duration: 'PT45S', inLanguage: 'en', publisher: { '@id': BASE + '/#org' } },
+    { '@type': 'VideoObject', name: 'How Eynop Flow works', description: 'Pick a ready-made flow, see every step, run it tool by tool, or build your own flow.', thumbnailUrl: BASE + '/assets/video/eynop-flow-how-it-works-poster.jpg', contentUrl: BASE + '/assets/video/eynop-flow-how-it-works.mp4', uploadDate: '2026-12-20', duration: 'PT42S', inLanguage: 'en', publisher: { '@id': BASE + '/#org' } },
     { '@type': 'HowTo', name: 'How to install Eynop', description: 'Install Eynop on Android, iPhone or a computer.', totalTime: 'PT2M', step: [{ '@type': 'HowToStep', name: 'Download', text: 'On Android, download Eynop.apk from the Get the app section. On iPhone or a computer, open the web app.', url: BASE + '/#get-app' }, { '@type': 'HowToStep', name: 'Install', text: 'Allow installs from your browser once and tap Install on Android, or choose Add to Home Screen (iPhone), or download the desktop app (Windows, Mac, Linux).' }, { '@type': 'HowToStep', name: 'Open a tool', text: 'Pick any tool. Most work offline. Private data in the Android app is encrypted on your device.' }] },
     { '@type': 'SoftwareApplication', name: 'Eynop', softwareVersion: '1.0', operatingSystem: 'Android', applicationCategory: 'UtilitiesApplication', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, downloadUrl: APK, image: BASE + '/og/eynop.jpg', description: `One free app with ${N} private tools: video and music player, recorder, alarm clock, notes, geo camera, converters, calculators and an Anti-Theft Guard.` },
     { '@type': 'ItemList', name: 'Eynop tools', numberOfItems: NW, itemListElement: ldTools },
@@ -262,11 +265,14 @@ function home() {
 <section class="stage ap-hero-stage dk" id="stage" data-steps="${esc(JSON.stringify(STEPS))}" aria-label="Eynop: a phone that walks through the tools">
 <div class="pin"><div class="ap-glow" aria-hidden="true"></div>
 <div class="ap-copy"><p class="eyebrow">Eynop</p><h1>Everything you need.<br><span>In one place.</span></h1><p class="lead">${N} private tools in one app. No account. No ads. Your data stays on your device.</p>
-<div class="btns"><a class="btn pri" href="#get-app">Get the Android app</a><a class="btn ghost" href="app/">Open the web app</a></div></div>
+<div class="btns"><a class="btn pri" href="#get-app">Get the Android app</a><a class="btn ghost" href="app/">Open the web app</a><a class="btn ghost" href="#watch">▶ Watch the film</a></div></div>
 <div class="ap-say"><div class="ap-word"><b aria-live="polite">Watch.</b><p></p><a href="tools/video-player/">Open Video Player ›</a></div><div class="ap-side" aria-hidden="true"><span>01 / ${String(STEPS.length).padStart(2, '0')}</span>${STEPS.map(() => '<i></i>').join('')}</div></div>
 <figure class="ap-dev" aria-hidden="true"><div class="ap-frame"><span class="ap-isl"></span><div class="ap-scr">${STEPS.map((s, i) => `<img src="screenshots/${s.id}.webp" alt="" width="600" height="1077" decoding="async"${i ? '' : ' fetchpriority="high"'}>`).join('')}</div></div></figure>
 </div></section>
 <noscript><section class="dk" style="padding:40px 0"><div class="wrap"><p class="lead" style="margin:auto;text-align:center">${N} private tools in one app: ${STEPS.map((s) => `<a href="tools/${s.id}/">${esc(s.n)}</a>`).join(', ')} and more.</p></div></section></noscript>
+
+<section id="watch" class="dk" aria-labelledby="watch-h"><div class="wrap"><div class="sh" data-reveal><h2 id="watch-h">See Eynop in 45 seconds.</h2><p>Real screens from the app. Starts muted: tap for sound.</p></div>
+<div data-reveal>${vidBox({ file: 'eynop-first-marketing.mp4', small: 'eynop-first-marketing-720.mp4', poster: 'eynop-first-marketing-poster.jpg', label: 'Eynop in 45 seconds: one app with 49 private tools', caption: '45 seconds · captions on screen · music by Eynop' })}</div></div></section>
 
 <section class="ap-stats dk"><div class="wrap"><div data-reveal><b data-count="${N}">${N}</b><span>tools in one app</span></div><div data-reveal style="--i:1"><b>0</b><span>accounts or ads</span></div><div data-reveal style="--i:2"><b data-count="${offlineN}">${offlineN}</b><span>tools that work fully offline</span></div><div data-reveal style="--i:3"><b class="sm">AES-256</b><span>encryption for private data in the app</span></div></div></section>
 
@@ -280,6 +286,7 @@ ${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)
 <div class="step" aria-live="polite"><b></b><p></p></div><span class="cnt" aria-hidden="true">01 / 05</span></div></section>
 
 <section id="flow-studio"><div class="wrap"><div class="sh" data-reveal><h2>Flow Studio.</h2><p>Connect your tools into flows. Start one with a tap.</p></div>
+<div data-reveal style="margin-bottom:28px">${vidBox({ file: 'eynop-flow-how-it-works.mp4', poster: 'eynop-flow-how-it-works-poster.jpg', label: 'How Eynop Flow works: pick a flow, see the steps, run it tool by tool, or build your own', caption: 'How Eynop Flow works · 42 seconds' })}</div>
 <div class="ap-bento">
 <div class="a dk-t" data-reveal><div><span class="k">Ready-made</span><h3>${FLOWDATA.EYNOP_FLOWS.length} flows to start with.</h3><p>Daily Planning, Study Mode, Meeting Flow, Bill Splitting, Privacy Check-up, Travel Preparation, Scan to PDF and more. A bar over each tool says what to do, then takes you to the next.</p></div></div>
 <div class="b" data-reveal style="--i:1"><div><span class="k">Build your own</span><h3>Pick, reorder, save.</h3></div><p style="margin:0">Add tools, move them around, write a note for each step and rename the flow.</p></div>
@@ -294,7 +301,7 @@ ${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)
 <div class="d" data-reveal style="--i:1"><div><span class="k">Private</span><h3>Everything stays on your computer.</h3><p>No account, no ads. Android-only features (background alarms, widgets, Anti-Theft Guard) are not in the desktop app. The builds are not code-signed yet, so Windows and macOS may show a warning.</p></div></div>
 </div></div></section>
 <section id="desktop-works"><div class="wrap"><div class="sh" data-reveal><h2>What works on desktop.</h2><p>Plainly, tool by tool. Tools that need a phone are hidden in the desktop app.</p></div>
-${DESKTOP_LISTS}
+<details class="more" style="text-align:center"><summary>See the full list</summary><div style="text-align:left">${DESKTOP_LISTS}</div></details>
 </div></section>
 <section id="widgets"><div class="wrap"><div class="sh" data-reveal><h2>Eynop Widgets.</h2><p>Your tools on the home screen, one tap away.</p></div>
 <div class="ap-bento">
@@ -339,7 +346,7 @@ ${ext.map((t) => `<p class="fine">Also from the maker: <a href="${t.external}" t
 </div></section>
 
 <section id="categories"><div class="wrap prose" style="max-width:860px"><div class="sh" style="text-align:left;margin-left:0"><h2>Free online tools for every day</h2><p>Eynop groups its ${N} tools into the jobs people do most. Each one opens instantly, with no sign-up.</p></div>
-${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<h3 style="margin:28px 0 6px;font-size:1.4rem">${esc(c.label)}</h3><p>${local.filter((t) => t.cat === c.id).map((t) => `<a href="tools/${t.id}/"><strong>${esc(t.name)}</strong></a> (${esc(t.desc.replace(/\.$/, '').toLowerCase())})`).join(', ')}.</p>`).join('')}
+<details class="more"><summary>Read the tools by group</summary>${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<h3 style="margin:28px 0 6px;font-size:1.4rem">${esc(c.label)}</h3><p>${local.filter((t) => t.cat === c.id).map((t) => `<a href="tools/${t.id}/"><strong>${esc(t.name)}</strong></a> (${esc(t.desc.replace(/\.$/, '').toLowerCase())})`).join(', ')}.</p>`).join('')}</details>
 </div></section>
 
 <section id="storage" class="alt"><div class="wrap"><div class="sh"><h2>Storage calculator: many apps or one?</h2><p>Enter how many single-purpose apps you would otherwise install and roughly how big each one is. The Eynop figure is measured; yours is your estimate.</p></div>

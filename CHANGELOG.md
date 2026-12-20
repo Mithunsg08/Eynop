@@ -6,6 +6,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased (Android app)
 
+- Website: a 45-second film on the home page and a "How Eynop Flow works" video (they start muted; tap for sound), animated flow cards on the Eynop Flow page, and long text lists folded away until you open them.
 - Flow Studio: 31 ready-made flows (Daily Planning, Study Mode, Bill Splitting, Scan to PDF and more) and a builder for your own. Pick tools, reorder them, add a note to each step, then start the flow with one tap. Share a flow as a link or a code.
 - Flow Studio: search flows, pin favourites, see every step before you start, and watch which steps are done. Duplicate a flow, and export or import your flows as a file.
 - After you save a file, the next-step list puts the most likely tool first, marked "suggested".

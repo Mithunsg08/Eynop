@@ -183,3 +183,27 @@ h1 .wd{display:inline-block;opacity:0;transform:translate3d(0,.45em,0);filter:bl
 .cmp{width:100%;border-collapse:collapse;min-width:620px;font-size:.95rem}.cmp th,.cmp td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line,rgba(128,128,128,.25))}.cmp thead th{font-weight:700}.cmp tbody th{font-weight:600;width:26%}
 
 .ap-flow .node text.ic{stroke:none;paint-order:normal;fill:initial;font-size:34px;letter-spacing:0}
+
+/* video block */
+.vid{position:relative;margin:0 auto;max-width:1080px;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.55)}
+.vid__v{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.vid__bar{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+.vid__bar button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:rgba(58,58,62,.82);color:#fff;font:600 .92rem/1 inherit;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer}
+.vid__bar button:hover{background:rgba(88,88,94,.92)}.vid__bar button:focus-visible{outline:3px solid #2997ff;outline-offset:2px}
+.vid__mu[aria-pressed=false]{animation:vidpulse 2.4s ease-in-out 1.2s 3}
+@keyframes vidpulse{50%{box-shadow:0 0 0 6px rgba(41,151,255,.45)}}
+.vid__cap{padding:12px 18px;text-align:center;font-size:.92rem;color:#a1a1a6;background:#0b0b0d}
+#watch{padding:clamp(48px,8vw,96px) 0}#watch .sh{margin-bottom:28px}
+/* animated flows */
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin:18px 0 8px}
+.fcard{padding:18px;border-radius:22px;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.fcard h4{margin:0 0 2px;font-size:1.08rem;letter-spacing:-.01em}.fcard p{margin:0;color:var(--muted);font-size:.9rem}
+.fchain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.fstep{display:inline-flex;gap:5px;align-items:center;padding:6px 11px;border-radius:99px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:.82rem;font-weight:600;color:var(--ink);text-decoration:none;transition:background .35s,color .35s,box-shadow .35s,transform .35s}
+.fchain.anim .fstep.done{background:color-mix(in srgb,var(--ok) 18%,var(--bg));box-shadow:inset 0 0 0 1px var(--ok)}
+.fchain.anim .fstep.on{background:var(--blue);color:#fff;box-shadow:none;transform:scale(1.07)}
+.fa{color:var(--muted);font-size:.9rem;transition:color .35s}.fchain.anim .fa.done{color:var(--ok)}
+.more{margin-top:18px}.more>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:99px;background:var(--panel);font-weight:600;cursor:pointer;list-style:none}.more>summary::-webkit-details-marker{display:none}.more>summary::after{content:"+";font-size:1.2rem}.more[open]>summary::after{content:"–"}.more[open]>summary{margin-bottom:18px}
+@media(prefers-reduced-motion:reduce){.vid__mu{animation:none}.fstep,.fa{transition:none}}
+
+.vid__stage{position:relative}

@@ -41,7 +41,7 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 
 ## Video
 
-[Watch the 45-second Eynop video](assets/video/eynop-first-marketing.mp4) ([download or share](https://eynop.com/assets/video/eynop-first-marketing.mp4)). The music is original and made for Eynop; see [assets/video/README.md](assets/video/README.md).
+[Watch how Eynop Flow works](assets/video/eynop-flow-how-it-works.mp4) (42 seconds). [Watch the 45-second Eynop video](assets/video/eynop-first-marketing.mp4) ([download or share](https://eynop.com/assets/video/eynop-first-marketing.mp4)). The music is original and made for Eynop; see [assets/video/README.md](assets/video/README.md).
 
 ## Tools
 

@@ -13,3 +13,8 @@ Apple-style launch film made with [HyperFrames](https://github.com/heygen-com/hy
 ## Re-making it
 
 The editable project is in [`scripts/video/`](../../scripts/video/): one scene file per shot in `compositions/`, the app recordings and logo in `assets/`. From that folder, `npx hyperframes preview` to edit and `npx hyperframes render` to make the MP4 (needs Node 22 and FFmpeg).
+
+## More videos
+
+- `eynop-first-marketing-720.mp4`: a 1280×720 copy (about 2 MB) that phones load instead of the 1080p file on the website.
+- `eynop-flow-how-it-works.mp4` (42 seconds, 1920×1080, about 2.4 MB) and its poster: how Eynop Flow works. The phone screen is a real recording of Flow Studio (Playwright screen recording of the web app, with on-screen taps), with captions added by FFmpeg and the same theme music. Both videos play muted on the website while they are on screen; visitors tap for sound.
