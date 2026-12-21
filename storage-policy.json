@@ -261,6 +261,30 @@
    "exception": "Typing speed scores only, no text is stored; intentionally plain so the test works without unlocking."
   },
   {
+   "pattern": "eynop.flows.sel.v1",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "app",
+   "kind": "web",
+   "why": "Which ready-made flows you added to My flows (the rest stay hidden)."
+  },
+  {
+   "pattern": "eynop.flows.sched.v1",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "app",
+   "kind": "web",
+   "why": "Flow reminders you set: time and days, and which notification slot each uses."
+  },
+  {
+   "pattern": "eynop.flows.opts.v1",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "app",
+   "kind": "web",
+   "why": "Flow Studio options, such as carrying text to the next step."
+  },
+  {
    "pattern": "eynop.flows.fav.v1",
    "class": "preferences",
    "encrypted": false,

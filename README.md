@@ -109,7 +109,10 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 - **Files:** export your flows to `eynop-flows.json` and import them back (plain text: tool names and step notes only).
 - **Share:** a flow is encoded as a link or code. Importing validates it, shows it first and adds it only on confirmation; it never runs anything by itself.
 - **Storage:** `eynop.flows.mine.v1`, `eynop.flows.fav.v1`, `eynop.flows.history.v1` and `eynop.flows.active.v1` (on this device only, listed in `storage-policy.json`).
-- **Limits:** a flow opens each tool in order and shows what to do. It does not pass data between tools (only files, via Workflows below), and it has no conditions, schedules, event triggers or home-screen shortcuts yet (see `ROADMAP.md`).
+- **Choose your flows:** Browse the ready-made flows and add only the ones you want; the rest stay hidden.
+- **Text hand-off:** text moves between some tools (Notes, Markdown Editor, Word Counter, JSON Formatter, Encoder/Hash, Barcode, Password Generator). It only fills an empty field, stays in memory and is used once; switch it off in Studio.
+- **Rules and reminders:** a step can run always, weekdays, weekends, mornings, afternoons or evenings, and a flow can remind you at a time you pick. A start link (`/app/#/flows/start/<id>`) can be bookmarked.
+- **Limits:** nothing runs in the background, there is no native Android home-screen shortcut yet, and reminders and notification taps are untested on real phones (see `ROADMAP.md`).
 - **Adding a flow:** add an entry to `app/flows-data.js`; every tool id must exist in `app/tools.js`.
 
 ## Workflows: how tools pass files on

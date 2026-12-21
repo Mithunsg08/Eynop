@@ -5,6 +5,9 @@ Format: newest first. Each release lists what changed for users. Build number = 
 **Every bullet under the newest section is shown to people as "What's new"** in the app's update banner, the update notification and the GitHub release notes. Write each one in plain words about what changes for them, one short line each (the first six are shown).
 
 ## Unreleased (Android app)
+- Flow Studio: choose which ready-made flows you want. Only those show on your home screen.
+- Flows can carry your text from one tool to the next (for example Notes to Markdown Editor).
+- Flow steps can depend on the time of day or weekday, and a flow can remind you at a time you pick.
 
 - Website: a 45-second film on the home page and a "How Eynop Flow works" video (they start muted; tap for sound), animated flow cards on the Eynop Flow page, and long text lists folded away until you open them.
 - Flow Studio: 31 ready-made flows (Daily Planning, Study Mode, Bill Splitting, Scan to PDF and more) and a builder for your own. Pick tools, reorder them, add a note to each step, then start the flow with one tap. Share a flow as a link or a code.

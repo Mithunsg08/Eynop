@@ -821,6 +821,7 @@
     var targets = { habit: 'habit-tracker', 'habit-snooze': 'habit-tracker', focus: 'focus-timer',
       todo: 'notes-to-do-list', 'todo-snooze': 'notes-to-do-list', timers: 'countdown-timers', 'alarm-snooze': 'alarm-clock',
       water: 'water-tracker', 'water-snooze': 'water-tracker' };
+    if (group === 'flow') { var fid = String(n.extra.kind || '').replace(/^flow:/, ''); if (window.EynopFlows) { showHome(); window.EynopFlows.previewById(fid); } return; }
     var target = targets[group]; if (!target) return;
     var payload = { tool: target, group: group, action: action, notification: n, createdAt: Date.now() };
     var f = frames[target];

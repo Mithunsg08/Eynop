@@ -78,3 +78,11 @@ window.EYNOP_FLOWS = [
   { id: 'scan-and-keep', cat: 'files', icon: '🔳', name: 'Scan a Code and Keep It', blurb: 'Read a QR code, write it down.', steps: [
     ['qr-scanner', 'Scan the code.'], ['notes-to-do-list', 'Save what it says in a note.']] }
 ];
+
+/* Tools that can hand text on (automatically carried to the next step when the next tool is empty and the setting is on). */
+window.EYNOP_FLOW_TEXT = {
+  from: ['notes-to-do-list', 'markdown-editor', 'word-counter', 'json-formatter', 'barcode-generate', 'password-generator'],
+  to: ['markdown-editor', 'word-counter', 'json-formatter', 'encoder-hash', 'barcode-generate']
+};
+/* "If" rules for a step: the step is skipped when the rule does not match when you start the flow. */
+window.EYNOP_FLOW_WHEN = [['any', 'Always'], ['weekdays', 'Weekdays only (Mon to Fri)'], ['weekends', 'Weekends only'], ['morning', 'Morning only (before 12)'], ['afternoon', 'Afternoon only (12 to 5 pm)'], ['evening', 'Evening only (after 5 pm)']];

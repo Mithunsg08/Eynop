@@ -1455,7 +1455,7 @@ Yes, it is free, and there is no account, no sign-up and no advertising. You can
 On your device. Notes, trackers, expenses, recordings and photos are never sent to a Eynop server, because there is no such server. In the Android app, private tool data is encrypted on the device.
 
 **What is Flow Studio?**
-A way to connect Eynop tools into a flow. Pick one of 31 ready-made flows, or build your own by adding tools, reordering them and adding a note to each step. A bar over each tool says what to do and takes you to the next. Flows are saved on your device and can be shared as a link or a code. A flow does not copy your data between tools yet, and has no schedules or home-screen shortcuts yet.
+A way to connect Eynop tools into a flow. Choose the 31 ready-made flows you want (the rest stay hidden), or build your own by adding tools, reordering them and adding a note to each step. A bar over each tool says what to do and takes you to the next. Flows are saved on your device and can be shared as a link or a code. Text can be carried between some tools, steps can depend on the time of day, and you can set a reminder. Nothing runs in the background and there is no Android home-screen shortcut yet.
 
 **Which tools use the internet?**
 Mainly Music Player and Video Player (streaming, live TV, search), Geo Camera (weather, address, map), Earth’s Zipcode, Internet Speed and Media Downloads. Everything else works offline. The privacy page lists every service and what it receives.
