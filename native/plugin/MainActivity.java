@@ -47,6 +47,7 @@ public class MainActivity extends BridgeActivity {
     dispatchMediaAction(intent);
     dispatchAlarmOpen(intent);
     dispatchToolOpen(intent);
+    dispatchFlowOpen(intent);
   }
 
   private void runWhenEynopReady(final String javascript) {
@@ -93,6 +94,14 @@ public class MainActivity extends BridgeActivity {
     String id = intent.getStringExtra(EynopWidget.EXTRA_TOOL);
     if (id == null || !id.matches("[a-z0-9-]{1,40}")) return;
     runWhenEynopReady("location.hash='#/" + id + "'");
+  }
+
+  /** A pinned or long-press Flow shortcut opens that flow's preview. Only plain ids are accepted. */
+  private void dispatchFlowOpen(final Intent intent) {
+    if (intent == null || !FlowShortcutPlugin.ACTION.equals(intent.getAction())) return;
+    String id = intent.getStringExtra(FlowShortcutPlugin.EXTRA_FLOW);
+    if (id == null || !id.matches("[A-Za-z0-9_-]{1,40}")) return;
+    runWhenEynopReady("window.EynopFlows && window.EynopFlows.previewById('" + id + "')");
   }
 
   private void dispatchMediaAction(final Intent intent) {
@@ -142,6 +151,7 @@ public class MainActivity extends BridgeActivity {
     registerPlugin(ChargeGuardPlugin.class);
     registerPlugin(FlashlightPlugin.class);
     registerPlugin(ScreenModePlugin.class);
+    registerPlugin(FlowShortcutPlugin.class);
     registerPlugin(AppLockPlugin.class);
     registerPlugin(ScreenRecordPlugin.class);
     super.onCreate(savedInstanceState);
@@ -157,5 +167,6 @@ public class MainActivity extends BridgeActivity {
     dispatchMediaAction(getIntent());
     dispatchAlarmOpen(getIntent());
     dispatchToolOpen(getIntent());
+    dispatchFlowOpen(getIntent());
   }
 }

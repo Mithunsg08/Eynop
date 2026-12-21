@@ -33,7 +33,8 @@
     {id:'TASK',actions:[{id:'done',title:'Mark done'},{id:'snooze',title:'Snooze'}]},
     {id:'WATER',actions:[{id:'log',title:'Log 250 ml'},{id:'snooze',title:'Remind in 1 hour'}]},
     {id:'HABIT',actions:[{id:'open',title:'Open habits'},{id:'later',title:'Later'}]},
-    {id:'FOCUS',actions:[{id:'next',title:'Start next session'},{id:'dismiss',title:'Dismiss'}]}
+    {id:'FOCUS',actions:[{id:'next',title:'Start next session'},{id:'dismiss',title:'Dismiss'}]},
+    {id:'FLOW',actions:[{id:'start',title:'Start flow'},{id:'later',title:'Later'}]}
   ];
   function ensureChannels(){
     if(!native)return Promise.resolve();
@@ -155,7 +156,7 @@
     if(it.alarm)return 'ALARM';
     var g=it.kind||it.group||'';
     if(g==='timers')return 'TIMER';if(g==='todo'||g==='task')return 'TASK';if(g==='water')return 'WATER';
-    if(g==='habit')return 'HABIT';if(g==='focus')return 'FOCUS';return '';
+    if(g==='habit')return 'HABIT';if(g==='flow'||/^flow:/.test(g))return 'FLOW';if(g==='focus')return 'FOCUS';return '';
   }
   function toNative(it,wd){
     var n={id:it.id,title:it.title,body:it.body||'',channelId:it.tone&&!/^custom_/.test(it.tone)?'tone_'+it.tone:CHANNEL_DEFAULT,

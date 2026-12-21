@@ -111,8 +111,8 @@ Eynop is a free Android app, installable web app and website that replaces a pil
 - **Storage:** `eynop.flows.mine.v1`, `eynop.flows.fav.v1`, `eynop.flows.history.v1` and `eynop.flows.active.v1` (on this device only, listed in `storage-policy.json`).
 - **Choose your flows:** Browse the ready-made flows and add only the ones you want; the rest stay hidden.
 - **Text hand-off:** text moves between some tools (Notes, Markdown Editor, Word Counter, JSON Formatter, Encoder/Hash, Barcode, Password Generator). It only fills an empty field, stays in memory and is used once; switch it off in Studio.
-- **Rules and reminders:** a step can run always, weekdays, weekends, mornings, afternoons or evenings, and a flow can remind you at a time you pick. A start link (`/app/#/flows/start/<id>`) can be bookmarked.
-- **Limits:** nothing runs in the background, there is no native Android home-screen shortcut yet, and reminders and notification taps are untested on real phones (see `ROADMAP.md`).
+- **Rules and reminders:** a step can run always, weekdays, weekends, mornings, afternoons or evenings, and a flow can remind you at a time you pick. A start link (`/app/#/flows/start/<id>`) can be bookmarked. On Android, **Add to home screen** pins a flow, and the Eynop icon's long-press menu lists up to four flows. Reminders are scheduled by Android itself, so they fire with Eynop closed and offer **Start flow** / **Later**.
+- **Limits:** nothing runs in the background, a flow can only be pinned to the Android home screen from the app (not from the website), and pinned shortcuts, launcher long-press shortcuts and reminders are untested on real phones (see `ROADMAP.md`).
 - **Adding a flow:** add an entry to `app/flows-data.js`; every tool id must exist in `app/tools.js`.
 
 ## Workflows: how tools pass files on

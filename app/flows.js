@@ -296,7 +296,7 @@
   function seg(items, cur, fn) {
     return h('div', { class: 'seg fs-seg', role: 'group' }, items.map(function (it) { return h('button', { type: 'button', 'aria-pressed': String(it[0] === cur), onclick: function () { fn(it[0]); }, text: it[1] }); }));
   }
-  function paintStudio() {
+  function paintStudio() { clearTimeout(syncT); syncT = setTimeout(syncShortcuts, 600);
     var b = $('fsBody'); if (!b) return; b.textContent = '';
     if (imp) return paintImport(b);
     if (pv) return paintPreview(b);
@@ -347,7 +347,23 @@
       h('div', { class: 'row-btns' }, [
         h('button', { class: 'btn primary', type: 'button', onclick: function () { start(f); }, text: 'Begin' }),
         h('button', { class: 'btn', type: 'button', onclick: function () { pv = null; paintStudio(); }, text: 'Back' }),
+        FS() ? h('button', { class: 'btn', type: 'button', onclick: function () { pinFlow(f); }, text: 'Add to home screen' }) : null,
         !f.cat ? null : h('button', { class: 'btn', type: 'button', onclick: function () { copyLink(f); }, text: 'Copy start link' })])]));
+  }
+  /* Android only: pin a flow to the home screen and keep a few in the launcher's long-press menu. */
+  var syncT = 0;
+  function FS() { try { var C = window.Capacitor; if (C && C.isNativePlatform && C.isNativePlatform()) return C.registerPlugin ? C.registerPlugin('FlowShortcut') : C.Plugins.FlowShortcut; } catch (e) { /* ignore */ } return null; }
+  function pinFlow(f) {
+    var P = FS(); if (!P) { copyLink(f); return; }
+    P.pin({ id: f.id, label: f.name }).then(function (r) { say(r && r.supported === false ? 'Your launcher cannot pin shortcuts. Long-press the Eynop icon instead.' : 'Confirm on your phone to add it to the home screen.'); }, function () { say('Could not add the shortcut.'); });
+  }
+  function syncShortcuts() {
+    var P = FS(); if (!P) return;
+    try { var pins = (function () { try { return JSON.parse(localStorage.getItem('eynop.flows.fav.v1') || '[]'); } catch (e) { return []; } })(), all = allFlows(), list = [];
+      pins.forEach(function (id) { var f = all.filter(function (x) { return x.id === id; })[0]; if (f) list.push({ id: f.id, label: f.name }); });
+      all.forEach(function (f) { if (list.length < 4 && !list.some(function (x) { return x.id === f.id; })) list.push({ id: f.id, label: f.name }); });
+      P.sync({ items: list.slice(0, 4) }).catch(function () { /* ignore */ });
+    } catch (e) { /* ignore */ }
   }
   function copyLink(f) {
     var url = 'https://eynop.com/app/#/flows/start/' + f.id;
@@ -500,7 +516,7 @@
     openStudio();
   }
   window.EynopFlows = { fromHash: fromHash, open: openStudio, start: start, preview: openPreview, previewById: function (id) { var f = allFlows().concat(ready()).filter(function (x) { return x.id === id; })[0]; if (f) openPreview(f); else openStudio(); } };
-  syncSched();
+  syncSched(); syncShortcuts();
 
   var o = $('flowOpen'); if (o) o.addEventListener('click', function () { openStudio(); });
   var q = $('q'); if (q) q.addEventListener('input', paintStrip);
