@@ -18,3 +18,8 @@ The editable project is in [`scripts/video/`](../../scripts/video/): one scene f
 
 - `eynop-first-marketing-720.mp4`: a 1280×720 copy (about 2 MB) that phones load instead of the 1080p file on the website.
 - `eynop-flow-how-it-works.mp4` (42 seconds, 1920×1080, about 2.4 MB) and its poster: how Eynop Flow works. The phone screen is a real recording of Flow Studio (Playwright screen recording of the web app, with on-screen taps), with captions added by FFmpeg and the same theme music. Both videos play muted on the website while they are on screen; visitors tap for sound.
+
+## Saved, not on the website
+
+- `eynop-a-day-in-your-pocket.mp4` (43 seconds, 1920×1080, about 4 MB) and its poster: a second film, "A day in your pocket" (tool search, Calculator, Breathe, Split Bills, Flow Studio). The phone screens are real Playwright recordings of the web app; captions and layout are drawn with Pillow and joined with FFmpeg. It is **not linked from the website** yet.
+- Music: `../music/eynop-warm-lofi.mp3`, an original warm lo-fi track made by [`scripts/make-warm-music.py`](../../scripts/make-warm-music.py) from plain synthesised tones (no samples, no third-party music), so it is different from the theme in the first video.
