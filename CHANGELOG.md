@@ -5,6 +5,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 **Every bullet under the newest section is shown to people as "What's new"** in the app's update banner, the update notification and the GitHub release notes. Write each one in plain words about what changes for them, one short line each (the first six are shown).
 
 ## Unreleased (Android app)
+- Fixed a gap found in a self-run security scan: every page (each tool, the app, the website) now blocks being loaded inside another site's hidden iframe, which could otherwise have been used to trick a tap into landing on something like "Erase data and start fresh". See SECURITY_SCAN.md for the scan and SECURITY.md for the safeguard.
 - Pin any flow to your Android home screen, and see your flows when you long-press the Eynop icon.
 - Flow reminders now offer Start flow and Later buttons, and fire with Eynop closed.
 - Flow Studio: choose which ready-made flows you want. Only those show on your home screen.

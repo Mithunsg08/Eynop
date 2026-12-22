@@ -2,8 +2,9 @@
 // Builds device-test/index.html from DEVICE_TESTING.md so the checklist and the page can never drift apart.
 // The page runs on the phone being tested: tap Pass / Fail / Not tested per line, add a note, copy the report or open it as a GitHub issue.
 // Usage: node scripts/build-device-test.mjs          (write)    node scripts/build-device-test.mjs --check   (CI: fail if stale)
-import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
+import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const { withGuard } = createRequire(import.meta.url)('./head-guard.js');
 const md = fs.readFileSync(path.join(root, 'DEVICE_TESTING.md'), 'utf8');
 const rows = md.split('\n').filter((l) => /^\|/.test(l) && !/^\|\s*(Area|---)/.test(l)).map((l) => l.split('|').slice(1, -1).map((c) => c.trim())).filter((c) => c.length === 2);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -50,5 +51,6 @@ save();})();
 </script></body></html>
 `;
 const out = path.join(root, 'device-test/index.html');
-if (process.argv.includes('--check')) { const have = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : ''; if (have !== html) { console.error('FAIL: device-test/index.html is out of date with DEVICE_TESTING.md. Run: node scripts/build-device-test.mjs'); process.exit(1); } console.log('PASS: device-test page matches DEVICE_TESTING.md (' + rows.length + ' tests)'); }
-else { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, html); console.log('Built device-test/index.html with ' + rows.length + ' tests'); }
+const guarded = withGuard(html, 'device-test/index.html');
+if (process.argv.includes('--check')) { const have = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : ''; if (have !== guarded) { console.error('FAIL: device-test/index.html is out of date with DEVICE_TESTING.md. Run: node scripts/build-device-test.mjs'); process.exit(1); } console.log('PASS: device-test page matches DEVICE_TESTING.md (' + rows.length + ' tests)'); }
+else { fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, guarded); console.log('Built device-test/index.html with ' + rows.length + ' tests'); }

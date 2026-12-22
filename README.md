@@ -197,7 +197,7 @@ Open-source libraries and fonts included in or used by Eynop keep their own lice
 
 ## Security and privacy
 
-See [SECURITY.md](SECURITY.md) to report a problem and for how the app is hardened.
+See [SECURITY.md](SECURITY.md) to report a problem and for how the app is hardened, and [SECURITY_SCAN.md](SECURITY_SCAN.md) for the self-run scans, including the clickjacking gap found and fixed on 22 December 2026 (every page now refuses to display inside another site's iframe, since the static website cannot send the HTTP header that would normally stop that).
 
 ## Testing
 

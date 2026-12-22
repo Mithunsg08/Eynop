@@ -197,6 +197,32 @@ else pass('Privacy page exists');
   else pass(ctx.window.EYNOP_FLOWS.length + ' ready-made flows use real tools');
 }
 
+/* Clickjacking guard (anti-frame.js): GitHub Pages cannot send an X-Frame-Options or CSP frame-ancestors header,
+   so every top-level page (each tool, the app shell) must load anti-frame.js itself, as the very first script in
+   <head>, or a page could be hidden in another site's iframe for a clickjacking attack. Generated pages get it
+   from scripts/head-guard.js instead, used by build-site.js and build-seo.js. */
+{
+  // anti-frame.js must run before anything else can: no earlier script in <head> may be both present and able to
+  // run immediately (an inline script, or an external one without "defer", always runs before a deferred script,
+  // whatever their order in the file, so only those count as "earlier").
+  const guardIsFirstToRun = (html, guardSrc) => {
+    const head = html.slice(0, html.indexOf('</head>'));
+    const idx = head.indexOf('<script src="' + guardSrc + '">');
+    if (idx < 0) return false;
+    const before = head.slice(0, idx);
+    for (const m of before.matchAll(/<script\b[^>]*>/g)) {
+      if (/type="application\/(ld\+json|json)"/.test(m[0])) continue; // data, not executable script
+      if (!/\bdefer\b/.test(m[0])) return false;
+    }
+    return true;
+  };
+  const bad = [];
+  for (const id of localIds) if (!guardIsFirstToRun(read(id + '/index.html'), '../anti-frame.js')) bad.push(id);
+  if (!guardIsFirstToRun(read('app/index.html'), '../anti-frame.js')) bad.push('app');
+  if (bad.length) fail('anti-frame.js must run before any other script in <head> on: ' + bad.join(', '));
+  else pass('Every tool and the app shell load the clickjacking guard before anything else can run');
+}
+
 /* Android hardening stays in place */
 {
   const pa = read('native/scripts/patch-android.js');

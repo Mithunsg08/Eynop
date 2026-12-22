@@ -17,6 +17,7 @@ const DESKTOP_LISTS = '<div class="ap-bento"><div class="a" data-reveal><div><sp
   + '<div class="b" data-reveal style="--i:1"><div><span class="k">Works with limits (' + DT_LIM.length + ')</span><ul style="margin:8px 0 0;padding-left:18px">' + DT_LIM.map((t) => '<li><b>' + _esc(t.name) + '</b>: ' + _esc(t.desktopNote.replace(/^Desktop: /, '')) + '</li>').join('') + '</ul></div></div>'
   + '<div class="c" data-reveal><div><span class="k">Not in the desktop app (' + DT_NO.length + ')</span><ul style="margin:8px 0 0;padding-left:18px">' + DT_NO.map((t) => '<li><b>' + _esc(t.name) + '</b>: ' + _esc(t.desktopNote) + '</li>').join('') + '</ul><p style="margin-top:10px">Also Android only: background alarms, home-screen widgets and the update notification.</p></div></div></div>';
 const vidBox = require('./video-box.js');
+const { withGuard } = require('./head-guard.js');
 const FLOWDATA = (() => { const ctx = { window: {} }; require('vm').runInNewContext(fs.readFileSync(path.join(root, 'app/flows-data.js'), 'utf8'), ctx); return ctx.window; })();
 const FD = JSON.parse(fs.readFileSync(path.join(root, 'features-data.json'), 'utf8'));
 const FDET = JSON.parse(fs.readFileSync(path.join(root, 'features-detail.json'), 'utf8'));
@@ -494,8 +495,8 @@ ${body}${guardCard}</div></main>` + FOOT('../') + `<script src="../track-config.
 `;
 }
 fs.mkdirSync(path.join(root, 'features'), { recursive: true });
-fs.writeFileSync(path.join(root, 'index.html'), home());
-fs.writeFileSync(path.join(root, 'features/index.html'), features());
+fs.writeFileSync(path.join(root, 'index.html'), withGuard(home(), 'index.html'));
+fs.writeFileSync(path.join(root, 'features/index.html'), withGuard(features(), 'features/index.html'));
 module.exports = { HEAD, NAV, FOOT, BASE, N, NW, esc, local, ALL, CATS, FD, FDET, NET, FAQ, CATINTRO, PERM_TXT, dataLine, badge, shot, crumbLd, APK, APK_MB, CHECKED, guard, root };
 if (require.main === module) console.log('Built index.html and features/index.html for', N, 'tools');
 
@@ -575,10 +576,10 @@ function terms() {
 ${body.replace('<h1>Terms of use</h1>','')}</div></main>` + FOOT('../') + '</body></html>';
 }
 fs.mkdirSync(path.join(root, 'terms'), { recursive: true });
-fs.writeFileSync(path.join(root, 'terms/index.html'), terms());
+fs.writeFileSync(path.join(root, 'terms/index.html'), withGuard(terms(), 'terms/index.html'));
 fs.mkdirSync(path.join(root, 'privacy'), { recursive: true });
-fs.writeFileSync(path.join(root, 'privacy/index.html'), privacy());
+fs.writeFileSync(path.join(root, 'privacy/index.html'), withGuard(privacy(), 'privacy/index.html'));
 fs.mkdirSync(path.join(root, 'security'), { recursive: true });
-fs.writeFileSync(path.join(root, 'security/index.html'), security());
+fs.writeFileSync(path.join(root, 'security/index.html'), withGuard(security(), 'security/index.html'));
 fs.mkdirSync(path.join(root, 'about'), { recursive: true });
-fs.writeFileSync(path.join(root, 'about/index.html'), about());
+fs.writeFileSync(path.join(root, 'about/index.html'), withGuard(about(), 'about/index.html'));
