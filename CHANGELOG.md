@@ -5,6 +5,8 @@ Format: newest first. Each release lists what changed for users. Build number = 
 **Every bullet under the newest section is shown to people as "What's new"** in the app's update banner, the update notification and the GitHub release notes. Write each one in plain words about what changes for them, one short line each (the first six are shown).
 
 ## Unreleased (Android app)
+- Flow Studio now carries the actual file (photo, scan, PDF...) from one step to the next when you tap Next, the same way Eynop Flow's own "Next step" button already did one tool at a time. Running "Geo Camera → Image Compress → Image to PDF" (or any flow like it) no longer leaves each step empty, needing the file re-uploaded by hand.
+- Darkened the button colour in the Dark, Graphite and Sunset themes: the previous blue/orange was too light against white button text to read comfortably (an accessibility contrast fix).
 - Fixed a real bug in Eynop Flow's "Next step" hand-off: the file it carries to the next tool (for example Document Scanner or Geo Camera to Image Compress) could silently go missing if that destination tool had already been open earlier in the session, so you had to upload it again by hand. The destination now always loads fresh when a file is waiting for it, and the storage connection that was being leaked (the actual cause) is now closed after every use.
 - Redesigned the "Protect your data" / unlock screen: a softer animated background, a glowing lock icon and nicer-looking fields and buttons, with no change to how passwords, fingerprint unlock or "Use no password" work.
 - Redesigned the in-app update notice: what's new is now shown as a short bulleted list in a card, instead of one dense paragraph.

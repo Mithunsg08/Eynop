@@ -146,10 +146,26 @@
     act = { id: f.id, name: f.name, steps: run, i: 0, done: [] }; carry = null; saveAct(); closeStudio(); go(0);
     if (skipped) say(skipped + ' step' + (skipped > 1 ? 's' : '') + ' skipped for now (their “when” rule does not match).');
   }
-  function go(i) {
+  function go(i, fresh) {
     if (!act) return; act.i = Math.max(0, Math.min(i, act.steps.length - 1)); saveAct();
-    var target = '#/' + act.steps[act.i].t;
-    if (location.hash === target) paintBar(); else location.hash = target;
+    /* fresh: a file was just handed to this step (see tryCarryFile below). The step's tool may already be open
+       from earlier in the session, in which case the app shell would just show it again rather than reload it,
+       and it would never notice the file waiting for it - ?ef= tells the shell to reload it this one time. */
+    var target = '#/' + act.steps[act.i].t + (fresh ? '?ef=' + Date.now() : '');
+    var plain = '#/' + act.steps[act.i].t;
+    if (location.hash === plain && !fresh) paintBar(); else location.hash = target;
+  }
+  /* ---------- carrying a file (image, PDF, video, audio) to the next step, piggybacking on this file's own
+     after-save "Next step" mechanism (see eynop-flow.js) so there is exactly one file hand-off system, not two. */
+  function tryCarryFile(from, to) {
+    try {
+      var f = frameOf(from), w = f && f.contentWindow;
+      if (!w || !w.EynopFlow || !w.EynopFlow.pendingFiles) return Promise.resolve(false);
+      return w.EynopFlow.pendingFiles().then(function (files) {
+        if (!files || !files.length) return false;
+        return w.EynopFlow.deliverTo(to, files).catch(function () { return false; });
+      });
+    } catch (e) { return Promise.resolve(false); }
   }
   function next() {
     if (!act) return;
@@ -157,7 +173,8 @@
     if (act.i < act.steps.length - 1) {
       var from = act.steps[act.i].t, to = act.steps[act.i + 1].t; carry = null;
       if (opts().carry && canCarry(from, to)) { var tx = readText(from); if (tx) carry = { from: from, to: to, text: tx }; }
-      go(act.i + 1); if (carry) deliver(); return;
+      tryCarryFile(from, to).then(function (handedFile) { go(act.i + 1, handedFile); if (carry) deliver(); });
+      return;
     }
     var n = act.name; addHist(Object.assign({}, act, { i: act.steps.length - 1 }), true); act = null; saveAct(); paintBar(); paintStrip();
     say('Flow finished: ' + n + ' 🎉'); location.hash = '#/';

@@ -200,6 +200,25 @@
      get: function returning (a promise of) [{blob,name}], or an array of {label,get} when there are several versions
      (for example "As images" and "As PDF"). opts.after: element to place the button after; opts.mirror: element whose
      hidden state the button should follow. */
+  /* The most recently registered "Next step" result-getter for this page. Flow Studio (a separate, structured
+     "run these tools in order" feature from this file's own after-save bar) uses this through pendingFiles()
+     below to pick up whatever result is ready, without the person having to tap a button first. */
+  var lastGet = null;
+  function pendingFiles() {
+    if (!lastGet) return Promise.resolve([]);
+    return Promise.resolve().then(lastGet).then(function (files) {
+      return (files || []).filter(function (f) { return f && f.blob && f.blob.size; });
+    }).catch(function () { return []; });
+  }
+  /* Stores files for toolId to pick up, same as send(), but does not navigate there itself: Flow Studio is
+     already in charge of moving to its next step and will do that its own way. */
+  function deliverTo(toolId, files) {
+    if (!files || !files.length) return Promise.resolve(false);
+    var rec = { id: String(Date.now()) + Math.random().toString(36).slice(2), to: toolId, from: selfId(), created: Date.now(),
+      files: files.map(function (f) { return { name: f.name, type: f.blob.type || '', blob: f.blob }; }) };
+    return withDB(function (db) { return all(db).then(function (recs) { var n = Date.now(); recs.forEach(function (r) { if (n - r.created > TTL) del(db, r.id); }); }); }).catch(function () {})
+      .then(function () { return put(rec); }).then(function () { return true; }, function () { return false; });
+  }
   function attach(after, get, opts) {
     opts = opts || {}; attached = true; css();
     if (typeof after === 'string') after = document.querySelector(after); if (!after || !after.parentNode) return null;
@@ -211,6 +230,7 @@
     var m = opts.mirror && (typeof opts.mirror === 'string' ? document.querySelector(opts.mirror) : opts.mirror);
     if (m) { var sync = function () { b.hidden = m.hidden; }; sync(); new MutationObserver(sync).observe(m, { attributes: true, attributeFilter: ['hidden', 'class'] }); }
     var formats = Array.isArray(get) ? get : [{ label: '', get: get }];
+    lastGet = formats[0].get;
     function run(fmt) {
       b.disabled = true; b.textContent = 'Preparing…';
       Promise.resolve().then(fmt.get).then(function (files) {
@@ -285,5 +305,5 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', receive); else receive();
 
-  window.EynopFlow = { choose: function (files) { bar(files, true); }, attach: attach, offer: function (blob, name) { captured(blob, name); }, send: send, kindOf: kindOf, tools: NEXT };
+  window.EynopFlow = { choose: function (files) { bar(files, true); }, attach: attach, offer: function (blob, name) { captured(blob, name); }, send: send, kindOf: kindOf, tools: NEXT, pendingFiles: pendingFiles, deliverTo: deliverTo };
 })();
