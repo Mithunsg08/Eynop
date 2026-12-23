@@ -899,13 +899,16 @@
     if (!inTool) { if (document.body.classList.contains('fs-video') && NATIVE.hasScreen) { try { NATIVE.screenImmersive(false).catch(function () {}); NATIVE.screenOrientation('reset').catch(function () {}); } catch (e) { /* ignore */ } } document.body.classList.remove('fs-video'); }
     flClose(); if (inTool) flShow();
   }
-  function openTool(t) {
+  function openTool(t, forceReload) {
     var prev = current; if (prev && prev !== t.id) leave(prev);
     current = t.id;
     $('home').hidden = true; $('frameWrap').hidden = false;
     $('title').textContent = t.name; document.title = t.name + ' | Eynop';
     editing = false; document.body.classList.remove('editing');
     recordRecent(t.id); rememberLast(t.id); setChrome(); renderNav();
+    /* Eynop Flow is handing this tool a file: a cached, already-open frame would just be shown again below
+       (its page never reloads, so it would never notice the file waiting for it), so drop it first. */
+    if (forceReload && frames[t.id]) dropFrame(t.id);
     if (window.EynopDesktop && t.desktopNote && !frames[t.id]) { try { toast(t.desktopNote); } catch (e) { /* ignore */ } }
     if (frames[t.id]) { hideGate(); showFrame(t.id); loading.classList.add('done'); }          // still running: just show it again
     else { showFrame(null); if (t.perm && !permDone(t.id)) showGate(t); else { hideGate(); loadTool(t); } }
@@ -920,10 +923,12 @@
     rememberLast(null); setChrome(); render(); syncPlayback();
   }
   function route() {
-    var id = decodeURIComponent((location.hash || '').replace(/^#\/?/, '')).replace(/\/$/, '');
+    var raw = decodeURIComponent((location.hash || '').replace(/^#\/?/, '')).replace(/\/$/, '');
+    var forceReload = /[?&]ef=/.test(raw);                       // Eynop Flow sent a file here: reload even if cached
+    var id = raw.replace(/\?.*$/, '');
     if (/^flows(\/|$)/.test(id)) { showHome(); if (window.EynopFlows) window.EynopFlows.fromHash(id); return; }   // Flow Studio and shared-flow links
     var t = byId[id];
-    if (t && !t.external) openTool(t); else showHome();
+    if (t && !t.external) openTool(t, forceReload); else showHome();
   }
 
   /* hide the page text (guides, FAQs, footers) so only the tool shows */
@@ -1477,8 +1482,9 @@
   function showUpdate(latest, asset, body) {
     var id = String(latest || asset.updated_at);
     var notes = whatsNew(body);
-    $('updateMsg').textContent = notes.length ? 'A new version of Eynop is ready. What\u2019s new:\n' + notes.join('\n') : 'A new version of Eynop is ready.';
-    $('updateMsg').style.whiteSpace = 'pre-line';
+    $('updateTitle').textContent = notes.length ? 'A new version is ready' : 'A new version of Eynop is ready';
+    var list = $('updateMsg'); list.textContent = '';
+    notes.forEach(function (n) { var li = document.createElement('li'); li.textContent = n.replace(/^\u2022\s*/, ''); list.appendChild(li); });
     $('updateBar').hidden = false;
     $('updateGo').onclick = function () { if (window.HeyTrack) HeyTrack.event('update_click'); NATIVE.openUrl(APK_URL); };
     $('updateLater').onclick = function () { $('updateBar').hidden = true; };

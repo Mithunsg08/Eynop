@@ -216,7 +216,7 @@ dialog,.dlg{border:0}
     { id: 'location', label: 'Location', q: ['geolocation'], use: 'Geo Camera (stamp on photos), Compass (bearing to a place) and Earth ZIP code, only when you use their locate or camera buttons.' },
     { id: 'notifications', label: 'Notifications', q: ['notifications'], use: 'Alarms, timers and reminders in tools such as Alarm Clock, Timers, Focus Timer, Water Tracker, Habit Tracker and Notes & To Do. Made on your device.' },
     { id: 'clipboard', label: 'Clipboard (read)', q: ['clipboard-read'], use: 'Clipboard Manager reads your clipboard only when you tap its paste button.' },
-    { id: 'storage', label: 'Persistent storage', q: ['persistent-storage'], use: 'Music Player and Recorder ask the browser not to clear their saved library and recordings.' },
+    { id: 'storage', label: 'Persistent storage', q: ['persistent-storage'], use: 'Asks the browser not to clear your notes, expenses, habits and encryption key, plus Music Player and Recorder\u2019s saved library, under storage pressure. Without it, a browser can silently evict them, which looks like your password or data has reset.' },
     { id: 'motion', label: 'Motion sensors', q: ['accelerometer', 'gyroscope', 'magnetometer'], use: 'Compass and Spirit Level use device orientation to show heading and tilt.' }
   ];
   function queryOne(name) {
@@ -276,6 +276,7 @@ dialog,.dlg{border:0}
       return Promise.resolve();
     }
     if (id === 'location') return new Promise(function (r) { if (!navigator.geolocation) return r(); navigator.geolocation.getCurrentPosition(function () { r(); }, function () { r(); }); });
+    if (id === 'storage') { try { return navigator.storage && navigator.storage.persist ? navigator.storage.persist() : Promise.resolve(); } catch (e) { return Promise.resolve(); } }
     var c = id === 'camera' ? { video: true } : { audio: true };
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve();
     return navigator.mediaDevices.getUserMedia(c).then(function (st) { st.getTracks().forEach(function (t) { t.stop(); }); }, function () {});

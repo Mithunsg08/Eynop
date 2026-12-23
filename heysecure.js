@@ -137,6 +137,11 @@
     try { var e = JSON.parse(s.getItem(DEV)); return e && e.v === 1 && e.iv && e.data ? e : null; } catch (x) { return null; }
   }
   function mode() { return readMeta() ? 'password' : readDev() ? 'device' : null; }
+  /* Asks the browser not to silently clear this origin's storage under space pressure (it may otherwise evict a
+     plain, not-installed site's data, including the IndexedDB key that unlocks everything in no-password mode,
+     which looks to the person like "it keeps asking me to set a password again" and the old data is then
+     unreadable, not merely hidden). Best-effort: older or private-mode browsers may still say no. */
+  function persistStorage() { try { if (root.navigator && root.navigator.storage && root.navigator.storage.persist) root.navigator.storage.persist(); } catch (e) { /* ignore */ } }
   function unwrapWith(pw) {
     var m = readMeta(); if (!m) return Promise.reject(new Error('Password mode is not on'));
     return deriveKek(pw, unb64(m.salt), m.iter || ITER).then(function (kek) {
@@ -221,15 +226,36 @@
   function legacyBackend() { if (nativeBackend.available()) return nativeBackend; if (webBackend.available()) return webBackend; return null; }
 
   /* ---------- Lock screen ---------- */
-  var CSS = '#hs-lock{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(120% 90% at 50% 0%,#2a1f4d 0%,#0e1020 60%,#070810 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f3f1ff}' +
-    '#hs-lock *{box-sizing:border-box}#hs-card{width:100%;max-width:380px;padding:28px 24px;border-radius:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.5)}' +
-    '#hs-ico{width:56px;height:56px;border-radius:18px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(135deg,#8b7bff,#ff7bd0)}' +
-    '#hs-card h2{margin:0 0 6px;text-align:center;font-size:22px;font-weight:700}#hs-card p{margin:0 0 16px;text-align:center;font-size:14px;line-height:1.45;color:#c9c5e6}' +
-    '.hs-f{position:relative;margin-bottom:10px}.hs-f input{width:100%;padding:14px 46px 14px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);color:#fff;font-size:16px;outline:none}.hs-f input:focus{border-color:#a99bff}' +
-    '.hs-f button{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:#c9c5e6;font-size:18px}' +
-    '#hs-go{width:100%;padding:14px;border:0;border-radius:14px;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(135deg,#7c6bff,#ff6bc8);margin-top:4px}#hs-go[disabled]{opacity:.6}' +
-    '#hs-err{min-height:20px;margin:8px 0 0;text-align:center;font-size:13px;color:#ffb4c0}#hs-warn{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,200,90,.12);color:#ffe2a8;font-size:12.5px;line-height:1.4;text-align:left}' +
-    '#hs-forgot{display:block;margin:14px auto 0;background:none;border:0;color:#b9b4dd;font-size:13px;text-decoration:underline}';
+  var CSS = '#hs-lock{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;' +
+      'background:#0a0a16;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f3f1ff}' +
+    '#hs-lock *{box-sizing:border-box}' +
+    /* two soft, slowly drifting color blobs behind the glass card, instead of a flat gradient backdrop */
+    '#hs-lock::before,#hs-lock::after{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(60px);opacity:.55;animation:hsDrift 16s ease-in-out infinite alternate}' +
+    '#hs-lock::before{background:radial-gradient(circle,#7c6bff,transparent 70%);top:-22vmax;left:-16vmax}' +
+    '#hs-lock::after{background:radial-gradient(circle,#ff6bc8,transparent 70%);bottom:-24vmax;right:-18vmax;animation-delay:-8s}' +
+    '@keyframes hsDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(6%,4%) scale(1.12)}}' +
+    '#hs-card{position:relative;width:100%;max-width:380px;padding:30px 24px 26px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);' +
+      'backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.2) inset;animation:hsIn .38s cubic-bezier(.2,.8,.2,1)}' +
+    '@keyframes hsIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}' +
+    '@media (prefers-reduced-motion:reduce){#hs-lock::before,#hs-lock::after{animation:none}#hs-card{animation:none}}' +
+    '#hs-ico{width:60px;height:60px;border-radius:20px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:28px;' +
+      'background:linear-gradient(135deg,#8b7bff,#ff7bd0);box-shadow:0 10px 26px -6px rgba(140,110,255,.65),0 0 0 6px rgba(255,255,255,.06)}' +
+    '#hs-card h2{margin:0 0 6px;text-align:center;font-size:23px;font-weight:800;letter-spacing:-.01em}' +
+    '#hs-card p{margin:0 0 18px;text-align:center;font-size:14px;line-height:1.5;color:#c9c5e6}' +
+    '.hs-f{position:relative;margin-bottom:10px}' +
+    '.hs-f input{width:100%;padding:15px 46px 15px 16px;border-radius:15px;border:1.5px solid rgba(255,255,255,.16);background:rgba(0,0,0,.26);color:#fff;font-size:16px;outline:none;transition:border-color .15s,background .15s}' +
+    '.hs-f input:focus{border-color:#a99bff;background:rgba(0,0,0,.36);box-shadow:0 0 0 4px rgba(140,110,255,.18)}' +
+    '.hs-f input::placeholder{color:#9a95bf}' +
+    '.hs-f button{position:absolute;right:6px;top:6px;width:38px;height:38px;border:0;border-radius:11px;background:transparent;color:#c9c5e6;font-size:18px;transition:background .15s}' +
+    '.hs-f button:active{background:rgba(255,255,255,.1)}' +
+    '#hs-go{width:100%;padding:15px;border:0;border-radius:15px;font-size:16px;font-weight:800;letter-spacing:.01em;color:#2a1250;' +
+      'background:linear-gradient(135deg,#d9d2ff,#ffd3ef);margin-top:6px;box-shadow:0 14px 30px -10px rgba(140,110,255,.55);transition:transform .12s,box-shadow .12s}' +
+    '#hs-go:active{transform:scale(.98);box-shadow:0 6px 16px -8px rgba(140,110,255,.5)}#hs-go[disabled]{opacity:.6;box-shadow:none}' +
+    '#hs-err{min-height:20px;margin:8px 0 0;text-align:center;font-size:13px;color:#ffb4c0}' +
+    '#hs-warn{margin:14px 0 0;padding:12px 13px;border-radius:14px;background:rgba(255,200,90,.1);border:1px solid rgba(255,200,90,.22);color:#ffe2a8;font-size:12.5px;line-height:1.45;text-align:left}' +
+    '#hs-forgot{display:block;margin:16px auto 0;background:none;border:0;color:#b9b4dd;font-size:13px;text-decoration:underline;text-underline-offset:2px}' +
+    '#hs-quick{position:relative;overflow:hidden}#hs-quick:active{background:rgba(255,255,255,.18) !important}' +
+    '#hs-nopw:active,#hs-restore:active{background:rgba(255,255,255,.08) !important}';
   function showLock(mode, done) {
     var d = root.document; if (!d || !d.body) { return false; }
     var el = d.createElement('div'); el.id = 'hs-lock'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
@@ -341,7 +367,7 @@
       var raw = root.crypto.getRandomValues(new Uint8Array(32));
       return wrap(raw, pw).then(function (meta) {
         return importDek(raw).then(function (k) { dek = k; store().setItem(META, JSON.stringify(meta)); });
-      }).then(function () { return upgradeAll(); }).then(function () { return true; });
+      }).then(function () { persistStorage(); return upgradeAll(); }).then(function () { return true; });
     },
     /* No-password mode: encrypted with a random key that this device keeps for you. */
     setupDevice: function () {
@@ -350,11 +376,11 @@
       var raw = root.crypto.getRandomValues(new Uint8Array(32));
       return deviceSeal(raw).then(function (env) {
         return importDek(raw).then(function (k) { store().setItem(DEV, JSON.stringify(env)); dek = k; });
-      }).then(function () { return upgradeAll(); }).then(function () { return true; });
+      }).then(function () { persistStorage(); return upgradeAll(); }).then(function () { return true; });
     },
     unlockDevice: function () {
       if (mode() !== 'device') return Promise.reject(new Error('Not in no-password mode'));
-      return deviceOpen().then(function (raw) { return importDek(raw); }).then(function (k) { dek = k; return upgradeAll().then(function () { return true; }); });
+      return deviceOpen().then(function (raw) { return importDek(raw); }).then(function (k) { dek = k; persistStorage(); return upgradeAll().then(function () { return true; }); });
     },
     /* Password mode -> no password. Needs the current password. The data key does not change, so nothing is re-encrypted. */
     switchToDevice: function (pw) {
@@ -380,7 +406,7 @@
       return delay.then(function () { return deriveKek(pw, unb64(m.salt), m.iter || ITER); }).then(function (kek) {
         return subtle().decrypt({ name: 'AES-GCM', iv: unb64(m.iv), additionalData: te.encode(AADW) }, kek, unb64(m.wrapped));
       }).then(function (raw) { return importDek(raw); }).then(function (k) {
-        dek = k; fails = 0; return upgradeAll().then(function () { return true; });
+        dek = k; fails = 0; persistStorage(); return upgradeAll().then(function () { return true; });
       }, function () { fails++; lastFail = Date.now(); throw new Error('Wrong password'); });
     },
     lock: function () { dek = null; unlockP = null; },

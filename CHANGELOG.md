@@ -5,6 +5,10 @@ Format: newest first. Each release lists what changed for users. Build number = 
 **Every bullet under the newest section is shown to people as "What's new"** in the app's update banner, the update notification and the GitHub release notes. Write each one in plain words about what changes for them, one short line each (the first six are shown).
 
 ## Unreleased (Android app)
+- Fixed a real bug in Eynop Flow's "Next step" hand-off: the file it carries to the next tool (for example Document Scanner or Geo Camera to Image Compress) could silently go missing if that destination tool had already been open earlier in the session, so you had to upload it again by hand. The destination now always loads fresh when a file is waiting for it, and the storage connection that was being leaked (the actual cause) is now closed after every use.
+- Redesigned the "Protect your data" / unlock screen: a softer animated background, a glowing lock icon and nicer-looking fields and buttons, with no change to how passwords, fingerprint unlock or "Use no password" work.
+- Redesigned the in-app update notice: what's new is now shown as a short bulleted list in a card, instead of one dense paragraph.
+- The web app and the password/no-password screen now ask the browser not to clear their storage under space pressure, which was the likely cause of "it keeps asking me to make a password again" on the website. Browsers can still decline this (private browsing, or a site that's never been installed or revisited); the Privacy Dashboard's "Persistent storage" permission card now actually does something when you tap Allow, which it did not before.
 - Fixed a gap found in a self-run security scan: every page (each tool, the app, the website) now blocks being loaded inside another site's hidden iframe, which could otherwise have been used to trick a tap into landing on something like "Erase data and start fresh". See SECURITY_SCAN.md for the scan and SECURITY.md for the safeguard.
 - Pin any flow to your Android home screen, and see your flows when you long-press the Eynop icon.
 - Flow reminders now offer Start flow and Later buttons, and fire with Eynop closed.

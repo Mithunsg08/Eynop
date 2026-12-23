@@ -41,6 +41,21 @@
       r.onerror = function () { rej(r.error); };
     });
   }
+  /* Opens the database, runs fn(db), then always closes the connection again. Every earlier version of this file
+     opened a fresh connection per call and never closed any of them; on a phone that keeps a tool's page running
+     for a long session (or an app shell that reuses tool frames), those pile up, and a leftover open connection
+     from the previous page can make the very next open() land on an empty, not-yet-upgraded database, silently
+     losing whatever was just written to it. Closing after each use is what makes a handed-off file reliably
+     still be there once the destination tool loads. */
+  function withDB(fn) {
+    return open().then(function (db) {
+      var close = function () { try { db.close(); } catch (e) { /* ignore */ } };
+      return Promise.resolve().then(function () { return fn(db); }).then(
+        function (v) { close(); return v; },
+        function (e) { close(); throw e; }
+      );
+    });
+  }
   function all(db) {
     return new Promise(function (res) {
       var q = db.transaction(ST).objectStore(ST).getAll();
@@ -49,7 +64,7 @@
     });
   }
   function put(rec) {
-    return open().then(function (db) {
+    return withDB(function (db) {
       return new Promise(function (res, rej) {
         var t = db.transaction(ST, 'readwrite'); t.objectStore(ST).put(rec);
         t.oncomplete = function () { res(); }; t.onerror = function () { rej(t.error); }; t.onabort = t.onerror;
@@ -61,7 +76,12 @@
   /* ---------- sending ---------- */
   function go(toolId) {
     try {
-      if (window.parent !== window && window.parent.document.getElementById('frames')) { window.parent.location.hash = '#/' + toolId; return; }
+      /* inside the app shell, a tool opened earlier this session is kept running in a hidden iframe and just
+         shown again rather than reloaded, so its page would never re-run and pick up the file waiting for it.
+         ?ef=<stamp> tells the shell to reload that tool fresh this one time; the stamp also keeps the hash
+         different from whatever it already is, so the shell's hashchange handler is guaranteed to fire even
+         when sending a file back into the same tool it came from. */
+      if (window.parent !== window && window.parent.document.getElementById('frames')) { window.parent.location.hash = '#/' + toolId + '?ef=' + Date.now(); return; }
     } catch (e) { /* not in the app shell */ }
     location.href = '../' + toolId + '/';
   }
@@ -69,7 +89,7 @@
     var rec = { id: String(Date.now()) + Math.random().toString(36).slice(2), to: toolId, from: selfId(), created: Date.now(),
       files: files.map(function (f) { return { name: f.name, type: f.blob.type || '', blob: f.blob }; }) };
     /* clear anything left behind before saving the new copy */
-    return open().then(function (db) { return all(db).then(function (recs) { var n = Date.now(); recs.forEach(function (r) { if (n - r.created > TTL) del(db, r.id); }); }); }).catch(function () {})
+    return withDB(function (db) { return all(db).then(function (recs) { var n = Date.now(); recs.forEach(function (r) { if (n - r.created > TTL) del(db, r.id); }); }); }).catch(function () {})
       .then(function () { return put(rec); }).then(function () { go(toolId); });
   }
 
@@ -243,7 +263,7 @@
   }
   function receive() {
     var me = selfId(); if (!me) return;
-    open().then(function (db) {
+    withDB(function (db) {
       return all(db).then(function (recs) {
         var now = Date.now(), mine = null;
         recs.forEach(function (r) {
@@ -251,11 +271,15 @@
           if (r.to === me && now - r.created < 120000 && (!mine || r.created > mine.created)) mine = r;
         });
         if (!mine) return;
-        var tries = 0;
-        (function attempt() {
-          if (feed(mine)) { del(db, mine.id); return; }
-          if (++tries < 12) setTimeout(attempt, 400); else del(db, mine.id);
-        })();
+        /* kept open for the whole retry window (the page's own file input may not exist in the DOM yet), then
+           closed by withDB once this resolves, win or lose */
+        return new Promise(function (resolve) {
+          var tries = 0;
+          (function attempt() {
+            if (feed(mine)) { del(db, mine.id); resolve(); return; }
+            if (++tries < 12) setTimeout(attempt, 400); else { del(db, mine.id); resolve(); }
+          })();
+        });
       });
     }).catch(function () { /* storage unavailable: the tool still works normally */ });
   }

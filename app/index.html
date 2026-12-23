@@ -138,7 +138,10 @@
 </div>
 
 <div class="nowp" id="nowp" hidden role="region" aria-label="Now playing"><span class="nowp-ico" id="nowpIco" aria-hidden="true">🎵</span><span class="nowp-t"><b id="nowpName">Playing</b><small id="nowpSub">Plays in the background</small></span><button class="btn primary nowp-play" id="nowpToggle" type="button" aria-label="Pause">⏸</button><button class="btn" id="nowpOpen" type="button">Open</button><button class="btn" id="nowpStop" type="button" aria-label="Stop and close">✕</button></div>
-<div class="updatebar" id="updateBar" hidden role="status"><span id="updateMsg">A new version is ready.</span><button class="btn primary" id="updateGo" type="button">Update</button><button class="btn" id="updateLater" type="button">Later</button></div>
+<div class="updatebar" id="updateBar" hidden role="status">
+  <div class="ub-top"><span class="ub-ico" aria-hidden="true">✨</span><div class="ub-txt"><b id="updateTitle">A new version is ready</b><ul id="updateMsg"></ul></div></div>
+  <div class="ub-row"><button class="btn primary" id="updateGo" type="button">Update now</button><button class="btn" id="updateLater" type="button">Later</button></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <div class="sheet-wrap" id="sheetWrap" hidden>
