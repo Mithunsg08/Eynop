@@ -224,11 +224,13 @@ footer.f{padding:40px 0 10px;color:var(--mu);font-size:.9rem}
     <ul class="grid" id="grid" aria-label="Pages"></ul>
     <div class="row"><button class="btn ghost" id="bAdd" type="button">Add page: camera</button><button class="btn ghost" id="bAddG" type="button">Add from gallery</button></div>
     <div class="opts">
+      <label>File name <input type="text" id="fname" value="scan" maxlength="60" autocomplete="off" spellcheck="false"></label>
       <label>Page size <select id="pgsize"><option value="photo" selected>Same as the photo (no white bars)</option><option value="a4">A4</option></select></label>
       <label>Margin <select id="margin"><option value="0" selected>None</option><option value="8">Small</option><option value="15">Normal</option></select></label>
     </div>
     <div class="row">
       <button class="btn" id="bPdf" type="button">Download PDF</button>
+      <button class="btn ghost" id="bShare" type="button">Share PDF</button>
       <button class="btn ghost" id="bPng" type="button">PNG</button>
       <button class="btn ghost" id="bJpg" type="button">JPEG</button>
       <button class="btn ghost" id="bMerge" type="button">Merge all into one image</button>
@@ -293,6 +295,16 @@ function err(id,t){var e=$(id);e.textContent='';e.hidden=!t;e.className=t?'hey-e
   var a=document.createElement('p');a.className='hey-error__title';a.textContent=id==='err3'?'Could not finish':'Could not add that';var b=document.createElement('p');b.className='hey-error__text';b.textContent=t;e.appendChild(a);e.appendChild(b)}
 function mk(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c}
 function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function baseName(){var v=($('fname')&&$('fname').value||'').trim();v=v.replace(/[\\/:*?"<>|]+/g,' ').trim();return v||'scan'}
+function withExt(ext){return baseName()+'.'+ext}
+var hostNative=function(){try{var n=window.parent&&window.parent!==window?window.parent.HeyNative:window.HeyNative;return n||null}catch(e){return window.HeyNative||null}};
+async function shareFile(blob,name,title){
+  var N=hostNative();
+  if(N&&N.hasShare){try{await N.shareBlob(blob,name,title||'Document Scanner');return}catch(e){var m=String((e&&(e.message||e.errorMessage))||e||'');if(/cancel|dismiss/i.test(m))return}}
+  var file=new File([blob],name,{type:blob.type||'application/octet-stream'});
+  try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:title||'Document Scanner'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  dl(blob,name);
+}
 
 /* ---------- loading ---------- */
 function loadImage(file){
@@ -317,7 +329,7 @@ async function addFiles(list){
     try{
       var c=await loadImage(files[i]);
       var p={src:c,corners:null,filter:'original',br:100,ct:100,out:null,dirty:true};
-      p.corners=fullQuad(c);  /* keep the photo exactly as taken; Auto-detect is one tap away */
+      p.corners=detect(c)||fullQuad(c);  /* crop to the page itself, background left out, automatically; Full image is one tap away if this guesses wrong */
       pages.push(p);
     }catch(e){bad++}
   }
@@ -578,6 +590,7 @@ $('bAdd').onclick=function(){$('fCam').click()};
 $('bAddG').onclick=function(){$('fGal').click()};
 
 function toBlob(c,type,q){return new Promise(function(r){c.toBlob(r,type,q)})}
+var lastPdf=null;
 $('bPdf').onclick=async function(){
   err('err3','');
   if(!window.jspdf){err('err3','PDF library did not load.');return}
@@ -593,18 +606,39 @@ $('bPdf').onclick=async function(){
       doc.addImage(o.toDataURL('image/jpeg',.95),'JPEG',(pw-w)/2,(ph-h)/2,w,h,undefined,'FAST');
       await tick();
     }
-    var pb=doc.output('blob');if(window.__wantPdf){var w=window.__wantPdf;window.__wantPdf=null;w(pb)}else dl(pb,'scan.pdf');
+    var pb=doc.output('blob');lastPdf=pb;if(window.__wantPdf){var w=window.__wantPdf;window.__wantPdf=null;w(pb)}else dl(pb,withExt('pdf'));
+  }catch(e){err('err3','Could not build the PDF. Try fewer pages.')}
+  unbusy();
+};
+$('bShare').onclick=async function(){
+  err('err3','');
+  if(!window.jspdf){err('err3','PDF library did not load.');return}
+  busy('Preparing to share...');await tick();
+  try{
+    /* always rebuilt fresh so the shared file matches the pages/options on screen right now */
+    var mg=+$('margin').value,doc=null,photo=$('pgsize').value==='photo';
+    for(var i=0;i<pages.length;i++){
+      var o=render(pages[i]),land=o.width>o.height,pw=land?297:210,ph=land?210:297;
+      if(photo){var k=210/Math.min(o.width,o.height);pw=o.width*k;ph=o.height*k;pw=Math.round(pw*100)/100;ph=Math.round(ph*100)/100;if(mg){pw+=2*mg;ph+=2*mg}}
+      var ori=pw>ph?'l':'p';
+      if(!doc)doc=new window.jspdf.jsPDF({unit:'mm',format:[Math.min(pw,ph),Math.max(pw,ph)],orientation:ori,compress:true});else doc.addPage([Math.min(pw,ph),Math.max(pw,ph)],ori);
+      var aw=pw-2*mg,ah=ph-2*mg,sc=Math.min(aw/o.width,ah/o.height),w=o.width*sc,h=o.height*sc;
+      doc.addImage(o.toDataURL('image/jpeg',.95),'JPEG',(pw-w)/2,(ph-h)/2,w,h,undefined,'FAST');
+      await tick();
+    }
+    lastPdf=doc.output('blob');
+    unbusy();await shareFile(lastPdf,withExt('pdf'),'Document Scanner');return;
   }catch(e){err('err3','Could not build the PDF. Try fewer pages.')}
   unbusy();
 };
 async function exportImgs(type,ext){
   err('err3','');busy('Saving images...');await tick();
   try{
-    if(pages.length===1){dl(await toBlob(render(pages[0]),type,.92),'scan.'+ext)}
+    if(pages.length===1){dl(await toBlob(render(pages[0]),type,.92),withExt(ext))}
     else{
       if(!window.JSZip)throw 0;var z=new JSZip();
-      for(var i=0;i<pages.length;i++){z.file('scan-page-'+(i+1)+'.'+ext,await toBlob(render(pages[i]),type,.92));await tick()}
-      dl(await z.generateAsync({type:'blob'}),'scan-pages.zip');
+      for(var i=0;i<pages.length;i++){z.file(baseName()+'-page-'+(i+1)+'.'+ext,await toBlob(render(pages[i]),type,.92));await tick()}
+      dl(await z.generateAsync({type:'blob'}),baseName()+'.zip');
     }
   }catch(e){err('err3','Could not save the images.')}
   unbusy();
@@ -616,12 +650,12 @@ $('bMerge').onclick=async function(){
     var hs=os.map(function(o){var k=W/o.width;return Math.round(o.height*k)});hs.forEach(function(h){H+=h});
     var c=mk(Math.round(W*sc),Math.round(H*sc)),x=c.getContext('2d'),y=0;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
     os.forEach(function(o,i){x.drawImage(o,0,y,c.width,hs[i]*sc);y+=hs[i]*sc});
-    dl(await toBlob(c,'image/jpeg',.92),'scan-merged.jpg')}catch(e){err('err3','These pages are too large to merge into one image. Try fewer pages.')}
+    dl(await toBlob(c,'image/jpeg',.92),baseName()+'-merged.jpg')}catch(e){err('err3','These pages are too large to merge into one image. Try fewer pages.')}
   unbusy();
 };
 if(window.EynopFlow)EynopFlow.attach($('bMerge'),[
-  {label:'As pictures (JPG)',get:async function(){var out=[];for(var i=0;i<pages.length;i++){out.push({blob:await toBlob(render(pages[i]),'image/jpeg',.92),name:'scan-page-'+(i+1)+'.jpg'})}return out}},
-  {label:'As a PDF',get:function(){return new Promise(function(res,rej){var t=setTimeout(function(){window.__wantPdf=null;rej()},30000);window.__wantPdf=function(b){clearTimeout(t);res([{blob:b,name:'scan.pdf'}])};$('bPdf').click()})}}]);
+  {label:'As pictures (JPG)',get:async function(){var out=[];for(var i=0;i<pages.length;i++){out.push({blob:await toBlob(render(pages[i]),'image/jpeg',.92),name:baseName()+'-page-'+(i+1)+'.jpg'})}return out}},
+  {label:'As a PDF',get:function(){return new Promise(function(res,rej){var t=setTimeout(function(){window.__wantPdf=null;rej()},30000);window.__wantPdf=function(b){clearTimeout(t);res([{blob:b,name:withExt('pdf')}])};$('bPdf').click()})}}]);
 $('bPng').onclick=function(){exportImgs('image/png','png')};
 $('bJpg').onclick=function(){exportImgs('image/jpeg','jpg')};
 
