@@ -35,11 +35,15 @@
   function lum(h) { var n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (a, c, i) { return a + c * [0.2126, 0.7152, 0.0722][i]; }, 0); }
   function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
   function mixHex(h, to, f) { var n = parseInt(h.slice(1), 16), k = parseInt(to.slice(1), 16); function c(i) { return Math.round(((n >> i) & 255) * (1 - f) + ((k >> i) & 255) * f); } return '#' + ((1 << 24) + (c(16) << 16) + (c(8) << 8) + c(0)).toString(16).slice(1).toUpperCase(); }
-  function readable(color, toward, bgs) { var f = 0, c = color; while (f < 1 && bgs.some(function (b) { return ratio(c, b) < 4.5; })) { f += 0.01; c = mixHex(color, toward, f); } return c; }
+  function readable(color, toward, bgs, min) { min = min || 4.5; var f = 0, c = color; while (f < 1 && bgs.some(function (b) { return ratio(c, b) < min; })) { f += 0.01; c = mixHex(color, toward, f); } return c; }
   THEMES.forEach(function (t) {
     t.accent = readable(t.accent, t.tone === 'light' ? '#000000' : '#FFFFFF', [t.bg, t.panel]);
     t.muted = readable(t.muted, t.ink, [t.bg, t.panel, t.panel2]);
     t.accentInk = ratio('#FFFFFF', t.accent) >= ratio('#000000', t.accent) ? '#FFFFFF' : '#000000';
+    /* borders and dividers (--line) only need to stand out from their background, not read as text (WCAG 1.4.11,
+       3:1), but several themes' line color was barely distinguishable from the panel behind it; nudge it toward
+       the theme's own ink color, the same way muted text is nudged above, until it clears that bar. */
+    t.line = readable(t.line, t.ink, [t.bg, t.panel], 3.0);
   });
   function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
 
