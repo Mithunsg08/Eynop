@@ -91,7 +91,8 @@ footer{margin-top:26px;font-size:.84rem;color:var(--muted)}footer a{color:inheri
 <div class="row"><button id="rl" class="g" type="button">⟲ Rotate left</button><button id="rr" class="g" type="button">⟳ Rotate right</button><button id="fl" class="g" type="button">⇋ Flip</button></div></div>
 <div class="card"><h2>Format</h2><div class="chips" id="fm"><button class="chip" data-f="image/jpeg" aria-pressed="true" type="button">JPG</button><button class="chip" data-f="image/png" aria-pressed="false" type="button">PNG</button><button class="chip" data-f="image/webp" aria-pressed="false" type="button">WebP</button></div>
 <div id="qb"><label for="q">Quality <span id="qv">85</span>%</label><input id="q" type="range" min="30" max="100" value="85"></div>
-<div class="row"><button id="dl" type="button">Download</button><button id="nw" class="g" type="button">Choose another</button></div><p class="msg" id="msg" role="status" aria-live="polite"></p></div></div>
+<label for="fname">File name</label><input id="fname" type="text" maxlength="60" autocomplete="off" spellcheck="false">
+<div class="row"><button id="dl" type="button">Download</button><button id="shr" type="button" class="g">Share</button><button id="nw" class="g" type="button">Choose another</button></div><p class="msg" id="msg" role="status" aria-live="polite"></p></div></div>
 <section class="seo" aria-label="About this tool">
 <h2>Resize images privately</h2><p>Change the width and height of a photo, scale it by percent, rotate, flip and save it as JPG, PNG or WebP. The image is processed in your browser and is never uploaded.</p>
 </section>
@@ -110,7 +111,7 @@ const PC=[['25%',.25],['50%',.5],['75%',.75],['Full HD',1920],['HD',1280],['Squa
 $('pc').innerHTML=PC.map((p,i)=>'<button class="chip" type="button" data-i="'+i+'">'+p[0]+'</button>').join('');
 async function load(f){if(!f||!/^image\//.test(f.type)){$('msg').textContent='Please choose an image file.';return}
  try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){try{bmp=await createImageBitmap(f)}catch(x){$('msg').textContent='That image could not be opened.';return}}
- name=f.name.replace(/\.[^.]+$/,'')||'image';rot=0;flip=false;W=bmp.width;H=bmp.height;$('w').value=W;$('h').value=H;$('ed').classList.remove('hide');$('drop').parentNode.classList.add('hide');$('info').dataset.o=bmp.width+' × '+bmp.height+' px · '+kb(f.size);render()}
+ name=f.name.replace(/\.[^.]+$/,'')||'image';$('fname').value=name;rot=0;flip=false;W=bmp.width;H=bmp.height;$('w').value=W;$('h').value=H;$('ed').classList.remove('hide');$('drop').parentNode.classList.add('hide');$('info').dataset.o=bmp.width+' × '+bmp.height+' px · '+kb(f.size);render()}
 function render(){clearTimeout(t);t=setTimeout(()=>{if(!bmp)return;W=Math.max(1,Math.min(12000,+$('w').value||sw()));H=Math.max(1,Math.min(12000,+$('h').value||sh()));
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');if(fmt==='image/jpeg'){c.fillStyle='#fff';c.fillRect(0,0,W,H)}
  c.imageSmoothingQuality='high';c.save();c.translate(W/2,H/2);if(flip)c.scale(-1,1);c.rotate(rot*Math.PI/2);const dw=rot%2?H:W,dh=rot%2?W:H;c.drawImage(bmp,-dw/2,-dh/2,dw,dh);c.restore();
@@ -123,8 +124,16 @@ const rotate=d=>{if(!bmp)return;const a=+$('w').value,b=+$('h').value;rot=(rot+d
 $('rl').onclick=()=>rotate(-1);$('rr').onclick=()=>rotate(1);$('fl').onclick=()=>{flip=!flip;render()};
 $('fm').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;fmt=b.dataset.f;document.querySelectorAll('#fm .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));$('qb').classList.toggle('hide',fmt==='image/png');render()};
 $('q').oninput=()=>{$('qv').textContent=$('q').value;render()};
-$('dl').onclick=()=>{if(!blob)return;const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[fmt],a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'-'+W+'x'+H+'.'+ext;document.body.appendChild(a);a.click();a.remove();$('msg').textContent='Saving '+a.download;setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
-if(window.EynopFlow)EynopFlow.attach('#dl',()=>blob?[{blob:blob,name:name+'-'+W+'x'+H+'.'+({'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[fmt])}]:[]);
+const outName=()=>{const ext={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[fmt],base=($('fname').value||name).trim().replace(/[\\/:*?"<>|]+/g,' ').trim()||'image';return base+'-'+W+'x'+H+'.'+ext};
+$('dl').onclick=()=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=outName();document.body.appendChild(a);a.click();a.remove();$('msg').textContent='Saving '+a.download;setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const hostNative=()=>{try{const n=window.parent&&window.parent!==window?window.parent.HeyNative:window.HeyNative;return n||null}catch(e){return window.HeyNative||null}};
+$('shr').onclick=async()=>{if(!blob)return;const nm=outName(),N=hostNative();
+ if(N&&N.hasShare){try{await N.shareBlob(blob,nm,'Image Resizer');return}catch(e){const m=String((e&&(e.message||e.errorMessage))||e||'');if(/cancel|dismiss/i.test(m))return}}
+ const file=new File([blob],nm,{type:blob.type||'image/jpeg'});
+ try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:'Image Resizer'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ $('dl').click();
+};
+if(window.EynopFlow)EynopFlow.attach('#dl',()=>blob?[{blob:blob,name:outName()}]:[]);
 $('nw').onclick=()=>{$('ed').classList.add('hide');$('drop').parentNode.classList.remove('hide');$('file').value='';bmp=null};
 $('drop').onclick=()=>$('file').click();$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
 $('file').onchange=e=>load(e.target.files[0]);

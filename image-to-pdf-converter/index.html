@@ -115,7 +115,7 @@ footer{padding:30px 20px 50px;text-align:center;color:var(--mu);font-size:14px}
 <div class="pct" id="pct">0%</div>
 <div class="bar"><div id="bar"></div></div>
 <div class="st" id="st">Starting…</div>
-<div class="acts hide" id="acts"><button class="btn" id="again">Download again</button><button class="btn g" id="more">Convert another file</button></div>
+<div class="acts hide" id="acts"><button class="btn" id="again">Download again</button><button class="btn g" id="shr">Share</button><button class="btn g" id="more">Convert another file</button></div>
 </div>
 </div>
 <div class="feat">
@@ -179,6 +179,13 @@ const drop=$('drop'),inp=$('inp');
 drop.onclick=()=>inp.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}};
 if(window.EynopFlow)EynopFlow.attach('#again',()=>last?[{blob:last.blob,name:last.name}]:[]);
 inp.onchange=()=>pick(inp.files);$('chg').onclick=reset;$('more').onclick=reset;$('again').onclick=()=>last&&dl(last.blob,last.name);
+const hostNative=()=>{try{const n=window.parent&&window.parent!==window?window.parent.HeyNative:window.HeyNative;return n||null}catch(e){return window.HeyNative||null}};
+$('shr').onclick=async()=>{if(!last)return;const N=hostNative();
+ if(N&&N.hasShare){try{await N.shareBlob(last.blob,last.name,'Image to PDF');return}catch(e){const m=String((e&&(e.message||e.errorMessage))||e||'');if(/cancel|dismiss/i.test(m))return}}
+ const file=new File([last.blob],last.name,{type:last.blob.type||'application/octet-stream'});
+ try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:'Image to PDF'});return}}catch(e){if(e&&e.name==='AbortError')return}
+ dl(last.blob,last.name);
+};
 ['dragover','dragenter'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('on')}));
 ['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('on')}));
 drop.addEventListener('drop',e=>pick(e.dataTransfer.files));

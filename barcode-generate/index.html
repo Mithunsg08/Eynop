@@ -163,6 +163,7 @@ footer{margin-top:80px;background:#0f1a3d;color:#c9d1f5;padding:32px 0;font-size
    <div class="btns">
     <button class="btn" id="dpng">Download PNG</button>
     <button class="btn" id="dsvg">Download SVG</button>
+    <button class="btn alt" id="shr">Share</button>
     <button class="btn alt" id="copy">Copy image</button>
     <button class="btn alt" id="print">Print</button>
    </div>
@@ -275,6 +276,15 @@ function save(blob,ext){
 if(window.EynopFlow)EynopFlow.attach('#dpng',()=>new Promise(r=>toPng(b=>r(ok&&b?[{blob:b,name:(mode==='qr'?'qr-code':'barcode-'+$('#bf').value.toLowerCase())+'.png'}]:[]))));
 $('#dsvg').onclick=()=>ok&&save(new Blob([svg],{type:'image/svg+xml'}),'svg');
 $('#dpng').onclick=()=>ok&&toPng(b=>save(b,'png'));
+const hostNative=()=>{try{const n=window.parent&&window.parent!==window?window.parent.HeyNative:window.HeyNative;return n||null}catch(e){return window.HeyNative||null}};
+$('#shr').onclick=()=>{if(!ok)return;toPng(async b=>{
+  if(!b)return;
+  const nm=(mode==='qr'?'qr-code':'barcode-'+$('#bf').value.toLowerCase())+'.png',N=hostNative();
+  if(N&&N.hasShare){try{await N.shareBlob(b,nm,'Barcode & QR Maker');return}catch(e){const m=String((e&&(e.message||e.errorMessage))||e||'');if(/cancel|dismiss/i.test(m))return}}
+  const file=new File([b],nm,{type:'image/png'});
+  try{if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:'Barcode & QR Maker'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  save(b,'png');
+})};
 $('#copy').onclick=()=>ok&&toPng(async b=>{
   try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);$('#msg').textContent='Image copied.'}
   catch(e){$('#msg').textContent='Copy is not supported here. Use Download PNG instead.'}

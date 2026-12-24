@@ -1445,6 +1445,9 @@ Yes. On iPhone, open the web app and use Add to Home Screen. On computers, downl
 **What is Eynop Flow?**
 Eynop Flow lets compatible tools pass your file straight to the next one, for example scan a page, compress it, change its format and make a PDF, without saving or choosing the file again. The hand-over stays on your device.
 
+**What is the difference between Eynop Flow and Flow Studio?**
+Eynop Flow is the automatic “Next step” hand-off above, one tool at a time. Flow Studio is the separate feature for picking or building a multi-step flow (an ordered list of tools) with its own progress bar, Back and Next. A Flow Studio flow uses Eynop Flow’s hand-off between its steps, so running one still carries files automatically; the two are not alternatives to choose between.
+
 **How can I contact Eynop?**
 Email info@eynop.com. Source code is public to read on GitHub (Mithunsg08/eynop).
 
