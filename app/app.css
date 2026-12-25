@@ -160,8 +160,16 @@ iframe{width:100%;height:100%;border:0;display:block;background:var(--bg)}
 .sheet-head h2{margin:0;font-size:1.4rem;letter-spacing:-.02em}
 .sheet-body{padding:6px 16px 26px;display:grid;gap:12px}
 .set{padding:16px;border-radius:18px;background:var(--panel)}
-.set-l{display:block;font-weight:650;font-size:.95rem}
+.set-l{display:flex;align-items:center;gap:6px;font-weight:650;font-size:.95rem}
 .set-s{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+/* "i" button that opens the longer explanation in a popup, instead of it sitting on screen as a paragraph */
+.info-btn{display:inline-flex;flex:none;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:0;background:var(--panel2);color:var(--muted);font:italic 700 12px/1 Georgia,serif;box-shadow:inset 0 0 0 1px var(--line)}
+.info-btn:active{transform:scale(.92)}
+.info-scrim{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.info-pop{width:100%;max-width:480px;max-height:80dvh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:var(--shadow);padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+.info-pop h3{margin:0 0 8px;font-size:1.05rem;letter-spacing:-.01em}
+.info-pop p{margin:0 0 18px;color:var(--muted);font-size:.9rem;line-height:1.55}
+@media(min-width:560px){.info-scrim{align-items:center}.info-pop{border-radius:22px;max-height:70dvh}}
 .set.row{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .seg{display:inline-flex;margin-top:10px;padding:3px;border-radius:12px;background:var(--panel2)}
 .seg button{padding:7px 16px;border:0;border-radius:9px;background:transparent;font-weight:600;font-size:.86rem}
@@ -600,6 +608,11 @@ html[data-look=premium] .searchbox{height:54px;border-radius:999px;background:va
 html[data-look=premium] .chip-btn{border-radius:999px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
 html[data-look=premium] .chip-btn[aria-pressed=true],html[data-look=premium] .cats .chip-btn[aria-selected=true]{background:var(--ink);color:var(--bg);box-shadow:none}
 html[data-look=premium] .btn{border-radius:999px;font-weight:650;box-shadow:none}
+/* a plain .btn (not primary, not danger - both already get their own fill/box-shadow) has no border in Premium,
+   so on a card whose background is close to the button's own var(--panel2) fill it reads as bare text with no
+   tappable boundary (e.g. "Check for updates", "Back up my data" in Settings). Give it back a hairline border,
+   same fix already applied to Flow Studio's .fs-card buttons. */
+html[data-look=premium] .btn:not(.primary):not(.danger){box-shadow:inset 0 0 0 1px var(--line)}
 html[data-look=premium] .note{border-radius:24px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
 html[data-look=premium] .tool{border-radius:28px;background:var(--panel);border:0;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 18px 40px -26px rgba(0,0,0,.30)}
 html[data-look=premium] .tool:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 28px 54px -26px rgba(0,0,0,.38)}

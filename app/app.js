@@ -474,6 +474,37 @@
   $('sheetScrim').addEventListener('click', closeSheet);
   $('sheetCustomize').addEventListener('click', function () { closeSheet(); showHome(); setEditing(true); });
 
+  /* ---------- info popup: a tap on a label's "i" shows its long explanation, instead of it sitting on screen as a paragraph ---------- */
+  var infoOpener = null;
+  function infoScrim() {
+    var el = document.getElementById('infoScrim');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'infoScrim'; el.className = 'info-scrim'; el.hidden = true;
+      el.innerHTML = '<div class="info-pop" role="dialog" aria-modal="true" aria-labelledby="infoTitle" aria-describedby="infoBody"><h3 id="infoTitle"></h3><p id="infoBody"></p><button class="btn primary block" id="infoClose" type="button">Close</button></div>';
+      document.body.appendChild(el);
+      el.addEventListener('click', function (e) { if (e.target === el) closeInfo(); });
+      document.getElementById('infoClose').addEventListener('click', closeInfo);
+    }
+    return el;
+  }
+  function infoOpen() { var el = document.getElementById('infoScrim'); return !!el && !el.hidden; }
+  function openInfo(title, body, opener) {
+    var el = infoScrim();
+    document.getElementById('infoTitle').textContent = title;
+    document.getElementById('infoBody').textContent = body;
+    el.hidden = false; infoOpener = opener || null;
+    document.getElementById('infoClose').focus();
+  }
+  function closeInfo() {
+    var el = document.getElementById('infoScrim'); if (!el || el.hidden) return;
+    el.hidden = true; if (infoOpener) { infoOpener.focus(); } infoOpener = null;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.info-btn'); if (!b) return;
+    openInfo(b.getAttribute('data-info-title') || '', b.getAttribute('data-info') || '', b);
+  });
+
   /* ---------- permission gate ---------- */
   var PKEY = 'eynop.perm.';
   function permDone(id) { try { return localStorage.getItem(PKEY + id) === '1'; } catch (e) { return false; } }
@@ -1215,6 +1246,7 @@
     return false;
   }
   function handleBack() {
+    if (infoOpen()) { closeInfo(); return; }
     if (sheetOpen()) { closeSheet(); return; }
     if (current && toolBack()) return;
     if (editing) { setEditing(false); return; }
@@ -1236,7 +1268,7 @@
   document.addEventListener('keydown', function (e) {
     var tag = (e.target && e.target.tagName) || '';
     if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !current) { e.preventDefault(); q.focus(); }
-    if (e.key === 'Escape') { if (sheetOpen()) closeSheet(); }
+    if (e.key === 'Escape') { if (infoOpen()) closeInfo(); else if (sheetOpen()) closeSheet(); }
   });
 
   /* ---------- install, online note, service worker ---------- */

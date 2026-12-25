@@ -207,8 +207,7 @@
       </div>
       <h3 class="grp" id="g-notify">Notifications and alarms</h3>
       <div class="set" id="notifSet">
-        <span class="set-l">Notifications</span>
-        <p class="set-s">Choose what Eynop may notify you about. Reminders are created on your phone and are never sent through a server.</p>
+        <span class="set-l">Notifications<button class="info-btn" type="button" data-info-title="Notifications" data-info="Choose what Eynop may notify you about. Reminders are created on your phone and are never sent through a server." aria-label="More about notifications">i</button></span>
         <div class="mini-row"><label for="nAll">All notifications</label><input class="switch" type="checkbox" id="nAll"></div>
         <div id="nTypes">
           <div class="mini-row"><label for="nAlarm">Alarms</label><input class="switch" type="checkbox" id="nAlarm"></div>
@@ -221,8 +220,7 @@
         <div class="row-btns"><button class="btn" id="nTest" type="button">Send a test notification</button></div>
         <p class="hint" id="nMsg" role="status"></p>
         <div class="rel" id="relBox" hidden>
-          <span class="set-l">Make sure alarms ring</span>
-          <p class="set-s">Some phones stop apps in the background. These checks keep your alarms reliable.</p>
+          <span class="set-l">Make sure alarms ring<button class="info-btn" type="button" data-info-title="Make sure alarms ring" data-info="Some phones stop apps in the background. These checks keep your alarms reliable." aria-label="More about making sure alarms ring">i</button></span>
           <div class="rel-row"><span id="relNotif">Notifications</span><button class="btn" id="relNotifBtn" type="button" hidden>Allow</button></div>
           <div class="rel-row"><span id="relExact">Exact alarms</span><button class="btn" id="relExactBtn" type="button" hidden>Allow</button></div>
           <div class="rel-row"><span id="relPend">Scheduled reminders: checking…</span></div>
@@ -241,8 +239,7 @@
           <a class="btn primary" id="getAppBtn2" data-apk data-where="settings" href="https://github.com/Mithunsg08/eynop/releases/download/android-latest/Eynop.apk" download hidden>Download Android app</a>
           <button class="btn" id="checkUpdate" type="button" hidden>Check for updates</button>
         </div>
-        <span class="set-l" style="margin-top:14px">Your data</span>
-        <p class="set-s">Create a password-protected encrypted backup of your notes, to-dos, habits, expenses, alarms and settings. Restore it on a new install or phone. Your private data is also always encrypted on this device. Choose how it opens: with your own password (optionally your fingerprint or face, which can only be turned on with the password), or with no password, where the key stays on this device and it opens automatically. Keep your passwords safe: a backup cannot be opened without its password, and nobody, including Eynop, can recover a forgotten one. Not included: videos, music, recordings and Geo Camera photos (they are large, and Geo Camera photos are already in your Gallery), and your Spotify login.</p>
+        <span class="set-l" style="margin-top:14px">Your data<button class="info-btn" type="button" data-info-title="Your data" data-info="Create a password-protected encrypted backup of your notes, to-dos, habits, expenses, alarms and settings. Restore it on a new install or phone. Your private data is also always encrypted on this device. Choose how it opens: with your own password (optionally your fingerprint or face, which can only be turned on with the password), or with no password, where the key stays on this device and it opens automatically. Keep your passwords safe: a backup cannot be opened without its password, and nobody, including Eynop, can recover a forgotten one. Not included: videos, music, recordings and Geo Camera photos (they are large, and Geo Camera photos are already in your Gallery), and your Spotify login." aria-label="More about your data">i</button></span>
         <div class="row-btns">
           <button class="btn" id="backupBtn" type="button">Back up my data</button>
           <button class="btn" id="restoreBtn" type="button">Restore from backup</button>
@@ -254,8 +251,7 @@
       </div>
       <h3 class="grp" id="g-privacy">Privacy and data</h3>
       <div class="set" id="privSet">
-        <span class="set-l">Privacy &amp; data</span>
-        <p class="set-s">Your notes, trackers, photos and files stay on this device. Eynop has no accounts and no ads. A few tools use the internet only when you use them (maps, weather, streaming, downloads).</p>
+        <span class="set-l">Privacy &amp; data<button class="info-btn" type="button" data-info-title="Privacy &amp; data" data-info="Your notes, trackers, photos and files stay on this device. Eynop has no accounts and no ads. A few tools use the internet only when you use them (maps, weather, streaming, downloads)." aria-label="More about privacy and data">i</button></span>
         <div class="mini-row"><label for="optTrack">Share anonymous download counts <small>device type only, no name, no files. Off unless you turn it on.</small></label><input class="switch" type="checkbox" id="optTrack"></div>
         <div class="mini-row" id="autoUpdRow" hidden><label for="optAutoUpd">Check for app updates automatically <small>asks GitHub for the newest version number</small></label><input class="switch" type="checkbox" id="optAutoUpd"></div>
         <div class="row-btns">
@@ -272,8 +268,7 @@
         <p class="hint" id="inviteMsg" role="status"></p>
       </div>
       <div class="set">
-        <span class="set-l">Diagnostics</span>
-        <p class="set-s">If something breaks, Eynop keeps the last 30 error messages on this device only. They hold no text you typed. Copy them to send with a bug report, or clear them.</p>
+        <span class="set-l">Diagnostics<button class="info-btn" type="button" data-info-title="Diagnostics" data-info="If something breaks, Eynop keeps the last 30 error messages on this device only. They hold no text you typed. Copy them to send with a bug report, or clear them." aria-label="More about diagnostics">i</button></span>
         <div class="row-btns"><button class="btn" id="diagCopy" type="button">Copy error log</button><button class="btn" id="diagClear" type="button">Clear</button></div>
         <p class="hint" id="diagMsg" role="status"></p>
         <textarea id="diagBox" rows="6" readonly hidden aria-label="Error log" style="width:100%"></textarea>
