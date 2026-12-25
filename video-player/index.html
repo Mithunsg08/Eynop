@@ -720,8 +720,12 @@ window.addEventListener('message',e=>{
  else if(a==='previous')go(-1);
 });
 const skip=s=>{if(!isFinite(v.duration))return;v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+s));const e=$(s>0?'#fxR':'#fxL');e.classList.remove('go');void e.offsetWidth;e.classList.add('go')};
-v.onplay=v.onpause=()=>{$('#bP').textContent=v.paused?'▶':'⏸';nowUI();pl.classList.toggle('play',!v.paused);try{if(v.paused&&cur&&cur.src==='local'&&isFinite(v.currentTime))store.set('vp4t'+cur.hk,v.currentTime);const n=window.parent&&window.parent.HeyNative;if(n&&n.isNative){if(v.paused)n.updatePlayback(cur?.title||'Eynop','Video Player',false);else n.startPlayback(cur?.title||'Eynop','Video Player',true)}}catch(e){}};
-addEventListener('pagehide',()=>{try{if(cur&&cur.src==='local'&&isFinite(v.currentTime))store.set('vp4t'+cur.hk,v.currentTime)}catch(e){}});
+/* Resuming needs an actual <video> element with a real position to save, which local files and direct/HLS stream
+   links (kind 'video'/'hls') have - an 'embed' (YouTube/Twitch/Vimeo) plays in that site's own iframe, not this
+   element, so there is no position here to save or restore for it. */
+const canResume=c=>!!c&&(c.src==='local'||(c.src==='stream'&&c.kind!=='embed'));
+v.onplay=v.onpause=()=>{$('#bP').textContent=v.paused?'▶':'⏸';nowUI();pl.classList.toggle('play',!v.paused);try{if(v.paused&&canResume(cur)&&isFinite(v.currentTime))store.set('vp4t'+cur.hk,v.currentTime);const n=window.parent&&window.parent.HeyNative;if(n&&n.isNative){if(v.paused)n.updatePlayback(cur?.title||'Eynop','Video Player',false);else n.startPlayback(cur?.title||'Eynop','Video Player',true)}}catch(e){}};
+addEventListener('pagehide',()=>{try{if(canResume(cur)&&isFinite(v.currentTime))store.set('vp4t'+cur.hk,v.currentTime)}catch(e){}});
 v.onwaiting=()=>load(true);v.oncanplay=v.onplaying=()=>load(false);
 v.onerror=()=>{if(!cur||cur.kind==='hls')return;
   /* Many .mkv/.avi/.mov/.ts files play fine once the browser is told a different container type, so try that before giving up. */
@@ -729,9 +733,9 @@ v.onerror=()=>{if(!cur||cur.kind==='hls')return;
   fail('This phone can’t decode this video format ('+((curF&&curF.name&&curF.name.split('.').pop())||'unknown')+'). MP4 (H.264), WebM, MKV, MOV and 3GP usually work; some AVI, WMV and FLV files need another app.'+(curF&&window.HeyNative&&HeyNative.shareBlob?' Tap “Open in another app” to play it elsewhere.':''));
   const b=$('#errO');if(b)b.classList.toggle('hide',!(curF&&window.HeyNative&&HeyNative.shareBlob))};
 $('#errO')&&($('#errO').onclick=()=>{try{HeyNative.shareBlob(curF,curF.name,'Open video')}catch{}});
-v.onloadedmetadata=()=>{if(S.res&&cur&&cur.src==='local'&&isFinite(v.duration)){const p=store.get('vp4t'+cur.hk,0);if(p>5&&p<v.duration-8){v.currentTime=p;toast('Resumed at '+fmt(p))}}};
+v.onloadedmetadata=()=>{if(S.res&&canResume(cur)&&isFinite(v.duration)){const p=store.get('vp4t'+cur.hk,0);if(p>5&&p<v.duration-8){v.currentTime=p;toast('Resumed at '+fmt(p))}}};
 let lastSv=0;
-v.ontimeupdate=()=>{const d=v.duration;$('#tm').textContent=isFinite(d)?fmt(v.currentTime)+' / '+fmt(d):'● LIVE';if(isFinite(d)&&d>0){const p=v.currentTime/d*100;$('#seek').value=p*10;$('#seek').style.setProperty('--p',p+'%');if(cur&&cur.src==='local'&&Date.now()-lastSv>3000){lastSv=Date.now();store.set('vp4t'+cur.hk,v.currentTime)}}};
+v.ontimeupdate=()=>{const d=v.duration;$('#tm').textContent=isFinite(d)?fmt(v.currentTime)+' / '+fmt(d):'● LIVE';if(isFinite(d)&&d>0){const p=v.currentTime/d*100;$('#seek').value=p*10;$('#seek').style.setProperty('--p',p+'%');if(canResume(cur)&&Date.now()-lastSv>3000){lastSv=Date.now();store.set('vp4t'+cur.hk,v.currentTime)}}};
 const adv=()=>{if(S.auto&&qi<queue.length-1){autoAdv=true;go(1)}};
 v.onended=()=>{if(cur)store.set('vp4t'+cur.hk,0);adv()};
 /* Up next for embedded streams: ask YouTube and Vimeo to report when the video finishes, then move on like a local file does */
