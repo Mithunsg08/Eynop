@@ -6,7 +6,7 @@
    - Fonts and libraries are shipped with the app. Nothing is fetched from Google or a CDN.
    - Everything else (speed tests, streams, APIs, range requests) goes straight to the network.
    Bump VERSION whenever the app shell or any tool implementation changes. */
-const VERSION = 'eynop-app-v137';
+const VERSION = 'eynop-app-v138';
 const NETWORK_TIMEOUT_MS = 3000;
 
 const TOOLS = [
@@ -204,24 +204,49 @@ self.addEventListener('install', event => {
   );
 });
 
-/* Background phase: save every tool page, font and library. Skipped when the person asked their browser to save data. */
+/* Background phase: save every tool page, font and library. Skipped when the person asked their browser to save data.
+   Fonts and vendor libraries (LIBS, ASSETS) keep a version number in their own filename, so if one is unchanged since
+   the last release its URL is unchanged too, and it is copied straight from the previous cache instead of being
+   re-fetched or re-validated over the network. Tool pages are never reused this way: they are exactly what a version
+   bump is about, so they are always fetched fresh. This is what keeps an ordinary update from re-pulling the ~120
+   font/library files that almost every release leaves untouched. The previous cache is deleted once this finishes. */
 async function precacheTools() {
   const cache = await caches.open(VERSION);
-  const jobs = TOOL_PAGES.concat(LIBS, ASSETS);
+  const priorKeys = (await caches.keys()).filter(k => k.startsWith('eynop-app-') && k !== VERSION);
+  const priorCaches = await Promise.all(priorKeys.map(k => caches.open(k)));
+  async function fromPrior(url) {
+    for (const pc of priorCaches) { try { const hit = await pc.match(url); if (hit) return hit; } catch (e) { /* ignore */ } }
+    return null;
+  }
+  const jobs = TOOL_PAGES.map(u => [u, false]).concat(LIBS.map(u => [u, true]), ASSETS.map(u => [u, true]));
   let i = 0;
   async function worker() {
     while (i < jobs.length) {
-      const url = jobs[i++];
-      try { if (!(await cache.match(url))) await cache.add(url); } catch (e) { /* offline or missing: try again next time */ }
+      const [url, reusable] = jobs[i++];
+      try {
+        if (await cache.match(url)) continue;
+        const reused = reusable ? await fromPrior(url) : null;
+        if (reused) await cache.put(url, reused.clone());
+        else await cache.add(url);
+      } catch (e) { /* offline or missing: try again next time */ }
     }
   }
   await Promise.all([worker(), worker(), worker()]);   // three at a time keeps the phone responsive
+  await Promise.all(priorKeys.map(k => caches.delete(k)));
 }
 
 self.addEventListener('activate', event => {
+  /* The previous cache is kept a little longer than usual (deleted at the end of precacheTools() above, or the
+     next time precacheTools() runs if the app closes before that finishes) so its unchanged fonts and libraries
+     can be copied forward instead of re-fetched. Anything older than that is cleared immediately as before. */
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith('eynop-app-') && k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => {
+        const own = keys.filter(k => k.startsWith('eynop-app-') && k !== VERSION);
+        const num = k => parseInt((k.match(/-v(\d+)$/) || [])[1] || '0', 10);
+        const keep = own.length ? own.reduce((a, b) => (num(b) > num(a) ? b : a)) : null;
+        return Promise.all(own.filter(k => k !== keep).map(k => caches.delete(k)));
+      })
       .then(() => self.clients.claim())
   );
 });

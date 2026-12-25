@@ -52,9 +52,13 @@
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
 
   var STORED0 = get('eynop.prefs.v2', {});
-  var PREFS = Object.assign({ theme: 'auto', font: 'inter', look: 'premium', layout: 'grid', density: 'spacious', scale: 'default', desc: true, text: false, resume: true }, get('eynop.prefs.v2', {}));
+  var PREFS = Object.assign({ theme: 'auto', font: 'inter', look: 'premium', layout: 'grid', density: 'comfortable', scale: 'default', desc: false, text: false, resume: true }, get('eynop.prefs.v2', {}));
   /* people who never chose a tile size were on 'comfortable', which felt tight: they move to the roomier 'spacious' once; anyone can switch back in Settings */
   if (!PREFS.densityV2) { if (PREFS.density === 'comfortable') PREFS.density = 'spacious'; PREFS.densityV2 = true; }
+  /* spacious tiles with a description line under every tool read as a marketing page, not an app, with this many tools on one screen.
+     Move back to the tighter 'comfortable' size by default, once; anyone who already turned descriptions on or off keeps that choice,
+     and anyone can switch either setting back in Settings. */
+  if (!PREFS.densityV3) { if (PREFS.density === 'spacious') PREFS.density = 'comfortable'; if (STORED0.desc === undefined) PREFS.desc = false; PREFS.densityV3 = true; }
   var SCALES = { 'default': 1, large: 1.12, larger: 1.25 };
   /* new default look: Sand with Lora. People who were still on the old defaults (system theme, Geist) move over once; anyone can change it in Settings */
   if (!PREFS.designSandV1 && !(STORED0.theme === undefined && STORED0.font === undefined)) { if (PREFS.theme === 'auto') PREFS.theme = 'sand'; if (PREFS.font === 'geist') PREFS.font = 'lora'; PREFS.designSandV1 = 1; PREFS.themeAutoV1 = 1; put('eynop.prefs.v2', PREFS); }
