@@ -98,6 +98,7 @@ footer{background:var(--panel);color:var(--muted);font-size:.8rem;border-top:1px
 /* ===== flow (drawn path) ===== */
 .ap-flow{height:420svh}
 .ap-flow .pin{display:flex;flex-direction:column;justify-content:center;padding:calc(48px + 2svh) 0 3svh}
+.ap-flow .eyebrow{text-align:center;margin:0 auto 10px;width:100%}
 .ap-flow h2{font-size:clamp(2.2rem,6.4vw,5rem);font-weight:700;letter-spacing:-.045em;line-height:1.02;text-align:center;margin:0 auto;max-width:16ch}
 .ap-flow .sub{text-align:center;color:var(--muted);font-size:clamp(1.05rem,2vw,1.5rem);margin:14px auto 0;max-width:40ch;line-height:1.3}
 .ap-flow svg{width:min(1100px,96vw);height:auto;margin:3svh auto 0;display:block;overflow:visible}
