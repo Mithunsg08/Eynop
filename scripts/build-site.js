@@ -280,7 +280,7 @@ function home() {
 <section class="ap-stats dk"><div class="wrap"><div data-reveal><b data-count="${N}">${N}</b><span>tools in one app</span></div><div data-reveal style="--i:1"><b>0</b><span>accounts or ads</span></div><div data-reveal style="--i:2"><b data-count="${offlineN}">${offlineN}</b><span>tools that work fully offline</span></div><div data-reveal style="--i:3"><b class="sm">AES-256</b><span>encryption for private data in the app</span></div></div></section>
 
 <section class="stage ap-flow dk" id="flow-stage" data-steps="${esc(JSON.stringify(FLOW))}" aria-labelledby="flow-h">
-<div class="pin"><h2 id="flow-h">Pass it on.<br>Don’t pick it again.</h2><p class="sub">Eynop Flow hands your file from one tool to the next, right on your device.</p>
+<div class="pin"><p class="eyebrow">Eynop Flow</p><h2 id="flow-h">Pass it on.<br>Don’t pick it again.</h2><p class="sub">Eynop Flow hands your file from one tool to the next, right on your device.</p>
 <svg viewBox="0 0 1200 330" role="img" aria-label="Eynop Flow: scan, compress, change format, make a PDF, save once.">
 <path d="M100 165 C 225 20 225 310 350 165 S 475 20 600 165 S 725 310 850 165 S 975 20 1100 165" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
 <path class="leg" pathLength="1" d="M100 165 C 225 20 225 310 350 165 S 475 20 600 165 S 725 310 850 165 S 975 20 1100 165" fill="none" stroke="#2997ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>
