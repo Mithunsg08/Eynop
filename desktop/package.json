@@ -1,6 +1,6 @@
 {
   "name": "eynop-desktop",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "description": "Eynop for Windows, Linux and macOS: every Eynop tool in one app. Everything runs on your computer.",
   "author": "Eynop <info@eynop.com>",
@@ -31,6 +31,23 @@
       "buildResources": "build"
     },
     "artifactName": "Eynop-${version}-${os}-${arch}.${ext}",
+
+    "appx": {
+      "applicationId": "Eynop",
+      "identityName": "Mithungs.Eynop",
+      "publisher": "CN=6E4E3B28-1798-4F2D-8F83-4C3A610E0885",
+      "publisherDisplayName": "Mithungs",
+      "displayName": "Eynop",
+      "languages": [
+        "en-US"
+      ],
+      "minVersion": "10.0.19041.0",
+      "maxVersionTested": "10.0.26100.0",
+      "capabilities": [
+        "runFullTrust"
+      ]
+    },
+
     "win": {
       "target": [
         {
@@ -44,16 +61,24 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "appx",
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "build/icon.png"
     },
+
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "perMachine": false,
       "artifactName": "Eynop-Setup-${version}-win-${arch}.exe"
     },
+
     "linux": {
       "target": [
         "AppImage",
@@ -64,6 +89,7 @@
       "maintainer": "Eynop <info@eynop.com>",
       "executableName": "eynop"
     },
+
     "mac": {
       "target": [
         {
@@ -85,7 +111,9 @@
       "icon": "build/icon.png",
       "identity": null
     },
+
     "asar": true,
+
     "portable": {
       "artifactName": "Eynop-Portable-${version}-win-${arch}.exe"
     }
