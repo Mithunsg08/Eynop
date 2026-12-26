@@ -5,6 +5,8 @@ Format: newest first. Each release lists what changed for users. Build number = 
 **Every bullet under the newest section is shown to people as "What's new"** in the app's update banner, the update notification and the GitHub release notes. Write each one in plain words about what changes for them, one short line each (the first six are shown).
 
 ## Unreleased (Android app)
+
+- Web app: the "Can't open your data" screen (shown when the no-password device key can't be read, which can happen in a browser tab) now also offers "Restore from a backup" alongside "Try again" and "Erase data and start fresh". Also added a warning when choosing "Use no password" in a browser tab specifically, since that mode's key lives in storage the browser can clear, unlike the Android app or a password.
 - Settings: the longer explanations under "Your data", "Privacy & data" and "Diagnostics" are now behind a small "i" you tap, instead of sitting on screen as a paragraph. Fixed a related bug where several Settings buttons ("Check for updates", "Back up my data" and others) had no visible boundary and could look like plain text.
 - The home screen now opens with a tighter tile size and descriptions hidden by default, so it reads more like an app and less like a web page with this many tools on one screen. Both can be switched back in Settings > Look and layout.
 - App updates now reuse unchanged fonts and tool libraries from the previous version instead of re-fetching them, so a routine update only has to download what actually changed.

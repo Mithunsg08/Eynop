@@ -261,10 +261,38 @@
     var el = d.createElement('div'); el.id = 'hs-lock'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     var setup = mode === 'setup', broken = mode === 'devicefail';
     if (broken) {
-      el.innerHTML = '<style>' + CSS + '</style><div id="hs-card"><div id="hs-ico">⚠️</div><h2>Can\u2019t open your data</h2><p>Eynop could not get this device\u2019s encryption key. Try again. If the phone was reset or the key was lost, the data cannot be opened.</p><div id="hs-err" role="alert"></div><button id="hs-go" type="button">Try again</button><button id="hs-forgot" type="button">Erase data and start fresh</button></div>';
+      el.innerHTML = '<style>' + CSS + '</style><div id="hs-card"><div id="hs-ico">⚠️</div><h2>Can\u2019t open your data</h2><p>Eynop could not get this device\u2019s encryption key. This can happen in a browser tab if it clears site storage between visits; the Android app and a password are not affected. Try again below, or restore a backup if you made one.</p><div id="hs-err" role="alert"></div><button id="hs-go" type="button">Try again</button>' +
+        (root.__heyRestoreFresh ? '<button id="hs-restore" type="button" style="display:block;width:100%;margin:12px 0 0;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#e7e3ff;font-size:14px;font-weight:600">Restore from a backup</button><input id="hs-rfile" type="file" accept="application/json,.json,.htbackup,application/octet-stream" hidden>' : '') +
+        '<button id="hs-forgot" type="button">Erase data and start fresh</button></div>';
       d.body.appendChild(el);
       el.querySelector('#hs-go').onclick = function () { say(''); HS.unlockDevice().then(function () { el.remove(); done(); }, function (e) { say(e && e.message || 'Still not working'); }); };
       function say(m) { el.querySelector('#hs-err').textContent = m || ''; }
+      var rb = el.querySelector('#hs-restore'), rf = el.querySelector('#hs-rfile');
+      if (rb && rf) {
+        rb.onclick = function () { say(''); rf.click(); };
+        rf.onchange = function () {
+          var f = rf.files && rf.files[0]; rf.value = ''; if (!f) return;
+          if (f.size > 32 * 1024 * 1024) return say('That file is too large to be a Eynop backup');
+          var fr = new root.FileReader();
+          fr.onerror = function () { say('Could not read that file'); };
+          fr.onload = function () {
+            var text = String(fr.result), bp = root.prompt('Enter the password of this backup.'); if (bp === null) return;
+            rb.disabled = true; say('Checking the backup…');
+            root.HeyBackup.open(text, bp).then(function () {
+              var np2 = bp;
+              if (bp.length < MIN_PW) { np2 = root.prompt('Choose a new password for this device (at least ' + MIN_PW + ' characters).'); if (np2 === null) throw new Error('Cancelled'); }
+              return HS.reset().then(function () { return HS.setup(np2); });
+            }).then(function () { say('Restoring…'); return root.__heyRestoreFresh(text, bp); })
+              .then(function () { el.remove(); done(); root.setTimeout(function () { root.location.reload(); }, 50); },
+                function (e) {
+                  var m = e && e.message || 'Restore failed';
+                  if (HS.isUnlocked()) { el.remove(); done(); root.alert('The password is set, but the backup could not be restored: ' + m + '\nYou can try again from Settings > Restore from backup.'); return; }
+                  rb.disabled = false; say(m);
+                });
+          };
+          fr.readAsText(f);
+        };
+      }
       el.querySelector('#hs-forgot').onclick = function () {
         if (!root.confirm('This permanently deletes your encrypted data on this device. Erase it?')) return;
         HS.reset().then(function () { el.remove(); unlockP = null; HS.ensureUnlocked().then(done); });
@@ -297,6 +325,7 @@
     if (np) np.onclick = function () {
       say('');
       if (!root.confirm('Continue without a password?\n\nYour data is still encrypted, but the key is kept on this phone and opens automatically. Anyone who can use your unlocked phone can see it. You can add a password later in Settings.')) return;
+      if (!nativeBackend.available() && !root.confirm('One more thing: in a browser tab (not the Android app), this device key is kept in the browser\u2019s own storage. Some browsers can clear that between visits, which would lock this data for good.\n\nA password does not have this risk. Continue without one anyway?')) return;
       np.disabled = true;
       HS.setupDevice().then(function () { pw.value = ''; if (pw2) pw2.value = ''; el.remove(); done(); }, function (e) { np.disabled = false; say(e && e.message || 'Could not turn on encryption'); });
     };
