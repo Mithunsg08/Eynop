@@ -274,6 +274,15 @@ function home() {
 </div></section>
 <noscript><section class="dk" style="padding:40px 0"><div class="wrap"><p class="lead" style="margin:auto;text-align:center">${N} private tools in one app: ${STEPS.map((s) => `<a href="tools/${s.id}/">${esc(s.n)}</a>`).join(', ')} and more.</p></div></section></noscript>
 
+<section id="why-direct" class="alt" aria-labelledby="why-direct-h" hidden><div class="wrap" style="max-width:760px"><div class="sh" style="margin-bottom:28px"><h2 id="why-direct-h">Get the full Eynop, straight from us.</h2><p>Eynop isn&rsquo;t on the Play Store. A Play Store version would have these limits:</p></div>
+<div class="cols" style="grid-template-columns:1fr">
+<div class="card"><h3>&#128193; Storage scan</h3><p>Play restricts &ldquo;All files access&rdquo;, so Storage Analyzer may not be able to scan your whole phone.</p></div>
+<div class="card"><h3>&#127916; Your videos</h3><p>Finding every video on your phone automatically needs Google&rsquo;s special approval. Without it, you pick videos yourself.</p></div>
+<div class="card"><h3>&#128276; Updates from us</h3><p>A Play version can&rsquo;t use Eynop&rsquo;s own update alerts. New versions would wait for Play&rsquo;s review.</p></div>
+</div>
+<p style="text-align:center;margin-top:28px"><a class="btn pri" data-apk data-where="why-direct" href="${APK}" download>Download Eynop for Android</a></p>
+<p class="fine" style="text-align:center">Free &middot; ${APK_MB} MB. Android may warn you about apps from outside the Play Store. <a href="#get-app">See how to install</a>.</p></div></section>
+<script>(function(){var s=document.getElementById('why-direct');if(s&&/Android/i.test(navigator.userAgent||'')&&!window.Capacitor)s.hidden=false})()</script>
 <section id="watch" class="dk" aria-labelledby="watch-h"><div class="wrap"><div class="sh" data-reveal><h2 id="watch-h">See Eynop in 45 seconds.</h2><p>Real screens from the app. Starts muted: tap for sound.</p></div>
 <div data-reveal>${vidBox({ file: 'eynop-first-marketing.mp4', small: 'eynop-first-marketing-720.mp4', poster: 'eynop-first-marketing-poster.jpg', label: 'Eynop in 45 seconds: one app with 49 private tools', caption: '45 seconds · captions on screen · music by Eynop' })}</div></div></section>
 
