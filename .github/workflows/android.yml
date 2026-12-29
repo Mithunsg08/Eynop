@@ -34,6 +34,8 @@ jobs:
       EXPECTED_SIGNER_SHA256: 321beac46b1dbb353c1bd6cae9f6960301dd636d1141eed9a049cbfd6ff6f9e7
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Read the version (version.json is the single source)
         id: ver
         run: echo "version=$(node -p "require('./version.json').version")" >> "$GITHUB_OUTPUT"
@@ -44,6 +46,19 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+
+      # Third-party packages are installed BEFORE the signing key is written to disk, and without install scripts.
+      - name: Install Capacitor
+        working-directory: native
+        run: npm install --ignore-scripts
+
+      - name: Copy the website into the app
+        working-directory: native
+        run: node scripts/prepare-web.js
+
+      - name: Create the Android project
+        working-directory: native
+        run: npx cap add android
 
       # The release signing key lives ONLY in GitHub Secrets (ANDROID_KEYSTORE_BASE64 and
       # ANDROID_KEYSTORE_PASSWORD). Secrets are encrypted and never visible in this public
@@ -96,18 +111,6 @@ jobs:
           echo "HEY_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
           echo "Verified Eynop signing certificate: $FINGERPRINT"
 
-      - name: Install Capacitor
-        working-directory: native
-        run: npm install
-
-      - name: Copy the website into the app
-        working-directory: native
-        run: node scripts/prepare-web.js
-
-      - name: Create the Android project
-        working-directory: native
-        run: npx cap add android
-
       - name: Add media access, notifications, alarm tones, version and signing
         working-directory: native
         run: node scripts/patch-android.js
@@ -121,6 +124,10 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
+
+      - name: Remove the signing key from the runner
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/eynop-signing"
 
       - name: Verify package, version and APK signature
         id: apk
