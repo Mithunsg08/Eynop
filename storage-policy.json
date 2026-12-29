@@ -591,6 +591,14 @@
    "why": "Website theme and font choice, read before paint to avoid a flash; separate from the app; no personal content, intentionally unencrypted."
   },
   {
+   "pattern": "redline2",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "redline-horizon",
+   "kind": "web",
+   "why": "Racing game progress, upgrades and sound settings; no personal content, intentionally unencrypted."
+  },
+  {
    "pattern": "eynop.site.theme.v1",
    "class": "preferences",
    "encrypted": false,
