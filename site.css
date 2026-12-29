@@ -213,3 +213,6 @@ h1 .wd{display:inline-block;opacity:0;transform:translate3d(0,.45em,0);filter:bl
 @media(prefers-reduced-motion:reduce){.vid__mu{animation:none}.fstep,.fa{transition:none}}
 
 .vid__stage{position:relative}
+/* small phones: keep the whole top bar, including the menu button, on screen */
+@media(max-width:430px){header.top .bar{gap:6px;padding:0 12px}header.top nav.m:not(.open) a:not(.btn){padding:6px 6px}header.top nav.m a.btn{margin-left:2px;padding:4px 10px}}
+@media(max-width:359px){header.top nav.m:not(.open) a:not(.btn){display:none}}

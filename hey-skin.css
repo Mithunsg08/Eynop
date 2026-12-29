@@ -153,6 +153,9 @@ html:not([data-hey-skin="off"]) :is(.grad,.gtext,.gradient-text,h1 em,h1 span,h2
 html[data-hey-tool]:not([data-hey-skin="off"]) :is(.seg,.segment) .pill{background:var(--hs-accent)!important;background-image:none!important;box-shadow:none!important}
 html[data-hey-tool]:not([data-hey-skin="off"]) :is(.seg,.segment) button{min-height:40px}
 html[data-hey-tool]:not([data-hey-skin="off"]) .logo{background:var(--hs-accent)!important;background-image:none!important;color:var(--hs-accent-ink)!important;box-shadow:none!important}
+html[data-hey-tool]:not([data-hey-skin="off"]) .logo:has(>i){background:transparent!important;color:var(--hs-ink)!important}
+html[data-hey-tool]:not([data-hey-skin="off"]) svg.logo{background:transparent!important}
+html[data-hey-tool]:not([data-hey-skin="off"]) .logo>i{background-color:var(--hs-accent);color:var(--hs-accent-ink)}
 
 /* calculator */
 html[data-hey-tool="calculator"]{--soft:var(--hs-muted)!important}
@@ -197,6 +200,7 @@ html[data-hey-tool="background-removal"] h1 u{background:none!important}
 html[data-hey-tool="barcode-generate"] header{background:transparent!important;color:var(--hs-ink)!important;border-bottom:1px solid var(--hs-line)}
 html[data-hey-tool="barcode-generate"] header :is(a,span,p,h1,strong){color:var(--hs-ink)!important}
 html[data-hey-tool="barcode-generate"] .hero{padding-bottom:40px}
+html[data-hey-tool="barcode-generate"] .tool{margin-top:0;padding-top:20px}
 html[data-hey-tool="barcode-generate"] :is(.hero,.hero p,.hero h1){color:var(--hs-ink)!important}
 html[data-hey-tool="barcode-generate"] .hero p{color:var(--hs-muted)!important}
 

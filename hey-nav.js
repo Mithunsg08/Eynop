@@ -36,6 +36,8 @@
       '#hey-nav a.hn-home{font-weight:800;letter-spacing:-.01em;padding-left:6px}#hey-nav a.hn-home b{color:#0066cc;font-weight:800}' +
       '#hey-nav a.hn-app{background:#0066cc;color:#fff;margin-left:auto}#hey-nav a.hn-app:hover{background:#0a58b0}' +
       '@media (prefers-color-scheme:dark){#hey-nav{background:#111113;color:#f5f5f7;border-color:#2c2c2e}#hey-nav a:hover{background:#232326}#hey-nav a.hn-home b{color:#6cb2ff}#hey-nav a.hn-app{background:#0a84ff;color:#000}#hey-nav a.hn-app:hover{background:#4aa3ff}}' +
+      '#hey-nav{align-self:stretch;justify-self:stretch}' +
+      '@media (min-width:700px){#hey-nav{flex-wrap:nowrap!important;padding-left:max(10px,calc((100% - 1120px)/2 + 14px))!important;padding-right:max(10px,calc((100% - 1120px)/2 + 20px))!important;gap:6px!important}#hey-nav a{padding:0 12px!important;margin:0!important}#hey-nav a.hn-app{margin-left:auto!important}#hey-nav a.hn-home{padding-left:6px!important}}' +
       '@media print{#hey-nav{display:none}}';
     document.head.appendChild(css);
     var n = document.createElement('nav'); n.id = 'hey-nav'; n.setAttribute('aria-label', 'Eynop site');
@@ -47,6 +49,8 @@
       a.href = x[1] === '#tools' ? base + '#tools' : base + x[1]; a.innerHTML = x[2]; if (x[3]) a.setAttribute('aria-label', x[3]); n.appendChild(a);
     });
     document.body.insertBefore(n, document.body.firstChild);
+    var bs = getComputedStyle(document.body), pt = parseFloat(bs.paddingTop) || 0, pl = parseFloat(bs.paddingLeft) || 0, pr = parseFloat(bs.paddingRight) || 0;
+    if (pt || pl || pr) n.style.margin = -pt + 'px ' + -pr + 'px ' + (pt ? '12px ' : '0 ') + -pl + 'px';
   }
   function go() { build(); setTimeout(function () { var n = document.getElementById('hey-nav'); if (n && topIsPinned()) n.remove(); }, 900); }
   if (document.readyState === 'complete') go(); else addEventListener('load', go);
