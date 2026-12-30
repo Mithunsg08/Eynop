@@ -29,7 +29,7 @@ const ext = ALL.filter((t) => t.external);
 const guard = ALL.find((t) => t.appOnly);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const WIDGET_FIGS = [["tools", "Quick Tools widget with eight tool tiles", 1120, 600, "Quick Tools"], ["clock", "Eynop clock widget with the time, date and four shortcuts", 1120, 600, "Clock"], ["note", "Quick Note widget: a Write a note bar with Scan and Alarm buttons", 1120, 600, "Quick Note"], ["daily", "Daily widget with Water, Habits and Breathe", 1120, 600, "Daily"], ["torch", "Flashlight widget, off", 1120, 600, "Flashlight"], ["alarm", "Next Alarm widget showing 6:30 AM", 1120, 600, "Next Alarm"]];
-const widgetFigs = WIDGET_FIGS.map(([id, alt, w, h, cap]) => `<figure style="margin:0;text-align:center" data-reveal><picture><source media="(prefers-color-scheme: dark)" srcset="screenshots/widgets/${id}-dark.webp"><img src="screenshots/widgets/${id}-light.webp" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:22px"></picture><figcaption class="fine" style="margin-top:8px">${cap}</figcaption></figure>`).join('');
+const widgetFigs = (up = '') => WIDGET_FIGS.map(([id, alt, w, h, cap]) => `<figure style="margin:0;text-align:center" data-reveal><picture><source media="(prefers-color-scheme: dark)" srcset="${up}screenshots/widgets/${id}-dark.webp"><img src="${up}screenshots/widgets/${id}-light.webp" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:22px"></picture><figcaption class="fine" style="margin-top:8px">${cap}</figcaption></figure>`).join('');
 const NET = { offline: ['Works offline', 'ok'], partial: ['Partly online', 'mid'], online: ['Needs internet', 'net'] };
 const missing = local.filter((t) => !FD[t.id] || !fs.existsSync(path.join(root, 'screenshots', t.id + '.webp')));
 if (missing.length) { console.error('Missing features/screenshot for: ' + missing.map((t) => t.id).join(', ')); process.exit(1); }
@@ -242,10 +242,50 @@ const FAQ = [
 ];
 
 /* ---------------- homepage ---------------- */
+/* Eynop Flow demo steps and the combined (cross-tool) feature sections: Eynop Flow, Flow Studio, Widgets,
+   Alarm Reminders. Shared by the homepage and the features page, which only shows combined features
+   (not each single tool's own feature list, which lives on that tool's own page). */
+const FLOW = [['Scan', 'Scan a page with the Document Scanner.', '📄'], ['Compress', 'Tap Next step. The Image Compressor opens with your page already loaded.', '🗜️'], ['Convert', 'Resize or change the format. No picking the file again.', '🖼️'], ['Make a PDF', 'Image to PDF takes the result.', '📑'], ['Save once', 'Download when you are happy. Nothing was uploaded.', '⬇️']];
+function flowSections(up) {
+  return `
+<section class="stage ap-flow dk" id="flow-stage" data-steps="${esc(JSON.stringify(FLOW))}" aria-labelledby="flow-h">
+<div class="pin"><p class="eyebrow">Eynop Flow</p><h2 id="flow-h">Pass it on.<br>Don’t pick it again.</h2><p class="sub">Eynop Flow hands your file from one tool to the next, right on your device.</p>
+<svg viewBox="0 0 1200 330" role="img" aria-label="Eynop Flow: scan, compress, change format, make a PDF, save once.">
+<path d="M100 165 C 225 20 225 310 350 165 S 475 20 600 165 S 725 310 850 165 S 975 20 1100 165" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+<path class="leg" pathLength="1" d="M100 165 C 225 20 225 310 350 165 S 475 20 600 165 S 725 310 850 165 S 975 20 1100 165" fill="none" stroke="#2997ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)"><circle r="40" fill="#1d1d1f" stroke="#424245" stroke-width="2"/><text class="ic" y="11" style="font-size:32px">${f[2]}</text><text y="82">${esc(f[0])}</text></g>`).join('')}
+<g class="rider" opacity="0"><circle r="16" fill="#2997ff" opacity=".3"/><circle r="6" fill="#fff"/></g></svg>
+<div class="step" aria-live="polite"><b></b><p></p></div><span class="cnt" aria-hidden="true">01 / 05</span></div></section>
+
+<section id="flow-studio"><div class="wrap"><div class="sh" data-reveal><h2>Flow Studio.</h2><p>A different, separate feature from Eynop Flow above: pick or build a multi-step flow, with a progress bar that guides you tool by tool.</p></div>
+<div data-reveal style="margin-bottom:28px">${vidBox({ up, file: 'eynop-flow-how-it-works.mp4', poster: 'eynop-flow-how-it-works-poster.jpg', label: 'How Flow Studio works: pick a ready-made flow, see the steps, run it tool by tool, or build your own', caption: 'How Flow Studio works · 42 seconds' })}</div>
+<div class="ap-bento">
+<div class="a dk-t" data-reveal><div><span class="k">Ready-made</span><h3>${FLOWDATA.EYNOP_FLOWS.length} flows to start with.</h3><p>Daily Planning, Study Mode, Meeting Flow, Bill Splitting, Privacy Check-up, Travel Preparation, Scan to PDF and more. A bar over each tool says what to do, then takes you to the next.</p></div></div>
+<div class="b" data-reveal style="--i:1"><div><span class="k">Build your own</span><h3>Pick, reorder, save.</h3></div><p style="margin:0">Add tools, move them around, write a note for each step and rename the flow.</p></div>
+<div class="c" data-reveal><div><span class="k">Share</span><h3>As a link or a code.</h3><p>Send a flow to a friend. They read it first and add it only if they want it.</p></div></div>
+<div class="d" data-reveal style="--i:1"><div><span class="k">Private</span><h3>Saved on your device.</h3><p>No account, no upload. A flow opens each tool in order; text carries between some tools, and reminders are optional. It never runs in the background. <a href="${up}eynop-flow/">See every flow</a></p></div></div>
+</div></div></section>`;
+}
+function widgetsAlarmSections(up) {
+  return `
+<section id="widgets"><div class="wrap"><div class="sh" data-reveal><h2>Eynop Widgets.</h2><p>Your tools on the home screen, one tap away.</p></div>
+<div class="ap-bento">
+<div class="a dk-t" data-reveal><div><span class="k">Quick Tools</span><h3>Your tools, your choice.</h3><p>Choose the tools each widget shows from 18, such as Scan, Notes, Alarm, Light, Focus, Water, Habits, Video, Music and Calc. Tap a tile and the tool opens straight away.</p></div></div>
+<div class="b" data-reveal style="--i:1"><div><span class="k">Six widgets</span><h3>Make them yours.</h3></div><span class="big">7</span><p style="margin:0">colours: Classic, Ocean, Orchid, Berry, Sunset, Forest and Graphite.</p></div>
+<div class="c" data-reveal><div><span class="k">Flashlight and Next Alarm</span><h3>Act without opening the app.</h3><p>Turn the torch on or off with one tap, and see your next alarm at a glance.</p></div></div>
+<div class="d" data-reveal style="--i:1"><div><span class="k">Private</span><h3>No data, no network.</h3><p>Widgets show only a clock, tool shortcuts and your next alarm time. Classic follows your phone’s light or dark mode, or pick Light, Dark or a colour.</p></div></div>
+</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:28px">${widgetFigs(up)}</div><p class="fine" style="text-align:center;margin-top:18px">Android app only. Choose colour and tools when you add a widget. Previews show the widget design. Touch and hold your home screen, choose Widgets, then Eynop.</p></div></section>
+<section id="alarm-reminders"><div class="wrap"><div class="sh" data-reveal><h2>Eynop Alarm Reminders.</h2><p>One reminder system across your habits, water, breathing, to-dos and spending.</p></div>
+<div class="ap-bento">
+<div class="a dk-t" data-reveal><div><span class="k">Rings like an alarm</span><h3>A nudge you can’t miss.</h3><p>Set a reminder inside the tool you are using. Keep it as a quiet notification, or let it ring like an alarm with Snooze and Stop.</p></div><a class="btn pri" href="${up}eynop-alarm-reminders/">See how it compares</a></div>
+<div class="b" data-reveal style="--i:1"><div><span class="k">Built in</span><h3>Inside the tools.</h3></div><span class="big">6</span><p style="margin:0">tools share the same reminders.</p></div>
+<div class="c" data-reveal><div><span class="k">Every few minutes or hours</span><h3>Made for water and breaks.</h3><p>Repeat every 5, 10, 20 or 30 minutes, every hour, every day, or your own interval.</p></div></div>
+<div class="d" data-reveal style="--i:1"><div><span class="k">Compared</span><h3>Keep and To Do?</h3><p>See what Google Keep and Microsoft To Do offer, side by side. <a href="${up}eynop-alarm-reminders/">Compare</a></p></div></div>
+</div></div></section>`;
+}
 function home() {
   const offlineN = local.filter((t) => t.net === 'offline').length;
   const STEPS = [['video-player', 'Watch.', 'Every video on your phone, plus live TV.'], ['music-player', 'Listen.', 'A 3D player for the music on your phone.'], ['recorder', 'Record.', 'Voice, video or screen, saved on your device.'], ['document-scanner', 'Scan.', 'Pages straightened and saved as a PDF.'], ['notes-to-do-list', 'Write.', 'Pinned notes and daily tasks with reminders.'], ['focus-timer', 'Focus.', 'Work and break sessions with a chime.'], ['spin-wheel', 'Decide.', 'A fair wheel to pick a winner.'], ['world-clock', 'Time.', 'Times in 400+ zones and a lap stopwatch.']].map(([id, w, p]) => ({ id, w, p, n: (local.find((t) => t.id === id) || {}).name }));
-  const FLOW = [['Scan', 'Scan a page with the Document Scanner.', '📄'], ['Compress', 'Tap Next step. The Image Compressor opens with your page already loaded.', '🗜️'], ['Convert', 'Resize or change the format. No picking the file again.', '🖼️'], ['Make a PDF', 'Image to PDF takes the result.', '📑'], ['Save once', 'Download when you are happy. Nothing was uploaded.', '⬇️']];
   const REEL = [['video-player', 'Live TV and every video on your phone.'], ['music-player', 'A 3D vinyl for your own music.'], ['emulsion', 'Layers, text and a timeline.'], ['expense-tracker', 'Log spending, see it by category.'], ['internet-speed', 'Download, upload, ping and jitter.'], ['markdown-editor', 'Write Markdown with live preview.']].map(([id, d]) => ({ id, d, n: (local.find((t) => t.id === id) || {}).name }));
   const ldTools = local.map((t, i) => ({ '@type': 'ListItem', position: i + 1, url: `${BASE}/${t.id}/`, name: t.name }));
   const ld = { '@context': 'https://schema.org', '@graph': [
@@ -260,7 +300,7 @@ function home() {
     { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
   ] };
   const hero = ['video-player', 'music-player', 'geo-camera'].map((id) => local.find((t) => t.id === id)).filter(Boolean);
-  const grid = local.map((t) => `<a class="tool" href="tools/${t.id}/" data-id="${t.id}" data-cat="${t.cat}" data-q="${esc((t.name + ' ' + t.desc).toLowerCase())}"><div class="im">${shot(t, '')}</div><div class="tx"><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${badge(t)}</div></a>`).join('') + (guard ? `<a class="tool" href="features/#${guard.id}" data-id="${guard.id}" data-cat="${guard.cat}" data-q="${esc((guard.name + ' ' + guard.desc).toLowerCase())}"><div class="im" style="display:grid;place-items:center;font-size:3rem">${guard.icon}</div><div class="tx"><h3>${esc(guard.name)}</h3><p>${esc(guard.desc)}</p><span class="bd ok">Android app only</span></div></a>` : '');
+  const grid = local.map((t) => `<a class="tool" href="${t.id}/" data-id="${t.id}" data-cat="${t.cat}" data-q="${esc((t.name + ' ' + t.desc).toLowerCase())}"><div class="im">${shot(t, '')}</div><div class="tx"><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p>${badge(t)}</div></a>`).join('') + (guard ? `<a class="tool" href="features/#${guard.id}" data-id="${guard.id}" data-cat="${guard.cat}" data-q="${esc((guard.name + ' ' + guard.desc).toLowerCase())}"><div class="im" style="display:grid;place-items:center;font-size:3rem">${guard.icon}</div><div class="tx"><h3>${esc(guard.name)}</h3><p>${esc(guard.desc)}</p><span class="bd ok">Android app only</span></div></a>` : '');
   const chips = `<button class="chip" aria-pressed="true" data-f="all">All ${N}</button>` + CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<button class="chip" aria-pressed="false" data-f="${c.id}">${esc(c.label)}</button>`).join('');
   return HEAD({ title: `Eynop: free all-in-one tools app for Android and web`, desc: `Eynop puts ${N} free, private tools in one app: players, recorder, scanner, notes, alarms and converters. Eynop Flow passes files between tools. No account, no ads.`, url: BASE + '/', up: '', ld }) + NAV('', '') + `
 <main id="main">
@@ -269,10 +309,10 @@ function home() {
 <div class="ap-copy"><p class="eyebrow">Eynop</p><h1>Everything you need.<br><span>In one place.</span></h1><p class="lead">${N} private tools in one app. No account. No ads. Your data stays on your device.</p>
 <div class="btns" id="hero-btns"><a class="btn pri" data-for="android" href="#get-app">Get the Android app</a><a class="btn ghost" data-for="desktop" href="#get-app">Get the desktop app</a><a class="btn ghost" data-for="web" href="app/">Open the web app</a></div></div>
 <script>(function(){var ua=navigator.userAgent||'',k=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(ua)?'android':'desktop';var order={android:['android','desktop','web'],desktop:['desktop','android','web'],ios:['web','android','desktop']}[k];var box=document.getElementById('hero-btns');if(!box||!order)return;order.forEach(function(key,i){var el=box.querySelector('[data-for="'+key+'"]');if(!el)return;box.appendChild(el);el.classList.toggle('pri',i===0);el.classList.toggle('ghost',i!==0)})})()</script>
-<div class="ap-say"><div class="ap-word"><b aria-live="polite">Watch.</b><p></p><a href="tools/video-player/">Open Video Player ›</a></div><div class="ap-side" aria-hidden="true"><span>01 / ${String(STEPS.length).padStart(2, '0')}</span>${STEPS.map(() => '<i></i>').join('')}</div></div>
+<div class="ap-say"><div class="ap-word"><b aria-live="polite">Watch.</b><p></p><a href="video-player/">Open Video Player ›</a></div><div class="ap-side" aria-hidden="true"><span>01 / ${String(STEPS.length).padStart(2, '0')}</span>${STEPS.map(() => '<i></i>').join('')}</div></div>
 <figure class="ap-dev" aria-hidden="true"><div class="ap-frame"><span class="ap-isl"></span><div class="ap-scr">${STEPS.map((s, i) => `<img src="screenshots/${s.id}.webp" alt="" width="600" height="1077" decoding="async"${i ? '' : ' fetchpriority="high"'}>`).join('')}</div></div></figure>
 </div></section>
-<noscript><section class="dk" style="padding:40px 0"><div class="wrap"><p class="lead" style="margin:auto;text-align:center">${N} private tools in one app: ${STEPS.map((s) => `<a href="tools/${s.id}/">${esc(s.n)}</a>`).join(', ')} and more.</p></div></section></noscript>
+<noscript><section class="dk" style="padding:40px 0"><div class="wrap"><p class="lead" style="margin:auto;text-align:center">${N} private tools in one app: ${STEPS.map((s) => `<a href="${s.id}/">${esc(s.n)}</a>`).join(', ')} and more.</p></div></section></noscript>
 
 <section id="why-direct" class="dk" aria-labelledby="why-direct-h" style="background:radial-gradient(120% 60% at 50% 0,#0b3a75 0,#000 70%)" hidden><div class="wrap" style="max-width:760px"><div class="sh" style="margin-bottom:28px"><p style="margin:0 0 14px;font-weight:700;color:#ffd60a;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem">Not on the Play Store, on purpose</p><h2 id="why-direct-h">The best of Eynop, on your phone.</h2><p>We stay off the Play Store so you get features its rules could limit.</p></div>
 <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
@@ -293,23 +333,7 @@ function home() {
 
 <section class="ap-stats dk"><div class="wrap"><div data-reveal><b data-count="${N}">${N}</b><span>tools in one app</span></div><div data-reveal style="--i:1"><b>0</b><span>accounts or ads</span></div><div data-reveal style="--i:2"><b data-count="${offlineN}">${offlineN}</b><span>tools that work fully offline</span></div><div data-reveal style="--i:3"><b class="sm">AES-256</b><span>encryption for private data in the app</span></div></div></section>
 
-<section class="stage ap-flow dk" id="flow-stage" data-steps="${esc(JSON.stringify(FLOW))}" aria-labelledby="flow-h">
-<div class="pin"><p class="eyebrow">Eynop Flow</p><h2 id="flow-h">Pass it on.<br>Don’t pick it again.</h2><p class="sub">Eynop Flow hands your file from one tool to the next, right on your device.</p>
-<svg viewBox="0 0 1200 330" role="img" aria-label="Eynop Flow: scan, compress, change format, make a PDF, save once.">
-<path d="M100 165 C 225 20 225 310 350 165 S 475 20 600 165 S 725 310 850 165 S 975 20 1100 165" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
-<path class="leg" pathLength="1" d="M100 165 C 225 20 225 310 350 165 S 475 20 600 165 S 725 310 850 165 S 975 20 1100 165" fill="none" stroke="#2997ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)"><circle r="40" fill="#1d1d1f" stroke="#424245" stroke-width="2"/><text class="ic" y="11" style="font-size:32px">${f[2]}</text><text y="82">${esc(f[0])}</text></g>`).join('')}
-<g class="rider" opacity="0"><circle r="16" fill="#2997ff" opacity=".3"/><circle r="6" fill="#fff"/></g></svg>
-<div class="step" aria-live="polite"><b></b><p></p></div><span class="cnt" aria-hidden="true">01 / 05</span></div></section>
-
-<section id="flow-studio"><div class="wrap"><div class="sh" data-reveal><h2>Flow Studio.</h2><p>A different, separate feature from Eynop Flow above: pick or build a multi-step flow, with a progress bar that guides you tool by tool.</p></div>
-<div data-reveal style="margin-bottom:28px">${vidBox({ file: 'eynop-flow-how-it-works.mp4', poster: 'eynop-flow-how-it-works-poster.jpg', label: 'How Flow Studio works: pick a ready-made flow, see the steps, run it tool by tool, or build your own', caption: 'How Flow Studio works · 42 seconds' })}</div>
-<div class="ap-bento">
-<div class="a dk-t" data-reveal><div><span class="k">Ready-made</span><h3>${FLOWDATA.EYNOP_FLOWS.length} flows to start with.</h3><p>Daily Planning, Study Mode, Meeting Flow, Bill Splitting, Privacy Check-up, Travel Preparation, Scan to PDF and more. A bar over each tool says what to do, then takes you to the next.</p></div></div>
-<div class="b" data-reveal style="--i:1"><div><span class="k">Build your own</span><h3>Pick, reorder, save.</h3></div><p style="margin:0">Add tools, move them around, write a note for each step and rename the flow.</p></div>
-<div class="c" data-reveal><div><span class="k">Share</span><h3>As a link or a code.</h3><p>Send a flow to a friend. They read it first and add it only if they want it.</p></div></div>
-<div class="d" data-reveal style="--i:1"><div><span class="k">Private</span><h3>Saved on your device.</h3><p>No account, no upload. A flow opens each tool in order; text carries between some tools, and reminders are optional. It never runs in the background. <a href="eynop-flow/">See every flow</a></p></div></div>
-</div></div></section>
+${flowSections('')}
 <section id="desktop"><div class="wrap"><div class="sh" data-reveal><h2>Eynop for desktop.</h2><p>The same tools on Windows, macOS and Linux.</p></div>
 <div class="ap-bento">
 <div class="a dk-t" data-reveal><div><span class="k">Windows</span><h3>Installer or portable.</h3><p>Windows 10 and 11, 64-bit. Run the installer, or the portable file with no install. <a href="https://github.com/Mithunsg08/eynop/releases/tag/desktop-latest">Download from GitHub</a></p></div></div>
@@ -320,20 +344,7 @@ ${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)
 <section id="desktop-works"><div class="wrap"><div class="sh" data-reveal><h2>What works on desktop.</h2><p>Plainly, tool by tool. Tools that need a phone are hidden in the desktop app.</p></div>
 <details class="more" style="text-align:center"><summary>See the full list</summary><div style="text-align:left">${DESKTOP_LISTS}</div></details>
 </div></section>
-<section id="widgets"><div class="wrap"><div class="sh" data-reveal><h2>Eynop Widgets.</h2><p>Your tools on the home screen, one tap away.</p></div>
-<div class="ap-bento">
-<div class="a dk-t" data-reveal><div><span class="k">Quick Tools</span><h3>Your tools, your choice.</h3><p>Choose the tools each widget shows from 18, such as Scan, Notes, Alarm, Light, Focus, Water, Habits, Video, Music and Calc. Tap a tile and the tool opens straight away.</p></div></div>
-<div class="b" data-reveal style="--i:1"><div><span class="k">Six widgets</span><h3>Make them yours.</h3></div><span class="big">7</span><p style="margin:0">colours: Classic, Ocean, Orchid, Berry, Sunset, Forest and Graphite.</p></div>
-<div class="c" data-reveal><div><span class="k">Flashlight and Next Alarm</span><h3>Act without opening the app.</h3><p>Turn the torch on or off with one tap, and see your next alarm at a glance.</p></div></div>
-<div class="d" data-reveal style="--i:1"><div><span class="k">Private</span><h3>No data, no network.</h3><p>Widgets show only a clock, tool shortcuts and your next alarm time. Classic follows your phone’s light or dark mode, or pick Light, Dark or a colour.</p></div></div>
-</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:28px">${widgetFigs}</div><p class="fine" style="text-align:center;margin-top:18px">Android app only. Choose colour and tools when you add a widget. Previews show the widget design. Touch and hold your home screen, choose Widgets, then Eynop.</p></div></section>
-<section id="alarm-reminders"><div class="wrap"><div class="sh" data-reveal><h2>Eynop Alarm Reminders.</h2><p>One reminder system across your habits, water, breathing, to-dos and spending.</p></div>
-<div class="ap-bento">
-<div class="a dk-t" data-reveal><div><span class="k">Rings like an alarm</span><h3>A nudge you can’t miss.</h3><p>Set a reminder inside the tool you are using. Keep it as a quiet notification, or let it ring like an alarm with Snooze and Stop.</p></div><a class="btn pri" href="eynop-alarm-reminders/">See how it compares</a></div>
-<div class="b" data-reveal style="--i:1"><div><span class="k">Built in</span><h3>Inside the tools.</h3></div><span class="big">6</span><p style="margin:0">tools share the same reminders.</p></div>
-<div class="c" data-reveal><div><span class="k">Every few minutes or hours</span><h3>Made for water and breaks.</h3><p>Repeat every 5, 10, 20 or 30 minutes, every hour, every day, or your own interval.</p></div></div>
-<div class="d" data-reveal style="--i:1"><div><span class="k">Compared</span><h3>Keep and To Do?</h3><p>See what Google Keep and Microsoft To Do offer, side by side. <a href="eynop-alarm-reminders/">Compare</a></p></div></div>
-</div></div></section>
+${widgetsAlarmSections('')}
 
 <section id="what-is"><div class="wrap"><div class="sh" data-reveal><h2>What is Eynop?</h2></div>
 <div class="what" data-reveal><div><p class="ans"><strong>Eynop is a free app and website that puts ${N} everyday tools in one place.</strong> It includes a video and music player, recorder, geo camera, document scanner, notes and to-dos, alarms, calculators, converters, trackers and games. There is no account and no advertising, and what you make stays on your device.</p>
@@ -351,10 +362,10 @@ ${FLOW.map((f, i) => `<g class="node" transform="translate(${100 + i * 250} 165)
 
 <section class="stage ap-reel dk" id="reel-stage" aria-labelledby="reel-h"><div class="pin">
 <div class="reel__intro"><p class="eyebrow">Highlights</p><h2 id="reel-h">Small tools. Big range.</h2><p class="reel__count" aria-hidden="true"><span class="now">01</span> / ${String(REEL.length).padStart(2, '0')}<span class="rbar"><span></span></span></p></div>
-<ol class="reel__track">${REEL.map((r) => `<li class="reel__card"><figure><div class="reel__frame"><img src="screenshots/${r.id}.webp" alt="${esc(r.n)}: ${esc(r.d)}" width="600" height="1077" loading="lazy" decoding="async"></div><figcaption><a href="tools/${r.id}/" style="color:inherit">${esc(r.n)}</a><small>${esc(r.d)}</small></figcaption></figure></li>`).join('')}</ol>
+<ol class="reel__track">${REEL.map((r) => `<li class="reel__card"><figure><div class="reel__frame"><img src="screenshots/${r.id}.webp" alt="${esc(r.n)}: ${esc(r.d)}" width="600" height="1077" loading="lazy" decoding="async"></div><figcaption><a href="${r.id}/" style="color:inherit">${esc(r.n)}</a><small>${esc(r.d)}</small></figcaption></figure></li>`).join('')}</ol>
 </div></section>
 
-<section id="finder" class="alt"><div class="wrap"><div class="sh"><h2>What do you want to do?</h2><p>Pick a job and go straight to the tool that does it.</p></div><div class="cols int-g"><a class="card int" href="tools/video-player/"><span class="ico">▶️</span><b>Watch a video</b></a><a class="card int" href="tools/music-player/"><span class="ico">🎵</span><b>Play my music</b></a><a class="card int" href="tools/image-compress/"><span class="ico">🗜️</span><b>Compress a photo</b></a><a class="card int" href="tools/document-scanner/"><span class="ico">📄</span><b>Scan a document</b></a><a class="card int" href="tools/image-to-pdf-converter/"><span class="ico">📑</span><b>Make a PDF from photos</b></a><a class="card int" href="tools/background-removal/"><span class="ico">✂️</span><b>Remove a background</b></a><a class="card int" href="tools/alarm-clock/"><span class="ico">⏰</span><b>Set an alarm</b></a><a class="card int" href="tools/notes-to-do-list/"><span class="ico">📝</span><b>Take notes</b></a><a class="card int" href="tools/expense-tracker/"><span class="ico">💸</span><b>Track my spending</b></a><a class="card int" href="tools/split-bills/"><span class="ico">🧾</span><b>Split a bill</b></a><a class="card int" href="tools/password-generator/"><span class="ico">🔑</span><b>Make a strong password</b></a><a class="card int" href="tools/unit-converter/"><span class="ico">📏</span><b>Convert units</b></a><a class="card int" href="tools/qr-scanner/"><span class="ico">🔳</span><b>Scan a QR code</b></a><a class="card int" href="tools/geo-camera/"><span class="ico">📍</span><b>Stamp photos with location</b></a><a class="card int" href="tools/recorder/"><span class="ico">⏺️</span><b>Record my voice or screen</b></a><a class="card int" href="tools/json-formatter/"><span class="ico">🧩</span><b>Format JSON</b></a><a class="card int" href="tools/word-counter/"><span class="ico">🔤</span><b>Count words</b></a><a class="card int" href="tools/focus-timer/"><span class="ico">🍅</span><b>Focus for 25 minutes</b></a></div><p class="fine center"><a href="tools/">Or browse all ${N} tools →</a></p></div></section>
+<section id="finder" class="alt"><div class="wrap"><div class="sh"><h2>What do you want to do?</h2><p>Pick a job and go straight to the tool that does it.</p></div><div class="cols int-g"><a class="card int" href="video-player/"><span class="ico">▶️</span><b>Watch a video</b></a><a class="card int" href="music-player/"><span class="ico">🎵</span><b>Play my music</b></a><a class="card int" href="image-compress/"><span class="ico">🗜️</span><b>Compress a photo</b></a><a class="card int" href="document-scanner/"><span class="ico">📄</span><b>Scan a document</b></a><a class="card int" href="image-to-pdf-converter/"><span class="ico">📑</span><b>Make a PDF from photos</b></a><a class="card int" href="background-removal/"><span class="ico">✂️</span><b>Remove a background</b></a><a class="card int" href="alarm-clock/"><span class="ico">⏰</span><b>Set an alarm</b></a><a class="card int" href="notes-to-do-list/"><span class="ico">📝</span><b>Take notes</b></a><a class="card int" href="expense-tracker/"><span class="ico">💸</span><b>Track my spending</b></a><a class="card int" href="split-bills/"><span class="ico">🧾</span><b>Split a bill</b></a><a class="card int" href="password-generator/"><span class="ico">🔑</span><b>Make a strong password</b></a><a class="card int" href="unit-converter/"><span class="ico">📏</span><b>Convert units</b></a><a class="card int" href="qr-scanner/"><span class="ico">🔳</span><b>Scan a QR code</b></a><a class="card int" href="geo-camera/"><span class="ico">📍</span><b>Stamp photos with location</b></a><a class="card int" href="recorder/"><span class="ico">⏺️</span><b>Record my voice or screen</b></a><a class="card int" href="json-formatter/"><span class="ico">🧩</span><b>Format JSON</b></a><a class="card int" href="word-counter/"><span class="ico">🔤</span><b>Count words</b></a><a class="card int" href="focus-timer/"><span class="ico">🍅</span><b>Focus for 25 minutes</b></a></div><p class="fine center"><a href="tools/">Or browse all ${N} tools →</a></p></div></section>
 
 <section id="tools"><div class="wrap"><div class="sh"><h2>All ${N} tools</h2><p>Tap a tool to see how it works, then open it. The label shows whether it works offline. <a href="features/">Read what each one can do →</a></p></div>
 <div class="tools-bar" role="group" aria-label="Filter tools">${chips}<input class="search" id="q" type="search" placeholder="Search tools" aria-label="Search tools"></div>
@@ -363,7 +374,7 @@ ${ext.map((t) => `<p class="fine">Also from the maker: <a href="${t.external}" t
 </div></section>
 
 <section id="categories"><div class="wrap prose" style="max-width:860px"><div class="sh" style="text-align:left;margin-left:0"><h2>Free online tools for every day</h2><p>Eynop groups its ${N} tools into the jobs people do most. Each one opens instantly, with no sign-up.</p></div>
-<details class="more"><summary>Read the tools by group</summary>${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<h3 style="margin:28px 0 6px;font-size:1.4rem">${esc(c.label)}</h3><p>${local.filter((t) => t.cat === c.id).map((t) => `<a href="tools/${t.id}/"><strong>${esc(t.name)}</strong></a> (${esc(t.desc.replace(/\.$/, '').toLowerCase())})`).join(', ')}.</p>`).join('')}</details>
+<details class="more"><summary>Read the tools by group</summary>${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<h3 style="margin:28px 0 6px;font-size:1.4rem">${esc(c.label)}</h3><p>${local.filter((t) => t.cat === c.id).map((t) => `<a href="${t.id}/"><strong>${esc(t.name)}</strong></a> (${esc(t.desc.replace(/\.$/, '').toLowerCase())})`).join(', ')}.</p>`).join('')}</details>
 </div></section>
 
 <section id="storage" class="alt"><div class="wrap"><div class="sh"><h2>Storage calculator: many apps or one?</h2><p>Enter how many single-purpose apps you would otherwise install and roughly how big each one is. The Eynop figure is measured; yours is your estimate.</p></div>
@@ -493,21 +504,28 @@ function detail(t) {
 
 /* ---------------- features page ---------------- */
 function features() {
+  const combined = [
+    { id: 'flow-stage', name: 'Eynop Flow' },
+    { id: 'flow-studio', name: 'Flow Studio' },
+    { id: 'widgets', name: 'Eynop Widgets' },
+    { id: 'alarm-reminders', name: 'Eynop Alarm Reminders' }
+  ].concat(guard ? [{ id: guard.id, name: guard.name }] : []);
   const ld = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'ItemList', name: 'Eynop tools and their features', numberOfItems: NW, itemListElement: local.map((t, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'SoftwareApplication', name: t.name, url: BASE + '/' + t.id + '/', description: t.desc, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Android, iOS, Web', image: BASE + '/screenshots/' + t.id + '.webp', featureList: FD[t.id], offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } })) },
-    { '@type': 'CollectionPage', name: 'Eynop features', dateModified: '2026-12-08', url: BASE + '/features/', description: `Screenshots and features of all ${N} Eynop tools.`, isPartOf: { '@id': BASE + '/#site' } },
+    { '@type': 'ItemList', name: 'What connects Eynop\u2019s tools', numberOfItems: combined.length, itemListElement: combined.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${BASE}/features/#${c.id}` })) },
+    { '@type': 'CollectionPage', name: 'Eynop features', dateModified: '2026-12-30', url: BASE + '/features/', description: `What connects Eynop's tools: Eynop Flow, Flow Studio, Widgets and Alarm Reminders.`, isPartOf: { '@id': BASE + '/#site' } },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Eynop', item: BASE + '/' }, { '@type': 'ListItem', position: 2, name: 'Features', item: BASE + '/features/' }] }
   ] };
-  let body = '';
-  for (const c of CATS) {
-    const ts = local.filter((t) => t.cat === c.id); if (!ts.length) continue;
-    body += `<h2 class="cat-h" id="c-${c.id}">${esc(c.label)}</h2><p class="fine" style="max-width:70ch">${esc(CATINTRO[c.id] || '')}</p>` + ts.map((t) => `<article class="feat" id="${t.id}"><div class="phone">${shot(t, '../')}</div><div><h2>${esc(t.icon)} ${esc(t.name)}</h2><p style="margin:8px 0 10px;color:var(--muted)">${esc(t.desc)}</p>${badge(t)}${t.netNote ? `<p class="fine">${esc(t.netNote)}</p>` : ''}<ul>${FD[t.id].map((f) => `<li>${esc(f)}</li>`).join('')}</ul>${detail(t)}<a class="btn pri" style="margin-top:16px" href="../${t.id}/">Open ${esc(t.name)}</a></div></article>`).join('');
-  }
-  const guardCard = guard ? `<article class="feat" id="${guard.id}"><div class="phone" style="display:grid;place-items:center;font-size:4rem;aspect-ratio:9/12;background:linear-gradient(160deg,#14213D,#2B4EFF)">🛡️</div><div><h2>${esc(guard.name)}</h2><p style="margin:8px 0 10px;color:var(--muted)">${esc(guard.desc)}</p><span class="bd ok">Android app only</span><ul><li>Alerts you with a loud alarm if the charger is unplugged while armed</li><li>Alerts you if it senses a snatch (carried away, not just picked up and put down); sensing is not perfect</li><li>Alarm keeps going until you unlock the phone, or until your own time limit</li><li>History log of events, kept on the device</li></ul><p class="fine">Eynop does not promise to protect your phone: it alerts you when it senses theft or a snatch. It cannot stop a restart or power-off.</p><a class="btn pri" href="../#get-app">Get the Android app</a></div></article>` : '';
-  return HEAD({ title: `Eynop features: screenshots of all ${N} tools`, desc: `See what every Eynop tool does, with screenshots: video and music player, recorder, geo camera, notes, trackers, converters, calculators, games and more. Free, private, no account.`, url: BASE + '/features/', up: '../', ld }) + NAV('features', '../') + `
-<main id="main"><div class="wrap"><div style="padding:clamp(28px,5vw,56px) 0 8px"><p class="crumb"><a href="../">Eynop</a> › Features</p><h1 style="font-size:clamp(2.1rem,5vw,3.6rem)">Every tool. <em>In pictures.</em></h1><p class="lead">What each of the ${N} tools does, with a real screenshot. Labels show whether a tool works offline.</p>
-<div class="tools-bar" aria-label="Jump to a category">${CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#c-${c.id}">${esc(c.label)}</a>`).join('')}<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#${guard ? guard.id : ''}">App only</a></div></div>
-${body}${guardCard}</div></main>` + FOOT('../') + `<script src="../track-config.js"></script><script src="../heytrack.js"></script></body></html>
+  const guardCard = guard ? `<section id="${guard.id}"><div class="wrap"><div class="sh" data-reveal><h2>${esc(guard.name)}.</h2><p>${esc(guard.desc)}</p></div>
+<div class="ap-bento">
+<div class="a dk-t" data-reveal><div><span class="k">Alerts</span><h3>A loud alarm if it senses trouble.</h3><p>Rings if the charger is unplugged while armed, or if it senses a snatch (carried away, not just picked up and put down); sensing is not perfect.</p></div></div>
+<div class="b" data-reveal style="--i:1"><div><span class="k">Keeps going</span><h3>Until you unlock.</h3></div><p style="margin:0">Or until your own time limit.</p></div>
+<div class="c" data-reveal><div><span class="k">Logged</span><h3>History on the device.</h3><p>A log of events, kept only on your phone.</p></div></div>
+<div class="d" data-reveal style="--i:1"><div><span class="k">Honest</span><h3>Not a promise.</h3><p>Eynop alerts you when it senses theft or a snatch. It cannot stop a restart or power-off.</p></div></div>
+</div><p style="text-align:center;margin-top:28px"><a class="btn pri" href="../#get-app">Get the Android app</a></p></div></section>` : '';
+  return HEAD({ title: `Eynop features: Flow, Widgets and Alarm Reminders`, desc: `The features that connect Eynop's tools: Eynop Flow passes a file from one tool to the next, Flow Studio runs ready-made multi-tool flows, Widgets put tools on your home screen, and Alarm Reminders share one reminder system across six tools.`, url: BASE + '/features/', up: '../', ld }) + NAV('features', '../') + `
+<main id="main"><div class="wrap"><div style="padding:clamp(28px,5vw,56px) 0 8px"><p class="crumb"><a href="../">Eynop</a> › Features</p><h1 style="font-size:clamp(2.1rem,5vw,3.6rem)">More than tools. <em>Connected.</em></h1><p class="lead">What these features do across tools, not inside just one. For what a single tool does on its own, see <a href="../tools/">all ${N} tools</a>.</p>
+<div class="tools-bar" aria-label="Jump to a feature">${combined.map((c) => `<a class="chip" style="text-decoration:none;display:inline-flex;align-items:center" href="#${c.id}">${esc(c.name)}</a>`).join('')}</div></div>
+${flowSections('../')}${widgetsAlarmSections('../')}${guardCard}</div></main>` + FOOT('../') + `<script src="../track-config.js"></script><script src="../heytrack.js"></script></body></html>
 `;
 }
 fs.mkdirSync(path.join(root, 'features'), { recursive: true });
