@@ -232,8 +232,12 @@
   var CSS = '#hs-lock{position:fixed;inset:0;z-index:2147483647;display:flex;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch;' +
       'background:#0a0a16;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f3f1ff}' +
     '#hs-lock *{box-sizing:border-box}' +
-    /* two soft, slowly drifting color blobs behind the glass card, instead of a flat gradient backdrop */
-    '#hs-lock::before,#hs-lock::after{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(60px);opacity:.55;animation:hsDrift 16s ease-in-out infinite alternate}' +
+    /* two soft, slowly drifting color blobs behind the glass card, instead of a flat gradient backdrop.
+       pointer-events:none is required: ::after paints after #hs-card in the stacking order (it's the
+       last generated child of #hs-lock), so without it this decorative layer silently swallows taps
+       on whatever part of the card its huge blurred box happens to overlap (typically the buttons
+       below the main Create/Unlock button, like "Use no password" and "Restore from a backup"). */
+    '#hs-lock::before,#hs-lock::after{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(60px);opacity:.55;animation:hsDrift 16s ease-in-out infinite alternate;pointer-events:none}' +
     '#hs-lock::before{background:radial-gradient(circle,#7c6bff,transparent 70%);top:-22vmax;left:-16vmax}' +
     '#hs-lock::after{background:radial-gradient(circle,#ff6bc8,transparent 70%);bottom:-24vmax;right:-18vmax;animation-delay:-8s}' +
     '@keyframes hsDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(6%,4%) scale(1.12)}}' +
@@ -375,8 +379,8 @@
     }
     var fg = el.querySelector('#hs-forgot');
     if (fg) fg.onclick = function () {
-      if (!root.confirm('There is no way to recover a forgotten password. To continue you must erase all encrypted data (notes, expenses, habits) on this device. Erase it now?')) return;
-      if (!root.confirm('This permanently deletes your encrypted data. You can restore it later only from a backup and its backup password. Erase everything?')) return;
+      /* one confirm, not two chained ones (see the hs-nopw handler above for why) */
+      if (!root.confirm('There is no way to recover a forgotten password. To continue you must erase all encrypted data (notes, expenses, habits) on this device, and it can only be restored later from a backup and its backup password. Erase everything now?')) return;
       HS.reset().then(function () { el.remove(); unlockP = null; HS.ensureUnlocked().then(done); });
     };
     if (!qk) setTimeout(function () { try { pw.focus(); } catch (e) {} }, 50);   // with fingerprint available, keep the keyboard closed until the person taps the field

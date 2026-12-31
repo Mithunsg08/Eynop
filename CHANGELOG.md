@@ -6,6 +6,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased (Android app)
 
+- Fixed the real cause of "Use no password" and "Restore from a backup" appearing to do nothing on the "Protect your data" screen: the two soft glowing background blobs behind the card were sitting on top of those buttons and silently absorbing the tap. They're now purely decorative and never block a tap again. Also merged two more pairs of back-to-back confirmation popups (forgetting your password on that screen, and "Delete all my data" in Settings) into one each, for the same reason the "Use no password" popup was merged last time.
 - Settings now has a "Support" section with an optional "Buy me a coffee" link, for anyone who wants to support the app. Nothing in the app changes if you don't use it.
 - The "Protect your data" / unlock screen can now be scrolled if its content is taller than your screen (for example with the warning text and both backup/no-password options showing at once), instead of relying on it always fitting, so every button on it stays reachable. Also made "Restore from a backup" show an error message instead of doing nothing if the device's file picker fails to open.
 - Fixed "Use no password" on the "Protect your data" screen appearing to do nothing when tapped in a browser tab: it asked two separate questions back-to-back, and the second one could get silently blocked by the browser's own dialog-spam protection. It's now one question.

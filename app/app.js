@@ -1708,8 +1708,9 @@
 
   /* delete everything Eynop keeps on this device */
   $('wipeBtn').addEventListener('click', function () {
+    /* one confirm, not two chained ones: some WebViews/browsers silently suppress a second JS dialog
+       fired right after the first inside the same click handler, which makes the button look dead */
     if (!confirm('Delete ALL Eynop data on this device? This removes notes, to-dos, habits, expenses, alarms, saved recordings, photos kept inside Eynop, and every setting. It cannot be undone.')) return;
-    if (!confirm('Last check: really delete everything?')) return;
     var jobs = [];
     Object.keys(frames).forEach(function (k) { dropFrame(k); });
     if (HN) jobs.push(HN.cancelAll());
