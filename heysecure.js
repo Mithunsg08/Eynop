@@ -324,8 +324,12 @@
     var np = el.querySelector('#hs-nopw');
     if (np) np.onclick = function () {
       say('');
-      if (!root.confirm('Continue without a password?\n\nYour data is still encrypted, but the key is kept on this phone and opens automatically. Anyone who can use your unlocked phone can see it. You can add a password later in Settings.')) return;
-      if (!nativeBackend.available() && !root.confirm('One more thing: in a browser tab (not the Android app), this device key is kept in the browser\u2019s own storage. Some browsers can clear that between visits, which would lock this data for good.\n\nA password does not have this risk. Continue without one anyway?')) return;
+      /* One single confirm, not two chained ones: some WebViews/browsers silently suppress or
+         auto-cancel a second JS dialog fired right after the first inside the same tap handler,
+         which would make this button look completely unresponsive. */
+      var msg = 'Continue without a password?\n\nYour data is still encrypted, but the key is kept on this phone and opens automatically. Anyone who can use your unlocked phone can see it. You can add a password later in Settings.';
+      if (!nativeBackend.available()) msg += '\n\nOne more thing: in a browser tab (not the Android app), this device key is kept in the browser\u2019s own storage. Some browsers can clear that between visits, which would lock this data for good. A password does not have this risk.';
+      if (!root.confirm(msg)) return;
       np.disabled = true;
       HS.setupDevice().then(function () { pw.value = ''; if (pw2) pw2.value = ''; el.remove(); done(); }, function (e) { np.disabled = false; say(e && e.message || 'Could not turn on encryption'); });
     };
