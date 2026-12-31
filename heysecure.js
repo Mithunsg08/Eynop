@@ -226,7 +226,10 @@
   function legacyBackend() { if (nativeBackend.available()) return nativeBackend; if (webBackend.available()) return webBackend; return null; }
 
   /* ---------- Lock screen ---------- */
-  var CSS = '#hs-lock{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;' +
+  /* overflow-y:auto (not hidden) + margin:auto on the card (not align-items/justify-content on the
+     wrapper), so that on a short screen, or once the on-screen keyboard shrinks the viewport, any
+     buttons below the fold can still be reached by scrolling instead of being visible but untappable. */
+  var CSS = '#hs-lock{position:fixed;inset:0;z-index:2147483647;display:flex;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch;' +
       'background:#0a0a16;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f3f1ff}' +
     '#hs-lock *{box-sizing:border-box}' +
     /* two soft, slowly drifting color blobs behind the glass card, instead of a flat gradient backdrop */
@@ -234,7 +237,7 @@
     '#hs-lock::before{background:radial-gradient(circle,#7c6bff,transparent 70%);top:-22vmax;left:-16vmax}' +
     '#hs-lock::after{background:radial-gradient(circle,#ff6bc8,transparent 70%);bottom:-24vmax;right:-18vmax;animation-delay:-8s}' +
     '@keyframes hsDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(6%,4%) scale(1.12)}}' +
-    '#hs-card{position:relative;width:100%;max-width:380px;padding:30px 24px 26px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);' +
+    '#hs-card{position:relative;width:100%;max-width:380px;margin:auto;padding:30px 24px 26px;border-radius:28px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);' +
       'backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.2) inset;animation:hsIn .38s cubic-bezier(.2,.8,.2,1)}' +
     '@keyframes hsIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}' +
     '@media (prefers-reduced-motion:reduce){#hs-lock::before,#hs-lock::after{animation:none}#hs-card{animation:none}}' +
@@ -269,7 +272,7 @@
       function say(m) { el.querySelector('#hs-err').textContent = m || ''; }
       var rb = el.querySelector('#hs-restore'), rf = el.querySelector('#hs-rfile');
       if (rb && rf) {
-        rb.onclick = function () { say(''); rf.click(); };
+        rb.onclick = function () { say(''); try { rf.click(); } catch (e) { say('Could not open the file picker: ' + (e && e.message || e)); } };
         rf.onchange = function () {
           var f = rf.files && rf.files[0]; rf.value = ''; if (!f) return;
           if (f.size > 32 * 1024 * 1024) return say('That file is too large to be a Eynop backup');
@@ -335,7 +338,7 @@
     };
     var rb = el.querySelector('#hs-restore'), rf = el.querySelector('#hs-rfile');
     if (rb && rf) {
-      rb.onclick = function () { say(''); rf.click(); };
+      rb.onclick = function () { say(''); try { rf.click(); } catch (e) { say('Could not open the file picker: ' + (e && e.message || e)); } };
       rf.onchange = function () {
         var f = rf.files && rf.files[0]; rf.value = ''; if (!f) return;
         if (f.size > 32 * 1024 * 1024) return say('That file is too large to be a Eynop backup');
