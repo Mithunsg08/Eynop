@@ -6,6 +6,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased (Android app)
 
+- Settings now has a "Support" section with an optional "Buy me a coffee" link, for anyone who wants to support the app. Nothing in the app changes if you don't use it.
 - The "Protect your data" / unlock screen can now be scrolled if its content is taller than your screen (for example with the warning text and both backup/no-password options showing at once), instead of relying on it always fitting, so every button on it stays reachable. Also made "Restore from a backup" show an error message instead of doing nothing if the device's file picker fails to open.
 - Fixed "Use no password" on the "Protect your data" screen appearing to do nothing when tapped in a browser tab: it asked two separate questions back-to-back, and the second one could get silently blocked by the browser's own dialog-spam protection. It's now one question.
 - Web app: the "Can't open your data" screen (shown when the no-password device key can't be read, which can happen in a browser tab) now also offers "Restore from a backup" alongside "Try again" and "Erase data and start fresh". Also added a warning when choosing "Use no password" in a browser tab specifically, since that mode's key lives in storage the browser can clear, unlike the Android app or a password.

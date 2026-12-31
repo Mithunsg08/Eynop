@@ -1727,6 +1727,12 @@
     Promise.all(jobs).then(function () { location.replace(location.pathname); });
   });
 
+  /* optional support link: opens buymeacoffee.com in the system browser, never inside the app */
+  if ($('coffeeBtn')) $('coffeeBtn').addEventListener('click', function () {
+    if (window.HeyTrack) HeyTrack.event('coffee_click');
+    NATIVE.openUrl('https://buymeacoffee.com/mithunsg08n');
+  });
+
   /* first-run welcome lives in onboarding.js (3 short screens, skippable, shown once) */
   if (window.HeyOnboarding) HeyOnboarding.start({ arrange: arrangeFor, skipIf: !!(location.hash || '').replace(/^#\/?/, ''), openSettings: openSheet });
 
