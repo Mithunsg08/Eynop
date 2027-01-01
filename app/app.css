@@ -220,23 +220,24 @@ body{font-family:var(--app-font,"Geist",-apple-system,BlinkMacSystemFont,"Segoe 
 .nowp-t b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nowp-t small{color:var(--muted);font-size:.76rem}
 /* update + get-app banners */
-.updatebar{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:45;display:flex;flex-direction:column;gap:12px;max-width:420px;margin:0 auto;padding:16px;border-radius:20px;color:#fff;
-  background:linear-gradient(145deg,#6a4bf4,#a24bf0 55%,#ef5da8);box-shadow:0 18px 40px -14px rgba(106,75,244,.55),0 2px 0 rgba(255,255,255,.18) inset;
+.updatebar{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:45;display:flex;flex-direction:column;
+  max-width:400px;max-height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch;
+  margin:0 auto;padding:18px;border-radius:20px;color:var(--ink);background:var(--bg);box-shadow:var(--shadow);border:1px solid var(--line);
   animation:ub-in .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes ub-in{from{opacity:0;transform:translateY(-10px) scale(.97)}to{opacity:1;transform:none}}
 .updatebar[hidden]{display:none}
 .ub-top{display:flex;gap:12px;align-items:flex-start}
-.ub-ico{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);font-size:1.15rem}
+.ub-ico{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:color-mix(in srgb,var(--accent) 16%,var(--panel));color:var(--accent);font-size:1rem;font-weight:800}
 .ub-txt{flex:1;min-width:0}
-.ub-txt b{display:block;font-size:1rem;font-weight:800;letter-spacing:-.01em}
-#updateMsg{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-#updateMsg li{font-size:.86rem;font-weight:500;color:rgba(255,255,255,.92);padding-left:1.1em;position:relative;line-height:1.35}
-#updateMsg li::before{content:'';position:absolute;left:0;top:.5em;width:5px;height:5px;border-radius:50%;background:#fff}
+.ub-txt b{display:block;font-size:1.02rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+#updateMsg{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+#updateMsg li{font-size:.87rem;font-weight:450;color:var(--muted);padding-left:1.05em;position:relative;line-height:1.4}
+#updateMsg li::before{content:'';position:absolute;left:0;top:.56em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
 #updateMsg:empty{display:none}
-.ub-row{display:flex;gap:8px;justify-content:flex-end}
-.updatebar .btn{padding:8px 14px;border-radius:999px;font-weight:700;border:0}
-.updatebar .btn.primary{background:#fff;color:#6a2bd8}
-.updatebar .btn:not(.primary){background:rgba(255,255,255,.14);color:#fff}
+.ub-row{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.updatebar .btn{padding:11px 14px;border-radius:13px;font-weight:600;font-size:.95rem;border:0;width:100%}
+.updatebar .btn.primary{background:var(--accent);color:var(--accent-ink)}
+.updatebar .btn:not(.primary){background:var(--panel);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.updatebar{animation:none}}
 .getapp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0 0;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .getapp[hidden]{display:none}

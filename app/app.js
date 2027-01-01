@@ -1507,15 +1507,23 @@
     $('checkUpdate').hidden = !NATIVE.isNative;
     if (!NATIVE.isNative && isAndroid && !standalone) $('getApp').hidden = false;
   }
-  /* bullet lines under "What's new" in the release notes (at most 6) */
+  /* cuts a changelog line down to roughly one short sentence, so the update card never has to
+     show a full paragraph: first sentence if there is one, else a hard character cap with an ellipsis */
+  function oneLine(t, max) {
+    max = max || 64;
+    var m = t.match(/^(.{12,}?[.!?])(\s|$)/); if (m) t = m[1];
+    if (t.length > max) t = t.slice(0, max - 1).replace(/\s+\S*$/, '') + '\u2026';
+    return t;
+  }
+  /* bullet lines under "What's new" in the release notes (at most 4, each cut to one short line) */
   function whatsNew(body) {
     var lines = String(body || '').split(/\r?\n/), i = -1, out = [];
     for (var k = 0; k < lines.length; k++) if (/what.s new/i.test(lines[k])) { i = k; break; }
     if (i < 0) return out;
-    for (var j = i + 1; j < lines.length && out.length < 6; j++) {
+    for (var j = i + 1; j < lines.length && out.length < 4; j++) {
       var t = lines[j].trim();
       if (/^##\s/.test(t)) break;
-      if (/^[-*]\s/.test(t)) out.push('\u2022 ' + t.slice(2).replace(/[*`]/g, ''));
+      if (/^[-*]\s/.test(t)) out.push('\u2022 ' + oneLine(t.slice(2).replace(/[*`]/g, '')));
     }
     return out;
   }

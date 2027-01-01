@@ -6,6 +6,7 @@ Format: newest first. Each release lists what changed for users. Build number = 
 
 ## Unreleased (Android app)
 
+- Redesigned the "A new version is ready" update card to match the rest of the app instead of standing out with its own loud colors, and made it always fit and scroll on screen no matter how long the release notes are. Each update highlight is now a single short line instead of a full paragraph.
 - Fixed the real cause of "Use no password" and "Restore from a backup" appearing to do nothing on the "Protect your data" screen: the two soft glowing background blobs behind the card were sitting on top of those buttons and silently absorbing the tap. They're now purely decorative and never block a tap again. Also merged two more pairs of back-to-back confirmation popups (forgetting your password on that screen, and "Delete all my data" in Settings) into one each, for the same reason the "Use no password" popup was merged last time.
 - Settings now has a "Support" section with an optional "Buy me a coffee" link, for anyone who wants to support the app. Nothing in the app changes if you don't use it.
 - The "Protect your data" / unlock screen can now be scrolled if its content is taller than your screen (for example with the warning text and both backup/no-password options showing at once), instead of relying on it always fitting, so every button on it stays reachable. Also made "Restore from a backup" show an error message instead of doing nothing if the device's file picker fails to open.
