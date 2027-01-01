@@ -703,6 +703,14 @@
    "why": "Install banner dismissed flag; no personal content, intentionally unencrypted."
   },
   {
+   "pattern": "eynop.coffee.dismissed",
+   "class": "preferences",
+   "encrypted": false,
+   "tool": "coffee-prompt",
+   "kind": "web",
+   "why": "Buy-me-a-coffee banner dismissed flag; no personal content, intentionally unencrypted."
+  },
+  {
    "pattern": "eynop.expense.remind",
    "class": "preferences",
    "encrypted": false,

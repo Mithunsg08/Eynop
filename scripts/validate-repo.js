@@ -70,7 +70,7 @@ if (!swBlock) {
 
 const jsFiles = [
   'app/app.js', 'app/native.js', 'app/tools.js', 'heynotify.js', 'heyremind.js', 'eynop-flow.js', 'hey-nav.js', 'hey-share.js', 'heysecure.js', 'heytrack.js',
-  'eynop-sw.js', 'tones.js', 'heytones-custom.js', 'track-config.js', 'install-prompt.js',
+  'eynop-sw.js', 'tones.js', 'heytones-custom.js', 'track-config.js', 'install-prompt.js', 'coffee-prompt.js',
   'app/version.js', 'native/scripts/patch-android.js', 'native/scripts/prepare-web.js',
   'scripts/test-notifications.js', 'dashboard/Code.gs'
 ];
