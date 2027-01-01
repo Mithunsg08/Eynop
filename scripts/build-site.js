@@ -304,20 +304,18 @@ function home() {
   const chips = `<button class="chip" aria-pressed="true" data-f="all">All ${N}</button>` + CATS.filter((c) => local.some((t) => t.cat === c.id)).map((c) => `<button class="chip" aria-pressed="false" data-f="${c.id}">${esc(c.label)}</button>`).join('');
   return HEAD({ title: `Eynop: free all-in-one tools app for Android and web`, desc: `Eynop puts ${N} free, private tools in one app: players, recorder, scanner, notes, alarms and converters. Eynop Flow passes files between tools. No account, no ads.`, url: BASE + '/', up: '', ld }) + NAV('', '') + `
 <main id="main">
-<section class="stage ap-hero-stage dk" id="stage" data-steps="${esc(JSON.stringify(STEPS))}" aria-label="Eynop: a phone that walks through the tools">
-<div class="pin"><div class="ap-glow" aria-hidden="true"></div>
-<div class="ap-copy"><p class="eyebrow">Eynop</p><h1>Everything you need.<br><span>In one place.</span></h1><p class="lead">${N} private tools in one app. No account. No ads. Your data stays on your device.</p>
-<div class="btns" id="hero-btns"><a class="btn pri" data-for="android" href="#get-app">Get the Android app</a><a class="btn ghost" data-for="desktop" href="#get-app">Get the desktop app</a><a class="btn ghost" data-for="web" href="app/">Open the web app</a></div></div>
-<script>(function(){var ua=navigator.userAgent||'',k=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(ua)?'android':'desktop';var order={android:['android','desktop','web'],desktop:['desktop','android','web'],ios:['web','android','desktop']}[k];var box=document.getElementById('hero-btns');if(!box||!order)return;order.forEach(function(key,i){var el=box.querySelector('[data-for="'+key+'"]');if(!el)return;box.appendChild(el);el.classList.toggle('pri',i===0);el.classList.toggle('ghost',i!==0)})})()</script>
-<div class="ap-say"><div class="ap-word"><b aria-live="polite">Watch.</b><p></p><a href="video-player/">Open Video Player ›</a></div><div class="ap-side" aria-hidden="true"><span>01 / ${String(STEPS.length).padStart(2, '0')}</span>${STEPS.map(() => '<i></i>').join('')}</div></div>
-<figure class="ap-dev" aria-hidden="true"><div class="ap-frame"><span class="ap-isl"></span><div class="ap-scr">${STEPS.map((s, i) => `<img src="screenshots/${s.id}.webp" alt="" width="600" height="1077" decoding="async"${i ? '' : ' fetchpriority="high"'}>`).join('')}</div></div></figure>
-</div></section>
-<noscript><section class="dk" style="padding:40px 0"><div class="wrap"><p class="lead" style="margin:auto;text-align:center">${N} private tools in one app: ${STEPS.map((s) => `<a href="${s.id}/">${esc(s.n)}</a>`).join(', ')} and more.</p></div></section></noscript>
-
-<section id="quickstart"><div class="wrap"><div class="sh" data-reveal><h2>Not sure where to start?</h2><p>Drop a file below. Eynop figures out what it is and opens the right tool with it already loaded &mdash; nothing is uploaded anywhere.</p></div>
-<div id="qsDrop" class="qs-drop" tabindex="0" role="button" aria-label="Drop a file, or choose one, to find the right tool for it"><div class="qs-ico" aria-hidden="true">&#128193;</div><p class="qs-t">Drop a file here, or <span class="qs-link">choose one</span></p><p class="qs-s">Photos, videos, audio, PDFs and text files</p><input id="qsFile" type="file" hidden></div>
+<section id="quickstart"><div class="wrap">
+<div class="qs-card">
+<p class="qs-eyebrow" data-reveal>Start here</p>
+<h2 data-reveal>Drop a file. Go straight to the right tool.</h2>
+<p class="lead" data-reveal>Eynop figures out what it is and opens the right tool with it already loaded. Nothing is uploaded &mdash; it all stays on your device.</p>
+<div id="qsDrop" class="qs-drop" tabindex="0" role="button" aria-label="Drop a file, or choose one, to find the right tool for it">
+<div class="qs-ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 15.5V4m0 0 4 4m-4-4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15.5v2.75A1.75 1.75 0 0 0 6.25 20h11.5a1.75 1.75 0 0 0 1.75-1.75V15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p class="qs-t">Drop a file here, or <span class="qs-link">choose one</span></p>
+<p class="qs-s">Photos, videos, audio, PDFs and text files</p>
+<input id="qsFile" type="file" hidden></div>
 <p id="qsMsg" class="qs-msg" role="status" aria-live="polite"></p>
-</div></section>
+</div></div></section>
 <script src="eynop-flow.js"></script>
 <script>(function(){
 var drop=document.getElementById('qsDrop'),inp=document.getElementById('qsFile'),msg=document.getElementById('qsMsg');
@@ -337,6 +335,16 @@ inp.addEventListener('change',function(){go(inp.files&&inp.files[0]);inp.value='
 ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();drop.classList.remove('drag')})});
 drop.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];go(f)});
 })();</script>
+
+<section class="stage ap-hero-stage dk" id="stage" data-steps="${esc(JSON.stringify(STEPS))}" aria-label="Eynop: a phone that walks through the tools">
+<div class="pin"><div class="ap-glow" aria-hidden="true"></div>
+<div class="ap-copy"><p class="eyebrow">Eynop</p><h1>Everything you need.<br><span>In one place.</span></h1><p class="lead">${N} private tools in one app. No account. No ads. Your data stays on your device.</p>
+<div class="btns" id="hero-btns"><a class="btn pri" data-for="android" href="#get-app">Get the Android app</a><a class="btn ghost" data-for="desktop" href="#get-app">Get the desktop app</a><a class="btn ghost" data-for="web" href="app/">Open the web app</a></div></div>
+<script>(function(){var ua=navigator.userAgent||'',k=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(ua)?'android':'desktop';var order={android:['android','desktop','web'],desktop:['desktop','android','web'],ios:['web','android','desktop']}[k];var box=document.getElementById('hero-btns');if(!box||!order)return;order.forEach(function(key,i){var el=box.querySelector('[data-for="'+key+'"]');if(!el)return;box.appendChild(el);el.classList.toggle('pri',i===0);el.classList.toggle('ghost',i!==0)})})()</script>
+<div class="ap-say"><div class="ap-word"><b aria-live="polite">Watch.</b><p></p><a href="video-player/">Open Video Player ›</a></div><div class="ap-side" aria-hidden="true"><span>01 / ${String(STEPS.length).padStart(2, '0')}</span>${STEPS.map(() => '<i></i>').join('')}</div></div>
+<figure class="ap-dev" aria-hidden="true"><div class="ap-frame"><span class="ap-isl"></span><div class="ap-scr">${STEPS.map((s, i) => `<img src="screenshots/${s.id}.webp" alt="" width="600" height="1077" decoding="async"${i ? '' : ' fetchpriority="high"'}>`).join('')}</div></div></figure>
+</div></section>
+<noscript><section class="dk" style="padding:40px 0"><div class="wrap"><p class="lead" style="margin:auto;text-align:center">${N} private tools in one app: ${STEPS.map((s) => `<a href="${s.id}/">${esc(s.n)}</a>`).join(', ')} and more.</p></div></section></noscript>
 
 <section id="why-direct" class="dk" aria-labelledby="why-direct-h" style="background:radial-gradient(120% 60% at 50% 0,#0b3a75 0,#000 70%)" hidden><div class="wrap" style="max-width:760px"><div class="sh" style="margin-bottom:28px"><p style="margin:0 0 14px;font-weight:700;color:#ffd60a;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem">Not on the Play Store, on purpose</p><h2 id="why-direct-h">The best of Eynop, on your phone.</h2><p>We stay off the Play Store so you get features its rules could limit.</p></div>
 <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
