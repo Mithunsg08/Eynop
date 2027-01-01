@@ -314,6 +314,30 @@ function home() {
 </div></section>
 <noscript><section class="dk" style="padding:40px 0"><div class="wrap"><p class="lead" style="margin:auto;text-align:center">${N} private tools in one app: ${STEPS.map((s) => `<a href="${s.id}/">${esc(s.n)}</a>`).join(', ')} and more.</p></div></section></noscript>
 
+<section id="quickstart"><div class="wrap"><div class="sh" data-reveal><h2>Not sure where to start?</h2><p>Drop a file below. Eynop figures out what it is and opens the right tool with it already loaded &mdash; nothing is uploaded anywhere.</p></div>
+<div id="qsDrop" class="qs-drop" tabindex="0" role="button" aria-label="Drop a file, or choose one, to find the right tool for it"><div class="qs-ico" aria-hidden="true">&#128193;</div><p class="qs-t">Drop a file here, or <span class="qs-link">choose one</span></p><p class="qs-s">Photos, videos, audio, PDFs and text files</p><input id="qsFile" type="file" hidden></div>
+<p id="qsMsg" class="qs-msg" role="status" aria-live="polite"></p>
+</div></section>
+<script src="eynop-flow.js"></script>
+<script>(function(){
+var drop=document.getElementById('qsDrop'),inp=document.getElementById('qsFile'),msg=document.getElementById('qsMsg');
+if(!drop||!inp)return;
+function go(f){
+  if(!f)return;
+  msg.textContent='';
+  if(!window.EynopFlow){msg.textContent='Could not start just now \u2014 try again, or pick a tool from the list below.';return}
+  var k=EynopFlow.kindOf(f.type,f.name);
+  if(k==='other'){msg.textContent="We couldn't match that file to a tool yet \u2014 browse all tools below.";return}
+  EynopFlow.choose([{blob:f,name:f.name}]);
+}
+drop.addEventListener('click',function(){inp.click()});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}});
+inp.addEventListener('change',function(){go(inp.files&&inp.files[0]);inp.value=''});
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();drop.classList.add('drag')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();e.stopPropagation();drop.classList.remove('drag')})});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];go(f)});
+})();</script>
+
 <section id="why-direct" class="dk" aria-labelledby="why-direct-h" style="background:radial-gradient(120% 60% at 50% 0,#0b3a75 0,#000 70%)" hidden><div class="wrap" style="max-width:760px"><div class="sh" style="margin-bottom:28px"><p style="margin:0 0 14px;font-weight:700;color:#ffd60a;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem">Not on the Play Store, on purpose</p><h2 id="why-direct-h">The best of Eynop, on your phone.</h2><p>We stay off the Play Store so you get features its rules could limit.</p></div>
 <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
 <div class="card" style="padding:18px"><div style="font-size:1.6rem">&#128193;</div><h3 style="font-size:1.05rem;margin:8px 0 6px">Whole-phone scan</h3><p style="font-size:.9rem;line-height:1.4">Find big files anywhere. Play restricts this access.</p></div>

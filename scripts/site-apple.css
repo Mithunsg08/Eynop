@@ -47,6 +47,18 @@ nav.m.open{background:rgba(22,22,23,.97) !important}
 .sh{max-width:900px;margin-bottom:clamp(36px,6vw,72px)}.sh h2{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:700;letter-spacing:-.045em;line-height:1.04;padding:0}
 .sh p{font-size:clamp(1.15rem,2vw,1.5rem);color:var(--muted);max-width:44ch;letter-spacing:-.02em}
 section{padding:clamp(64px,11vw,128px) 0}
+/* homepage "drop a file" quickstart */
+.qs-drop{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
+  padding:clamp(36px,6vw,56px) 24px;border-radius:var(--r);border:2px dashed var(--line);background:var(--panel);transition:border-color .2s,background .2s}
+.qs-drop:hover,.qs-drop:focus-visible{border-color:var(--blue);background:var(--tint,var(--panel))}
+.qs-drop.drag{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--panel))}
+.qs-drop:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.qs-ico{font-size:2.4rem;line-height:1}
+.qs-t{margin:4px 0 0;font-size:1.15rem;font-weight:600;color:var(--ink)}
+.qs-link{color:var(--blue);text-decoration:underline}
+.qs-s{margin:2px 0 0;font-size:.92rem;color:var(--muted)}
+.qs-msg{margin:14px 0 0;text-align:center;font-size:.92rem;color:var(--muted);min-height:1.2em}
+.qs-msg:not(:empty){color:var(--warn)}
 .chip{min-height:36px;padding:6px 16px;border:0;background:var(--panel2);font:400 .92rem var(--sf)}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .bd{font-weight:500;background:var(--bg)!important}
 .cta-in{background:#000!important;color:#f5f5f7}.cta-in .btn{background:var(--blue);color:#fff;box-shadow:none}.cta-in .btn.ghost{background:transparent;border:0;color:var(--blue)}

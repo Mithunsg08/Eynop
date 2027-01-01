@@ -15,9 +15,11 @@
     { id: 'document-scanner', icon: '📄', label: 'Scan as a document', hint: 'Crop and tidy a page', kinds: ['image'] },
     { id: 'background-removal', icon: '✂️', label: 'Remove background', hint: 'Cut out the subject', kinds: ['image'] },
     { id: 'qr-scanner', icon: '🔳', label: 'Read a QR or barcode', hint: 'From this picture', kinds: ['image'] },
-    { id: 'video-loop', icon: '🔂', label: 'Loop the video', hint: 'Repeat a short clip', kinds: ['video'] }
+    { id: 'video-loop', icon: '🔂', label: 'Loop the video', hint: 'Repeat a short clip', kinds: ['video'] },
+    { id: 'markdown-editor', icon: '📝', label: 'Open in Markdown Editor', hint: 'Edit, preview and export it', kinds: ['text'] },
+    { id: 'word-counter', icon: '🔤', label: 'Count words and characters', hint: 'See reading time too', kinds: ['text'] }
   ];
-  var NAMES = { 'image-compress': 'Image Compress', 'image-resizer': 'Image Resizer', 'image-to-pdf-converter': 'Universal Converter', 'document-scanner': 'Document Scanner', 'background-removal': 'Background Removal', 'qr-scanner': 'QR Scanner', 'video-loop': 'Video Loop', 'geo-camera': 'Geo Camera', 'recorder': 'Recorder', 'barcode-generate': 'Barcode Generate', 'emulsion': 'Emulsion Studio' };
+  var NAMES = { 'image-compress': 'Image Compress', 'image-resizer': 'Image Resizer', 'image-to-pdf-converter': 'Universal Converter', 'document-scanner': 'Document Scanner', 'background-removal': 'Background Removal', 'qr-scanner': 'QR Scanner', 'video-loop': 'Video Loop', 'geo-camera': 'Geo Camera', 'recorder': 'Recorder', 'barcode-generate': 'Barcode Generate', 'emulsion': 'Emulsion Studio', 'markdown-editor': 'Markdown Editor', 'word-counter': 'Word Counter' };
 
   function kindOf(type, name) {
     type = String(type || ''); name = String(name || '').toLowerCase();
@@ -25,6 +27,7 @@
     if (type === 'application/pdf' || /\.pdf$/.test(name)) return 'pdf';
     if (/^video\//.test(type) || /\.(mp4|mov|m4v|webm|mkv)$/.test(name)) return 'video';
     if (/^audio\//.test(type) || /\.(mp3|m4a|wav|ogg|aac|flac)$/.test(name)) return 'audio';
+    if (/^text\//.test(type) || type === 'application/json' || /\.(txt|md|markdown|csv|json|log)$/.test(name)) return 'text';
     return 'other';
   }
   function selfId() {
